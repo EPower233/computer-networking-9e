@@ -1,0 +1,1 @@
+Reader.load("net-cover",[{"p":1,"k":"figure","e":"<img src=\"书库/assets/net/pdf10.jpg\" class=\"natural diagram\" alt=\"Computer Networking: A Top-Down Approach, ninth edition\" width=\"1309\" height=\"1620\" style=\"width:24.241em;max-width:100%;height:auto;--vh-bound:59.79383vh;aspect-ratio:1309.0000 / 1620.0000\" decoding=\"async\">"}]);
