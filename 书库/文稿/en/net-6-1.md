@@ -2,7 +2,7 @@
 
 原版第 576–581 页 · [中文](../zh/net-6-1.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-6-1)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-6-1)
 
 参校 · 中文第 8 版第 313 页 · 6.1 链路层概述
 

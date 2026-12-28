@@ -2,7 +2,7 @@
 
 原版第 115–123 页 · [中文](../zh/net-1-7.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-1-7)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-1-7)
 
 参校 · 中文第 8 版第 58 页 · 1.7 计算机网络和因特网的历史
 
@@ -36,7 +36,7 @@ The work at MIT, Rand, and the NPL laid the foundations for today’s Internet. 
 
 <a id="b7"></a>
 
-By 1972, ARPAnet had grown to approximately <span data-gap="117-1">[…]</span> nodes and was given its first public demonstration by Robert Kahn. The first host-to-host protocol between ARPAnet end systems, known as the network-control protocol (NCP), was completed \[RFC 001\]. With an end-to-end protocol available, applications could now be written. Ray Tomlinson wrote the first e-mail program in 1972.
+By 1972, ARPAnet had grown to approximately <span style="border-bottom:1px dotted currentColor" data-gap="117-1">15</span> nodes and was given its first public demonstration by Robert Kahn. The first host-to-host protocol between ARPAnet end systems, known as the network-control protocol (NCP), was completed \[RFC 001\]. With an end-to-end protocol available, applications could now be written. Ray Tomlinson wrote the first e-mail program in 1972.
 
 > 中文第 8 版第 59 页　旧版对 1972 年 ARPAnet 规模的描述为约 15 个结点。
 
@@ -70,7 +70,7 @@ By the end of the 1970s, approximately two hundred hosts were connected to the A
 
 <a id="b15"></a>
 
-Much of that growth resulted from several distinct efforts to create computer networks linking universities together. BITNET provided e-mail and file transfers among several universities in the Northeast. CSNET (computer science network) was formed to link university researchers who did not have access to ARPAnet. In 1986, NSFNET was created to provide access to NSF-sponsored supercomputing centers. Starting with an initial backbone speed of <span data-gap="119-1">[…]</span>, NSFNET’s backbone would be running at <span data-gap="119-2">[…]</span> by the end of the decade and would serve as a primary backbone linking regional networks.
+Much of that growth resulted from several distinct efforts to create computer networks linking universities together. BITNET provided e-mail and file transfers among several universities in the Northeast. CSNET (computer science network) was formed to link university researchers who did not have access to ARPAnet. In 1986, NSFNET was created to provide access to NSF-sponsored supercomputing centers. Starting with an initial backbone speed of <span style="border-bottom:1px dotted currentColor" data-gap="119-1">56 kbps</span>, NSFNET’s backbone would be running at <span style="border-bottom:1px dotted currentColor" data-gap="119-2">1.5 Mbps</span> by the end of the decade and would serve as a primary backbone linking regional networks.
 
 > 中文第 8 版第 60 页　旧版给出的 NSFNET 初始骨干速率为 56 kbps，至 20 世纪 80 年代末提高到 1.5 Mbps。
 
@@ -80,7 +80,7 @@ In the ARPAnet community, many of the final pieces of today’s Internet archite
 
 <a id="b17"></a>
 
-Paralleling this development of the ARPAnet (which was for the most part a US effort), in the early 1980s the French launched the Minitel project, an ambitious plan to bring data networking into everyone’s home. Sponsored by the French government, the Minitel system consisted of a public packet-switched network (based on the <span data-gap="120-1">[…]</span> protocol suite), Minitel servers, and inexpensive terminals with built-in low-speed modems. The Minitel became a huge success in 1984 when the French government gave away a free Minitel terminal to each French household that wanted one. Minitel sites included free sites—such as a telephone directory site—as well as private sites, which collected a usage-based fee from each user. At its peak in the mid 1990s, it offered more than <span data-gap="120-2">[…]</span> services, ranging from home banking to specialized research databases. The Minitel was in a large proportion of French homes 10 years before most Americans had ever heard of the Internet
+Paralleling this development of the ARPAnet (which was for the most part a US effort), in the early 1980s the French launched the Minitel project, an ambitious plan to bring data networking into everyone’s home. Sponsored by the French government, the Minitel system consisted of a public packet-switched network (based on the <span style="border-bottom:1px dotted currentColor" data-gap="120-1">X.25</span> protocol suite), Minitel servers, and inexpensive terminals with built-in low-speed modems. The Minitel became a huge success in 1984 when the French government gave away a free Minitel terminal to each French household that wanted one. Minitel sites included free sites—such as a telephone directory site—as well as private sites, which collected a usage-based fee from each user. At its peak in the mid 1990s, it offered more than <span style="border-bottom:1px dotted currentColor" data-gap="120-2">20,000</span> services, ranging from home banking to specialized research databases. The Minitel was in a large proportion of French homes 10 years before most Americans had ever heard of the Internet
 
 > 中文第 8 版第 60 页　旧版描述的 Minitel 公共分组交换网采用 X.25 协议族。20 世纪 90 年代中期，该系统可提供两万多种服务。
 
@@ -118,7 +118,7 @@ The second half of the 1990s was a period of tremendous growth and innovation fo
 
 <a id="b26"></a>
 
-- Peer-to-peer file sharing of <span data-gap="121-1">[…]</span>, pioneered by Napster
+- Peer-to-peer file sharing of <span style="border-bottom:1px dotted currentColor" data-gap="121-1">MP3s</span>, pioneered by Napster
 
 <a id="b27"></a>
 
@@ -138,7 +138,7 @@ In the first three decades of the 21st century, perhaps no other technology has 
 
 <a id="b31"></a>
 
-- Since the beginning of the millennium, we have been seeing aggressive deployment of broadband Internet access to homes—not only cable modems and DSL but also fiber to the home, <span data-gap="122-1">[…]</span> fixed wireless, and LEO satellites as discussed in [Section 1.2](net-1-2.md). This high-speed Internet access has enabled a wealth of video applications, including the distribution of user-generated video (for example, YouTube and TikTok), on-demand streaming of high-definition movies and television shows (e.g., Netflix), and multi-person video conference (e.g., Zoom, Facetime, and Google Hangouts).
+- Since the beginning of the millennium, we have been seeing aggressive deployment of broadband Internet access to homes—not only cable modems and DSL but also fiber to the home, <span style="border-bottom:1px dotted currentColor" data-gap="122-1">5G</span> fixed wireless, and LEO satellites as discussed in [Section 1.2](net-1-2.md). This high-speed Internet access has enabled a wealth of video applications, including the distribution of user-generated video (for example, YouTube and TikTok), on-demand streaming of high-definition movies and television shows (e.g., Netflix), and multi-person video conference (e.g., Zoom, Facetime, and Google Hangouts).
 
 <a id="b32"></a>
 
@@ -154,4 +154,4 @@ In the first three decades of the 21st century, perhaps no other technology has 
 
 <a id="b35"></a>
 
-- Many Internet commerce companies are now running their applications in the “cloud”—such as in Amazon’s <span data-gap="123-1">[…]</span>, in Microsoft’s Azure, or in the Alibaba Cloud. Many companies and universities have also migrated their Internet applications (e.g., e-mail and Web hosting) to the cloud. Cloud companies not only provide applications scalable computing and storage environments, but also provide the applications implicit access to their high-performance private networks.
+- Many Internet commerce companies are now running their applications in the “cloud”—such as in Amazon’s <span style="border-bottom:1px dotted currentColor" data-gap="123-1">EC2</span>, in Microsoft’s Azure, or in the Alibaba Cloud. Many companies and universities have also migrated their Internet applications (e.g., e-mail and Web hosting) to the cloud. Cloud companies not only provide applications scalable computing and storage environments, but also provide the applications implicit access to their high-performance private networks.

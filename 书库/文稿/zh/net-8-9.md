@@ -2,7 +2,7 @@
 
 原版第 893–908 页 · [English](../en/net-8-9.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-8-9)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-8-9)
 
 参校 · 中文第 8 版第 458 页 · 8.9 防火墙和入侵检测
 
@@ -94,8 +94,8 @@ Palo Alto Networks、思科和 Check Point 都是当今领先的防火墙厂商�
 
 | 策略 | 防火墙设置 |
 | --- | --- |
-| 禁止访问外部 Web。 | 丢弃发往任意 IP 地址、目的端口为 <span data-gap="896-3">[…]</span> 的所有出站分组。 |
-| 除发往本机构公共 Web 服务器的连接外，禁止所有入站 TCP 连接。 | 除发往 <span data-gap="896-4">[…]</span> 的 <span data-gap="896-5">[…]</span> 端口外，丢弃发往任何 IP 地址的所有入站 TCP SYN 分组。 |
+| 禁止访问外部 Web。 | 丢弃发往任意 IP 地址、目的端口为 <span style="border-bottom:1px dotted currentColor" data-gap="896-3">80</span> 的所有出站分组。 |
+| 除发往本机构公共 Web 服务器的连接外，禁止所有入站 TCP 连接。 | 除发往 <span style="border-bottom:1px dotted currentColor" data-gap="896-4">130.207.244.203</span> 的 <span style="border-bottom:1px dotted currentColor" data-gap="896-5">80</span> 端口外，丢弃发往任何 IP 地址的所有入站 TCP SYN 分组。 |
 | 防止网络电台耗尽可用带宽。 | 除 DNS 分组外，丢弃所有入站 UDP 分组。 |
 | 防止本网络被利用来发动 smurf 拒绝服务攻击。 | 丢弃发往“广播”地址（如 <span data-gap="896-6">[…]</span>）的所有 ICMP ping 分组。 |
 | 防止别人用 traceroute 跟踪通往本网络的路径。 | 丢弃所有出站的 ICMP TTL 过期报文。 |
@@ -106,7 +106,7 @@ Palo Alto Networks、思科和 Check Point 都是当今领先的防火墙厂商�
 
 <a id="b23"></a>
 
-路由器通过访问控制列表实现防火墙规则，每个路由器接口都有自己的列表。[表 8.6](net-8-9.md#b24)给出了机构 <span data-gap="897-4">[…]</span> 的一个访问控制列表示例。该列表用于连接路由器和机构外部 ISP 的接口。对于经过该接口的每个数据报，都自上而下依次应用各条规则。前两条规则配合使用，允许内部用户浏览 Web。第一条规则允许目的端口为 <span data-gap="897-5">[…]</span> 的任何 TCP 分组离开机构网络。第二条规则允许源端口为 <span data-gap="897-6">[…]</span> 且 ACK 比特已置位的任何 TCP 分组进入机构网络。注意，如果外部源试图与内部主机建立 TCP 连接，即使源端口或目的端口是 <span data-gap="897-7">[…]</span>，连接也会被阻断。接下来的两条规则配合使用，允许 DNS 分组进出机构网络。总之，这个相当严格的访问控制列表只放行从机构内部发起的 Web 流量和 DNS 流量，阻断其他所有流量。\[SEI Best Practices 2017\] 讨论了利用防火墙保护网络边界的最佳实践。
+路由器通过访问控制列表实现防火墙规则，每个路由器接口都有自己的列表。[表 8.6](net-8-9.md#b24)给出了机构 <span data-gap="897-4">[…]</span> 的一个访问控制列表示例。该列表用于连接路由器和机构外部 ISP 的接口。对于经过该接口的每个数据报，都自上而下依次应用各条规则。前两条规则配合使用，允许内部用户浏览 Web。第一条规则允许目的端口为 <span style="border-bottom:1px dotted currentColor" data-gap="897-5">80</span> 的任何 TCP 分组离开机构网络。第二条规则允许源端口为 <span style="border-bottom:1px dotted currentColor" data-gap="897-6">80</span> 且 ACK 比特已置位的任何 TCP 分组进入机构网络。注意，如果外部源试图与内部主机建立 TCP 连接，即使源端口或目的端口是 <span style="border-bottom:1px dotted currentColor" data-gap="897-7">80</span>，连接也会被阻断。接下来的两条规则配合使用，允许 DNS 分组进出机构网络。总之，这个相当严格的访问控制列表只放行从机构内部发起的 Web 流量和 DNS 流量，阻断其他所有流量。\[SEI Best Practices 2017\] 讨论了利用防火墙保护网络边界的最佳实践。
 
 <a id="b24"></a>
 
@@ -116,9 +116,9 @@ Palo Alto Networks、思科和 Check Point 都是当今领先的防火墙厂商�
 
 | 动作 | 源地址 | 目的地址 | 协议 | 源端口 | 目的端口 | 标志比特 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 允许 | <span data-gap="898-3">[…]</span> | <span data-gap="898-4">[…]</span> 之外 | TCP | <span data-gap="898-5">[…]</span> | <span data-gap="898-6">[…]</span> | 任意 |
-| 允许 | <span data-gap="898-7">[…]</span> 之外 | <span data-gap="898-8">[…]</span> | TCP | <span data-gap="898-9">[…]</span> | <span data-gap="898-10">[…]</span> | ACK |
-| 允许 | <span data-gap="898-11">[…]</span> | <span data-gap="898-12">[…]</span> 之外 | UDP | <span data-gap="898-13">[…]</span> | <span data-gap="898-14">[…]</span> | — |
+| 允许 | <span data-gap="898-3">[…]</span> | <span data-gap="898-4">[…]</span> 之外 | TCP | <span data-gap="898-5">[…]</span> | <span style="border-bottom:1px dotted currentColor" data-gap="898-6">80</span> | 任意 |
+| 允许 | <span data-gap="898-7">[…]</span> 之外 | <span data-gap="898-8">[…]</span> | TCP | <span style="border-bottom:1px dotted currentColor" data-gap="898-9">80</span> | <span data-gap="898-10">[…]</span> | ACK |
+| 允许 | <span data-gap="898-11">[…]</span> | <span data-gap="898-12">[…]</span> 之外 | UDP | <span data-gap="898-13">[…]</span> | <span style="border-bottom:1px dotted currentColor" data-gap="898-14">53</span> | — |
 | <span data-gap="898-15">[…]</span> | <span data-gap="898-16">[…]</span> | <span data-gap="898-17">[…]</span> | <span data-gap="898-18">[…]</span> | <span data-gap="898-19">[…]</span> | <span data-gap="898-20">[…]</span> | <span data-gap="898-21">[…]</span> |
 
 <a id="b26"></a>
@@ -161,10 +161,10 @@ Palo Alto Networks、思科和 Check Point 都是当今领先的防火墙厂商�
 
 | 动作 | 源地址 | 目的地址 | 协议 | 源端口 | 目的端口 | 标志比特 | 检查连接 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 允许 | <span data-gap="899-13">[…]</span> | <span data-gap="899-14">[…]</span> 之外 | TCP | <span data-gap="899-15">[…]</span> | <span data-gap="899-16">[…]</span> | 任意 |   |
-| 允许 | <span data-gap="899-17">[…]</span> 之外 | <span data-gap="899-18">[…]</span> | TCP | <span data-gap="899-19">[…]</span> | <span data-gap="899-20">[…]</span> | ACK | X |
-| 允许 | <span data-gap="899-21">[…]</span> | <span data-gap="899-22">[…]</span> 之外 | UDP | <span data-gap="899-23">[…]</span> | <span data-gap="899-24">[…]</span> | — |   |
-| 允许 | <span data-gap="899-25">[…]</span> 之外 | <span data-gap="899-26">[…]</span> | UDP | <span data-gap="899-27">[…]</span> | <span data-gap="899-28">[…]</span> | — | X |
+| 允许 | <span data-gap="899-13">[…]</span> | <span data-gap="899-14">[…]</span> 之外 | TCP | <span data-gap="899-15">[…]</span> | <span style="border-bottom:1px dotted currentColor" data-gap="899-16">80</span> | 任意 |   |
+| 允许 | <span data-gap="899-17">[…]</span> 之外 | <span data-gap="899-18">[…]</span> | TCP | <span style="border-bottom:1px dotted currentColor" data-gap="899-19">80</span> | <span data-gap="899-20">[…]</span> | ACK | X |
+| 允许 | <span data-gap="899-21">[…]</span> | <span data-gap="899-22">[…]</span> 之外 | UDP | <span data-gap="899-23">[…]</span> | <span style="border-bottom:1px dotted currentColor" data-gap="899-24">53</span> | — |   |
+| 允许 | <span data-gap="899-25">[…]</span> 之外 | <span data-gap="899-26">[…]</span> | UDP | <span style="border-bottom:1px dotted currentColor" data-gap="899-27">53</span> | <span data-gap="899-28">[…]</span> | — | X |
 
 <a id="b35"></a>
 

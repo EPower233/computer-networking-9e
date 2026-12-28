@@ -157,7 +157,7 @@ function mdDocument(s,rows,lang='bi',local=false){
  const pair=local?' · ['+(lang==='zh'?'English':'中文')+'](../'+(lang==='zh'?'en':'zh')+'/'+s.id+'.md) · [目录](../目录.md)':''
  const parts=['# '+mdEscape(title),resources+pair]
  const routePrefix=local?'../../../双语书架.html':new URL(location.pathname,location.href).href.split('#')[0]
- if(rows.some(x=>x.e.includes('data-gap=')))parts.push('> '+(lang==='en'?'[…] marks a gap in the source file. Dotted text is an editorial reading based on another passage.':'〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。')+' ['+(lang==='en'?'Check in the reader':'在阅读版中核对依据')+']('+routePrefix+jump(s.id)+')')
+ if(rows.some(x=>x.e.includes('data-gap=')))parts.push('> '+(lang==='en'?'[…] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources.':'〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。')+' ['+(lang==='en'?'Check in the reader':'在阅读版中核对依据')+']('+routePrefix+jump(s.id)+')')
  const order=readingOrder(s,rows)
  const key=s.k.split('-')[0],edition=window.SHELF?.versions?.[key]?.edition
  if(s.ref&&edition)parts.push(mdEscape('参校 · 中文第 '+edition+' 版第 '+s.ref[0]+' 页 · '+s.ref[1]))

@@ -2,7 +2,7 @@
 
 原版第 591–611 页 · [English](../en/net-6-3.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-6-3)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-6-3)
 
 参校 · 中文第 8 版第 320 页 · 6.3 多路访问链路和协议
 
@@ -64,15 +64,15 @@
 
 <a id="b14"></a>
 
-在结束这段概述之前，我们指出，对于速率为每秒 <span data-gap="593-1">[…]</span> 的广播信道，理想的多路访问协议应具备以下特性。
+在结束这段概述之前，我们指出，对于速率为每秒 <span style="border-bottom:1px dotted currentColor" data-gap="593-1">R 比特</span> 的广播信道，理想的多路访问协议应具备以下特性。
 
 <a id="b15"></a>
 
-<strong>1.</strong> 当只有一个结点有数据要发送时，该结点的吞吐量为 <span data-gap="594-1">[…]</span>。
+<strong>1.</strong> 当只有一个结点有数据要发送时，该结点的吞吐量为 $R\,\mathrm{bps}$。
 
 <a id="b16"></a>
 
-<strong>2.</strong> 当 <span data-gap="594-2">[…]</span> 个结点有数据要发送时，每个结点的吞吐量为 <span data-gap="594-3">[…]</span> bps。这并不要求 <span data-gap="594-4">[…]</span> 个结点中每一个结点的瞬时速率始终为 <span data-gap="594-5">[…]</span>，只要求在某个定义适当的时间段内，每个结点的平均传输速率为 <span data-gap="594-6">[…]</span>。
+<strong>2.</strong> 当 $M$ 个结点有数据要发送时，每个结点的吞吐量为 $R/M$ bps。这并不要求 $M$ 个结点中每一个结点的瞬时速率始终为 $R/M$，只要求在某个定义适当的时间段内，每个结点的平均传输速率为 $R/M$。
 
 > 中文第 8 版第 322 页　（仅供参校）第 8 版把广播信道的速率记为 R，若 M 个结点都有数据待发，各结点的理想平均吞吐量为 R/M 比特每秒。
 
@@ -90,7 +90,7 @@
 
 <a id="b20"></a>
 
-回想早先在 [第 1.3 节](net-1-3.md) 中的讨论，时分复用（TDM）和频分复用（FDM）是两种可以把广播信道的带宽划分给所有共享该信道的结点的技术。举例来说，假设信道支持 <span data-gap="594-7">[…]</span> 个结点，信道传输速率为 <span data-gap="594-8">[…]</span>。TDM 将时间划分为一个个时间帧，再将每个时间帧划分为 <span data-gap="594-9">[…]</span> 个时隙。（不要把 TDM 的时间帧与发送和接收适配器之间交换的链路层数据单元混淆，后者也称为帧。为了减少混淆，本小节将把链路层交换的数据单元称为分组。）随后，把每个时隙分配给 <span data-gap="594-10">[…]</span> 个结点中的一个。每当某个结点有分组要发送时，它就在循环出现的 TDM 帧中，利用分配给自己的时隙传送该分组的比特。通常，选择时隙长度时会让一个时隙恰好能传送一个分组。[图 6.9](net-6-3.md#b22) 给出了一个有 4 个结点的简单 TDM 例子。回到前面的鸡尾酒会类比，如果酒会采用 TDM 来维持秩序，就会先让一位来宾发言一段固定的时间，再让另一位来宾发言同样长的时间，依此类推。等每个人都得到一次发言机会后，再按同样的顺序来一轮。
+回想早先在 [第 1.3 节](net-1-3.md) 中的讨论，时分复用（TDM）和频分复用（FDM）是两种可以把广播信道的带宽划分给所有共享该信道的结点的技术。举例来说，假设信道支持 $N$ 个结点，信道传输速率为 $R\,\mathrm{bps}$。TDM 将时间划分为一个个时间帧，再将每个时间帧划分为 $N$ 个时隙。（不要把 TDM 的时间帧与发送和接收适配器之间交换的链路层数据单元混淆，后者也称为帧。为了减少混淆，本小节将把链路层交换的数据单元称为分组。）随后，把每个时隙分配给 $N$ 个结点中的一个。每当某个结点有分组要发送时，它就在循环出现的 TDM 帧中，利用分配给自己的时隙传送该分组的比特。通常，选择时隙长度时会让一个时隙恰好能传送一个分组。[图 6.9](net-6-3.md#b22) 给出了一个有 4 个结点的简单 TDM 例子。回到前面的鸡尾酒会类比，如果酒会采用 TDM 来维持秩序，就会先让一位来宾发言一段固定的时间，再让另一位来宾发言同样长的时间，依此类推。等每个人都得到一次发言机会后，再按同样的顺序来一轮。
 
 > 中文第 8 版第 322 页　（仅供参校）第 8 版用 N 表示共享信道的结点数，R 表示信道速率，每个时间帧划分成 N 个时隙，每个结点分得一个时隙。
 
@@ -104,15 +104,15 @@
 
 <a id="b23"></a>
 
-TDM 的吸引力在于，它消除了碰撞，而且完全公平。在每个帧的时间内，每个结点都能独享 <span data-gap="595-1">[…]</span> 的传输速率。不过，它有两个主要缺点。第一，即使只有一个结点有分组要发送，该结点的平均速率也只能达到 <span data-gap="595-2">[…]</span>。第二，结点总得等到传输次序轮到自己时才能发送，即使只有它有帧要发送也不例外。想象一下，酒会上只有一位来宾有话要说（再设想一种更加罕见的情形，在场所有人都想听这个人说话）。显然，对于这样一场酒会，选用 TDM 作为多路访问协议就很不合适。
+TDM 的吸引力在于，它消除了碰撞，而且完全公平。在每个帧的时间内，每个结点都能独享 $R/N\,\mathrm{bps}$ 的传输速率。不过，它有两个主要缺点。第一，即使只有一个结点有分组要发送，该结点的平均速率也只能达到 $R/N\,\mathrm{bps}$。第二，结点总得等到传输次序轮到自己时才能发送，即使只有它有帧要发送也不例外。想象一下，酒会上只有一位来宾有话要说（再设想一种更加罕见的情形，在场所有人都想听这个人说话）。显然，对于这样一场酒会，选用 TDM 作为多路访问协议就很不合适。
 
 <a id="b24"></a>
 
-TDM 让各个结点分时共享广播信道，FDM 则把一条 <span data-gap="595-3">[…]</span> 的信道划分成不同的频带（每个频带的带宽为 <span data-gap="595-4">[…]</span>），并将每个频带分配给 <span data-gap="595-5">[…]</span> 个结点中的一个。这样，FDM 就把一条较大的 <span data-gap="595-8">[…]</span> 信道划分成 <span data-gap="595-6">[…]</span> 条较小的 <span data-gap="595-7">[…]</span> 信道。FDM 既有 TDM 的优点，也有它的缺点。它能避免碰撞，并在 <span data-gap="595-9">[…]</span> 个结点之间公平分配带宽。然而，FDM 也有 TDM 的一个主要缺点，即使只有一个结点有分组要发送，它能使用的带宽也仅限于 <span data-gap="595-10">[…]</span>。TDM 和 FDM 技术广泛用于我们将在 [第 7 章](net-7.md) 中研究的蜂窝、WiFi、蓝牙和卫星系统。本章后面我们还会看到，有线电视接入网中也同时使用这两种技术。
+TDM 让各个结点分时共享广播信道，FDM 则把一条 $R\,\mathrm{bps}$ 的信道划分成不同的频带（每个频带的带宽为 $R/N$），并将每个频带分配给 $N$ 个结点中的一个。这样，FDM 就把一条较大的 $R\,\mathrm{bps}$ 信道划分成 $N$ 条较小的 $R/N\,\mathrm{bps}$ 信道。FDM 既有 TDM 的优点，也有它的缺点。它能避免碰撞，并在 $N$ 个结点之间公平分配带宽。然而，FDM 也有 TDM 的一个主要缺点，即使只有一个结点有分组要发送，它能使用的带宽也仅限于 $R/N$。TDM 和 FDM 技术广泛用于我们将在 [第 7 章](net-7.md) 中研究的蜂窝、WiFi、蓝牙和卫星系统。本章后面我们还会看到，有线电视接入网中也同时使用这两种技术。
 
 <a id="b25"></a>
 
-第三种信道划分协议是码分多址（CDMA）。TDM 和 FDM 分别给各个结点分配时隙和频带，CDMA 则为每个结点分配一个不同的编码。随后，每个结点使用自己独有的编码对要发送的数据比特进行编码。如果对这些编码作精心选择，CDMA 网络就具有一种很出色的特性。不同结点可以同时发送数据，尽管有其他结点的传输造成干扰，各自的接收方仍能正确收到相应发送方编码后的数据比特（假设接收方知道发送方的编码）。CDMA 曾是 <span data-gap="596-1">[…]</span> 蜂窝网络的基础技术，但在 <span data-gap="596-2">[…]</span> 和 <span data-gap="596-3">[…]</span> 网络中被其他技术取代了。关于 CDMA，可参阅本教材早期版本的 [第 7 章](net-7.md)。
+第三种信道划分协议是码分多址（CDMA）。TDM 和 FDM 分别给各个结点分配时隙和频带，CDMA 则为每个结点分配一个不同的编码。随后，每个结点使用自己独有的编码对要发送的数据比特进行编码。如果对这些编码作精心选择，CDMA 网络就具有一种很出色的特性。不同结点可以同时发送数据，尽管有其他结点的传输造成干扰，各自的接收方仍能正确收到相应发送方编码后的数据比特（假设接收方知道发送方的编码）。CDMA 曾是 <span data-gap="596-1">[…]</span> 蜂窝网络的基础技术，但在 <span style="border-bottom:1px dotted currentColor" data-gap="596-2">4G</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="596-3">5G</span> 网络中被其他技术取代了。关于 CDMA，可参阅本教材早期版本的 [第 7 章](net-7.md)。
 
 <a id="b26"></a>
 
@@ -120,7 +120,7 @@ TDM 让各个结点分时共享广播信道，FDM 则把一条 <span data-gap="5
 
 <a id="b27"></a>
 
-第二大类多路访问协议是随机接入协议。在随机接入协议中，结点发送时总是使用信道的全部速率，即 <span data-gap="596-4">[…]</span>。发生碰撞时，参与碰撞的每个结点都反复重传自己的帧（即分组），直到帧成功传送且未发生碰撞为止。不过，结点遇到碰撞后未必会立即重传该帧，而是先等待一段随机时延，再重传该帧。每个参与碰撞的结点都独立地选择随机时延。由于各自独立选择随机时延，某个结点选中的时延就有可能比其他参与碰撞的结点短得多，从而有机会趁隙把自己的帧送入信道而不发生碰撞。
+第二大类多路访问协议是随机接入协议。在随机接入协议中，结点发送时总是使用信道的全部速率，即 $R\,\mathrm{bps}$。发生碰撞时，参与碰撞的每个结点都反复重传自己的帧（即分组），直到帧成功传送且未发生碰撞为止。不过，结点遇到碰撞后未必会立即重传该帧，而是先等待一段随机时延，再重传该帧。每个参与碰撞的结点都独立地选择随机时延。由于各自独立选择随机时延，某个结点选中的时延就有可能比其他参与碰撞的结点短得多，从而有机会趁隙把自己的帧送入信道而不发生碰撞。
 
 <a id="b28"></a>
 
@@ -136,11 +136,11 @@ TDM 让各个结点分时共享广播信道，FDM 则把一条 <span data-gap="5
 
 <a id="b31"></a>
 
-- 所有帧的长度都恰好为 <span data-gap="597-1">[…]</span>。
+- 所有帧的长度都恰好为 <span style="border-bottom:1px dotted currentColor" data-gap="597-1">L 比特</span>。
 
 <a id="b32"></a>
 
-- 时间被划分为长度为 <span data-gap="597-2">[…]</span> 秒的时隙（即一个时隙等于传输一帧所需的时间）。
+- 时间被划分为长度为 $L/R$ 秒的时隙（即一个时隙等于传输一帧所需的时间）。
 
 <a id="b33"></a>
 
@@ -156,7 +156,7 @@ TDM 让各个结点分时共享广播信道，FDM 则把一条 <span data-gap="5
 
 <a id="b36"></a>
 
-设 <span data-gap="597-3">[…]</span> 为一个概率，即一个介于 <span data-gap="597-4">[…]</span> 和 <span data-gap="597-5">[…]</span> 之间的数。时隙 ALOHA 在每个结点上的运行方式很简单。
+设 $p$ 为一个概率，即一个介于 <span style="border-bottom:1px dotted currentColor" data-gap="597-4">0</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="597-5">1</span> 之间的数。时隙 ALOHA 在每个结点上的运行方式很简单。
 
 <a id="b37"></a>
 
@@ -168,15 +168,15 @@ TDM 让各个结点分时共享广播信道，FDM 则把一条 <span data-gap="5
 
 <a id="b39"></a>
 
-- 如果发生碰撞，结点会在该时隙结束前检测到碰撞。此后，结点在每个时隙中都以概率 <span data-gap="597-6">[…]</span> 重传该帧，直到有一次帧传输没有发生碰撞为止。
+- 如果发生碰撞，结点会在该时隙结束前检测到碰撞。此后，结点在每个时隙中都以概率 $p$ 重传该帧，直到有一次帧传输没有发生碰撞为止。
 
 <a id="b40"></a>
 
-所谓以概率 <span data-gap="598-1">[…]</span> 重传，意思是结点相当于抛掷一枚有偏硬币。正面向上对应“重传”，发生概率为 <span data-gap="598-2">[…]</span>。反面向上对应“跳过这个时隙，在下一个时隙再抛一次硬币”，发生概率为 <span data-gap="598-3">[…]</span>。参与碰撞的所有结点都独立地抛掷各自的硬币。
+所谓以概率 $p$ 重传，意思是结点相当于抛掷一枚有偏硬币。正面向上对应“重传”，发生概率为 $p$。反面向上对应“跳过这个时隙，在下一个时隙再抛一次硬币”，发生概率为 $(1-p)$。参与碰撞的所有结点都独立地抛掷各自的硬币。
 
 <a id="b41"></a>
 
-时隙 ALOHA 看起来有许多优点。与信道划分不同，当只有一个结点处于活跃状态时，时隙 ALOHA 允许该结点以信道的全部速率 <span data-gap="598-4">[…]</span> 连续发送。（有帧要发送的结点称为活跃结点。）时隙 ALOHA 的分散程度也很高，因为每个结点都自行检测碰撞，并独立决定何时重传。（不过，时隙 ALOHA 确实要求各结点的时隙保持同步。稍后我们将讨论不划分时隙的 ALOHA 协议以及 CSMA 协议，它们都无须这样同步。）此外，时隙 ALOHA 还是一种极为简单的协议。
+时隙 ALOHA 看起来有许多优点。与信道划分不同，当只有一个结点处于活跃状态时，时隙 ALOHA 允许该结点以信道的全部速率 $R$ 连续发送。（有帧要发送的结点称为活跃结点。）时隙 ALOHA 的分散程度也很高，因为每个结点都自行检测碰撞，并独立决定何时重传。（不过，时隙 ALOHA 确实要求各结点的时隙保持同步。稍后我们将讨论不划分时隙的 ALOHA 协议以及 CSMA 协议，它们都无须这样同步。）此外，时隙 ALOHA 还是一种极为简单的协议。
 
 <a id="b42"></a>
 
@@ -192,13 +192,13 @@ TDM 让各个结点分时共享广播信道，FDM 则把一条 <span data-gap="5
 
 <a id="b45"></a>
 
-现在我们来简要推导时隙 ALOHA 的最大效率。为简化推导，稍微修改一下协议，假设每个结点在每个时隙都以概率 <span data-gap="599-1">[…]</span> 尝试发送一帧。（也就是说，假设每个结点始终有帧要发送，且无论是新帧还是已经发生过碰撞的帧，结点都以概率 <span data-gap="599-2">[…]</span> 发送。）假设共有 <span style="border-bottom:1px dotted currentColor" data-gap="599-3"><em>N</em></span> 个结点。那么，给定时隙为成功时隙的概率，就是其中一个结点发送而其余 <span style="border-bottom:1px dotted currentColor" data-gap="599-4"><em>N</em> − 1</span> 个结点都不发送的概率。某个指定结点发送的概率为 <span data-gap="599-5">[…]</span>，其余结点都不发送的概率为 <span data-gap="599-6">[…]</span>。因此，该指定结点发送成功的概率为 <span data-gap="599-7">[…]</span>。由于共有 <em>N</em> 个结点，这 <span style="border-bottom:1px dotted currentColor" data-gap="599-8"><em>N</em></span> 个结点中有任意一个发送成功的概率就是 <span data-gap="599-9">[…]</span>。
+现在我们来简要推导时隙 ALOHA 的最大效率。为简化推导，稍微修改一下协议，假设每个结点在每个时隙都以概率 $p$ 尝试发送一帧。（也就是说，假设每个结点始终有帧要发送，且无论是新帧还是已经发生过碰撞的帧，结点都以概率 $p$ 发送。）假设共有 <span style="border-bottom:1px dotted currentColor" data-gap="599-3"><em>N</em></span> 个结点。那么，给定时隙为成功时隙的概率，就是其中一个结点发送而其余 <span style="border-bottom:1px dotted currentColor" data-gap="599-4"><em>N</em> − 1</span> 个结点都不发送的概率。某个指定结点发送的概率为 $p$，其余结点都不发送的概率为 $(1-p)^{N-1}$。因此，该指定结点发送成功的概率为 $p(1-p)^{N-1}$。由于共有 <em>N</em> 个结点，这 <span style="border-bottom:1px dotted currentColor" data-gap="599-8"><em>N</em></span> 个结点中有任意一个发送成功的概率就是 $Np(1-p)^{N-1}$。
 
 > 中文第 8 版第 324 页　（仅供参校）第 8 版设每个结点独立地以概率 p 发送，指定结点成功的概率为 p(1 − p)^(N−1)，恰有一个结点成功的概率为 Np(1 − p)^(N−1)。
 
 <a id="b46"></a>
 
-因此，有 <span style="border-bottom:1px dotted currentColor" data-gap="599-10"><em>N</em></span> 个活跃结点时，时隙 ALOHA 的效率为 <span data-gap="599-11">[…]</span>。要求出有 <span style="border-bottom:1px dotted currentColor" data-gap="599-12"><em>N</em></span> 个活跃结点时的最大效率，就得找到使这个表达式达到最大值的 <span data-gap="599-13">[…]</span>。（推导的大致思路见课后习题。）要求出活跃结点很多时的最大效率，就要取 <em>N</em> 趋于无穷大时 <span data-gap="599-14">[…]</span> 的极限。（同样参见课后习题。）完成这些计算后，我们会发现，该协议的最大效率为 <span data-gap="600-1">[…]</span>。也就是说，当大量结点都有许多帧要传送时，即使在最好的情况下，也只有百分之 <span data-gap="600-2">[…]</span> 的时隙做了有用功。因此，信道的有效传输速率达不到 <span data-gap="600-3">[…]</span>，只有 <span data-gap="600-4">[…]</span> <span data-gap="600-5">[…]</span>。类似的分析还表明，有百分之 <span data-gap="600-6">[…]</span> 的时隙空闲，百分之 <span data-gap="600-7">[…]</span> 的时隙发生碰撞。想象一下那位可怜的网络管理员，他购买了一套 <span data-gap="600-8">[…]</span> 的时隙 ALOHA 系统，指望这个网络能在大量用户之间以比如说 <span data-gap="600-9">[…]</span> 的总速率传送数据。尽管信道可以按全部信道速率 <span data-gap="600-10">[…]</span> 传送某一帧，但从长期来看，这条信道成功传输数据的吞吐量将低于 <span data-gap="600-11">[…]</span>。
+因此，有 <span style="border-bottom:1px dotted currentColor" data-gap="599-10"><em>N</em></span> 个活跃结点时，时隙 ALOHA 的效率为 $Np(1-p)^{N-1}$。要求出有 <span style="border-bottom:1px dotted currentColor" data-gap="599-12"><em>N</em></span> 个活跃结点时的最大效率，就得找到使这个表达式达到最大值的 $p^{*}$。（推导的大致思路见课后习题。）要求出活跃结点很多时的最大效率，就要取 <em>N</em> 趋于无穷大时 $Np^{*}(1-p^{*})^{N-1}$ 的极限。（同样参见课后习题。）完成这些计算后，我们会发现，该协议的最大效率为 $1/e\approx 0.37$。也就是说，当大量结点都有许多帧要传送时，即使在最好的情况下，也只有百分之 <span style="border-bottom:1px dotted currentColor" data-gap="600-2">37</span> 的时隙做了有用功。因此，信道的有效传输速率达不到 $R\,\mathrm{bps}$，只有 <span style="border-bottom:1px dotted currentColor" data-gap="600-4">0.37</span> $R\,\mathrm{bps}$。类似的分析还表明，有百分之 <span style="border-bottom:1px dotted currentColor" data-gap="600-6">37</span> 的时隙空闲，百分之 <span style="border-bottom:1px dotted currentColor" data-gap="600-7">26</span> 的时隙发生碰撞。想象一下那位可怜的网络管理员，他购买了一套 <span style="border-bottom:1px dotted currentColor" data-gap="600-8">100-Mbps</span> 的时隙 ALOHA 系统，指望这个网络能在大量用户之间以比如说 <span style="border-bottom:1px dotted currentColor" data-gap="600-9">80 Mbps</span> 的总速率传送数据。尽管信道可以按全部信道速率 <span style="border-bottom:1px dotted currentColor" data-gap="600-10">100 Mbps</span> 传送某一帧，但从长期来看，这条信道成功传输数据的吞吐量将低于 <span style="border-bottom:1px dotted currentColor" data-gap="600-11">37 Mbps</span>。
 
 > 中文第 8 版第 325 页　（仅供参校）第 8 版给出的时隙 ALOHA 最大效率极限为 1/e ≈ 0.37，成功、空闲、碰撞的时隙各约占 37%、37%、26%，有效传输速率约为 0.37R。
 
@@ -208,11 +208,11 @@ TDM 让各个结点分时共享广播信道，FDM 则把一条 <span data-gap="5
 
 <a id="b48"></a>
 
-时隙 ALOHA 协议要求所有结点的传输同步，都在时隙开始时发送。最早的 ALOHA 协议 \[Abramson 1970\] 实际上是一种不划分时隙、完全分散控制的协议。在纯 ALOHA 中，一帧刚到达时（即发送结点的网络层把一个网络层数据报传下来时），结点就立即把整帧发送到广播信道中。如果发送的帧与其他一次或多次传输发生碰撞，那么结点就会（在把发生碰撞的帧完整发送出去之后）以概率 <span data-gap="600-12">[…]</span> 立即重传该帧。否则，结点就等待一帧的传输时间。等待结束后，它再以概率 <span data-gap="600-13">[…]</span> 发送该帧，或以概率 <span data-gap="600-14">[…]</span> 再等一帧的传输时间（保持空闲）。
+时隙 ALOHA 协议要求所有结点的传输同步，都在时隙开始时发送。最早的 ALOHA 协议 \[Abramson 1970\] 实际上是一种不划分时隙、完全分散控制的协议。在纯 ALOHA 中，一帧刚到达时（即发送结点的网络层把一个网络层数据报传下来时），结点就立即把整帧发送到广播信道中。如果发送的帧与其他一次或多次传输发生碰撞，那么结点就会（在把发生碰撞的帧完整发送出去之后）以概率 $p$ 立即重传该帧。否则，结点就等待一帧的传输时间。等待结束后，它再以概率 $p$ 发送该帧，或以概率 $1-p$ 再等一帧的传输时间（保持空闲）。
 
 <a id="b49"></a>
 
-为了确定纯 ALOHA 的最大效率，我们把注意力集中在单个结点上。沿用分析时隙 ALOHA 时的假设，并以一帧的传输时间为时间单位。在任意给定时刻，一个结点正在发送一帧的概率为 <span data-gap="600-15">[…]</span>。假设该帧从时刻 <span style="border-bottom:1px dotted currentColor" data-gap="600-16"><em>t</em><sub>0</sub></span> 开始发送。如 [图 6.11](net-6-3.md#b51) 所示，为了使该帧成功传输，其他结点都不能在时间间隔 <span data-gap="600-17">[…]</span> 内开始发送，否则它们的传输就会与结点 <em>i</em> 发送该帧的起始部分重叠。其他所有结点在这个时间间隔内都不开始发送的概率是 <span data-gap="601-1">[…]</span>。同样，在结点 <span style="border-bottom:1px dotted currentColor" data-gap="601-2"><em>i</em></span> 发送期间，其他结点也都不能开始发送，否则其传输将与结点 <span style="border-bottom:1px dotted currentColor" data-gap="601-3"><em>i</em></span> 传输的后半部分重叠。其他所有结点在这个时间间隔内都不开始发送的概率也为 <span data-gap="601-4">[…]</span>。因此，某个指定结点发送成功的概率为 <span data-gap="601-5">[…]</span>。像分析时隙 ALOHA 时那样取极限，就会发现纯 ALOHA 协议的最大效率只有 <span data-gap="601-6">[…]</span>，恰好是时隙 ALOHA 的一半。这就是 ALOHA 协议采用完全分散控制所付出的代价。
+为了确定纯 ALOHA 的最大效率，我们把注意力集中在单个结点上。沿用分析时隙 ALOHA 时的假设，并以一帧的传输时间为时间单位。在任意给定时刻，一个结点正在发送一帧的概率为 $p$。假设该帧从时刻 <span style="border-bottom:1px dotted currentColor" data-gap="600-16"><em>t</em><sub>0</sub></span> 开始发送。如 [图 6.11](net-6-3.md#b51) 所示，为了使该帧成功传输，其他结点都不能在时间间隔 $[t_0-1,t_0]$ 内开始发送，否则它们的传输就会与结点 <em>i</em> 发送该帧的起始部分重叠。其他所有结点在这个时间间隔内都不开始发送的概率是 $(1-p)^{N-1}$。同样，在结点 <span style="border-bottom:1px dotted currentColor" data-gap="601-2"><em>i</em></span> 发送期间，其他结点也都不能开始发送，否则其传输将与结点 <span style="border-bottom:1px dotted currentColor" data-gap="601-3"><em>i</em></span> 传输的后半部分重叠。其他所有结点在这个时间间隔内都不开始发送的概率也为 $(1-p)^{N-1}$。因此，某个指定结点发送成功的概率为 $p(1-p)^{2(N-1)}$。像分析时隙 ALOHA 时那样取极限，就会发现纯 ALOHA 协议的最大效率只有 $1/(2e)$，恰好是时隙 ALOHA 的一半。这就是 ALOHA 协议采用完全分散控制所付出的代价。
 
 > 中文第 8 版第 325 页　（仅供参校）第 8 版以一帧的发送时间为单位，除本帧发送期间外还要求其他结点在 \[t₀ − 1, t₀\] 内不开始发送，指定结点成功的概率为 p(1 − p)^\[2(N−1)\]，最大效率极限为 1/(2e)。
 
@@ -274,7 +274,7 @@ Norm Abramson 是一位拥有博士学位的工程师，热爱冲浪，也对分
 
 <a id="b64"></a>
 
-在时刻 <span style="border-bottom:1px dotted currentColor" data-gap="604-1"><em>t</em><sub>0</sub></span>，由于当前没有其他结点在发送，结点 <span style="border-bottom:1px dotted currentColor" data-gap="604-2">B</span> 侦听到信道空闲。于是结点 B 开始发送，它发出的比特沿广播媒介向两个方向传播。[图 6.12](net-6-3.md#b63) 中，随着时间推移，B 发出的比特的传播轨迹向下延伸。这表明，尽管传播速度接近光速，B 发出的比特沿广播媒介实际传播仍需要一段非零的时间。在时刻 <span data-gap="604-3">[…]</span>，结点 D 有一帧要发送。虽然此时（时刻 <span style="border-bottom:1px dotted currentColor" data-gap="604-5"><em>t</em><sub>1</sub></span>）结点 <span style="border-bottom:1px dotted currentColor" data-gap="604-4">B</span> 正在发送，但 B 发出的比特尚未到达 <span style="border-bottom:1px dotted currentColor" data-gap="604-6">D</span>，因此 <span style="border-bottom:1px dotted currentColor" data-gap="604-7">D</span> 在 <span style="border-bottom:1px dotted currentColor" data-gap="604-8"><em>t</em><sub>1</sub></span> 侦听到信道空闲。按照 CSMA 协议，D 于是开始发送自己的帧。过了很短一段时间，<span style="border-bottom:1px dotted currentColor" data-gap="604-9">B</span> 的传输就开始在 <span style="border-bottom:1px dotted currentColor" data-gap="604-11">D</span> 处干扰 <span style="border-bottom:1px dotted currentColor" data-gap="604-10">D</span> 的传输。从 [图 6.12](net-6-3.md#b63) 可以清楚地看出，广播信道的端到端传播时延，即信号从一个结点传播到另一个结点所需的时间，对信道性能起着至关重要的作用。传播时延越长，进行载波侦听的结点就越有可能还侦听不到网络中另一个结点已经开始的传输。
+在时刻 <span style="border-bottom:1px dotted currentColor" data-gap="604-1"><em>t</em><sub>0</sub></span>，由于当前没有其他结点在发送，结点 <span style="border-bottom:1px dotted currentColor" data-gap="604-2">B</span> 侦听到信道空闲。于是结点 B 开始发送，它发出的比特沿广播媒介向两个方向传播。[图 6.12](net-6-3.md#b63) 中，随着时间推移，B 发出的比特的传播轨迹向下延伸。这表明，尽管传播速度接近光速，B 发出的比特沿广播媒介实际传播仍需要一段非零的时间。在时刻 $t_1\ (t_1>t_0)$，结点 D 有一帧要发送。虽然此时（时刻 <span style="border-bottom:1px dotted currentColor" data-gap="604-5"><em>t</em><sub>1</sub></span>）结点 <span style="border-bottom:1px dotted currentColor" data-gap="604-4">B</span> 正在发送，但 B 发出的比特尚未到达 <span style="border-bottom:1px dotted currentColor" data-gap="604-6">D</span>，因此 <span style="border-bottom:1px dotted currentColor" data-gap="604-7">D</span> 在 <span style="border-bottom:1px dotted currentColor" data-gap="604-8"><em>t</em><sub>1</sub></span> 侦听到信道空闲。按照 CSMA 协议，D 于是开始发送自己的帧。过了很短一段时间，<span style="border-bottom:1px dotted currentColor" data-gap="604-9">B</span> 的传输就开始在 <span style="border-bottom:1px dotted currentColor" data-gap="604-11">D</span> 处干扰 <span style="border-bottom:1px dotted currentColor" data-gap="604-10">D</span> 的传输。从 [图 6.12](net-6-3.md#b63) 可以清楚地看出，广播信道的端到端传播时延，即信号从一个结点传播到另一个结点所需的时间，对信道性能起着至关重要的作用。传播时延越长，进行载波侦听的结点就越有可能还侦听不到网络中另一个结点已经开始的传输。
 
 <a id="b65"></a>
 
@@ -322,13 +322,13 @@ Norm Abramson 是一位拥有博士学位的工程师，热爱冲浪，也对分
 
 <a id="b76"></a>
 
-以太网和 DOCSIS 有线电视网多路访问协议 \[DOCSIS 3.1 2014\] 所采用的二进制指数退避算法巧妙地解决了这个问题。具体来说，当结点要传送一个已经经历 <span data-gap="606-1">[…]</span> 次碰撞的帧时，它会从 <span data-gap="606-3">[…]</span> 中随机选择 <span data-gap="606-2">[…]</span> 的值。因此，一个帧经历的碰撞越多，选取 <em>K</em> 的区间就越大。对于以太网，结点实际等待的时间为 <span data-gap="606-4">[…]</span> 个比特时间（即向以太网发送 <span data-gap="606-6">[…]</span> 所需时间的 <span data-gap="606-5">[…]</span> 倍），而 <span data-gap="606-7">[…]</span> 的取值上限为 <span data-gap="606-8">[…]</span>。
+以太网和 DOCSIS 有线电视网多路访问协议 \[DOCSIS 3.1 2014\] 所采用的二进制指数退避算法巧妙地解决了这个问题。具体来说，当结点要传送一个已经经历 $n$ 次碰撞的帧时，它会从 $\{0,1,2,\ldots,2^n-1\}$ 中随机选择 $K$ 的值。因此，一个帧经历的碰撞越多，选取 <em>K</em> 的区间就越大。对于以太网，结点实际等待的时间为 $K\cdot512$ 个比特时间（即向以太网发送 <span style="border-bottom:1px dotted currentColor" data-gap="606-6">512 比特</span> 所需时间的 $K$ 倍），而 $n$ 的取值上限为 <span style="border-bottom:1px dotted currentColor" data-gap="606-8">10</span>。
 
 > 中文第 8 版第 328 页　（仅供参校）第 8 版在以太网示例中将碰撞次数 n 截至 10，从 0 至 2ⁿ − 1 等概率选取整数 K，等待 K × 512 个比特时间。
 
 <a id="b77"></a>
 
-我们来看一个例子。假设某个结点第一次尝试发送一个帧，发送过程中检测到了碰撞。该结点随后以概率 <span data-gap="606-10">[…]</span> 选择 <span data-gap="606-9">[…]</span>，或以概率 <span data-gap="606-12">[…]</span> 选择 <span data-gap="606-11">[…]</span>。如果选中 <span data-gap="607-1">[…]</span>，就立即开始侦听信道。如果选中 <span data-gap="607-2">[…]</span>，就等待 <span data-gap="607-3">[…]</span> 个比特时间（例如，对于 <span data-gap="607-5">[…]</span> 的以太网，等待 <span data-gap="607-4">[…]</span> 微秒），然后开始“侦听，空闲时发送”的循环。发生第二次碰撞后，从 <span data-gap="607-7">[…]</span> 中等概率地选取 <span data-gap="607-6">[…]</span>。发生 3 次碰撞后，从 <span data-gap="607-9">[…]</span> 中等概率地选取 <span data-gap="607-8">[…]</span>。发生 <span data-gap="607-10">[…]</span> 次或更多次碰撞后，从 <span data-gap="607-12">[…]</span> 中等概率地选取 <span data-gap="607-11">[…]</span>。可见，供选取 <span data-gap="607-13">[…]</span> 的集合大小随碰撞次数呈指数增长，因此这种算法称为二进制指数退避。
+我们来看一个例子。假设某个结点第一次尝试发送一个帧，发送过程中检测到了碰撞。该结点随后以概率 <span style="border-bottom:1px dotted currentColor" data-gap="606-10">0.5</span> 选择 $K=0$，或以概率 <span style="border-bottom:1px dotted currentColor" data-gap="606-12">0.5</span> 选择 $K=1$。如果选中 $K=0$，就立即开始侦听信道。如果选中 $K=1$，就等待 <span style="border-bottom:1px dotted currentColor" data-gap="607-3">512</span> 个比特时间（例如，对于 <span style="border-bottom:1px dotted currentColor" data-gap="607-5">100 Mbps</span> 的以太网，等待 <span style="border-bottom:1px dotted currentColor" data-gap="607-4">5.12</span> 微秒），然后开始“侦听，空闲时发送”的循环。发生第二次碰撞后，从 $\{0,1,2,3\}$ 中等概率地选取 $K$。发生 3 次碰撞后，从 $\{0,1,2,3,4,5,6,7\}$ 中等概率地选取 $K$。发生 <span style="border-bottom:1px dotted currentColor" data-gap="607-10">10</span> 次或更多次碰撞后，从 $\{0,1,2,\ldots,1023\}$ 中等概率地选取 $K$。可见，供选取 $K$ 的集合大小随碰撞次数呈指数增长，因此这种算法称为二进制指数退避。
 
 > 中文第 8 版第 328 页　（仅供参校）第 8 版中首次碰撞后 K 取 0 和 1 的概率各为 0.5，100 Mbps 时 512 个比特时间为 5.12 μs，第 10 次及以后碰撞的 K 值范围为 0 至 1 023。
 
@@ -342,13 +342,11 @@ Norm Abramson 是一位拥有博士学位的工程师，热爱冲浪，也对分
 
 <a id="b80"></a>
 
-只有一个结点有帧要发送时，它可以按信道的全部速率发送（例如，以太网的典型速率为 <span data-gap="607-14">[…]</span>、<span data-gap="607-15">[…]</span> 或 <span data-gap="607-16">[…]</span>）。然而，如果许多结点都有帧要发送，信道的有效传输速率就可能低得多。我们将 CSMA/CD 的效率定义为，在有大量活跃结点、每个结点都有大量帧要发送时，信道上无碰撞地传输帧的时间长期所占的比例。为了给出以太网效率的闭式近似表达式，用 <span data-gap="607-17">[…]</span> 表示信号能量在任意两个适配器之间传播所需的最长时间，用 <span data-gap="607-18">[…]</span> 表示传输一个最大长度的帧所需的时间（对于 <span data-gap="607-20">[…]</span> 的以太网，约为 <span data-gap="607-19">[…]</span> 毫秒）。CSMA/CD 效率的推导超出了本书的范围（见 \[Lam 1980\] 和 \[Bertsekas 1991\]）。这里我们只给出以下近似式。
+只有一个结点有帧要发送时，它可以按信道的全部速率发送（例如，以太网的典型速率为 <span style="border-bottom:1px dotted currentColor" data-gap="607-14">10 Mbps</span>、<span style="border-bottom:1px dotted currentColor" data-gap="607-15">100 Mbps</span> 或 <span style="border-bottom:1px dotted currentColor" data-gap="607-16">1 Gbps</span>）。然而，如果许多结点都有帧要发送，信道的有效传输速率就可能低得多。我们将 CSMA/CD 的效率定义为，在有大量活跃结点、每个结点都有大量帧要发送时，信道上无碰撞地传输帧的时间长期所占的比例。为了给出以太网效率的闭式近似表达式，用 $d_{\mathrm{prop}}$ 表示信号能量在任意两个适配器之间传播所需的最长时间，用 $d_{\mathrm{trans}}$ 表示传输一个最大长度的帧所需的时间（对于 <span style="border-bottom:1px dotted currentColor" data-gap="607-20">10 Mbps</span> 的以太网，约为 <span style="border-bottom:1px dotted currentColor" data-gap="607-19">1.2</span> 毫秒）。CSMA/CD 效率的推导超出了本书的范围（见 \[Lam 1980\] 和 \[Bertsekas 1991\]）。这里我们只给出以下近似式。
 
 > 中文第 8 版第 328 页　（仅供参校）第 8 版给出的效率近似式为 1/(1 + 5d\_prop/d\_trans)，d\_prop 为最大传播时延，d\_trans 为最大帧的传输时延，后者在 10 Mbps 以太网示例中约为 1.2 ms。
 
 <a id="b81"></a>
-
-<span data-gap="607-21">[…]</span><br>仅供参校 · 中文第 8 版 / Chinese 8th ed. · PDF p. 328
 
 $$
 \text{Efficiency}=\frac{1}{1+5\,d_{\mathrm{prop}}/d_{\mathrm{trans}}}
@@ -356,7 +354,7 @@ $$
 
 <a id="b82"></a>
 
-从这个公式可以看出，随着 <span data-gap="608-1">[…]</span> 趋近 <span data-gap="608-2">[…]</span>，效率趋近 <span data-gap="608-3">[…]</span>。这符合我们的直觉，如果传播时延为零，发生碰撞的结点就会立即中止传输，不会浪费信道。另外，当 <span data-gap="608-4">[…]</span> 变得非常大时，效率趋近 <span data-gap="608-5">[…]</span>。这也很好理解，因为一个帧一旦占用信道，就会占用很长一段时间，因此信道大部分时间都在做有用的工作。
+从这个公式可以看出，随着 $d_{\mathrm{prop}}$ 趋近 <span style="border-bottom:1px dotted currentColor" data-gap="608-2">0</span>，效率趋近 <span style="border-bottom:1px dotted currentColor" data-gap="608-3">1</span>。这符合我们的直觉，如果传播时延为零，发生碰撞的结点就会立即中止传输，不会浪费信道。另外，当 $d_{\mathrm{trans}}$ 变得非常大时，效率趋近 <span style="border-bottom:1px dotted currentColor" data-gap="608-5">1</span>。这也很好理解，因为一个帧一旦占用信道，就会占用很长一段时间，因此信道大部分时间都在做有用的工作。
 
 <a id="b83"></a>
 
@@ -364,17 +362,17 @@ $$
 
 <a id="b84"></a>
 
-回想一下，我们希望多路访问协议具有两个特性。（1）只有一个结点活跃时，该结点的吞吐量为 <span data-gap="608-6">[…]</span>。（2）有 <span data-gap="608-7">[…]</span> 个活跃结点时，每个活跃结点的吞吐量都接近 <span data-gap="608-8">[…]</span>。ALOHA 和 CSMA 协议具备第一项特性，却不具备第二项。这促使研究人员设计出另一类协议，即轮流接入协议。与随机接入协议一样，轮流接入协议也有数十种，每种又有许多变体。这里讨论其中两种比较重要的协议。第一种是轮询协议。轮询协议要求指定一个结点作为控制结点，由它依次循环询问各个结点。具体来说，控制结点先向结点 <span data-gap="608-9">[…]</span> 发送一条报文，告诉它（结点 <span data-gap="608-10">[…]</span>）可以发送若干帧，但帧数不得超过某个上限。结点 <span data-gap="608-11">[…]</span> 发送一些帧后，控制结点告诉结点 <span data-gap="608-12">[…]</span>，它（结点 <span data-gap="608-13">[…]</span>）也可以发送不超过规定上限的帧。（控制结点可以通过观察信道上是否已无信号，判断某个结点何时发完了帧。）过程就这样继续下去，由控制结点循环轮询每个结点。
+回想一下，我们希望多路访问协议具有两个特性。（1）只有一个结点活跃时，该结点的吞吐量为 $R\,\mathrm{bps}$。（2）有 $M$ 个活跃结点时，每个活跃结点的吞吐量都接近 $R/M\,\mathrm{bps}$。ALOHA 和 CSMA 协议具备第一项特性，却不具备第二项。这促使研究人员设计出另一类协议，即轮流接入协议。与随机接入协议一样，轮流接入协议也有数十种，每种又有许多变体。这里讨论其中两种比较重要的协议。第一种是轮询协议。轮询协议要求指定一个结点作为控制结点，由它依次循环询问各个结点。具体来说，控制结点先向结点 <span style="border-bottom:1px dotted currentColor" data-gap="608-9">1</span> 发送一条报文，告诉它（结点 <span style="border-bottom:1px dotted currentColor" data-gap="608-10">1</span>）可以发送若干帧，但帧数不得超过某个上限。结点 <span style="border-bottom:1px dotted currentColor" data-gap="608-11">1</span> 发送一些帧后，控制结点告诉结点 <span style="border-bottom:1px dotted currentColor" data-gap="608-12">2</span>，它（结点 <span style="border-bottom:1px dotted currentColor" data-gap="608-13">2</span>）也可以发送不超过规定上限的帧。（控制结点可以通过观察信道上是否已无信号，判断某个结点何时发完了帧。）过程就这样继续下去，由控制结点循环轮询每个结点。
 
 <a id="b85"></a>
 
-轮询协议消除了困扰随机接入协议的碰撞和空时隙问题，因此可以达到高得多的效率。不过，它也有几个缺点。第一个缺点是协议引入了轮询时延，即通知一个结点可以发送所需的时间。例如，如果只有一个结点活跃，那么该结点的发送速率将低于 <span data-gap="609-1">[…]</span>，因为每当这个活跃结点发送的帧数达到上限后，控制结点都必须依次轮询每个不活跃的结点。第二个缺点可能更为严重，如果控制结点发生故障，整个信道就无法工作了。我们将在 [第 7.5.1 节](net-7-5.md#b1) 中学习的蓝牙协议就是轮询协议的一个例子。
+轮询协议消除了困扰随机接入协议的碰撞和空时隙问题，因此可以达到高得多的效率。不过，它也有几个缺点。第一个缺点是协议引入了轮询时延，即通知一个结点可以发送所需的时间。例如，如果只有一个结点活跃，那么该结点的发送速率将低于 $R\,\mathrm{bps}$，因为每当这个活跃结点发送的帧数达到上限后，控制结点都必须依次轮询每个不活跃的结点。第二个缺点可能更为严重，如果控制结点发生故障，整个信道就无法工作了。我们将在 [第 7.5.1 节](net-7-5.md#b1) 中学习的蓝牙协议就是轮询协议的一个例子。
 
 > 校注　原页引用第 7.5.1 节。蓝牙的轮询机制见第 7.6.1 节，第 7.5.1 节讨论移动性原理。
 
 <a id="b86"></a>
 
-第二种轮流接入协议是令牌传递协议。在这种协议中，没有控制结点。各结点按某个固定次序传递一种称为令牌的小型专用帧。例如，结点 <span data-gap="609-2">[…]</span> 可能总把令牌发给结点 <span data-gap="609-3">[…]</span>，结点 <span data-gap="609-4">[…]</span> 总把令牌发给结点 <span data-gap="609-5">[…]</span>，而结点 <span data-gap="609-6">[…]</span> 又总把令牌发给结点 <span data-gap="609-7">[…]</span>。结点收到令牌后，只有在自己有帧要发送时才会持有令牌，否则立即把令牌转发给下一个结点。如果结点收到令牌时确有帧要发送，它就发送不超过规定上限的帧，然后把令牌转发给下一个结点。令牌传递是分散式的，而且效率很高。不过，它也有自身的问题。例如，一个结点发生故障就可能使整个信道瘫痪。又如，如果某个结点无意中忘了释放令牌，就必须调用某种恢复过程，让令牌重新流转起来。多年来，人们开发了许多令牌传递协议，包括光纤分布式数据接口（FDDI）协议 \[Jain 1994\] 和 IEEE 802.5 令牌环协议 \[IEEE 802.5 2012\]。每种协议都必须解决上述问题以及其他棘手的问题。
+第二种轮流接入协议是令牌传递协议。在这种协议中，没有控制结点。各结点按某个固定次序传递一种称为令牌的小型专用帧。例如，结点 <span style="border-bottom:1px dotted currentColor" data-gap="609-2">1</span> 可能总把令牌发给结点 <span style="border-bottom:1px dotted currentColor" data-gap="609-3">2</span>，结点 <span style="border-bottom:1px dotted currentColor" data-gap="609-4">2</span> 总把令牌发给结点 <span style="border-bottom:1px dotted currentColor" data-gap="609-5">3</span>，而结点 $N$ 又总把令牌发给结点 <span style="border-bottom:1px dotted currentColor" data-gap="609-7">1</span>。结点收到令牌后，只有在自己有帧要发送时才会持有令牌，否则立即把令牌转发给下一个结点。如果结点收到令牌时确有帧要发送，它就发送不超过规定上限的帧，然后把令牌转发给下一个结点。令牌传递是分散式的，而且效率很高。不过，它也有自身的问题。例如，一个结点发生故障就可能使整个信道瘫痪。又如，如果某个结点无意中忘了释放令牌，就必须调用某种恢复过程，让令牌重新流转起来。多年来，人们开发了许多令牌传递协议，包括光纤分布式数据接口（FDDI）协议 \[Jain 1994\] 和 IEEE 802.5 令牌环协议 \[IEEE 802.5 2012\]。每种协议都必须解决上述问题以及其他棘手的问题。
 
 > 中文第 8 版第 329 页　（仅供参校）第 8 版用 1 → 2、2 → 3、…、N → 1 示意令牌的循环传递次序。
 
@@ -388,7 +386,7 @@ $$
 
 <a id="b89"></a>
 
-回想 [第 1.2.1 节](net-1-2.md#b10) 的内容，有线电视接入网通常把数千个家庭电缆调制解调器连接到有线电视网头端的电缆调制解调器终端系统（CMTS）。有线电视网数据服务接口规范（DOCSIS）\[DOCSIS 3.1 2014; Hamzeh 2015\] 规定了有线电视数据网的体系结构及其协议。DOCSIS 使用 FDM 将下行（从 CMTS 到调制解调器）和上行（从调制解调器到 CMTS）网段分别划分为多个频率信道。每条下行信道的宽度在 <span data-gap="610-1">[…]</span> 与 <span data-gap="610-2">[…]</span> 之间，每条信道的最大吞吐量约为 <span data-gap="610-3">[…]</span>。每条上行信道的宽度在 <span data-gap="610-4">[…]</span> 与 <span data-gap="610-5">[…]</span> 之间，最大上行吞吐量约为 <span data-gap="610-6">[…]</span>。每条上行和下行信道都是广播信道。CMTS 在下行信道上发送的帧会被接收该信道的所有电缆调制解调器收到。不过，由于只有一个 CMTS 向下行信道发送帧，因此不存在多路访问问题。上行方向则更有意思，技术上也更具挑战性，因为多个电缆调制解调器共享通往 CMTS 的同一条上行信道（频率），因而有可能发生碰撞。
+回想 [第 1.2.1 节](net-1-2.md#b10) 的内容，有线电视接入网通常把数千个家庭电缆调制解调器连接到有线电视网头端的电缆调制解调器终端系统（CMTS）。有线电视网数据服务接口规范（DOCSIS）\[DOCSIS 3.1 2014; Hamzeh 2015\] 规定了有线电视数据网的体系结构及其协议。DOCSIS 使用 FDM 将下行（从 CMTS 到调制解调器）和上行（从调制解调器到 CMTS）网段分别划分为多个频率信道。每条下行信道的宽度在 <span style="border-bottom:1px dotted currentColor" data-gap="610-1">24 MHz</span> 与 <span style="border-bottom:1px dotted currentColor" data-gap="610-2">192 MHz</span> 之间，每条信道的最大吞吐量约为 <span style="border-bottom:1px dotted currentColor" data-gap="610-3">1.6 Gbps</span>。每条上行信道的宽度在 <span style="border-bottom:1px dotted currentColor" data-gap="610-4">6.4 MHz</span> 与 <span style="border-bottom:1px dotted currentColor" data-gap="610-5">96 MHz</span> 之间，最大上行吞吐量约为 <span style="border-bottom:1px dotted currentColor" data-gap="610-6">1 Gbps</span>。每条上行和下行信道都是广播信道。CMTS 在下行信道上发送的帧会被接收该信道的所有电缆调制解调器收到。不过，由于只有一个 CMTS 向下行信道发送帧，因此不存在多路访问问题。上行方向则更有意思，技术上也更具挑战性，因为多个电缆调制解调器共享通往 CMTS 的同一条上行信道（频率），因而有可能发生碰撞。
 
 > 中文第 8 版第 330 页　（仅供参校）第 8 版的 DOCSIS 示例给出的下行信道宽度为 24 至 192 MHz，单信道最大吞吐量约 1.6 Gbps，上行信道宽度为 6.4 至 96 MHz，最大吞吐量约 1 Gbps。
 

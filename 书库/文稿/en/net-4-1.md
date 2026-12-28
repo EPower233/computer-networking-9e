@@ -2,7 +2,7 @@
 
 原版第 392–400 页 · [中文](../zh/net-4-1.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-4-1)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-4-1)
 
 参校 · 中文第 8 版第 217 页 · 4.1 网络层概述
 
@@ -122,7 +122,7 @@ Let’s now consider some possible services that the network layer could provide
 
 <a id="b23"></a>
 
-- <em>Guaranteed delivery with bounded delay</em>. This service not only guarantees delivery of the packet, but delivery within a specified host-to-host delay bound (for example, within <span data-gap="398-1">[…]</span>).
+- <em>Guaranteed delivery with bounded delay</em>. This service not only guarantees delivery of the packet, but delivery within a specified host-to-host delay bound (for example, within <span style="border-bottom:1px dotted currentColor" data-gap="398-1">100 ms</span>).
 
 > 中文第 8 版第 221 页　（仅供参校）第 8 版在此用 100 ms 举例说明时延上界，下一项的最小带宽示例为 1 Mbps。
 
@@ -132,7 +132,7 @@ Let’s now consider some possible services that the network layer could provide
 
 <a id="b25"></a>
 
-- <em>Guaranteed minimal bandwidth</em>. This network-layer service emulates the behavior of a transmission link of a specified bit rate (for example, <span data-gap="398-2">[…]</span>) between sending and receiving hosts. As long as the sending host transmits bits (as part of packets) at a rate below the specified bit rate, then all packets are eventually delivered to the destination host.
+- <em>Guaranteed minimal bandwidth</em>. This network-layer service emulates the behavior of a transmission link of a specified bit rate (for example, <span style="border-bottom:1px dotted currentColor" data-gap="398-2">1 Mbps</span>) between sending and receiving hosts. As long as the sending host transmits bits (as part of packets) at a rate below the specified bit rate, then all packets are eventually delivered to the destination host.
 
 <a id="b26"></a>
 
@@ -152,7 +152,7 @@ The Internet’s network layer provides a single service, known as <strong>best-
 
 <a id="b30"></a>
 
-Having now provided an overview of the network layer, we’ll cover the data-plane component of the network layer in the following sections in this chapter. In [Section 4.2](net-4-2.md), we’ll dive down into the internal hardware operations of a router, including input and output packet processing, the router’s internal switching mechanism, and packet queueing and scheduling. In [Section 4.3](net-4-3.md), we’ll take a look at traditional IP forwarding, in which packets are forwarded to output ports based on their destination IP addresses. We’ll encounter IP addressing, the celebrated <span style="border-bottom:1px dotted currentColor" data-gap="399-1">IPv4</span> and <span style="border-bottom:1px dotted currentColor" data-gap="399-2">IPv6</span> protocols and more. In [Section 4.4](net-4-4.md), we’ll cover more generalized forwarding, where packets may be forwarded to output ports based on a large number of header values (i.e., not only based on destination IP address). Packets may be blocked or duplicated at the router, or may have certain header field values rewritten—all under software control. This more generalized form of packet forwarding is a key component of a modern network data plane, including the data plane in software-defined networks (SDN). In [Section 4.5](net-4-5.md), we’ll learn about “middleboxes” that can <span data-gap="400-3">[…]</span>
+Having now provided an overview of the network layer, we’ll cover the data-plane component of the network layer in the following sections in this chapter. In [Section 4.2](net-4-2.md), we’ll dive down into the internal hardware operations of a router, including input and output packet processing, the router’s internal switching mechanism, and packet queueing and scheduling. In [Section 4.3](net-4-3.md), we’ll take a look at traditional IP forwarding, in which packets are forwarded to output ports based on their destination IP addresses. We’ll encounter IP addressing, the celebrated <span style="border-bottom:1px dotted currentColor" data-gap="399-1">IPv4</span> and <span style="border-bottom:1px dotted currentColor" data-gap="399-2">IPv6</span> protocols and more. In [Section 4.4](net-4-4.md), we’ll cover more generalized forwarding, where packets may be forwarded to output ports based on a large number of header values (i.e., not only based on destination IP address). Packets may be blocked or duplicated at the router, or may have certain header field values rewritten—all under software control. This more generalized form of packet forwarding is a key component of a modern network data plane, including the data plane in software-defined networks (SDN). In [Section 4.5](net-4-5.md), we’ll learn about “middleboxes” that can <span style="border-bottom:1px dotted currentColor" data-gap="400-3">perform functions beyond forwarding.</span>
 
 <a id="b31"></a>
 

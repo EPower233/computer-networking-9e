@@ -2,7 +2,7 @@
 
 原版第 712–758 页 · [English](../en/net-7-3.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-7-3)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-7-3)
 
 参校 · 中文第 8 版第 375 页 · 7.3 802.11 无线局域网
 
@@ -36,7 +36,7 @@
 
 <a id="b7"></a>
 
-这里假设你已经掌握了 [第 6.3 节](net-6-3.md) 的背景知识，因此不妨翻回那一节温习一下。我们将看到，要学习的无线网络体系结构中用到了所有这些技术！有时，它们的用法相当直接。但在另一些情况下，人们会专门针对无线网络的需要，把这些基本方法组合起来或加以扩展。本小节将介绍两种共享无线信道的具体方法。（i）正交频分多址（OFDMA），用于 <span style="border-bottom:1px dotted currentColor" data-gap="713-1">4G</span>、<span style="border-bottom:1px dotted currentColor" data-gap="713-2">5G</span> 和 WiFi-<span data-gap="713-3">[…]</span> 网络。（ii）带碰撞避免的载波侦听多路访问（CSMA/CA），用于各代 WiFi 网络。我们还将学习如何将物理无线电信道划分为上行和下行信道，用于链路层数据帧传输、信道测量、网络发现等。
+这里假设你已经掌握了 [第 6.3 节](net-6-3.md) 的背景知识，因此不妨翻回那一节温习一下。我们将看到，要学习的无线网络体系结构中用到了所有这些技术！有时，它们的用法相当直接。但在另一些情况下，人们会专门针对无线网络的需要，把这些基本方法组合起来或加以扩展。本小节将介绍两种共享无线信道的具体方法。（i）正交频分多址（OFDMA），用于 <span style="border-bottom:1px dotted currentColor" data-gap="713-1">4G</span>、<span style="border-bottom:1px dotted currentColor" data-gap="713-2">5G</span> 和 WiFi-<span style="border-bottom:1px dotted currentColor" data-gap="713-3">6/7</span> 网络。（ii）带碰撞避免的载波侦听多路访问（CSMA/CA），用于各代 WiFi 网络。我们还将学习如何将物理无线电信道划分为上行和下行信道，用于链路层数据帧传输、信道测量、网络发现等。
 
 <a id="b8"></a>
 
@@ -60,7 +60,7 @@
 
 <a id="b13"></a>
 
-在 [第 7.4 节](net-7-4.md) 中，我们将看到 <span data-gap="714-1">[…]</span> 和 WiFi 网络具体如何规定各类信道和子信道的带宽。
+在 [第 7.4 节](net-7-4.md) 中，我们将看到 <span style="border-bottom:1px dotted currentColor" data-gap="714-1">4G/5G</span> 和 WiFi 网络具体如何规定各类信道和子信道的带宽。
 
 > 校注　原页指向第 7.4 节。WiFi 的信道宽度见第 7.3.2 节图 7.23，蜂窝网的信道和子信道见第 7.3.3 节图 7.29。
 
@@ -70,7 +70,7 @@
 
 <a id="b15"></a>
 
-正交频分多址（OFDMA）将频分多路复用和时分多路复用结合起来。[图 7.19](net-7-3.md#b17) 展示了如何把每条 OFDM 频率子信道划分成微时隙。OFDMA 资源元素（RE）是某个子信道频率上的单个微时隙。和[图 7.18](net-7-3.md#b11)(c) 一样，[图 7.19](net-7-3.md#b17) 中每个子信道频率都用不同的颜色表示，[图 7.19](net-7-3.md#b17) 中的 <span style="border-bottom:1px dotted currentColor" data-gap="715-1">12</span> 种子信道颜色与 [图 7.18](net-7-3.md#b11) 中的 <span style="border-bottom:1px dotted currentColor" data-gap="715-2">12</span> 种子信道颜色一一对应。RE 是 OFDMA 信道资源的最小单位，发射机在一个 RE 中恰好能发送一个符号（见 [第 7.2.2 节](net-7-2.md#b88)），在 [图 7.19](net-7-3.md#b17) 中用黑点表示。在 <span style="border-bottom:1px dotted currentColor" data-gap="715-3">4G/5G</span> 网络中，一个 RE 占用的子信道带宽为 <span data-gap="715-4">[…]</span>，持续时间为 <span data-gap="715-5">[…]</span>。在支持 OFDMA 的 WiFi 网络中，一个 RE 占用的子信道带宽为 <span data-gap="715-6">[…]</span>，持续时间为 <span data-gap="715-7">[…]</span>。
+正交频分多址（OFDMA）将频分多路复用和时分多路复用结合起来。[图 7.19](net-7-3.md#b17) 展示了如何把每条 OFDM 频率子信道划分成微时隙。OFDMA 资源元素（RE）是某个子信道频率上的单个微时隙。和[图 7.18](net-7-3.md#b11)(c) 一样，[图 7.19](net-7-3.md#b17) 中每个子信道频率都用不同的颜色表示，[图 7.19](net-7-3.md#b17) 中的 <span style="border-bottom:1px dotted currentColor" data-gap="715-1">12</span> 种子信道颜色与 [图 7.18](net-7-3.md#b11) 中的 <span style="border-bottom:1px dotted currentColor" data-gap="715-2">12</span> 种子信道颜色一一对应。RE 是 OFDMA 信道资源的最小单位，发射机在一个 RE 中恰好能发送一个符号（见 [第 7.2.2 节](net-7-2.md#b88)），在 [图 7.19](net-7-3.md#b17) 中用黑点表示。在 <span style="border-bottom:1px dotted currentColor" data-gap="715-3">4G/5G</span> 网络中，一个 RE 占用的子信道带宽为 <span style="border-bottom:1px dotted currentColor" data-gap="715-4">15 kHz</span>，持续时间为 <span style="border-bottom:1px dotted currentColor" data-gap="715-5">66.7 μs</span>。在支持 OFDMA 的 WiFi 网络中，一个 RE 占用的子信道带宽为 <span style="border-bottom:1px dotted currentColor" data-gap="715-6">78 kHz</span>，持续时间为 <span style="border-bottom:1px dotted currentColor" data-gap="715-7">12.8 μs</span>。
 
 <a id="b17"></a>
 
@@ -82,7 +82,7 @@
 
 <a id="b18"></a>
 
-虽然 RE 是 OFDMA 信道资源的最小单位，但 RE 本身并不单独使用。人们把频率和时间上相邻的 RE 组合起来，组内所有符号都采用相同的调制技术、以相同的功率传输。在 <span style="border-bottom:1px dotted currentColor" data-gap="715-8">4G/5G</span> 网络中，一组 RE 称为一个资源块（RB）。在 WiFi OFDM 网络中，一组 RE 称为一个资源单元（RU）。如 [第 7.3.5 节](net-7-3.md#b179) 所述，基站或无线设备把数据作为符号，在一个或多个 RB 或 RU 中传输。在 <span style="border-bottom:1px dotted currentColor" data-gap="715-9">4G</span> 网络中，如 [图 7.19](net-7-3.md#b17) 所示，一个 RB 包含 <span style="border-bottom:1px dotted currentColor" data-gap="715-10">84</span> 个符号，分布在 <span style="border-bottom:1px dotted currentColor" data-gap="715-11">7</span> 个微时隙（每个时长为 <span data-gap="715-12">[…]</span>）和 <span data-gap="716-1">[…]</span> 条频率子信道（每条带宽为 <span data-gap="716-2">[…]</span>）上。
+虽然 RE 是 OFDMA 信道资源的最小单位，但 RE 本身并不单独使用。人们把频率和时间上相邻的 RE 组合起来，组内所有符号都采用相同的调制技术、以相同的功率传输。在 <span style="border-bottom:1px dotted currentColor" data-gap="715-8">4G/5G</span> 网络中，一组 RE 称为一个资源块（RB）。在 WiFi OFDM 网络中，一组 RE 称为一个资源单元（RU）。如 [第 7.3.5 节](net-7-3.md#b179) 所述，基站或无线设备把数据作为符号，在一个或多个 RB 或 RU 中传输。在 <span style="border-bottom:1px dotted currentColor" data-gap="715-9">4G</span> 网络中，如 [图 7.19](net-7-3.md#b17) 所示，一个 RB 包含 <span style="border-bottom:1px dotted currentColor" data-gap="715-10">84</span> 个符号，分布在 <span style="border-bottom:1px dotted currentColor" data-gap="715-11">7</span> 个微时隙（每个时长为 <span style="border-bottom:1px dotted currentColor" data-gap="715-12">66.7 μs</span>）和 <span style="border-bottom:1px dotted currentColor" data-gap="716-1">12</span> 条频率子信道（每条带宽为 <span style="border-bottom:1px dotted currentColor" data-gap="716-2">15 kHz</span>）上。
 
 <a id="b19"></a>
 
@@ -90,7 +90,7 @@
 
 <a id="b20"></a>
 
-在 [第 6.3.2 节](net-6-3.md#b26) 中，我们了解到随机接入协议很简单（例如，无须集中为各发送结点分配帧发送时间），尤其适合信道负载较低的情况。我们还了解到，在 Aloha 中，结点只要有数据要发送，就使用信道的全部带宽直接发送。如果两个或更多发射机同时发送报文，重叠的传输就会发生“碰撞”，各份报文都无法在相应的目的地成功接收。要特别注意，碰撞体现为目的地（即接收端）收到的信号彼此重叠、相互干扰，判断碰撞要看接收端，不能看发送端或中间位置。随后，利用较高层次的重传机制从这种碰撞中恢复过来。Aloha 协议最初是 50 多年前为无线卫星网络开发的 \[Abramson 1972; Schwartz 2009\]。我们将看到，如今，卫星网络和物联网仍在使用这类协议，<span data-gap="716-3">[…]</span> 网络的某些控制平面功能中也实现了这类协议。
+在 [第 6.3.2 节](net-6-3.md#b26) 中，我们了解到随机接入协议很简单（例如，无须集中为各发送结点分配帧发送时间），尤其适合信道负载较低的情况。我们还了解到，在 Aloha 中，结点只要有数据要发送，就使用信道的全部带宽直接发送。如果两个或更多发射机同时发送报文，重叠的传输就会发生“碰撞”，各份报文都无法在相应的目的地成功接收。要特别注意，碰撞体现为目的地（即接收端）收到的信号彼此重叠、相互干扰，判断碰撞要看接收端，不能看发送端或中间位置。随后，利用较高层次的重传机制从这种碰撞中恢复过来。Aloha 协议最初是 50 多年前为无线卫星网络开发的 \[Abramson 1972; Schwartz 2009\]。我们将看到，如今，卫星网络和物联网仍在使用这类协议，<span style="border-bottom:1px dotted currentColor" data-gap="716-3">4G/5G</span> 网络的某些控制平面功能中也实现了这类协议。
 
 <a id="b21"></a>
 
@@ -150,7 +150,7 @@ CSMA/CA 是一种载波侦听多路访问（CSMA）协议，和我们在 [第 6.
 
 <a id="b35"></a>
 
-要回答这个问题，考虑这样一种情形。两个站点各有一个数据帧要发送，但它们都侦听到第三个站点正在发送，所以谁也没有立即发送。采用以太网的 CSMA/CD 时，两个站点一检测到第三个站点发送完毕，就会各自开始发送。这会造成碰撞，但在 CSMA/CD 中问题并不严重，因为两个站点都会中止传输，避免无谓地发送各自帧的剩余部分。然而，在 WiFi 网络中，情况就大不相同了。由于 WiFi 发射机不会检测碰撞并据此中止传输，因此发生碰撞的帧仍会被完整地发出去。WiFi 的目标因而是尽可能避免碰撞。在 WiFi 中，如果两个站点侦听到信道繁忙，就会同时立即进入随机退避，希望它们选择的退避值不同。如果两个值确实不同，其中一个站点最终就会先于另一个开始发送。此时（如果这两个站点对彼此并不隐藏），“落败的站点”会听到“获胜的站点”正在发送，于是冻结自己的计数器，在获胜站点完成传输之前一直不发送。 这样，就避免了一次代价高昂的碰撞。当然，在这种情形下，即使使用 <span data-gap="719-1">[…]</span>，仍然可能发生碰撞。两个站点可能彼此隐藏，也可能选择了非常接近的随机退避值，以至于先开始发送的站点发出的信号还没到达第二个站点，第二个站点就开始发送了。回想一下，前面我们结合 [图 6.12](net-6-3.md#b63) 讨论随机接入算法时就遇到过这个问题。
+要回答这个问题，考虑这样一种情形。两个站点各有一个数据帧要发送，但它们都侦听到第三个站点正在发送，所以谁也没有立即发送。采用以太网的 CSMA/CD 时，两个站点一检测到第三个站点发送完毕，就会各自开始发送。这会造成碰撞，但在 CSMA/CD 中问题并不严重，因为两个站点都会中止传输，避免无谓地发送各自帧的剩余部分。然而，在 WiFi 网络中，情况就大不相同了。由于 WiFi 发射机不会检测碰撞并据此中止传输，因此发生碰撞的帧仍会被完整地发出去。WiFi 的目标因而是尽可能避免碰撞。在 WiFi 中，如果两个站点侦听到信道繁忙，就会同时立即进入随机退避，希望它们选择的退避值不同。如果两个值确实不同，其中一个站点最终就会先于另一个开始发送。此时（如果这两个站点对彼此并不隐藏），“落败的站点”会听到“获胜的站点”正在发送，于是冻结自己的计数器，在获胜站点完成传输之前一直不发送。 这样，就避免了一次代价高昂的碰撞。当然，在这种情形下，即使使用 <span style="border-bottom:1px dotted currentColor" data-gap="719-1">802.11</span>，仍然可能发生碰撞。两个站点可能彼此隐藏，也可能选择了非常接近的随机退避值，以至于先开始发送的站点发出的信号还没到达第二个站点，第二个站点就开始发送了。回想一下，前面我们结合 [图 6.12](net-6-3.md#b63) 讨论随机接入算法时就遇到过这个问题。
 
 <a id="b36"></a>
 
@@ -226,12 +226,12 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 | IEEE 802.11 标准 | WiFi 代际 | 年份 | 最高数据速率（理论值） | 频率（GHz） | 带宽 | PHY |
 | --- | --- | --- | --- | --- | --- | --- |
-| <span data-gap="723-2">[…]</span> |   | 1999 | <span data-gap="723-3">[…]</span> | <span data-gap="723-4">[…]</span> | <span data-gap="723-5">[…]</span> | 直接序列<span data-gap="723-6">[…]</span>扩频<span data-gap="723-7">[…]</span> |
-| <span data-gap="723-8">[…]</span> |   | 2003 | <span data-gap="723-9">[…]</span> | <span data-gap="723-10">[…]</span> | <span data-gap="723-11">[…]</span> | OFDM |
-| <span data-gap="723-12">[…]</span> | WiFi <span data-gap="723-13">[…]</span> | 2009 | <span data-gap="723-14">[…]</span> | <span data-gap="723-15">[…]</span> | <span data-gap="723-16">[…]</span> | OFDM |
-| <span data-gap="723-17">[…]</span> | WiFi <span data-gap="723-18">[…]</span> | 2013 | <span data-gap="723-19">[…]</span> | <span data-gap="723-20">[…]</span> | <span data-gap="723-21">[…]</span> | OFDM MIMO |
-| <span data-gap="723-22">[…]</span> | WiFi <span data-gap="723-23">[…]</span> | 2020 | <span data-gap="723-24">[…]</span> | <span data-gap="723-25">[…]</span> | <span data-gap="723-26">[…]</span> | OFDM OFDM MIMO |
-| <span data-gap="723-27">[…]</span> | WiFi <span data-gap="723-28">[…]</span> | 2024 | <span data-gap="723-29">[…]</span> | <span data-gap="723-30">[…]</span> | <span data-gap="723-31">[…]</span> | OFDM OFDM |
+| <span style="border-bottom:1px dotted currentColor" data-gap="723-2">802.11b</span> |   | 1999 | <span style="border-bottom:1px dotted currentColor" data-gap="723-3">11 Mbps</span> | <span style="border-bottom:1px dotted currentColor" data-gap="723-4">2.4</span> | <span data-gap="723-5">[…]</span> | 直接序列<span style="border-bottom:1px dotted currentColor" data-gap="723-6">（direct sequence）</span>扩频<span style="border-bottom:1px dotted currentColor" data-gap="723-7">（spread spectrum）</span> |
+| <span style="border-bottom:1px dotted currentColor" data-gap="723-8">802.11g</span> |   | 2003 | <span style="border-bottom:1px dotted currentColor" data-gap="723-9">54 Mbps</span> | <span style="border-bottom:1px dotted currentColor" data-gap="723-10">2.4</span> | <span style="border-bottom:1px dotted currentColor" data-gap="723-11">20 MHz</span> | OFDM |
+| <span style="border-bottom:1px dotted currentColor" data-gap="723-12">802.11n</span> | WiFi <span style="border-bottom:1px dotted currentColor" data-gap="723-13">4</span> | 2009 | <span style="border-bottom:1px dotted currentColor" data-gap="723-14">600 Mbps</span> | <span style="border-bottom:1px dotted currentColor" data-gap="723-15">2.4、5</span> | <span style="border-bottom:1px dotted currentColor" data-gap="723-16">20、40 MHz</span> | OFDM |
+| <span style="border-bottom:1px dotted currentColor" data-gap="723-17">802.11ac</span> | WiFi <span style="border-bottom:1px dotted currentColor" data-gap="723-18">5</span> | 2013 | <span data-gap="723-19">[…]</span> | <span style="border-bottom:1px dotted currentColor" data-gap="723-20">5</span> | <span style="border-bottom:1px dotted currentColor" data-gap="723-21">20、40、80、160 MHz</span> | OFDM MIMO |
+| <span style="border-bottom:1px dotted currentColor" data-gap="723-22">802.11ax</span> | WiFi <span style="border-bottom:1px dotted currentColor" data-gap="723-23">6</span> | 2020 | <span data-gap="723-24">[…]</span> | <span style="border-bottom:1px dotted currentColor" data-gap="723-25">2.4、5、6</span> | <span style="border-bottom:1px dotted currentColor" data-gap="723-26">20、40、80、160 MHz</span> | OFDM OFDM MIMO |
+| <span style="border-bottom:1px dotted currentColor" data-gap="723-27">802.11be</span> | WiFi <span style="border-bottom:1px dotted currentColor" data-gap="723-28">7</span> | 2024 | <span data-gap="723-29">[…]</span> | <span style="border-bottom:1px dotted currentColor" data-gap="723-30">2.4、5、6</span> | <span style="border-bottom:1px dotted currentColor" data-gap="723-31">20、40、80、160、320 MHz</span> | OFDM OFDM |
 
 > 中文第 8 版第 375 页　（仅供参校）第 8 版表 7-1 将 802.11ax 的年份标为预期值，本版增加了带宽、物理层和 2024 年条目，旧表数据不宜直接移用。
 
@@ -241,7 +241,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b54"></a>
 
-- 频率。大多数 WiFi 网络都工作在免许可频段（用于车辆间通信的 802.11p 是个例外，它工作在需要许可的频段）。WiFi 起初只使用 <span style="border-bottom:1px dotted currentColor" data-gap="724-1">2.4 GHz</span> 频段（我们记得，这一频段挤满了各种消费电子设备，它们都可能对 WiFi 网络造成干扰），后来扩展到了 <span style="border-bottom:1px dotted currentColor" data-gap="724-2">5 GHz</span> 频段，如今又扩展到了 <span data-gap="724-3">[…]</span> 频段。有些 802.11 标准（如 802.11ah）使用 1 GHz 以下的频段，另一些标准（801.11ad、802.11ay）则使用 <span data-gap="724-4">[…]</span> 及更高频率的所谓毫米波频段。
+- 频率。大多数 WiFi 网络都工作在免许可频段（用于车辆间通信的 802.11p 是个例外，它工作在需要许可的频段）。WiFi 起初只使用 <span style="border-bottom:1px dotted currentColor" data-gap="724-1">2.4 GHz</span> 频段（我们记得，这一频段挤满了各种消费电子设备，它们都可能对 WiFi 网络造成干扰），后来扩展到了 <span style="border-bottom:1px dotted currentColor" data-gap="724-2">5 GHz</span> 频段，如今又扩展到了 <span style="border-bottom:1px dotted currentColor" data-gap="724-3">6 GHz</span> 频段。有些 802.11 标准（如 802.11ah）使用 1 GHz 以下的频段，另一些标准（801.11ad、802.11ay）则使用 <span style="border-bottom:1px dotted currentColor" data-gap="724-4">60 GHz</span> 及更高频率的所谓毫米波频段。
 
 > 校注　原页本段讨论 802.11 系列标准，但列举毫米波频段的例子时将第一个编号写成 801.11ad。两栏按原页保留该编号。
 
@@ -253,7 +253,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b56"></a>
 
-- 物理层。<span style="border-bottom:1px dotted currentColor" data-gap="724-7">802.11</span> 物理层起初采用一种与 <span data-gap="724-8">[…]</span> 蜂窝网络所用调制方式相关的扩频调制方式，后来演进到 OFDM，再到 OFDMA。支持密集部署的 <span style="border-bottom:1px dotted currentColor" data-gap="724-9">4G</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="724-10">5G</span> 网络也采用 OFDMA 这种调制技术。由于 AP 必须支持各种新旧设备，例如从早期的 <span data-gap="724-11">[…]</span> 设备到如今支持 <span data-gap="724-12">[…]</span> 的设备，AP 必须同时支持 OFDM、OFDMA 和 CSMA/CA。我们很快就会看到这一技术难题是如何解决的。
+- 物理层。<span style="border-bottom:1px dotted currentColor" data-gap="724-7">802.11</span> 物理层起初采用一种与 <span style="border-bottom:1px dotted currentColor" data-gap="724-8">3G</span> 蜂窝网络所用调制方式相关的扩频调制方式，后来演进到 OFDM，再到 OFDMA。支持密集部署的 <span style="border-bottom:1px dotted currentColor" data-gap="724-9">4G</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="724-10">5G</span> 网络也采用 OFDMA 这种调制技术。由于 AP 必须支持各种新旧设备，例如从早期的 <span data-gap="724-11">[…]</span> 设备到如今支持 <span data-gap="724-12">[…]</span> 的设备，AP 必须同时支持 OFDM、OFDMA 和 CSMA/CA。我们很快就会看到这一技术难题是如何解决的。
 
 <a id="b57"></a>
 
@@ -297,7 +297,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b67"></a>
 
-[图 7.24](net-7-3.md#b69)展示了 CSMA/CA、OFDM 和 OFDMA 如何协同工作。在这个例子中，有两台老式 <span data-gap="727-3">[…]</span> 设备（比 WiFi <span style="border-bottom:1px dotted currentColor" data-gap="727-4">6</span> 还早！）<span style="border-bottom:1px dotted currentColor" data-gap="727-5"><em>a</em></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="727-6"><em>b</em></span>，以及 5 台 <span data-gap="727-7">[…]</span>（WiFi 6）设备。设备 <span style="border-bottom:1px dotted currentColor" data-gap="727-8"><em>a</em></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="727-9"><em>b</em></span> 使用 CSMA/CA 协议，分别在 <span style="border-bottom:1px dotted currentColor" data-gap="728-1"><em>t</em><sub>0</sub></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="728-2"><em>t</em><sub>1</sub></span> 之后获得整条 OFDM 信道的使用权。在 <span style="border-bottom:1px dotted currentColor" data-gap="728-3"><em>t</em><sub>2</sub></span> 时刻，AP 采用带 MU-RTS 机制的 CSMA/CA（所用的时间和频率由始于 <span style="border-bottom:1px dotted currentColor" data-gap="728-4"><em>t</em><sub>2</sub></span> 的灰色阴影框表示），成功地预留了信道，以便在图示的各个 RU 上使用 OFDMA 同时向设备 <span style="border-bottom:1px dotted currentColor" data-gap="728-5">1、2、4</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="728-6">5</span> 传输数据。在 <span style="border-bottom:1px dotted currentColor" data-gap="728-7"><em>t</em><sub>3</sub></span> 时刻，设备 <span style="border-bottom:1px dotted currentColor" data-gap="728-8"><em>b</em></span> 再次使用 CSMA/CA 获得信道接入权，并用 OFDM 发送另一帧。在 <span style="border-bottom:1px dotted currentColor" data-gap="728-9"><em>t</em><sub>4</sub></span> 时刻，AP 使用 MU-RTS 机制成功地预留了信道，以便在图示的各个 RU 上使用 OFDMA 向设备 <span style="border-bottom:1px dotted currentColor" data-gap="728-10">1、2</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="728-11">3</span> 传输数据。
+[图 7.24](net-7-3.md#b69)展示了 CSMA/CA、OFDM 和 OFDMA 如何协同工作。在这个例子中，有两台老式 <span data-gap="727-3">[…]</span> 设备（比 WiFi <span style="border-bottom:1px dotted currentColor" data-gap="727-4">6</span> 还早！）<span style="border-bottom:1px dotted currentColor" data-gap="727-5"><em>a</em></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="727-6"><em>b</em></span>，以及 5 台 <span style="border-bottom:1px dotted currentColor" data-gap="727-7">802.11ax</span>（WiFi 6）设备。设备 <span style="border-bottom:1px dotted currentColor" data-gap="727-8"><em>a</em></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="727-9"><em>b</em></span> 使用 CSMA/CA 协议，分别在 <span style="border-bottom:1px dotted currentColor" data-gap="728-1"><em>t</em><sub>0</sub></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="728-2"><em>t</em><sub>1</sub></span> 之后获得整条 OFDM 信道的使用权。在 <span style="border-bottom:1px dotted currentColor" data-gap="728-3"><em>t</em><sub>2</sub></span> 时刻，AP 采用带 MU-RTS 机制的 CSMA/CA（所用的时间和频率由始于 <span style="border-bottom:1px dotted currentColor" data-gap="728-4"><em>t</em><sub>2</sub></span> 的灰色阴影框表示），成功地预留了信道，以便在图示的各个 RU 上使用 OFDMA 同时向设备 <span style="border-bottom:1px dotted currentColor" data-gap="728-5">1、2、4</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="728-6">5</span> 传输数据。在 <span style="border-bottom:1px dotted currentColor" data-gap="728-7"><em>t</em><sub>3</sub></span> 时刻，设备 <span style="border-bottom:1px dotted currentColor" data-gap="728-8"><em>b</em></span> 再次使用 CSMA/CA 获得信道接入权，并用 OFDM 发送另一帧。在 <span style="border-bottom:1px dotted currentColor" data-gap="728-9"><em>t</em><sub>4</sub></span> 时刻，AP 使用 MU-RTS 机制成功地预留了信道，以便在图示的各个 RU 上使用 OFDMA 向设备 <span style="border-bottom:1px dotted currentColor" data-gap="728-10">1、2</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="728-11">3</span> 传输数据。
 
 <a id="b69"></a>
 
@@ -373,7 +373,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b79"></a>
 
-帧的核心是有效载荷，通常是一个 IP 数据报、一个 MAC 控制帧或一个 ARP 分组。尽管这个字段允许长达 <span style="border-bottom:1px dotted currentColor" data-gap="730-1">2,312 字节</span>，但通常小于 <span data-gap="730-2">[…]</span>。与以太网帧一样，<span style="border-bottom:1px dotted currentColor" data-gap="730-3">802.11</span> 帧也包含一个 <span style="border-bottom:1px dotted currentColor" data-gap="730-4">32 位</span> 的循环冗余校验（CRC）字段，使接收方能够检测所收帧中的比特差错。我们已经看到，无线局域网中的比特差错比有线局域网中常见得多，因此 CRC 在这里更为有用。
+帧的核心是有效载荷，通常是一个 IP 数据报、一个 MAC 控制帧或一个 ARP 分组。尽管这个字段允许长达 <span style="border-bottom:1px dotted currentColor" data-gap="730-1">2,312 字节</span>，但通常小于 <span style="border-bottom:1px dotted currentColor" data-gap="730-2">1,500 字节</span>。与以太网帧一样，<span style="border-bottom:1px dotted currentColor" data-gap="730-3">802.11</span> 帧也包含一个 <span style="border-bottom:1px dotted currentColor" data-gap="730-4">32 位</span> 的循环冗余校验（CRC）字段，使接收方能够检测所收帧中的比特差错。我们已经看到，无线局域网中的比特差错比有线局域网中常见得多，因此 CRC 在这里更为有用。
 
 > 中文第 8 版第 382 页　（仅供参校）第 8 版所述 802.11 有效载荷字段最长为 2 312 字节，通常小于 1 500 字节。
 
@@ -387,21 +387,21 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b82"></a>
 
-- 地址 <span data-gap="730-9">[…]</span> 是发送 <span style="border-bottom:1px dotted currentColor" data-gap="730-10">802.11</span> 帧的设备的 MAC 地址。因此，如果由一台无线设备（非 AP）发送该帧，就把它的 MAC 地址填入地址 <span data-gap="730-11">[…]</span> 字段。同样，如果由 AP 发送该帧，就把 AP 的 MAC 地址填入地址 <span data-gap="730-12">[…]</span> 字段。
+- 地址 <span style="border-bottom:1px dotted currentColor" data-gap="730-9">2</span> 是发送 <span style="border-bottom:1px dotted currentColor" data-gap="730-10">802.11</span> 帧的设备的 MAC 地址。因此，如果由一台无线设备（非 AP）发送该帧，就把它的 MAC 地址填入地址 <span style="border-bottom:1px dotted currentColor" data-gap="730-11">2</span> 字段。同样，如果由 AP 发送该帧，就把 AP 的 MAC 地址填入地址 <span style="border-bottom:1px dotted currentColor" data-gap="730-12">2</span> 字段。
 
 > 中文第 8 版第 383 页　（仅供参校）第 8 版依次讲解地址 2、地址 1、地址 3，分别指无线帧发送方、无线帧接收方和本例中有线侧路由器接口的 MAC 地址。
 
 <a id="b83"></a>
 
-- 地址 <span data-gap="731-1">[…]</span> 是要接收该帧的无线设备的 MAC 地址。因此，如果由无线设备（非 AP）发送该帧，地址 <span data-gap="731-2">[…]</span> 就包含目的 AP 的 MAC 地址。同样，如果由 AP 发送该帧，地址 <span data-gap="731-3">[…]</span> 就包含目的无线设备的 MAC 地址。
+- 地址 <span style="border-bottom:1px dotted currentColor" data-gap="731-1">1</span> 是要接收该帧的无线设备的 MAC 地址。因此，如果由无线设备（非 AP）发送该帧，地址 <span style="border-bottom:1px dotted currentColor" data-gap="731-2">1</span> 就包含目的 AP 的 MAC 地址。同样，如果由 AP 发送该帧，地址 <span style="border-bottom:1px dotted currentColor" data-gap="731-3">1</span> 就包含目的无线设备的 MAC 地址。
 
 <a id="b84"></a>
 
-- 要理解地址 <span data-gap="731-4">[…]</span> 的作用，先回想一下 BSS（由 AP 和 <span data-gap="731-25">[…]</span>
+- 要理解地址 <span style="border-bottom:1px dotted currentColor" data-gap="731-4">3</span> 的作用，先回想一下 BSS（由 AP 和 <span style="border-bottom:1px dotted currentColor" data-gap="731-25">与之关联的无线设备组成）是一个子网的一部分。这个子网通过路由器接口与其他子网相连。地址 3 包含该接口的 MAC 地址。</span>
 
 <a id="b85"></a>
 
-为了进一步了解地址 <span data-gap="731-5">[…]</span> 的用途，我们来逐步分析 [图 7.27](net-7-3.md#b89) 中的例子。图中有两个 AP，每个 AP 负责若干无线设备。每个 AP 都通过以太网连接到一台路由器，该路由器再连接到全球因特网。请记住，AP 是链路层设备，因此既不会“说”IP，也不理解 IP 地址。现在考虑将一个数据报从路由器接口 <span style="border-bottom:1px dotted currentColor" data-gap="731-6">R1</span> 传送到无线设备 <span style="border-bottom:1px dotted currentColor" data-gap="731-7">H1</span> 的情形。路由器并不知道它和 <span style="border-bottom:1px dotted currentColor" data-gap="731-8">H1</span> 之间还有一个 AP。在路由器看来，<span style="border-bottom:1px dotted currentColor" data-gap="731-9">H1</span> 只是与它（路由器）相连的某个子网中的一台设备。
+为了进一步了解地址 <span style="border-bottom:1px dotted currentColor" data-gap="731-5">3</span> 的用途，我们来逐步分析 [图 7.27](net-7-3.md#b89) 中的例子。图中有两个 AP，每个 AP 负责若干无线设备。每个 AP 都通过以太网连接到一台路由器，该路由器再连接到全球因特网。请记住，AP 是链路层设备，因此既不会“说”IP，也不理解 IP 地址。现在考虑将一个数据报从路由器接口 <span style="border-bottom:1px dotted currentColor" data-gap="731-6">R1</span> 传送到无线设备 <span style="border-bottom:1px dotted currentColor" data-gap="731-7">H1</span> 的情形。路由器并不知道它和 <span style="border-bottom:1px dotted currentColor" data-gap="731-8">H1</span> 之间还有一个 AP。在路由器看来，<span style="border-bottom:1px dotted currentColor" data-gap="731-9">H1</span> 只是与它（路由器）相连的某个子网中的一台设备。
 
 <a id="b86"></a>
 
@@ -409,7 +409,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b87"></a>
 
-- 以太网帧到达 AP 后，AP 先将这个 <span data-gap="731-16">[…]</span> 以太网帧转换为 <span style="border-bottom:1px dotted currentColor" data-gap="731-17">802.11</span> 帧，再将其发送到无线信道中。如上所述，AP 将 <span style="border-bottom:1px dotted currentColor" data-gap="731-20">H1</span> 的 MAC 地址和自己的 MAC 地址分别填入地址 <span data-gap="731-18">[…]</span> 和 <span data-gap="731-19">[…]</span>。对于地址 <span data-gap="731-21">[…]</span>，AP 填入 <span style="border-bottom:1px dotted currentColor" data-gap="731-22">R1</span> 的 MAC 地址。这样，<span style="border-bottom:1px dotted currentColor" data-gap="731-23">H1</span> 就可以从地址 <span data-gap="731-24">[…]</span> 得知将该数据报发往这个子网的路由器接口的 MAC 地址。
+- 以太网帧到达 AP 后，AP 先将这个 <span style="border-bottom:1px dotted currentColor" data-gap="731-16">802.3</span> 以太网帧转换为 <span style="border-bottom:1px dotted currentColor" data-gap="731-17">802.11</span> 帧，再将其发送到无线信道中。如上所述，AP 将 <span style="border-bottom:1px dotted currentColor" data-gap="731-20">H1</span> 的 MAC 地址和自己的 MAC 地址分别填入地址 <span style="border-bottom:1px dotted currentColor" data-gap="731-18">1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="731-19">2</span>。对于地址 <span style="border-bottom:1px dotted currentColor" data-gap="731-21">3</span>，AP 填入 <span style="border-bottom:1px dotted currentColor" data-gap="731-22">R1</span> 的 MAC 地址。这样，<span style="border-bottom:1px dotted currentColor" data-gap="731-23">H1</span> 就可以从地址 <span style="border-bottom:1px dotted currentColor" data-gap="731-24">3</span> 得知将该数据报发往这个子网的路由器接口的 MAC 地址。
 
 > 中文第 8 版第 384 页　（仅供参校）第 8 版在此例中将有线侧路由器 R1 的 MAC 地址放入地址 3，H1 从这个字段获知路由器接口地址。
 
@@ -427,17 +427,17 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b91"></a>
 
-- <span style="border-bottom:1px dotted currentColor" data-gap="732-4">H1</span> 创建一个 <span style="border-bottom:1px dotted currentColor" data-gap="732-5">802.11</span> 帧，如上所述，将 AP 的 MAC 地址和 <span style="border-bottom:1px dotted currentColor" data-gap="732-8">H1</span> 的 MAC 地址分别填入地址 <span data-gap="732-6">[…]</span> 和 <span data-gap="732-7">[…]</span> 字段。对于地址 <span data-gap="732-9">[…]</span>，<span style="border-bottom:1px dotted currentColor" data-gap="732-10">H1</span> 填入 <span style="border-bottom:1px dotted currentColor" data-gap="732-11">R1</span> 的 MAC 地址。
+- <span style="border-bottom:1px dotted currentColor" data-gap="732-4">H1</span> 创建一个 <span style="border-bottom:1px dotted currentColor" data-gap="732-5">802.11</span> 帧，如上所述，将 AP 的 MAC 地址和 <span style="border-bottom:1px dotted currentColor" data-gap="732-8">H1</span> 的 MAC 地址分别填入地址 <span style="border-bottom:1px dotted currentColor" data-gap="732-6">1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="732-7">2</span> 字段。对于地址 <span style="border-bottom:1px dotted currentColor" data-gap="732-9">3</span>，<span style="border-bottom:1px dotted currentColor" data-gap="732-10">H1</span> 填入 <span style="border-bottom:1px dotted currentColor" data-gap="732-11">R1</span> 的 MAC 地址。
 
 > 中文第 8 版第 384 页　（仅供参校）第 8 版在反向发送的例子中，H1 将 AP、H1、R1 的 MAC 地址依次放入地址 1、地址 2、地址 3。
 
 <a id="b92"></a>
 
-- AP 收到这个 <span style="border-bottom:1px dotted currentColor" data-gap="732-12">802.11</span> 帧后，将其转换为以太网帧。该帧的源地址字段为 <span style="border-bottom:1px dotted currentColor" data-gap="732-13">H1</span> 的 MAC 地址，目的地址字段为 <span style="border-bottom:1px dotted currentColor" data-gap="732-14">R1</span> 的 MAC 地址。因此，AP 在构造以太网帧时，可以根据地址 <span data-gap="732-15">[…]</span> 确定应填入的目的 MAC 地址。
+- AP 收到这个 <span style="border-bottom:1px dotted currentColor" data-gap="732-12">802.11</span> 帧后，将其转换为以太网帧。该帧的源地址字段为 <span style="border-bottom:1px dotted currentColor" data-gap="732-13">H1</span> 的 MAC 地址，目的地址字段为 <span style="border-bottom:1px dotted currentColor" data-gap="732-14">R1</span> 的 MAC 地址。因此，AP 在构造以太网帧时，可以根据地址 <span style="border-bottom:1px dotted currentColor" data-gap="732-15">3</span> 确定应填入的目的 MAC 地址。
 
 <a id="b93"></a>
 
-总之，地址 <span data-gap="732-16">[…]</span> 对于 BSS 与有线局域网的互连至关重要。
+总之，地址 <span style="border-bottom:1px dotted currentColor" data-gap="732-16">3</span> 对于 BSS 与有线局域网的互连至关重要。
 
 <a id="b94"></a>
 
@@ -445,7 +445,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b95"></a>
 
-回想一下，在 <span style="border-bottom:1px dotted currentColor" data-gap="733-1">802.11</span> 中，每当一个站点正确收到另一个站点发来的帧时，都会发回确认。由于确认可能丢失，发送站点可能会多次发送同一个帧。正如我们在讨论 <span data-gap="733-2">[…]</span> 协议（[第 3.4.1 节](net-3-4.md#b9)）时所看到的，序号使接收方能够区分新发送的帧和先前帧的重传副本。这里，<span style="border-bottom:1px dotted currentColor" data-gap="733-3">802.11</span> 帧中的序号字段在链路层所起的作用，与我们在 [第 3 章](net-3.md) 中看到的序号字段在传输层所起的作用完全相同。
+回想一下，在 <span style="border-bottom:1px dotted currentColor" data-gap="733-1">802.11</span> 中，每当一个站点正确收到另一个站点发来的帧时，都会发回确认。由于确认可能丢失，发送站点可能会多次发送同一个帧。正如我们在讨论 <span style="border-bottom:1px dotted currentColor" data-gap="733-2">rdt2.1</span> 协议（[第 3.4.1 节](net-3-4.md#b9)）时所看到的，序号使接收方能够区分新发送的帧和先前帧的重传副本。这里，<span style="border-bottom:1px dotted currentColor" data-gap="733-3">802.11</span> 帧中的序号字段在链路层所起的作用，与我们在 [第 3 章](net-3.md) 中看到的序号字段在传输层所起的作用完全相同。
 
 <a id="b96"></a>
 
@@ -469,15 +469,15 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b101"></a>
 
-在深入研究 <span style="border-bottom:1px dotted currentColor" data-gap="734-1">5G</span> 无线接入网本身之前，我们先来看看它在整个 <span style="border-bottom:1px dotted currentColor" data-gap="734-2">5G</span> 蜂窝网络中的位置。如 [图 7.28](net-7-3.md#b106) 所示，<span style="border-bottom:1px dotted currentColor" data-gap="734-3">5G</span> 蜂窝网络（以及 <span data-gap="734-4">[…]</span> 和 <span data-gap="734-5">[…]</span> 蜂窝网络）有两个主要组成部分，即网络边缘和网络核心。
+在深入研究 <span style="border-bottom:1px dotted currentColor" data-gap="734-1">5G</span> 无线接入网本身之前，我们先来看看它在整个 <span style="border-bottom:1px dotted currentColor" data-gap="734-2">5G</span> 蜂窝网络中的位置。如 [图 7.28](net-7-3.md#b106) 所示，<span style="border-bottom:1px dotted currentColor" data-gap="734-3">5G</span> 蜂窝网络（以及 <span style="border-bottom:1px dotted currentColor" data-gap="734-4">4G</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="734-5">3G</span> 蜂窝网络）有两个主要组成部分，即网络边缘和网络核心。
 
 <a id="b102"></a>
 
-- 无线接入网（RAN）。RAN 位于 <span style="border-bottom:1px dotted currentColor" data-gap="734-6">5G</span> 网络的边缘，由以下三部分组成：（i）最终用户的无线设备，蜂窝网络术语称之为用户设备（UE）；（ii）本地 <span style="border-bottom:1px dotted currentColor" data-gap="734-7">5G</span> 无线电信道，称为新空口（NR），这个名字大概是为了与“旧的”<span data-gap="734-8">[…]</span> 无线电信道相区分；（iii）基站，称为下一代结点（gNB）。最终用户的无线设备通过上述信道连接到基站。如 [第 7.1 节](net-7-1.md) 所述，UE、NR 和 gNB 这几个名称晦涩难懂，不够直观，因此这里将采用更直观、含义更明确的名称，用“基站”代替“gNB”，用“用户设备”代替“UE”，用“无线信道”或“无线电信道”代替“NR”。RAN 在蜂窝网络中相当于 WiFi 无线局域网。它包含用户与外部网络之间的第一跳无线链路、无线用户设备以及一个 5G 基站。5G 基站类似于无线局域网中的 WiFi 接入点（AP），但功能丰富得多，也复杂、精密得多。
+- 无线接入网（RAN）。RAN 位于 <span style="border-bottom:1px dotted currentColor" data-gap="734-6">5G</span> 网络的边缘，由以下三部分组成：（i）最终用户的无线设备，蜂窝网络术语称之为用户设备（UE）；（ii）本地 <span style="border-bottom:1px dotted currentColor" data-gap="734-7">5G</span> 无线电信道，称为新空口（NR），这个名字大概是为了与“旧的”<span style="border-bottom:1px dotted currentColor" data-gap="734-8">4G</span> 无线电信道相区分；（iii）基站，称为下一代结点（gNB）。最终用户的无线设备通过上述信道连接到基站。如 [第 7.1 节](net-7-1.md) 所述，UE、NR 和 gNB 这几个名称晦涩难懂，不够直观，因此这里将采用更直观、含义更明确的名称，用“基站”代替“gNB”，用“用户设备”代替“UE”，用“无线信道”或“无线电信道”代替“NR”。RAN 在蜂窝网络中相当于 WiFi 无线局域网。它包含用户与外部网络之间的第一跳无线链路、无线用户设备以及一个 5G 基站。5G 基站类似于无线局域网中的 WiFi 接入点（AP），但功能丰富得多，也复杂、精密得多。
 
 <a id="b103"></a>
 
-- <span style="border-bottom:1px dotted currentColor" data-gap="735-1"><strong><em>5</em></strong></span>G 核心网。<span style="border-bottom:1px dotted currentColor" data-gap="735-2">5G</span> 核心网由位于 RAN 与蜂窝 <span data-gap="735-3">[…]</span> 网络对外网关之间的链路、路由器、服务器和核心网功能组成。
+- <span style="border-bottom:1px dotted currentColor" data-gap="735-1"><strong><em>5</em></strong></span>G 核心网。<span style="border-bottom:1px dotted currentColor" data-gap="735-2">5G</span> 核心网由位于 RAN 与蜂窝 <span style="border-bottom:1px dotted currentColor" data-gap="735-3">运营商</span> 网络对外网关之间的链路、路由器、服务器和核心网功能组成。
 
 <a id="b104"></a>
 
@@ -515,11 +515,11 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b108"></a>
 
-<span style="border-bottom:1px dotted currentColor" data-gap="736-1">4G</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="736-2">5G</span> 的 RAN 都采用我们在 [第 7.3.1 节](net-7-3.md#b2) 中研究过的 OFDMA 信道共享方式。在 4G 网络中，最小子信道带宽为 <span data-gap="736-3">[…]</span>，在一个微时隙内传输一个符号所需的时间为 <span data-gap="736-4">[…]</span>。<span style="border-bottom:1px dotted currentColor" data-gap="736-5">5G</span> 网络还规定了更大的子信道带宽（<span data-gap="736-6">[…]</span> 和 <span data-gap="736-7">[…]</span>），相应的微时隙长度按比例缩短。
+<span style="border-bottom:1px dotted currentColor" data-gap="736-1">4G</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="736-2">5G</span> 的 RAN 都采用我们在 [第 7.3.1 节](net-7-3.md#b2) 中研究过的 OFDMA 信道共享方式。在 4G 网络中，最小子信道带宽为 <span style="border-bottom:1px dotted currentColor" data-gap="736-3">15 kHz</span>，在一个微时隙内传输一个符号所需的时间为 <span style="border-bottom:1px dotted currentColor" data-gap="736-4">66 μs</span>。<span style="border-bottom:1px dotted currentColor" data-gap="736-5">5G</span> 网络还规定了更大的子信道带宽（<span style="border-bottom:1px dotted currentColor" data-gap="736-6">30 kHz、60 kHz、120 kHz</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="736-7">240 kHz</span>），相应的微时隙长度按比例缩短。
 
 <a id="b109"></a>
 
-回想 [第 7.3.1 节](net-7-3.md#b2)，资源元素（RE）是单个 OFDMA 子载波频率上的一个微时隙。<span style="border-bottom:1px dotted currentColor" data-gap="736-8">4G</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="736-9">5G</span> 网络都将频率和时间上相邻的 RE 组合成一个资源块（RB）。资源块是 <span style="border-bottom:1px dotted currentColor" data-gap="736-10">4G</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="736-11">5G</span> 网络中发送设备或基站使用的最小信道资源单位。如 [图 7.29](net-7-3.md#b111) 所示，在 <span style="border-bottom:1px dotted currentColor" data-gap="736-12">4G</span> 网络中，一个 RB 包含 <span style="border-bottom:1px dotted currentColor" data-gap="736-13">84</span> 个符号，分布在 <span data-gap="736-14">[…]</span> 个相邻子载波和 <span style="border-bottom:1px dotted currentColor" data-gap="736-15">7</span> 个连续微时隙上。这是 <span style="border-bottom:1px dotted currentColor" data-gap="736-16">4G</span> 网络中将 RE 组合成 RB 的唯一方式。在 <span style="border-bottom:1px dotted currentColor" data-gap="736-17">5G</span> 网络中，将 RE 组合成 RB 则有多种不同的方式。
+回想 [第 7.3.1 节](net-7-3.md#b2)，资源元素（RE）是单个 OFDMA 子载波频率上的一个微时隙。<span style="border-bottom:1px dotted currentColor" data-gap="736-8">4G</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="736-9">5G</span> 网络都将频率和时间上相邻的 RE 组合成一个资源块（RB）。资源块是 <span style="border-bottom:1px dotted currentColor" data-gap="736-10">4G</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="736-11">5G</span> 网络中发送设备或基站使用的最小信道资源单位。如 [图 7.29](net-7-3.md#b111) 所示，在 <span style="border-bottom:1px dotted currentColor" data-gap="736-12">4G</span> 网络中，一个 RB 包含 <span style="border-bottom:1px dotted currentColor" data-gap="736-13">84</span> 个符号，分布在 <span style="border-bottom:1px dotted currentColor" data-gap="736-14">12</span> 个相邻子载波和 <span style="border-bottom:1px dotted currentColor" data-gap="736-15">7</span> 个连续微时隙上。这是 <span style="border-bottom:1px dotted currentColor" data-gap="736-16">4G</span> 网络中将 RE 组合成 RB 的唯一方式。在 <span style="border-bottom:1px dotted currentColor" data-gap="736-17">5G</span> 网络中，将 RE 组合成 RB 则有多种不同的方式。
 
 <a id="b111"></a>
 
@@ -533,11 +533,11 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b112"></a>
 
-[图 7.29](net-7-3.md#b111) 还说明了信道与 RB 的关系。图中带宽为 <span style="border-bottom:1px dotted currentColor" data-gap="737-1">10 MHz</span> 的信道由 <span style="border-bottom:1px dotted currentColor" data-gap="737-2">50</span> 个在时间上并行的 RB 组成，每个 RB 使用 <span style="border-bottom:1px dotted currentColor" data-gap="737-3">50</span> 个不同频率子信道中的一个。<span style="border-bottom:1px dotted currentColor" data-gap="737-4">4G</span> 网络的标准信道带宽有 <span data-gap="737-5">[…]</span> 和 <span data-gap="737-6">[…]</span>。5G 沿用了先前 <span style="border-bottom:1px dotted currentColor" data-gap="737-7">4G</span> 的所有信道定义，还定义了带宽高达 <span data-gap="737-8">[…]</span> 的信道。
+[图 7.29](net-7-3.md#b111) 还说明了信道与 RB 的关系。图中带宽为 <span style="border-bottom:1px dotted currentColor" data-gap="737-1">10 MHz</span> 的信道由 <span style="border-bottom:1px dotted currentColor" data-gap="737-2">50</span> 个在时间上并行的 RB 组成，每个 RB 使用 <span style="border-bottom:1px dotted currentColor" data-gap="737-3">50</span> 个不同频率子信道中的一个。<span style="border-bottom:1px dotted currentColor" data-gap="737-4">4G</span> 网络的标准信道带宽有 <span style="border-bottom:1px dotted currentColor" data-gap="737-5">1.4、3、5、10、15</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="737-6">20 MHz</span>。5G 沿用了先前 <span style="border-bottom:1px dotted currentColor" data-gap="737-7">4G</span> 的所有信道定义，还定义了带宽高达 <span style="border-bottom:1px dotted currentColor" data-gap="737-8">400 MHz</span> 的信道。
 
 <a id="b113"></a>
 
-在 <span data-gap="737-9">[…]</span> 网络中，带宽聚合居然还有最后一个更高的层次！如 [图 7.30](net-7-3.md#b115) 所示，一个频段由一个或多个信道聚合而成，每个信道又由若干不同的子载波（子信道）组成。3GPP 定义了多种 <span data-gap="737-10">[…]</span> 频段 \[3GPP TS 38.101-1 2024\]。回想 [第 7.2.1 节](net-7-2.md#b1)，各国政府通常通过拍卖，将这些频段内的许可频谱分配给蜂窝网络提供商。各国在这些频段内向运营商提供的频谱量有所不同。网络运营商获配一个频段后，就可以自行决定如何将该频段划分为信道，再将信道划分为子载波。
+在 <span style="border-bottom:1px dotted currentColor" data-gap="737-9">4G/5G</span> 网络中，带宽聚合居然还有最后一个更高的层次！如 [图 7.30](net-7-3.md#b115) 所示，一个频段由一个或多个信道聚合而成，每个信道又由若干不同的子载波（子信道）组成。3GPP 定义了多种 <span style="border-bottom:1px dotted currentColor" data-gap="737-10">5G</span> 频段 \[3GPP TS 38.101-1 2024\]。回想 [第 7.2.1 节](net-7-2.md#b1)，各国政府通常通过拍卖，将这些频段内的许可频谱分配给蜂窝网络提供商。各国在这些频段内向运营商提供的频谱量有所不同。网络运营商获配一个频段后，就可以自行决定如何将该频段划分为信道，再将信道划分为子载波。
 
 <a id="b115"></a>
 
@@ -657,11 +657,11 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b142"></a>
 
-在早期的 <span data-gap="742-1">[…]</span> 和 <span data-gap="742-2">[…]</span> 网络中，RAN 蜂窝基站采用一体化设计，实质上是由单一厂商提供、实现该代网络标准化功能的专用“盒子”。从 <span style="border-bottom:1px dotted currentColor" data-gap="742-3">5G</span> 开始，人们逐渐将 RAN 的功能“拆分”为多个功能单元，各单元通过标准化接口相互协作。这种拆分式体系结构允许多家厂商针对 <span style="border-bottom:1px dotted currentColor" data-gap="742-4">5G</span> 基站的不同部分提供相互竞争的实现，从而降低了市场准入门槛，促进了竞争和创新。这与我们在[第 5 章](net-5.md)中看到的推动 SDN 发展的一个主要动因类似。
+在早期的 <span style="border-bottom:1px dotted currentColor" data-gap="742-1">2G、3G</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="742-2">4G</span> 网络中，RAN 蜂窝基站采用一体化设计，实质上是由单一厂商提供、实现该代网络标准化功能的专用“盒子”。从 <span style="border-bottom:1px dotted currentColor" data-gap="742-3">5G</span> 开始，人们逐渐将 RAN 的功能“拆分”为多个功能单元，各单元通过标准化接口相互协作。这种拆分式体系结构允许多家厂商针对 <span style="border-bottom:1px dotted currentColor" data-gap="742-4">5G</span> 基站的不同部分提供相互竞争的实现，从而降低了市场准入门槛，促进了竞争和创新。这与我们在[第 5 章](net-5.md)中看到的推动 SDN 发展的一个主要动因类似。
 
 <a id="b143"></a>
 
-[图 7.33](net-7-3.md#b145)展示了如何按功能将 <span style="border-bottom:1px dotted currentColor" data-gap="742-5">5G</span> 基站拆分为无线单元（RU）、分布式单元（DU）和集中式单元（CU），以及每个单元所执行的 RAN 功能。这些功能单元部署在 RAN 的什么位置，是在基站中、边缘云中还是中心云中，由具体实现决定，通常取决于通信时延和实时通信要求。RU、DU 和 CU 已纳入 <span data-gap="742-6">[…]</span> 规范 \[3GPP TS 38.300; 3GPP TS 38.401\]，O-RAN 联盟又进一步规定了这些单元之间的接口，推进了这种拆分 \[O-RAN Architecture 2024; Polese 2023\]。
+[图 7.33](net-7-3.md#b145)展示了如何按功能将 <span style="border-bottom:1px dotted currentColor" data-gap="742-5">5G</span> 基站拆分为无线单元（RU）、分布式单元（DU）和集中式单元（CU），以及每个单元所执行的 RAN 功能。这些功能单元部署在 RAN 的什么位置，是在基站中、边缘云中还是中心云中，由具体实现决定，通常取决于通信时延和实时通信要求。RU、DU 和 CU 已纳入 <span style="border-bottom:1px dotted currentColor" data-gap="742-6">3GPP 5G</span> 规范 \[3GPP TS 38.300; 3GPP TS 38.401\]，O-RAN 联盟又进一步规定了这些单元之间的接口，推进了这种拆分 \[O-RAN Architecture 2024; Polese 2023\]。
 
 <a id="b145"></a>
 
@@ -717,7 +717,7 @@ SD-RAN 控制器通常包括[图 7.34](net-7-3.md#b150)所示的以下几个主�
 
 <a id="b157"></a>
 
-- 一组 RIC 控制进程，负责就负载均衡、设备切换、QoS 保障等做出 RAN 控制决策。用 OpenRAN 的术语来说，这些进程称为 xApp。它们能够访问 R-NIB 中的信息，并分别实现为独立的软件 <span data-gap="745-1">[…]</span>
+- 一组 RIC 控制进程，负责就负载均衡、设备切换、QoS 保障等做出 RAN 控制决策。用 OpenRAN 的术语来说，这些进程称为 xApp。它们能够访问 R-NIB 中的信息，并分别实现为独立的软件 <span style="border-bottom:1px dotted currentColor" data-gap="745-1">进程，在 RIC 本身之外运行，如图 7.34 所示。</span>
 
 <a id="b158"></a>
 
@@ -783,7 +783,7 @@ WiFi 设备扫描可用网络并选定要关联的 AP 后，会向该 AP 发送�
 
 <a id="b171"></a>
 
-<strong>1.</strong> 每个基站都广播多项信息，供设备决定是否加入某个网络。设备首先找到网络的主同步信号（PSS），用它使自己的时钟与基站的时钟同步。随后，设备找到提供初始网络标识符的辅同步信号（SSS）。每个 <span style="border-bottom:1px dotted currentColor" data-gap="747-6">5G</span> 基站每隔 <span data-gap="747-3">[…]</span> 就在每个 <span style="border-bottom:1px dotted currentColor" data-gap="747-5">5G</span> 信道中心的 <span data-gap="747-4">[…]</span> 个子载波上广播 PSS 和 SSS。接下来，设备获取该信道的主信息块（MIB），其中包括子载波间隔以及该小区是否允许关联等信息。PSS、SSS 和 MIB 共同组成系统信号块（SSB）。有了这些信息，设备就能找到并接收多达 <span data-gap="747-7">[…]</span> 个系统信息块（SIB），从中了解 <span style="border-bottom:1px dotted currentColor" data-gap="747-8">5G</span> 网络及其运行情况。其中最重要的是 SIB1，它每隔 <span data-gap="747-9">[…]</span> 发送一次，包含以下内容：
+<strong>1.</strong> 每个基站都广播多项信息，供设备决定是否加入某个网络。设备首先找到网络的主同步信号（PSS），用它使自己的时钟与基站的时钟同步。随后，设备找到提供初始网络标识符的辅同步信号（SSS）。每个 <span style="border-bottom:1px dotted currentColor" data-gap="747-6">5G</span> 基站每隔 <span style="border-bottom:1px dotted currentColor" data-gap="747-3">5 ms</span> 就在每个 <span style="border-bottom:1px dotted currentColor" data-gap="747-5">5G</span> 信道中心的 <span style="border-bottom:1px dotted currentColor" data-gap="747-4">127</span> 个子载波上广播 PSS 和 SSS。接下来，设备获取该信道的主信息块（MIB），其中包括子载波间隔以及该小区是否允许关联等信息。PSS、SSS 和 MIB 共同组成系统信号块（SSB）。有了这些信息，设备就能找到并接收多达 <span data-gap="747-7">[…]</span> 个系统信息块（SIB），从中了解 <span style="border-bottom:1px dotted currentColor" data-gap="747-8">5G</span> 网络及其运行情况。其中最重要的是 SIB1，它每隔 <span data-gap="747-9">[…]</span> 发送一次，包含以下内容：
 
 <a id="b172"></a>
 
@@ -799,7 +799,7 @@ WiFi 设备扫描可用网络并选定要关联的 AP 后，会向该 AP 发送�
 
 <a id="b175"></a>
 
-<strong>2.</strong> 现在假设设备决定与这个 <span style="border-bottom:1px dotted currentColor" data-gap="748-1">5G</span> 网络关联。然而，基站甚至还不知道该设备的存在，设备也尚未获分配任何可用于与基站通信的上行 RB。因此，设备利用小区的上行随机接入信道发送无线资源控制（RRC）连接建立请求（基本思想类似于 <span data-gap="748-2">[…]</span>
+<strong>2.</strong> 现在假设设备决定与这个 <span style="border-bottom:1px dotted currentColor" data-gap="748-1">5G</span> 网络关联。然而，基站甚至还不知道该设备的存在，设备也尚未获分配任何可用于与基站通信的上行 RB。因此，设备利用小区的上行随机接入信道发送无线资源控制（RRC）连接建立请求（基本思想类似于 <span style="border-bottom:1px dotted currentColor" data-gap="748-2">图 7.35 中的 802.11 关联请求）。如图 7.36 所示，在第 3 步中，基站返回 RRC 连接建立响应。</span>
 
 <a id="b177"></a>
 
@@ -819,7 +819,7 @@ WiFi 设备扫描可用网络并选定要关联的 AP 后，会向该 AP 发送�
 
 <a id="b180"></a>
 
-MAC 层最重要的功能之一，就是调度从基站到用户设备的下行方向以及反向的上行方向上数据的发送顺序。这是 MAC 调度器的职责。在密集部署场景中（即在 <span data-gap="749-1">[…]</span> 网络和采用 OFDMA 的 WiFi <span data-gap="749-2">[…]</span> 部署中），同一时刻可能有几十甚至几百个用户有数据要发送，因此 MAC 调度器尤为重要。我们这里将着重讨论基站设有集中式 MAC 调度器的场景。在纯随机接入环境中，传输的分布式调度也是一个值得研究的课题（例如，见 \[Liang 2010\]），但这里不作讨论。
+MAC 层最重要的功能之一，就是调度从基站到用户设备的下行方向以及反向的上行方向上数据的发送顺序。这是 MAC 调度器的职责。在密集部署场景中（即在 <span style="border-bottom:1px dotted currentColor" data-gap="749-1">4/5G</span> 网络和采用 OFDMA 的 WiFi <span style="border-bottom:1px dotted currentColor" data-gap="749-2">6/7</span> 部署中），同一时刻可能有几十甚至几百个用户有数据要发送，因此 MAC 调度器尤为重要。我们这里将着重讨论基站设有集中式 MAC 调度器的场景。在纯随机接入环境中，传输的分布式调度也是一个值得研究的课题（例如，见 \[Liang 2010\]），但这里不作讨论。
 
 <a id="b181"></a>
 
@@ -855,7 +855,7 @@ MAC 调度有四个关键的考虑因素：
 
 <a id="b189"></a>
 
-[图 7.37](net-7-3.md#b191) 展示了四种不同的 MAC 调度算法，图中画出了在基站排队等候发往六个下游设备的数据（即链路层帧）。这里我们着重讨论从基站到与之关联的设备的下行传输调度。不过，我们的讨论同样适用于上行信道，因为基站也负责调度上行信道，并告知各设备它们可以使用哪些上行信道资源以及何时可以使用。对于 OFDMA 下行信道，从当前调度时刻到下一调度时刻之间，发往哪个设备的排队帧将在哪些资源块（RB）上传输，取决于调度器的决策。在 <span data-gap="751-1">[…]</span> 系统中，每隔 <span data-gap="751-2">[…]</span> 就作出一次调度决策。在 <span data-gap="751-3">[…]</span> 中，相邻调度决策之间的时间间隔还可以更短 \[Qualcomm 2021\]。
+[图 7.37](net-7-3.md#b191) 展示了四种不同的 MAC 调度算法，图中画出了在基站排队等候发往六个下游设备的数据（即链路层帧）。这里我们着重讨论从基站到与之关联的设备的下行传输调度。不过，我们的讨论同样适用于上行信道，因为基站也负责调度上行信道，并告知各设备它们可以使用哪些上行信道资源以及何时可以使用。对于 OFDMA 下行信道，从当前调度时刻到下一调度时刻之间，发往哪个设备的排队帧将在哪些资源块（RB）上传输，取决于调度器的决策。在 <span style="border-bottom:1px dotted currentColor" data-gap="751-1">4G/5G</span> 系统中，每隔 <span style="border-bottom:1px dotted currentColor" data-gap="751-2">1 ms</span> 就作出一次调度决策。在 <span data-gap="751-3">[…]</span> 中，相邻调度决策之间的时间间隔还可以更短 \[Qualcomm 2021\]。
 
 <a id="b191"></a>
 
@@ -879,27 +879,29 @@ MAC 调度有四个关键的考虑因素：
 
 <a id="b195"></a>
 
-在[图 7.37](net-7-3.md#b191)(b) 所示的 MT 调度中，对于每个 RB，基站在有数据要发送的用户设备中，将该 RB 分配给测得该 RB 信道质量最高的设备。确定信道质量的方法有很多。在 <span data-gap="752-1">[…]</span> 网络中，基站周期性地在资源块的已知位置上广播参考信号符号。设备根据测得的这些参考信号的接收情况，周期性地发送一个 <span data-gap="752-2">[…]</span> 信道质量指示（CQI）。
+在[图 7.37](net-7-3.md#b191)(b) 所示的 MT 调度中，对于每个 RB，基站在有数据要发送的用户设备中，将该 RB 分配给测得该 RB 信道质量最高的设备。确定信道质量的方法有很多。在 <span style="border-bottom:1px dotted currentColor" data-gap="752-1">5G</span> 网络中，基站周期性地在资源块的已知位置上广播参考信号符号。设备根据测得的这些参考信号的接收情况，周期性地发送一个 <span style="border-bottom:1px dotted currentColor" data-gap="752-2">4 比特的</span> 信道质量指示（CQI）。
 
 <a id="b196"></a>
 
-在 MT 调度中，基站在每个调度时刻 <span data-gap="752-3">[…]</span> 都计算以下量：
+在 MT 调度中，基站在每个调度时刻 $t$ 都计算以下量：
 
 <a id="b197"></a>
 
-<span data-gap="752-8">[…]</span>：设备 <span data-gap="752-4">[…]</span> 在时刻 <span data-gap="752-6">[…]</span> 使用 <span data-gap="752-5">[…]</span> RB 时的预期吞吐量。<span data-gap="752-7">[…]</span> 根据各设备 <span data-gap="752-9">[…]</span> 上报的 CQI 计算得出。CQI 决定采用哪种调制技术（例如，见 \[3GPP 38.214 2024\] 中的表 5.2.2.1），进而决定资源块 <span data-gap="752-10">[…]</span> 中每个传输符号所携带的比特数。
+$\widehat{T}_{i,k}(t)$：设备 $i$ 在时刻 $t$ 使用 $\text{第 }k\text{ 个}$ RB 时的预期吞吐量。$\widehat{T}_{i,k}(t)$ 根据各设备 $i$ 上报的 CQI 计算得出。CQI 决定采用哪种调制技术（例如，见 \[3GPP 38.214 2024\] 中的表 5.2.2.1），进而决定资源块 $k$ 中每个传输符号所携带的比特数。
 
 <a id="b198"></a>
 
-接着，MT 调度器在所有 RB 中找出上报信道质量最高的设备 <span data-gap="752-12">[…]</span> 以及对应的 RB <span data-gap="752-13">[…]</span>：
+接着，MT 调度器在所有 RB 中找出上报信道质量最高的设备 $i$ 以及对应的 RB $k$：
 
 <a id="b199"></a>
 
-<span data-gap="752-14">[…]</span>
+$$
+(i,k)\in\underset{j,r}{\operatorname{arg\,max}}\;\widehat{T}_{j,r}(t)
+$$
 
 <a id="b200"></a>
 
-并将 <span data-gap="752-15">[…]</span> 分配给设备 <span data-gap="752-16">[…]</span>。不断重复这一过程，直到所有 RB 都分配完毕。注意，MT 调度能够感知信道状况，却并不公平。事实上，在最不公平的情形下，只要有足够多的数据要发往信道质量在所有设备中最高的那台设备，所有可用的 RB 就可能全都分配给它！
+并将 $\mathrm{RB}\ k$ 分配给设备 $i$。不断重复这一过程，直到所有 RB 都分配完毕。注意，MT 调度能够感知信道状况，却并不公平。事实上，在最不公平的情形下，只要有足够多的数据要发往信道质量在所有设备中最高的那台设备，所有可用的 RB 就可能全都分配给它！
 
 <a id="b201"></a>
 
@@ -907,15 +909,17 @@ MAC 调度有四个关键的考虑因素：
 
 <a id="b202"></a>
 
-[图 7.37](net-7-3.md#b191)(c) 所示的 BET 调度算法明确以公平为目标，力求为所有用户设备提供相等的平均吞吐量。在 BET 中，调度器维护着对设备平均吞吐量的估计值。设 <span data-gap="753-1">[…]</span> 为在时间段 <span data-gap="753-3">[…]</span> 内测得的设备 <span style="border-bottom:1px dotted currentColor" data-gap="753-2"><em>i</em></span> 实际达到的吞吐量。则设备 <em>i</em> 在时刻 <span data-gap="753-4">[…]</span> 的吞吐量的指数加权移动平均值（EWMA）<span data-gap="753-5">[…]</span> 为：
+[图 7.37](net-7-3.md#b191)(c) 所示的 BET 调度算法明确以公平为目标，力求为所有用户设备提供相等的平均吞吐量。在 BET 中，调度器维护着对设备平均吞吐量的估计值。设 $T_i(t)$ 为在时间段 $t$ 内测得的设备 <span style="border-bottom:1px dotted currentColor" data-gap="753-2"><em>i</em></span> 实际达到的吞吐量。则设备 <em>i</em> 在时刻 $t$ 的吞吐量的指数加权移动平均值（EWMA）$\overline{T}_i(t)$ 为：
 
 <a id="b203"></a>
 
-<span data-gap="753-6">[…]</span>
+$$
+\overline{T}_i(t)=(1-b)\,\overline{T}_i(t-1)+b\,T_i(t)
+$$
 
 <a id="b204"></a>
 
-其中，参数 <span data-gap="753-7">[…]</span> 决定了计算平均吞吐量时 <span data-gap="753-8">[…]</span>() 近期取值的相对重要性。b 越大，近期取值的权重就越大。你也许还记得，我们在[第 3.5.3 节](net-3-5.md#b47)学习 TCP 如何估计往返时间时就遇到过这个 EWMA 公式。BET 的做法很简单，它在基站中有数据排队等待发送的设备中，选出吞吐量最小的设备，将一个 RB 分配给它。重复这一过程，直到分配完所有 RB。BET 调度明确追求吞吐量公平，不考虑 QoS。由于它使用每台设备实际获得的吞吐量（取决于信道质量），也可以说它在一定程度上感知了信道状况。
+其中，参数 $b\;(0\lt b\lt 1)$ 决定了计算平均吞吐量时 $T_i$() 近期取值的相对重要性。b 越大，近期取值的权重就越大。你也许还记得，我们在[第 3.5.3 节](net-3-5.md#b47)学习 TCP 如何估计往返时间时就遇到过这个 EWMA 公式。BET 的做法很简单，它在基站中有数据排队等待发送的设备中，选出吞吐量最小的设备，将一个 RB 分配给它。重复这一过程，直到分配完所有 RB。BET 调度明确追求吞吐量公平，不考虑 QoS。由于它使用每台设备实际获得的吞吐量（取决于信道质量），也可以说它在一定程度上感知了信道状况。
 
 <a id="b205"></a>
 
@@ -923,15 +927,17 @@ MAC 调度有四个关键的考虑因素：
 
 <a id="b206"></a>
 
-PF 调度力求在性能（吞吐量）最大化和设备间的公平性之间取得平衡。设 <span data-gap="753-9">[…]</span> 和 <span data-gap="753-10">[…]</span> 的定义与前面相同。在每个调度时刻 <span data-gap="753-11">[…]</span>，PF 调度器找出使下式成立的设备 <span data-gap="753-12">[…]</span> 和资源块 <span data-gap="753-13">[…]</span>
+PF 调度力求在性能（吞吐量）最大化和设备间的公平性之间取得平衡。设 $\widehat{T}_{i,k}(t)$ 和 $\overline{T}_i(t)$ 的定义与前面相同。在每个调度时刻 $t$，PF 调度器找出使下式成立的设备 $i$ 和资源块 $k$
 
 <a id="b207"></a>
 
-<span data-gap="753-14">[…]</span>
+$$
+(i,k)\in\underset{j,r}{\operatorname{arg\,max}}\;\frac{\widehat{T}_{j,r}(t)}{\overline{T}_j(t-1)}
+$$
 
 <a id="b208"></a>
 
-然后将 RB <span data-gap="754-1">[…]</span> 分配给设备 <span data-gap="754-2">[…]</span>。PF 背后的直观道理很清楚。由于 <span data-gap="754-3">[…]</span> 出现在待最大化表达式的分子中，吞吐量越高，表达式的值就越大。类似地，由于 <span data-gap="754-4">[…]</span> 出现在分母中，用户设备的平均吞吐量较低也会使表达式的值增大，因而有利于此前吞吐量较低的设备。重复这一过程，直到分配完所有 RB。注意，PF 调度能够感知信道状况，并力求达到一定程度的公平。
+然后将 RB $k$ 分配给设备 $i$。PF 背后的直观道理很清楚。由于 $\widehat{T}_{i,k}(t)$ 出现在待最大化表达式的分子中，吞吐量越高，表达式的值就越大。类似地，由于 $\overline{T}_i(t-1)$ 出现在分母中，用户设备的平均吞吐量较低也会使表达式的值增大，因而有利于此前吞吐量较低的设备。重复这一过程，直到分配完所有 RB。注意，PF 调度能够感知信道状况，并力求达到一定程度的公平。
 
 <a id="b209"></a>
 
@@ -965,13 +971,13 @@ PF 调度力求在性能（吞吐量）最大化和设备间的公平性之间�
 
 <a id="b216"></a>
 
-<span style="border-bottom:1px dotted currentColor" data-gap="755-3">802.11</span> 网络自问世以来就具备电源管理功能。WiFi 设备将 <span style="border-bottom:1px dotted currentColor" data-gap="755-4">802.11</span> 帧首部（见[图 7.26](net-7-3.md#b77)）中的电源管理比特置为 <span data-gap="755-5">[…]</span>，向接入点表明自己即将休眠。由于 AP 根据置位的电源管理比特得知设备即将休眠，AP 会缓存此后到达的、以该休眠设备为目的地的所有帧，直到该设备醒来。WiFi 设备醒来时，会扫描 AP 发出的含有流量指示图（TIM）的信标帧。TIM 指明哪些休眠设备有帧缓存在 AP 中，正等待发往这些设备。如果没有为该设备缓存的帧，它就可以再次休眠。否则，设备会发送轮询请求报文给 <span data-gap="756-1">[…]</span>
+<span style="border-bottom:1px dotted currentColor" data-gap="755-3">802.11</span> 网络自问世以来就具备电源管理功能。WiFi 设备将 <span style="border-bottom:1px dotted currentColor" data-gap="755-4">802.11</span> 帧首部（见[图 7.26](net-7-3.md#b77)）中的电源管理比特置为 <span style="border-bottom:1px dotted currentColor" data-gap="755-5">1</span>，向接入点表明自己即将休眠。由于 AP 根据置位的电源管理比特得知设备即将休眠，AP 会缓存此后到达的、以该休眠设备为目的地的所有帧，直到该设备醒来。WiFi 设备醒来时，会扫描 AP 发出的含有流量指示图（TIM）的信标帧。TIM 指明哪些休眠设备有帧缓存在 AP 中，正等待发往这些设备。如果没有为该设备缓存的帧，它就可以再次休眠。否则，设备会发送轮询请求报文给 <span style="border-bottom:1px dotted currentColor" data-gap="756-1">AP，请求它发送缓存的帧。</span>
 
 > 中文第 8 版第 387 页　（仅供参校）第 8 版将帧首部的电源管理比特置为 1 表示即将休眠，并说明 AP 会为休眠的设备缓存帧。
 
 <a id="b217"></a>
 
-近来，<span style="border-bottom:1px dotted currentColor" data-gap="756-2">802.11</span> 又增加了多项电源管理功能。<span data-gap="756-3">[…]</span> 引入了目标唤醒时间（TWT），允许设备与 AP 协商休眠期的长度。在设备可能仅偶尔上报传感器读数的物联网环境中，这一功能很有价值。TWT 的最大值是 <span data-gap="756-4">[…]</span>、<span data-gap="756-5">[…]</span> 个月、<span data-gap="756-6">[…]</span> 天、<span data-gap="756-7">[…]</span> 小时、<span data-gap="756-8">[…]</span> 分 <span data-gap="756-9">[…]</span> 秒，一觉可真够长的！专为物联网应用设计的 <span style="border-bottom:1px dotted currentColor" data-gap="756-10">IEEE 802.11</span>ah 标准（见[第 7.5.3 节](net-7-5.md#b24)）继承了 <span data-gap="756-11">[…]</span> 的节能功能，还增加了缩短首部等改进措施，以进一步节省能量。\[Guerin 2023\] 对 WiFi 的现代节能机制作了全面而易懂的介绍。
+近来，<span style="border-bottom:1px dotted currentColor" data-gap="756-2">802.11</span> 又增加了多项电源管理功能。<span style="border-bottom:1px dotted currentColor" data-gap="756-3">WiFi 6</span> 引入了目标唤醒时间（TWT），允许设备与 AP 协商休眠期的长度。在设备可能仅偶尔上报传感器读数的物联网环境中，这一功能很有价值。TWT 的最大值是 <span data-gap="756-4">[…]</span>、<span data-gap="756-5">[…]</span> 个月、<span data-gap="756-6">[…]</span> 天、<span data-gap="756-7">[…]</span> 小时、<span data-gap="756-8">[…]</span> 分 <span data-gap="756-9">[…]</span> 秒，一觉可真够长的！专为物联网应用设计的 <span style="border-bottom:1px dotted currentColor" data-gap="756-10">IEEE 802.11</span>ah 标准（见[第 7.5.3 节](net-7-5.md#b24)）继承了 <span data-gap="756-11">[…]</span> 的节能功能，还增加了缩短首部等改进措施，以进一步节省能量。\[Guerin 2023\] 对 WiFi 的现代节能机制作了全面而易懂的介绍。
 
 > 校注　此处原引第 7.5.3 节。本版讨论物联网及 802.11ah 的位置是第 7.6.3 节。
 
@@ -997,7 +1003,7 @@ PF 调度力求在性能（吞吐量）最大化和设备间的公平性之间�
 
 <a id="b223"></a>
 
-在[图 7.38](net-7-3.md#b222)的例子中，用户设备在 <span style="border-bottom:1px dotted currentColor" data-gap="757-1"><em>t</em><sub>0</sub></span> 时刻收到基站发来的数据，并启动一个活动计时器。到 <span style="border-bottom:1px dotted currentColor" data-gap="757-2"><em>t</em><sub>1</sub></span> 时刻，由于设备从 <span style="border-bottom:1px dotted currentColor" data-gap="757-3"><em>t</em><sub>0</sub></span> 起既没有收到任何数据，也没有数据要发送，活动计时器超时，设备进入短 DRX 休眠周期。每个短 DRX 周期结束时，设备都会醒来，检查基站是否通告了有数据等待发给它，或者自己是否有数据要发送。在这个例子中，由于该设备在连续几个短休眠周期内都没有活动，它随即在 <span style="border-bottom:1px dotted currentColor" data-gap="757-4"><em>t</em><sub>2</sub></span> 时刻进入长 DRX 休眠周期。在每个较长的休眠周期结束时，设备同样会醒来检查是否有数据要接收或发送。在 <span style="border-bottom:1px dotted currentColor" data-gap="757-5"><em>t</em><sub>3</sub></span> 时刻，一个要发往该设备的分组到达基站，因设备正在休眠，分组被缓存起来。当这个长休眠周期在 <span style="border-bottom:1px dotted currentColor" data-gap="757-6"><em>t</em><sub>4</sub></span> 时刻结束时，设备醒来，发现基站正在通告有数据要发给它，于是进入活跃状态，最终在 <span style="border-bottom:1px dotted currentColor" data-gap="757-7"><em>t</em><sub>5</sub></span> 时刻收到基站发来的数据，并重新启动不活动计时器。在这个例子中，到达的分组因设备休眠而增加的时延等于 <span data-gap="757-8">[…]</span> – <span data-gap="757-9">[…]</span>。
+在[图 7.38](net-7-3.md#b222)的例子中，用户设备在 <span style="border-bottom:1px dotted currentColor" data-gap="757-1"><em>t</em><sub>0</sub></span> 时刻收到基站发来的数据，并启动一个活动计时器。到 <span style="border-bottom:1px dotted currentColor" data-gap="757-2"><em>t</em><sub>1</sub></span> 时刻，由于设备从 <span style="border-bottom:1px dotted currentColor" data-gap="757-3"><em>t</em><sub>0</sub></span> 起既没有收到任何数据，也没有数据要发送，活动计时器超时，设备进入短 DRX 休眠周期。每个短 DRX 周期结束时，设备都会醒来，检查基站是否通告了有数据等待发给它，或者自己是否有数据要发送。在这个例子中，由于该设备在连续几个短休眠周期内都没有活动，它随即在 <span style="border-bottom:1px dotted currentColor" data-gap="757-4"><em>t</em><sub>2</sub></span> 时刻进入长 DRX 休眠周期。在每个较长的休眠周期结束时，设备同样会醒来检查是否有数据要接收或发送。在 <span style="border-bottom:1px dotted currentColor" data-gap="757-5"><em>t</em><sub>3</sub></span> 时刻，一个要发往该设备的分组到达基站，因设备正在休眠，分组被缓存起来。当这个长休眠周期在 <span style="border-bottom:1px dotted currentColor" data-gap="757-6"><em>t</em><sub>4</sub></span> 时刻结束时，设备醒来，发现基站正在通告有数据要发给它，于是进入活跃状态，最终在 <span style="border-bottom:1px dotted currentColor" data-gap="757-7"><em>t</em><sub>5</sub></span> 时刻收到基站发来的数据，并重新启动不活动计时器。在这个例子中，到达的分组因设备休眠而增加的时延等于 $t_4$ – $t_3$。
 
 > 校注　本段开头使用 activity timer，末尾使用 inactivity timer。图 7.38 在启动和超时两处均标为 inactivity timer，指同一个计时器。
 

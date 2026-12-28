@@ -2,7 +2,7 @@
 
 原版第 545–547 页 · [中文](../zh/net-5-6.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-5-6)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-5-6)
 
 参校 · 中文第 8 版第 296 页 · 5.6 ICMP
 
@@ -12,13 +12,13 @@ The Internet Control Message Protocol (ICMP), specified in \[RFC 792\], is used 
 
 <a id="b1"></a>
 
-ICMP is often considered part of IP, but architecturally it lies just above IP, as ICMP messages are carried inside IP datagrams. That is, ICMP messages are carried as IP payload, just as TCP or UDP segments are carried as IP payload. Similarly, when a host receives an IP datagram with ICMP specified as the upper-layer protocol (an upper-layer protocol number of <span data-gap="545-1">[…]</span>), it demultiplexes the datagram’s contents to ICMP, just as it would demultiplex a datagram’s content to TCP or UDP.
+ICMP is often considered part of IP, but architecturally it lies just above IP, as ICMP messages are carried inside IP datagrams. That is, ICMP messages are carried as IP payload, just as TCP or UDP segments are carried as IP payload. Similarly, when a host receives an IP datagram with ICMP specified as the upper-layer protocol (an upper-layer protocol number of <span style="border-bottom:1px dotted currentColor" data-gap="545-1">1</span>), it demultiplexes the datagram’s contents to ICMP, just as it would demultiplex a datagram’s content to TCP or UDP.
 
 > 中文第 8 版第 297 页　（仅供参校）第 8 版在这里列出的 ICMP 协议号为 1，随后说明差错报文带回原 IP 数据报的首部和其后的前 8 字节。
 
 <a id="b2"></a>
 
-ICMP messages have a type and a code field, and contain the header and the first <span data-gap="545-2">[…]</span> of the IP datagram that caused the ICMP message to be generated in the first place (so that the sender can determine the datagram that caused the error). Selected ICMP message types are shown in [Figure 5.19](net-5-6.md#b4). Note that ICMP messages are used not only for signaling error conditions.
+ICMP messages have a type and a code field, and contain the header and the first <span style="border-bottom:1px dotted currentColor" data-gap="545-2">8 bytes</span> of the IP datagram that caused the ICMP message to be generated in the first place (so that the sender can determine the datagram that caused the error). Selected ICMP message types are shown in [Figure 5.19](net-5-6.md#b4). Note that ICMP messages are used not only for signaling error conditions.
 
 <a id="b3"></a>
 
@@ -48,7 +48,7 @@ The well-known ping program sends an ICMP type <span style="border-bottom:1px do
 
 <a id="b6"></a>
 
-In [Chapter 1](net-1.md), we introduced the Traceroute program, which allows us to trace a route from a host to any other host in the world. Interestingly, Traceroute is implemented with ICMP messages. To determine the names and addresses of the routers between source and destination, Traceroute in the source sends a series of ordinary IP datagrams to the destination. Each of these datagrams carries a UDP segment with an unlikely UDP port number. The first of these datagrams has a TTL of <span data-gap="546-7">[…]</span>, the second of <span data-gap="546-8">[…]</span>, the third of <span data-gap="546-9">[…]</span>, and so on. The source also starts timers for each of the datagrams. When the <span style="border-bottom:1px dotted currentColor" data-gap="546-10"><em>n</em>th</span> datagram arrives at the <span style="border-bottom:1px dotted currentColor" data-gap="546-11"><em>n</em>th</span> router, the <span style="border-bottom:1px dotted currentColor" data-gap="546-12"><em>n</em>th</span> router observes that the TTL of the datagram has just expired. According to the rules of the IP protocol, a router must discard a datagram when the datagram’s TTL has expired. In addition, the router typically sends an ICMP warning message to the source (type <span style="border-bottom:1px dotted currentColor" data-gap="546-13">11</span> code <span style="border-bottom:1px dotted currentColor" data-gap="546-14">0</span>). This warning message includes the name of the router and its IP address. When this ICMP message arrives back at the source, the source obtains the round-trip time from the timer and the name and IP address of the <em>n</em>th router from the ICMP message.
+In [Chapter 1](net-1.md), we introduced the Traceroute program, which allows us to trace a route from a host to any other host in the world. Interestingly, Traceroute is implemented with ICMP messages. To determine the names and addresses of the routers between source and destination, Traceroute in the source sends a series of ordinary IP datagrams to the destination. Each of these datagrams carries a UDP segment with an unlikely UDP port number. The first of these datagrams has a TTL of <span style="border-bottom:1px dotted currentColor" data-gap="546-7">1</span>, the second of <span style="border-bottom:1px dotted currentColor" data-gap="546-8">2</span>, the third of <span style="border-bottom:1px dotted currentColor" data-gap="546-9">3</span>, and so on. The source also starts timers for each of the datagrams. When the <span style="border-bottom:1px dotted currentColor" data-gap="546-10"><em>n</em>th</span> datagram arrives at the <span style="border-bottom:1px dotted currentColor" data-gap="546-11"><em>n</em>th</span> router, the <span style="border-bottom:1px dotted currentColor" data-gap="546-12"><em>n</em>th</span> router observes that the TTL of the datagram has just expired. According to the rules of the IP protocol, a router must discard a datagram when the datagram’s TTL has expired. In addition, the router typically sends an ICMP warning message to the source (type <span style="border-bottom:1px dotted currentColor" data-gap="546-13">11</span> code <span style="border-bottom:1px dotted currentColor" data-gap="546-14">0</span>). This warning message includes the name of the router and its IP address. When this ICMP message arrives back at the source, the source obtains the round-trip time from the timer and the name and IP address of the <em>n</em>th router from the ICMP message.
 
 <a id="b7"></a>
 
@@ -60,6 +60,6 @@ In this manner, the source host learns the number and the identities of routers 
 
 <a id="b9"></a>
 
-A new version of ICMP has been defined for <span style="border-bottom:1px dotted currentColor" data-gap="547-3">IPv6</span> in RFC 4443. In addition to reorganizing the existing ICMP type and code definitions, <span data-gap="547-4">[…]</span> also added new types and codes required by the new <span style="border-bottom:1px dotted currentColor" data-gap="547-5">IPv6</span> functionality. These include the “Packet Too Big” type and an “unrecognized <span style="border-bottom:1px dotted currentColor" data-gap="547-6">IPv6</span> options” error code.
+A new version of ICMP has been defined for <span style="border-bottom:1px dotted currentColor" data-gap="547-3">IPv6</span> in RFC 4443. In addition to reorganizing the existing ICMP type and code definitions, <span style="border-bottom:1px dotted currentColor" data-gap="547-4">ICMPv6</span> also added new types and codes required by the new <span style="border-bottom:1px dotted currentColor" data-gap="547-5">IPv6</span> functionality. These include the “Packet Too Big” type and an “unrecognized <span style="border-bottom:1px dotted currentColor" data-gap="547-6">IPv6</span> options” error code.
 
 > 中文第 8 版第 298 页　（仅供参校）第 8 版将 RFC 4443 针对 IPv6 定义的协议记为 ICMPv6。

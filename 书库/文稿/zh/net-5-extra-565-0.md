@@ -2,7 +2,7 @@
 
 原版第 565–566 页 · [English](../en/net-5-extra-565-0.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-5-extra-565-0)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-5-extra-565-0)
 
 <a id="b0"></a>
 
@@ -22,7 +22,7 @@
 
 <a id="b4"></a>
 
-- rtupdate0(struct rtpkt \*rcvdpkt)。当结点 <span style="border-bottom:1px dotted currentColor" data-gap="566-1">0</span> 收到某个直接相连的邻居发给它的路由分组时，就会调用这个例程。参数 \*rcvdpkt 是指向所收到分组的指针。rtupdate0() 是距离向量算法的“核心”。另一个结点 <span data-gap="566-2">[…]</span> 发来的路由更新分组中，包含结点 i 当前到网络中其他各结点的最短路径开销。rtupdate0() 按照距离向量算法的规定，利用收到的这些值更新本结点的距离表。如果更新使本结点到另一结点的最低开销发生变化，结点 <span style="border-bottom:1px dotted currentColor" data-gap="566-3">0</span> 就会向直接相连的邻居发送路由 <span data-gap="566-6">[…]</span>，将最低开销的这一变化通知它们。
+- rtupdate0(struct rtpkt \*rcvdpkt)。当结点 <span style="border-bottom:1px dotted currentColor" data-gap="566-1">0</span> 收到某个直接相连的邻居发给它的路由分组时，就会调用这个例程。参数 \*rcvdpkt 是指向所收到分组的指针。rtupdate0() 是距离向量算法的“核心”。另一个结点 <span style="border-bottom:1px dotted currentColor" data-gap="566-2">i</span> 发来的路由更新分组中，包含结点 i 当前到网络中其他各结点的最短路径开销。rtupdate0() 按照距离向量算法的规定，利用收到的这些值更新本结点的距离表。如果更新使本结点到另一结点的最低开销发生变化，结点 <span style="border-bottom:1px dotted currentColor" data-gap="566-3">0</span> 就会向直接相连的邻居发送路由 <span style="border-bottom:1px dotted currentColor" data-gap="566-6">分组</span>，将最低开销的这一变化通知它们。
 
 <a id="b5"></a>
 

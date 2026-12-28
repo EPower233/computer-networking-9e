@@ -2,7 +2,7 @@
 
 原版第 830–843 页 · [English](../en/net-8-3.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-8-3)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-8-3)
 
 参校 · 中文第 8 版第 428 页 · 8.3 报文完整性和数字签名
 
@@ -40,7 +40,7 @@
 
 <a id="b8"></a>
 
-如 [图 8.7](net-8-3.md#b11) 所示，散列函数接受输入 <span data-gap="831-1">[…]</span>，计算出一个固定长度的串 <span data-gap="831-2">[…]</span>，称为散列值。因特网检验和（[第 3 章](net-3.md)）和 CRC（[第 6 章](net-6.md)）都符合这一定义。密码散列函数还必须具备以下性质：
+如 [图 8.7](net-8-3.md#b11) 所示，散列函数接受输入 $m$，计算出一个固定长度的串 $H(m)$，称为散列值。因特网检验和（[第 3 章](net-3.md)）和 CRC（[第 6 章](net-6.md)）都符合这一定义。密码散列函数还必须具备以下性质：
 
 <a id="b9"></a>
 
@@ -86,11 +86,11 @@ Informally, this property means that it is computationally infeasible for an int
 
 <a id="b17"></a>
 
-Ron Rivest 的 <span data-gap="832-8">[…]</span> 散列算法 \[RFC 1321\] 如今应用很广。它通过四个步骤计算出一个 <span data-gap="832-9">[…]</span> 的散列值。第一步是填充（添加一个 1，后面跟上足够多的 0，使报文长度满足某些条件），第二步是追加（将填充前的报文长度用 <span data-gap="833-1">[…]</span> 表示，追加到报文末尾），第三步是初始化一个累加器，最后一步是循环处理，对报文中每个由 <span data-gap="833-2">[…]</span> 个字组成的块进行四轮处理（搅乱）。有关 <span data-gap="833-3">[…]</span> 的说明（包括用 C 源代码实现的版本），见 \[RFC 1321\]。
+Ron Rivest 的 <span style="border-bottom:1px dotted currentColor" data-gap="832-8">MD5</span> 散列算法 \[RFC 1321\] 如今应用很广。它通过四个步骤计算出一个 <span style="border-bottom:1px dotted currentColor" data-gap="832-9">128比特</span> 的散列值。第一步是填充（添加一个 1，后面跟上足够多的 0，使报文长度满足某些条件），第二步是追加（将填充前的报文长度用 <span style="border-bottom:1px dotted currentColor" data-gap="833-1">64比特</span> 表示，追加到报文末尾），第三步是初始化一个累加器，最后一步是循环处理，对报文中每个由 <span style="border-bottom:1px dotted currentColor" data-gap="833-2">16</span> 个字组成的块进行四轮处理（搅乱）。有关 <span style="border-bottom:1px dotted currentColor" data-gap="833-3">MD5</span> 的说明（包括用 C 源代码实现的版本），见 \[RFC 1321\]。
 
 <a id="b18"></a>
 
-当今使用的另一种主要散列算法是安全散列算法（<span data-gap="833-21">[…]</span>）\[FIPS 1995\]。该算法所依据的原理与 <span data-gap="833-5">[…]</span> 的前身 <span data-gap="833-4">[…]</span> \[RFC 1320\] 在设计中采用的原理相似。<span data-gap="833-6">[…]</span> 是美国联邦标准，凡是联邦政府的应用需要使用密码散列算法时，都必须采用这一标准。它产生一个 <span data-gap="833-7">[…]</span> 的报文摘要。较长的输出使 <span data-gap="833-8">[…]</span> 更为安全。
+当今使用的另一种主要散列算法是安全散列算法（<span style="border-bottom:1px dotted currentColor" data-gap="833-21">SHA-1</span>）\[FIPS 1995\]。该算法所依据的原理与 <span style="border-bottom:1px dotted currentColor" data-gap="833-5">MD5</span> 的前身 <span style="border-bottom:1px dotted currentColor" data-gap="833-4">MD4</span> \[RFC 1320\] 在设计中采用的原理相似。<span style="border-bottom:1px dotted currentColor" data-gap="833-6">SHA-1</span> 是美国联邦标准，凡是联邦政府的应用需要使用密码散列算法时，都必须采用这一标准。它产生一个 <span style="border-bottom:1px dotted currentColor" data-gap="833-7">160比特</span> 的报文摘要。较长的输出使 <span style="border-bottom:1px dotted currentColor" data-gap="833-8">SHA-1</span> 更为安全。
 
 <a id="b19"></a>
 
@@ -102,15 +102,15 @@ Ron Rivest 的 <span data-gap="832-8">[…]</span> 散列算法 \[RFC 1321\] 如
 
 <a id="b21"></a>
 
-<strong>1.</strong> Alice 创建报文 <span data-gap="833-9">[…]</span>，并计算散列值 <span data-gap="833-10">[…]</span>（例如，使用 <span data-gap="833-11">[…]</span>）。
+<strong>1.</strong> Alice 创建报文 $m$，并计算散列值 $H(m)$（例如，使用 <span style="border-bottom:1px dotted currentColor" data-gap="833-11">SHA-1</span>）。
 
 <a id="b22"></a>
 
-<strong>2.</strong> 接着，Alice 将 <span data-gap="833-12">[…]</span> 追加到报文 <span data-gap="833-13">[…]</span> 之后，生成扩展报文 <span data-gap="833-14">[…]</span>，并将扩展报文发送给 Bob。
+<strong>2.</strong> 接着，Alice 将 $H(m)$ 追加到报文 $m$ 之后，生成扩展报文 $(m,H(m))$，并将扩展报文发送给 Bob。
 
 <a id="b23"></a>
 
-<strong>3.</strong> Bob 收到扩展报文 <span data-gap="833-15">[…]</span>，计算 <span data-gap="833-16">[…]</span>。如果 <span data-gap="833-17">[…]</span>，Bob 就认定一切正常。
+<strong>3.</strong> Bob 收到扩展报文 $(m,h)$，计算 $H(m)$。如果 $H(m)=h$，Bob 就认定一切正常。
 
 <a id="b24"></a>
 
@@ -118,19 +118,19 @@ This approach is obviously flawed. Trudy can create a bogus message <span data-g
 
 <a id="b25"></a>
 
-为了保证报文完整性，除了使用密码散列函数，Alice 和 Bob 还需要一个共享秘密 <span data-gap="834-1">[…]</span>。这个共享秘密只是一串比特，称为鉴别密钥。利用这个共享秘密，可以按如下方式保证报文完整性：
+为了保证报文完整性，除了使用密码散列函数，Alice 和 Bob 还需要一个共享秘密 $s$。这个共享秘密只是一串比特，称为鉴别密钥。利用这个共享秘密，可以按如下方式保证报文完整性：
 
 <a id="b26"></a>
 
-<strong>1.</strong> Alice 创建报文 <span data-gap="834-2">[…]</span>，将 <span data-gap="834-3">[…]</span> 与 <span data-gap="834-4">[…]</span> 拼接起来得到 <span data-gap="834-5">[…]</span>，并计算散列值 <span data-gap="834-6">[…]</span>（例如，使用 <span data-gap="834-7">[…]</span>）。<span data-gap="834-8">[…]</span> 称为报文鉴别码（MAC）。
+<strong>1.</strong> Alice 创建报文 $m$，将 $s$ 与 $m$ 拼接起来得到 $m+s$，并计算散列值 $H(m+s)$（例如，使用 <span style="border-bottom:1px dotted currentColor" data-gap="834-7">SHA-1</span>）。$H(m+s)$ 称为报文鉴别码（MAC）。
 
 <a id="b27"></a>
 
-<strong>2.</strong> 随后，Alice 将 MAC 追加到报文 <span data-gap="834-9">[…]</span> 之后，生成扩展报文 <span data-gap="834-10">[…]</span>，并将扩展报文发送给 Bob。
+<strong>2.</strong> 随后，Alice 将 MAC 追加到报文 $m$ 之后，生成扩展报文 $(m,H(m+s))$，并将扩展报文发送给 Bob。
 
 <a id="b28"></a>
 
-<strong>3.</strong> Bob 收到扩展报文 <span data-gap="834-11">[…]</span>，由于知道 <span data-gap="834-12">[…]</span>，便可计算出 MAC <span data-gap="834-13">[…]</span>。如果 <span data-gap="834-14">[…]</span>，Bob 就认定一切正常。
+<strong>3.</strong> Bob 收到扩展报文 $(m,h)$，由于知道 $s$，便可计算出 MAC $H(m+s)$。如果 $H(m+s)=h$，Bob 就认定一切正常。
 
 <a id="b29"></a>
 
@@ -178,7 +178,7 @@ MAC 的一个优点是不需要加密算法。事实上，在许多应用中，�
 
 <a id="b40"></a>
 
-假设 Bob 想给文件 <em>m</em> 加上数字签名。我们可以把这份文件看成 Bob 准备签名并发送的一个文件或一条报文。如 [图 8.10](net-8-3.md#b42) 所示，要在这份文件上签名，Bob 只需使用他的私钥 <span data-gap="836-1">[…]</span> 计算 <span data-gap="836-2">[…]</span>。乍看之下，Bob 用自己的私钥在文件上签名，似乎有点奇怪（我们在 [第 8.2 节](net-8-2.md) 中看到，这个私钥用于解密以他公钥加密的报文）。但请记住，加密和解密无非是数学运算（在 RSA 中就是取 <span data-gap="836-3">[…]</span> 次幂或 <span data-gap="836-4">[…]</span> 次幂，见 [第 8.2 节](net-8-2.md)），而且 Bob 的目标并非打乱或隐藏文件的内容，而是以可验证、不可伪造的方式在文件上签名。Bob 为该文件生成的数字签名就是 <span data-gap="836-5">[…]</span>。
+假设 Bob 想给文件 <em>m</em> 加上数字签名。我们可以把这份文件看成 Bob 准备签名并发送的一个文件或一条报文。如 [图 8.10](net-8-3.md#b42) 所示，要在这份文件上签名，Bob 只需使用他的私钥 $K_B^-$ 计算 $K_B^-(m)$。乍看之下，Bob 用自己的私钥在文件上签名，似乎有点奇怪（我们在 [第 8.2 节](net-8-2.md) 中看到，这个私钥用于解密以他公钥加密的报文）。但请记住，加密和解密无非是数学运算（在 RSA 中就是取 $e$ 次幂或 $d$ 次幂，见 [第 8.2 节](net-8-2.md)），而且 Bob 的目标并非打乱或隐藏文件的内容，而是以可验证、不可伪造的方式在文件上签名。Bob 为该文件生成的数字签名就是 $K_B^-(m)$。
 
 <a id="b42"></a>
 
@@ -190,15 +190,15 @@ MAC 的一个优点是不需要加密算法。事实上，在许多应用中，�
 
 <a id="b43"></a>
 
-数字签名 <span data-gap="837-1">[…]</span> 满足我们对可验证性和不可伪造性的要求吗？假设 Alice 拥有 <span data-gap="837-2">[…]</span> 和 <span data-gap="837-3">[…]</span>。她想在法庭上证明（她爱打官司），这份文件确实是 Bob 签署的，而且只有他才可能签署这份文件。Alice 取出 Bob 的公钥 <span data-gap="837-4">[…]</span>，将它作用于与文件 <span data-gap="837-6">[…]</span> 关联的数字签名 <span data-gap="837-5">[…]</span>。也就是说，她计算 <span data-gap="837-7">[…]</span>。瞧，她戏剧性地亮出了 <span data-gap="837-8">[…]</span>，与原始文件完全一致！随后，Alice 提出以下理由，说明只有 Bob 才可能签署这份文件：
+数字签名 $K_B^-(m)$ 满足我们对可验证性和不可伪造性的要求吗？假设 Alice 拥有 $m$ 和 $K_B^-(m)$。她想在法庭上证明（她爱打官司），这份文件确实是 Bob 签署的，而且只有他才可能签署这份文件。Alice 取出 Bob 的公钥 $K_B^+$，将它作用于与文件 $m$ 关联的数字签名 $K_B^-(m)$。也就是说，她计算 $K_B^+(K_B^-(m))$。瞧，她戏剧性地亮出了 $m$，与原始文件完全一致！随后，Alice 提出以下理由，说明只有 Bob 才可能签署这份文件：
 
 <a id="b44"></a>
 
-- 无论是谁签署了这条报文，都必定使用了私钥 <span data-gap="837-9">[…]</span> 来计算签名 <span data-gap="837-10">[…]</span>，使得 <span data-gap="837-11">[…]</span>。
+- 无论是谁签署了这条报文，都必定使用了私钥 $K_B^-$ 来计算签名 $K_B^-(m)$，使得 $K_B^+(K_B^-(m))=m$。
 
 <a id="b45"></a>
 
-- 唯一可能知道私钥 <span data-gap="837-12">[…]</span> 的人是 Bob。回想我们在 [第 8.2 节](net-8-2.md) 中对 RSA 的讨论，知道公钥 <span data-gap="837-13">[…]</span> 对于获知私钥 <span data-gap="837-14">[…]</span> 并无帮助。因此，唯一可能知道 <span data-gap="837-15">[…]</span> 的人，就是当初生成密钥对 <span data-gap="837-16">[…]</span> 的 Bob。（不过请注意，这里假定 Bob 没有把 <span data-gap="837-17">[…]</span> 交给任何人，也没有人从 Bob 那里窃取 <span data-gap="837-18">[…]</span>。）
+- 唯一可能知道私钥 $K_B^-$ 的人是 Bob。回想我们在 [第 8.2 节](net-8-2.md) 中对 RSA 的讨论，知道公钥 $K_B^+$ 对于获知私钥 $K_B^-$ 并无帮助。因此，唯一可能知道 $K_B^-$ 的人，就是当初生成密钥对 $(K_B^+,K_B^-)$ 的 Bob。（不过请注意，这里假定 Bob 没有把 $K_B^-$ 交给任何人，也没有人从 Bob 那里窃取 $K_B^-$。）
 
 <a id="b46"></a>
 
@@ -206,7 +206,7 @@ MAC 的一个优点是不需要加密算法。事实上，在许多应用中，�
 
 <a id="b47"></a>
 
-通过加密给数据签名有一个问题，即加密和解密的计算成本很高。考虑到加密和解密的开销，为了给数据签名而对全部数据进行加密和解密，未免有些大动干戈。更高效的方法是将散列函数引入数字签名。回想 [第 8.3.2 节](net-8-3.md#b19)，散列算法接受任意长度的报文 <span data-gap="838-1">[…]</span>，计算出该报文的一个固定长度的“指纹”，记为 <span data-gap="838-2">[…]</span>。使用散列函数时，Bob 对报文的散列值签名，而不直接对报文本身签名，即 Bob 计算 <span data-gap="838-3">[…]</span>。由于 <span data-gap="838-4">[…]</span> 通常比原始报文 <span data-gap="838-5">[…]</span> 短得多，创建数字签名所需的计算量也就大大减少。
+通过加密给数据签名有一个问题，即加密和解密的计算成本很高。考虑到加密和解密的开销，为了给数据签名而对全部数据进行加密和解密，未免有些大动干戈。更高效的方法是将散列函数引入数字签名。回想 [第 8.3.2 节](net-8-3.md#b19)，散列算法接受任意长度的报文 $m$，计算出该报文的一个固定长度的“指纹”，记为 $H(m)$。使用散列函数时，Bob 对报文的散列值签名，而不直接对报文本身签名，即 Bob 计算 $K_B^-(H(m))$。由于 $H(m)$ 通常比原始报文 $m$ 短得多，创建数字签名所需的计算量也就大大减少。
 
 <a id="b48"></a>
 
@@ -286,7 +286,7 @@ MAC 的一个优点是不需要加密算法。事实上，在许多应用中，�
 
 <a id="b67"></a>
 
-国际电信联盟（ITU）和 IETF 都制定了有关 CA 的标准。ITU <span data-gap="842-1">[…]</span> \[ITU 2005a\] 规定了一种认证服务以及具体的证书语法。\[RFC 1422\] 描述了用于安全因特网电子邮件的、基于 CA 的密钥管理方法。它与 <span data-gap="842-2">[…]</span> 兼容，又在 <span data-gap="842-3">[…]</span> 的基础上为密钥管理体系结构制定了流程和约定。[表 8.4](net-8-3.md#b68)描述了证书中的一些重要字段。
+国际电信联盟（ITU）和 IETF 都制定了有关 CA 的标准。ITU <span style="border-bottom:1px dotted currentColor" data-gap="842-1">X.509</span> \[ITU 2005a\] 规定了一种认证服务以及具体的证书语法。\[RFC 1422\] 描述了用于安全因特网电子邮件的、基于 CA 的密钥管理方法。它与 <span style="border-bottom:1px dotted currentColor" data-gap="842-2">X.509</span> 兼容，又在 <span style="border-bottom:1px dotted currentColor" data-gap="842-3">X.509</span> 的基础上为密钥管理体系结构制定了流程和约定。[表 8.4](net-8-3.md#b68)描述了证书中的一些重要字段。
 
 <a id="b68"></a>
 

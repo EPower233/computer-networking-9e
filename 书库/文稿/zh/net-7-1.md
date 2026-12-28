@@ -2,7 +2,7 @@
 
 原版第 680–683 页 · [English](../en/net-7-1.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-7-1)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-7-1)
 
 参校 · 中文第 8 版第 367 页 · 7.1 概述
 
@@ -28,7 +28,7 @@
 
 <a id="b5"></a>
 
-- 无线核心网。无线核心网由位于服务提供商接入网中的设备与外部网络之间的服务器、存储设备、路由器和链路（通常是有线链路）组成。核心网可以分布在不同的地理位置，例如，有些部分与接入网中的基础设施部署在同一地点，另一些部分则位于远处的数据中心。核心网实现较高层次的控制平面和管理平面服务（如用户和设备的身份管理、移动性管理和接入安全管理），还提供数据平面服务，在接入网中的设备与更广阔的因特网之间双向转发数据报。在蜂窝网络中，有一个由蜂窝网络提供商运营、明确定义的核心网。我们将在 [第 7.4 节](net-7-4.md) 中学习 <span data-gap="681-1">[…]</span> 核心网。与 <span data-gap="681-2">[…]</span> 不同，WiFi 没有相应的无线核心网。企业通常让无线局域网与有线局域网共用同一套基础设施。从这个意义上说，在企业看来，WiFi 只是企业网络采用的又一种链路层技术。
+- 无线核心网。无线核心网由位于服务提供商接入网中的设备与外部网络之间的服务器、存储设备、路由器和链路（通常是有线链路）组成。核心网可以分布在不同的地理位置，例如，有些部分与接入网中的基础设施部署在同一地点，另一些部分则位于远处的数据中心。核心网实现较高层次的控制平面和管理平面服务（如用户和设备的身份管理、移动性管理和接入安全管理），还提供数据平面服务，在接入网中的设备与更广阔的因特网之间双向转发数据报。在蜂窝网络中，有一个由蜂窝网络提供商运营、明确定义的核心网。我们将在 [第 7.4 节](net-7-4.md) 中学习 <span style="border-bottom:1px dotted currentColor" data-gap="681-1">4G/5G</span> 核心网。与 <span style="border-bottom:1px dotted currentColor" data-gap="681-2">4G/5G</span> 不同，WiFi 没有相应的无线核心网。企业通常让无线局域网与有线局域网共用同一套基础设施。从这个意义上说，在企业看来，WiFi 只是企业网络采用的又一种链路层技术。
 
 > 中文第 8 版第 399 页　（仅供参校）第 8 版在蜂窝网络部分简述 5G 核心网，本版第 7.4 节专述 5G 核心网，WiFi 的接入与企业有线网共用基础设施。
 
@@ -38,11 +38,11 @@
 
 <a id="b7"></a>
 
-- 基站。基站可以说是无线网络中最重要、也最独特的组成部分，因为有线网络中没有与之对应的部件。基站负责向与它关联的无线用户设备发送分组，并从这些设备接收分组。也就是说，所有向因特网发送分组并接收 <span data-gap="682-1">[…]</span>
+- 基站。基站可以说是无线网络中最重要、也最独特的组成部分，因为有线网络中没有与之对应的部件。基站负责向与它关联的无线用户设备发送分组，并从这些设备接收分组。也就是说，所有向因特网发送分组并接收 <span style="border-bottom:1px dotted currentColor" data-gap="682-1">因特网分组的无线设备，都要通过与其关联的基站收发这些分组。</span>
 
 <a id="b8"></a>
 
-在 <span style="border-bottom:1px dotted currentColor" data-gap="682-2">5G</span> 网络中，基站称为 gNodeB，缩写为 gNB，在 <span style="border-bottom:1px dotted currentColor" data-gap="682-3">5G</span> 标准中表示“下一代节点 B”。在 <span style="border-bottom:1px dotted currentColor" data-gap="682-4">4G</span> 网络中，基站称为 eNodeB，表示“演进型节点 B”，缩写为 eNB。这些缩写可能是整个网络领域里最不直观、最难望文生义、也最令人费解的了！出于这个原因，也因为我们一向偏爱表意清楚的说法，不爱用行话，所以在 <span data-gap="682-5">[…]</span> 和 <span data-gap="682-6">[…]</span> 网络中，我们就直截了当地称基站为“基站”。不过，如果你打算钻研技术标准，请记住，“eNB”和“gNB”是 <span data-gap="682-7">[…]</span> 的术语，分别指 <span style="border-bottom:1px dotted currentColor" data-gap="682-8">4G</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="682-9">5G</span> 网络中的“基站”。在 WiFi 网络中，基站称为接入点（AP）。由于这个术语更能表明其用途，而且使用广泛，我们有时也把 WiFi 基站称为 AP。
+在 <span style="border-bottom:1px dotted currentColor" data-gap="682-2">5G</span> 网络中，基站称为 gNodeB，缩写为 gNB，在 <span style="border-bottom:1px dotted currentColor" data-gap="682-3">5G</span> 标准中表示“下一代节点 B”。在 <span style="border-bottom:1px dotted currentColor" data-gap="682-4">4G</span> 网络中，基站称为 eNodeB，表示“演进型节点 B”，缩写为 eNB。这些缩写可能是整个网络领域里最不直观、最难望文生义、也最令人费解的了！出于这个原因，也因为我们一向偏爱表意清楚的说法，不爱用行话，所以在 <span style="border-bottom:1px dotted currentColor" data-gap="682-5">4G</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="682-6">5G</span> 网络中，我们就直截了当地称基站为“基站”。不过，如果你打算钻研技术标准，请记住，“eNB”和“gNB”是 <span style="border-bottom:1px dotted currentColor" data-gap="682-7">3GPP</span> 的术语，分别指 <span style="border-bottom:1px dotted currentColor" data-gap="682-8">4G</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="682-9">5G</span> 网络中的“基站”。在 WiFi 网络中，基站称为接入点（AP）。由于这个术语更能表明其用途，而且使用广泛，我们有时也把 WiFi 基站称为 AP。
 
 <a id="b9"></a>
 

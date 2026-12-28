@@ -2,7 +2,7 @@
 
 原版第 249–255 页 · [中文](../zh/net-3-1.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-3-1)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-3-1)
 
 参校 · 中文第 8 版第 137 页 · 3.1 概述和运输层服务
 
@@ -40,7 +40,7 @@ Recall that the transport layer lies just above the network layer in the protoco
 
 <a id="b8"></a>
 
-Consider two houses, one on the East Coast and the other on the West Coast, with each house being home to a dozen kids. The kids in the East Coast household are cousins of the kids in the West Coast household. The kids in the two households love to write to each other—each kid writes each cousin every week, with each letter delivered by the traditional postal service in a separate envelope. Thus, each household sends <span data-gap="251-1">[…]</span> letters to the other household every week. (These kids would save a lot of money if they had e-mail!) In each of the households, there is one kid—Ann in the West Coast house and Bill in the East Coast house—responsible for mail collection and mail distribution. Each week Ann visits all her brothers and sisters, collects the mail, and gives the mail to a postal-service mail carrier, who makes daily visits to the house. When letters arrive at the West Coast house, Ann also has the job of distributing the mail to her brothers and sisters. Bill has a similar job on the East Coast.
+Consider two houses, one on the East Coast and the other on the West Coast, with each house being home to a dozen kids. The kids in the East Coast household are cousins of the kids in the West Coast household. The kids in the two households love to write to each other—each kid writes each cousin every week, with each letter delivered by the traditional postal service in a separate envelope. Thus, each household sends <span style="border-bottom:1px dotted currentColor" data-gap="251-1">144</span> letters to the other household every week. (These kids would save a lot of money if they had e-mail!) In each of the households, there is one kid—Ann in the West Coast house and Bill in the East Coast house—responsible for mail collection and mail distribution. Each week Ann visits all her brothers and sisters, collects the mail, and gives the mail to a postal-service mail carrier, who makes daily visits to the house. When letters arrive at the West Coast house, Ann also has the job of distributing the mail to her brothers and sisters. Bill has a similar job on the East Coast.
 
 > 中文第 8 版第 138 页　旧版中每户有 12 个孩子，每个孩子给对方家庭的 12 个孩子各写一封信，所以每户每周寄出 144 封。
 
@@ -52,7 +52,9 @@ In this example, the postal service provides logical communication between the t
 
 <a id="b10"></a>
 
-<span data-gap="252-1">[…]</span>
+$$
+\begin{aligned}\text{Application messages}&=\text{letters in envelopes}\\\text{Processes}&=\text{cousins}\\\text{Hosts (end systems)}&=\text{houses}\\\text{Transport-layer protocol}&=\text{Ann and Bill}\\\text{Network-layer protocol}&=\text{postal service (including trucks)}\end{aligned}
+$$
 
 <a id="b11"></a>
 

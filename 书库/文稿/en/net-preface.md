@@ -2,7 +2,7 @@
 
 原版第 2–12 页 · [中文](../zh/net-preface.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-preface)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-preface)
 
 <a id="b0"></a>
 
@@ -18,7 +18,7 @@ We think one important reason for this success has been that our book continues 
 
 <a id="b3"></a>
 
-Readers of earlier editions of our book may recall that in moving from the sixth to the seventh edition, we deepened our coverage of the network layer, expanding material which had been previously covered in a single chapter into a new chapter focused on the so-called “data plane” component of the network layer ([Chapter 4](net-4.md)) and a new chapter focused on the network layer’s “control plane” ([Chapter 5](net-5.md)). That change turned out to be prescient, as software-defined networking (SDN), one of the most important and exciting advances in networking in decades, has been rapidly adopted in practice—so much so that it’s hard to imagine an introduction to modern computer networking that doesn’t cover SDN. In moving from the seventh to the eighth edition, we significantly updated the application layer ([Chapter 2](net-2.md)), introduced a modern treatment of the transport layer in [Chapter 3](net-3.md) by covering the (then new) QUIC protocol, and significantly expanded our coverage of <span data-gap="3-1">[…]</span> cellular networks in [Chapter 7](net-7.md). These changes have also proved prescient as the past five years since the eighth edition have seen important advances in both application-layer infrastructure and transport-layer protocols. Additionally, with the introduction of <span data-gap="3-2">[…]</span>, <span data-gap="3-3">[…]</span> cellular networks, and the software-i-zation of cellular networks, the pace of change in wireless and mobile networking has only accelerated since the eighth edition
+Readers of earlier editions of our book may recall that in moving from the sixth to the seventh edition, we deepened our coverage of the network layer, expanding material which had been previously covered in a single chapter into a new chapter focused on the so-called “data plane” component of the network layer ([Chapter 4](net-4.md)) and a new chapter focused on the network layer’s “control plane” ([Chapter 5](net-5.md)). That change turned out to be prescient, as software-defined networking (SDN), one of the most important and exciting advances in networking in decades, has been rapidly adopted in practice—so much so that it’s hard to imagine an introduction to modern computer networking that doesn’t cover SDN. In moving from the seventh to the eighth edition, we significantly updated the application layer ([Chapter 2](net-2.md)), introduced a modern treatment of the transport layer in [Chapter 3](net-3.md) by covering the (then new) QUIC protocol, and significantly expanded our coverage of <span style="border-bottom:1px dotted currentColor" data-gap="3-1">4G</span> cellular networks in [Chapter 7](net-7.md). These changes have also proved prescient as the past five years since the eighth edition have seen important advances in both application-layer infrastructure and transport-layer protocols. Additionally, with the introduction of <span data-gap="3-2">[…]</span>, <span style="border-bottom:1px dotted currentColor" data-gap="3-3">5G</span> cellular networks, and the software-i-zation of cellular networks, the pace of change in wireless and mobile networking has only accelerated since the eighth edition
 
 <a id="b4"></a>
 
@@ -30,7 +30,7 @@ The most important changes in this ninth edition are the following:
 
 <a id="b6"></a>
 
-- <strong>[Chapter 2](net-2.md)</strong> has been updated to cover the new <span style="border-bottom:1px dotted currentColor" data-gap="3-4">HTTP/3</span> protocol and QUIC, while leaving the principles of end-end reliability and congestion control in <span data-gap="3-5">[…]</span> to [Chapter 3](net-3.md). [Chapter 2](net-2.md) also contains new material on content distribution networks and updated coverage of “over-the-top” streaming services, both reflecting the ever-increasing prevalence of application services provided by scalable, distributed application-level infrastructure.
+- <strong>[Chapter 2](net-2.md)</strong> has been updated to cover the new <span style="border-bottom:1px dotted currentColor" data-gap="3-4">HTTP/3</span> protocol and QUIC, while leaving the principles of end-end reliability and congestion control in <span style="border-bottom:1px dotted currentColor" data-gap="3-5">HTTP/3</span> to [Chapter 3](net-3.md). [Chapter 2](net-2.md) also contains new material on content distribution networks and updated coverage of “over-the-top” streaming services, both reflecting the ever-increasing prevalence of application services provided by scalable, distributed application-level infrastructure.
 
 <a id="b7"></a>
 
@@ -58,7 +58,7 @@ In addition to these changes, we’ve also updated many sections throughout the 
 
 <a id="b13"></a>
 
-This textbook is for a first course on computer networking. It can be used in both computer science and electrical engineering departments. In terms of programming languages, the book assumes only that the student has experience with C, <span data-gap="5-1">[…]</span>, Java, or Python (and even then only in a few places). Although this book is more precise and analytical than many other introductory computer networking texts, it rarely uses any mathematical concepts that are not taught in high school. We have made a deliberate effort to avoid using any advanced calculus, probability, or stochastic process concepts (although we’ve included some homework problems for students with this advanced background). The book is therefore appropriate for undergraduate courses and for first-year graduate courses. It should also be useful to practitioners in the networking industry.
+This textbook is for a first course on computer networking. It can be used in both computer science and electrical engineering departments. In terms of programming languages, the book assumes only that the student has experience with C, <span style="border-bottom:1px dotted currentColor" data-gap="5-1">C++</span>, Java, or Python (and even then only in a few places). Although this book is more precise and analytical than many other introductory computer networking texts, it rarely uses any mathematical concepts that are not taught in high school. We have made a deliberate effort to avoid using any advanced calculus, probability, or stochastic process concepts (although we’ve included some homework problems for students with this advanced background). The book is therefore appropriate for undergraduate courses and for first-year graduate courses. It should also be useful to practitioners in the networking industry.
 
 <a id="b14"></a>
 

@@ -2,7 +2,7 @@
 
 原版第 64–81 页 · [English](../en/net-1-3.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-1-3)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-1-3)
 
 参校 · 中文第 8 版第 34 页 · 1.3 网络核心
 
@@ -24,7 +24,7 @@
 
 <a id="b4"></a>
 
-在网络应用中，端系统彼此交换报文。报文可以包含应用设计者想要的任何内容。报文可以起控制作用（例如 [图 1.2](net-1-1.md#b22) 中握手实例里的“你好”消息），也可以携带数据，如一封电子邮件、一幅 JPEG 图像或一个 <span data-gap="65-1">[…]</span> 音频文件。为了将报文从源端系统发送到目的端系统，源端系统把长报文分成较小的数据块，称为分组。从源到目的地，每个分组都要经过通信链路和分组交换机（主要有路由器和链路层交换机两类）。分组在每条通信链路上都以该链路的全部传输速率传输。因此，如果源端系统或分组交换机正在一条传输速率为 <span style="border-bottom:1px dotted currentColor" data-gap="65-3"><em>R</em> bits/sec</span> 的链路上发送一个长 <span style="border-bottom:1px dotted currentColor" data-gap="65-2"><em>L</em></span> 比特的分组，传输该分组所需的时间就是 <span style="border-bottom:1px dotted currentColor" data-gap="65-4"><em>L</em>/<em>R</em></span> 秒。
+在网络应用中，端系统彼此交换报文。报文可以包含应用设计者想要的任何内容。报文可以起控制作用（例如 [图 1.2](net-1-1.md#b22) 中握手实例里的“你好”消息），也可以携带数据，如一封电子邮件、一幅 JPEG 图像或一个 <span style="border-bottom:1px dotted currentColor" data-gap="65-1">MP3</span> 音频文件。为了将报文从源端系统发送到目的端系统，源端系统把长报文分成较小的数据块，称为分组。从源到目的地，每个分组都要经过通信链路和分组交换机（主要有路由器和链路层交换机两类）。分组在每条通信链路上都以该链路的全部传输速率传输。因此，如果源端系统或分组交换机正在一条传输速率为 <span style="border-bottom:1px dotted currentColor" data-gap="65-3"><em>R</em> bits/sec</span> 的链路上发送一个长 <span style="border-bottom:1px dotted currentColor" data-gap="65-2"><em>L</em></span> 比特的分组，传输该分组所需的时间就是 <span style="border-bottom:1px dotted currentColor" data-gap="65-4"><em>L</em>/<em>R</em></span> 秒。
 
 > 中文第 8 版第 35 页　旧版用 R 表示链路传输速率，单位为比特/秒。长度为 L 比特的分组占用链路 L/R 秒。
 
@@ -52,19 +52,17 @@
 
 <a id="b10"></a>
 
-现在来考虑一般情形。沿一条由 <span data-gap="66-12">[…]</span> 条链路组成的路径从源向目的地发送一个分组，每条链路的速率均为 <span style="border-bottom:1px dotted currentColor" data-gap="66-13"><em>R</em></span>（因此，源与目的地之间有 <span data-gap="66-14">[…]</span> 台路由器）。运用与上面相同的推理，可得端到端时延为
+现在来考虑一般情形。沿一条由 $N$ 条链路组成的路径从源向目的地发送一个分组，每条链路的速率均为 <span style="border-bottom:1px dotted currentColor" data-gap="66-13"><em>R</em></span>（因此，源与目的地之间有 $N-1$ 台路由器）。运用与上面相同的推理，可得端到端时延为
 
 <a id="b11"></a>
 
-<span data-gap="67-1">[…]</span> (1.1)<br>仅供参校 · 中文第 8 版 / Chinese 8th ed. · PDF p. 36
-
 $$
-d_{\text{end-end}}=N\frac{L}{R}
+d_{\text{end-end}}=N\frac{L}{R}\tag{1.1}
 $$
 
 <a id="b12"></a>
 
-现在你不妨试着求一求，沿着依次相连的 <span data-gap="67-3">[…]</span> 条链路发送 <span data-gap="67-2">[…]</span> 个分组，时延会是多少。
+现在你不妨试着求一求，沿着依次相连的 $N$ 条链路发送 $P$ 个分组，时延会是多少。
 
 > 中文第 8 版第 36 页　旧版式（1-1）给出单个分组经过 N 条等速链路的时延 d\_end-end = NL/R。随后的提问将分组数记为 P，链路数仍为 N。
 
@@ -102,7 +100,7 @@ $$
 
 <a id="b21"></a>
 
-端到端的路由选择过程，就好比一位开车时不用地图、喜欢沿途问路的司机寻找路线。例如，假设 Joe 要从费城开车前往佛罗里达州奥兰多市湖滨路 <span data-gap="69-1">[…]</span> 号。Joe 先开到自家附近的加油站，询问去佛罗里达州奥兰多市湖滨路 <span data-gap="69-2">[…]</span> 号怎么走。加油站的工作人员从地址中提取出“佛罗里达州”这一部分，告诉 Joe 应该驶上 <span data-gap="69-3">[…]</span> 号州际公路的南行线，入口就在加油站旁。他还告诉 Joe，进入佛罗里达州后再找当地人问路。于是 Joe 沿 <span data-gap="69-4">[…]</span> 号公路南行，直到抵达佛罗里达州的杰克逊维尔市，在那里他又向另一位加油站工作人员问路。这位工作人员从地址中提取出“奥兰多市”这一部分，告诉 Joe 应当沿 <span data-gap="69-5">[…]</span> 号公路继续开到代托纳比奇市，然后再找人问路。到了代托纳比奇市，另一位加油站工作人员同样从地址中提取出“奥兰多市”这一部分，告诉 Joe 应该沿 <span data-gap="69-6">[…]</span> 号公路直达奥兰多市。Joe 驶上 <span data-gap="69-7">[…]</span> 号公路，在奥兰多市出口下了公路。Joe 又去向一位加油站工作人员问路，这回工作人员从地址中提取出“湖滨路”这一部分，告诉 Joe 沿哪条路走才能到达湖滨路。 到达湖滨路后，Joe 向一个骑自行车的孩子打听怎么去目的地。孩子从地址中提取出 <span data-gap="69-8">[…]</span> 这一部分，指了指那座房子。Joe 终于到达了最终目的地。在上面的类比中，加油站工作人员和骑自行车的孩子就相当于路由器。
+端到端的路由选择过程，就好比一位开车时不用地图、喜欢沿途问路的司机寻找路线。例如，假设 Joe 要从费城开车前往佛罗里达州奥兰多市湖滨路 <span style="border-bottom:1px dotted currentColor" data-gap="69-1">156</span> 号。Joe 先开到自家附近的加油站，询问去佛罗里达州奥兰多市湖滨路 <span style="border-bottom:1px dotted currentColor" data-gap="69-2">156</span> 号怎么走。加油站的工作人员从地址中提取出“佛罗里达州”这一部分，告诉 Joe 应该驶上 <span style="border-bottom:1px dotted currentColor" data-gap="69-3">95</span> 号州际公路的南行线，入口就在加油站旁。他还告诉 Joe，进入佛罗里达州后再找当地人问路。于是 Joe 沿 <span style="border-bottom:1px dotted currentColor" data-gap="69-4">95</span> 号公路南行，直到抵达佛罗里达州的杰克逊维尔市，在那里他又向另一位加油站工作人员问路。这位工作人员从地址中提取出“奥兰多市”这一部分，告诉 Joe 应当沿 <span style="border-bottom:1px dotted currentColor" data-gap="69-5">95</span> 号公路继续开到代托纳比奇市，然后再找人问路。到了代托纳比奇市，另一位加油站工作人员同样从地址中提取出“奥兰多市”这一部分，告诉 Joe 应该沿 <span style="border-bottom:1px dotted currentColor" data-gap="69-6">4</span> 号公路直达奥兰多市。Joe 驶上 <span style="border-bottom:1px dotted currentColor" data-gap="69-7">4</span> 号公路，在奥兰多市出口下了公路。Joe 又去向一位加油站工作人员问路，这回工作人员从地址中提取出“湖滨路”这一部分，告诉 Joe 沿哪条路走才能到达湖滨路。 到达湖滨路后，Joe 向一个骑自行车的孩子打听怎么去目的地。孩子从地址中提取出 <span style="border-bottom:1px dotted currentColor" data-gap="69-8">156 号</span> 这一部分，指了指那座房子。Joe 终于到达了最终目的地。在上面的类比中，加油站工作人员和骑自行车的孩子就相当于路由器。
 
 <a id="b22"></a>
 
@@ -126,7 +124,7 @@ $$
 
 <a id="b27"></a>
 
-[图 1.13](net-1-3.md#b29) 展示了一个电路交换网络。网中的四台电路交换机由四条链路互连。每条链路有四条电路，因而可同时支持四条连接。每台主机（如个人计算机和工作站）都直接连到其中一台交换机。当两台主机想要通信时，网络就在二者之间建立一条专用的端到端连接。因此，要让主机 A 与主机 B 通信，网络必须先在两条链路上各预留一条电路。在这个例子中，专用的端到端连接使用第一条链路上的第二条电路和第二条链路上的第四条电路。由于每条链路都有四条电路，在整个连接期间，这条端到端连接在所经的每条链路上，都能获得该链路总传输容量的四分之一。例如，如果相邻交换机之间每条链路的传输速率为 <span data-gap="71-1">[…]</span>，那么每条端到端电路交换连接就能获得 <span data-gap="71-2">[…]</span> 的专用传输速率。
+[图 1.13](net-1-3.md#b29) 展示了一个电路交换网络。网中的四台电路交换机由四条链路互连。每条链路有四条电路，因而可同时支持四条连接。每台主机（如个人计算机和工作站）都直接连到其中一台交换机。当两台主机想要通信时，网络就在二者之间建立一条专用的端到端连接。因此，要让主机 A 与主机 B 通信，网络必须先在两条链路上各预留一条电路。在这个例子中，专用的端到端连接使用第一条链路上的第二条电路和第二条链路上的第四条电路。由于每条链路都有四条电路，在整个连接期间，这条端到端连接在所经的每条链路上，都能获得该链路总传输容量的四分之一。例如，如果相邻交换机之间每条链路的传输速率为 <span style="border-bottom:1px dotted currentColor" data-gap="71-1">1 Mbps</span>，那么每条端到端电路交换连接就能获得 <span style="border-bottom:1px dotted currentColor" data-gap="71-2">250 kbps</span> 的专用传输速率。
 
 > 中文第 8 版第 38 页　旧版以 1 Mbps 链路为例，四条电路均分容量，每条端到端连接分得 250 kbps。
 
@@ -148,7 +146,7 @@ $$
 
 <a id="b32"></a>
 
-链路上的电路可以通过频分复用（FDM）或时分复用（TDM）来实现。采用 FDM 时，链路的频谱由在该链路上建立的各条连接分用。具体来说，在连接存续期间，链路会为每条连接划出一个专用频带。在电话网中，这个频带的宽度通常为 <span data-gap="72-1">[…]</span>（即 <span data-gap="72-2">[…]</span>，也就是每秒 <span data-gap="72-3">[…]</span> 个周期）。顾名思义，频带的宽度就叫带宽。调频广播电台也使用 FDM 来共享 <span data-gap="72-4">[…]</span> 到 <span data-gap="72-5">[…]</span> 之间的频谱，每个电台都分配到一个特定的频带。
+链路上的电路可以通过频分复用（FDM）或时分复用（TDM）来实现。采用 FDM 时，链路的频谱由在该链路上建立的各条连接分用。具体来说，在连接存续期间，链路会为每条连接划出一个专用频带。在电话网中，这个频带的宽度通常为 <span style="border-bottom:1px dotted currentColor" data-gap="72-1">4 kHz</span>（即 <span style="border-bottom:1px dotted currentColor" data-gap="72-2">4,000 赫兹</span>，也就是每秒 <span style="border-bottom:1px dotted currentColor" data-gap="72-3">4,000</span> 个周期）。顾名思义，频带的宽度就叫带宽。调频广播电台也使用 FDM 来共享 <span style="border-bottom:1px dotted currentColor" data-gap="72-4">88 MHz</span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="72-5">108 MHz</span> 之间的频谱，每个电台都分配到一个特定的频带。
 
 > 中文第 8 版第 38 页　旧版电话电路的带宽示例为 4 kHz，即每秒 4,000 个周期。调频广播示例中的各电台在 88 至 108 MHz 的范围内分用频谱。
 
@@ -158,7 +156,7 @@ $$
 
 <a id="b34"></a>
 
-[图 1.14](net-1-3.md#b36) 以一条最多可支持四条电路的网络链路为例，说明了 FDM 和 TDM 的工作方式。采用 FDM 时，频域被分为四个频带，每个频带的带宽为 <span data-gap="72-6">[…]</span>。采用 TDM 时，时域被分为一帧一帧，每帧包含四个时隙。在周而复始的 TDM 帧中，每条电路都分配到位置相同的专用时隙。对于 TDM，一条电路的传输速率等于帧速率乘以每个时隙的比特数。例如，如果链路每秒传输 <span data-gap="73-1">[…]</span> 帧，每个时隙包含 <span data-gap="73-2">[…]</span> 比特，那么每条电路的传输速率就是 <span data-gap="73-3">[…]</span>。
+[图 1.14](net-1-3.md#b36) 以一条最多可支持四条电路的网络链路为例，说明了 FDM 和 TDM 的工作方式。采用 FDM 时，频域被分为四个频带，每个频带的带宽为 <span style="border-bottom:1px dotted currentColor" data-gap="72-6">4 kHz</span>。采用 TDM 时，时域被分为一帧一帧，每帧包含四个时隙。在周而复始的 TDM 帧中，每条电路都分配到位置相同的专用时隙。对于 TDM，一条电路的传输速率等于帧速率乘以每个时隙的比特数。例如，如果链路每秒传输 <span style="border-bottom:1px dotted currentColor" data-gap="73-1">8,000</span> 帧，每个时隙包含 <span style="border-bottom:1px dotted currentColor" data-gap="73-2">8</span> 比特，那么每条电路的传输速率就是 <span style="border-bottom:1px dotted currentColor" data-gap="73-3">64 kbps</span>。
 
 > 中文第 8 版第 38 页　旧版图例中，频分复用的每段带宽为 4 kHz。时分复用示例中，每秒 8,000 帧，每条电路每帧占一个 8 比特时隙，速率为 64 kbps。
 
@@ -176,7 +174,7 @@ $$
 
 <a id="b38"></a>
 
-在结束对电路交换的讨论之前，我们来算一个数值例子，以便加深理解。考虑通过电路交换网络从主机 A 向主机 B 发送一个大小为 <span data-gap="74-1">[…]</span> 比特的文件需要多长时间。假设网络中的所有链路均采用每帧有 <span data-gap="74-2">[…]</span> 个时隙的 TDM，比特率均为 <span data-gap="74-3">[…]</span>。再假设主机 A 开始传输文件之前，需要用 <span data-gap="74-4">[…]</span> 来建立一条端到端电路。那么，发送这个文件要多长时间？每条电路的传输速率为 <span data-gap="74-5">[…]</span> <span data-gap="74-6">[…]</span>，因此传输文件需要 <span data-gap="74-7">[…]</span>。在这 <span data-gap="74-8">[…]</span> 的基础上加上建立电路所需的时间，发送文件共需 <span data-gap="74-9">[…]</span>。注意，传输时间与链路数无关。无论端到端电路经过一条链路还是一百条链路，传输时间都是 <span data-gap="74-10">[…]</span>。（实际的端到端时延还包括传播时延，见 [第 1.4 节](net-1-4.md)。）
+在结束对电路交换的讨论之前，我们来算一个数值例子，以便加深理解。考虑通过电路交换网络从主机 A 向主机 B 发送一个大小为 <span style="border-bottom:1px dotted currentColor" data-gap="74-1">640,000</span> 比特的文件需要多长时间。假设网络中的所有链路均采用每帧有 <span style="border-bottom:1px dotted currentColor" data-gap="74-2">24</span> 个时隙的 TDM，比特率均为 <span style="border-bottom:1px dotted currentColor" data-gap="74-3">1.536 Mbps</span>。再假设主机 A 开始传输文件之前，需要用 <span style="border-bottom:1px dotted currentColor" data-gap="74-4">500 msec</span> 来建立一条端到端电路。那么，发送这个文件要多长时间？每条电路的传输速率为 $1.536\,\mathrm{Mbps}/24=64$ <span style="border-bottom:1px dotted currentColor" data-gap="74-6">kbps</span>，因此传输文件需要 $640{,}000\,\mathrm{bits}/(64\,\mathrm{kbps})=10\,\mathrm{s}$。在这 <span style="border-bottom:1px dotted currentColor" data-gap="74-8">10 秒</span> 的基础上加上建立电路所需的时间，发送文件共需 <span style="border-bottom:1px dotted currentColor" data-gap="74-9">10.5 秒</span>。注意，传输时间与链路数无关。无论端到端电路经过一条链路还是一百条链路，传输时间都是 <span style="border-bottom:1px dotted currentColor" data-gap="74-10">10 秒</span>。（实际的端到端时延还包括传播时延，见 [第 1.4 节](net-1-4.md)。）
 
 > 中文第 8 版第 39 页　旧版例中，1.536 Mbps 的链路分为 24 个时隙，每条电路分得 64 kbps。传送 640,000 比特需要 10 秒，计入 500 毫秒的建连时间后共需 10.5 秒。
 
@@ -190,19 +188,19 @@ $$
 
 <a id="b41"></a>
 
-为什么分组交换的效率更高呢？我们来看一个简单的例子。假设若干用户共享一条速率为 <span data-gap="74-11">[…]</span> 的链路。每个用户交替处于活动期和空闲期，活动时以 <span data-gap="74-12">[…]</span> 的恒定速率产生数据，空闲时不产生数据。进一步假设每个用户只在 <span data-gap="74-13">[…]</span>% 的时间里处于活动状态（其余 <span data-gap="74-14">[…]</span>% 的时间都在悠闲地喝咖啡）。采用电路交换时，必须始终为每个用户预留 <span data-gap="74-15">[…]</span> 的速率。例如，若采用时分复用（TDM）电路交换，把一秒长的帧分为 <span data-gap="75-1">[…]</span> 个时隙，每个时隙长 <span data-gap="75-2">[…]</span>，那么每个用户将分得一个 <span data-gap="75-3">[…]</span>
+为什么分组交换的效率更高呢？我们来看一个简单的例子。假设若干用户共享一条速率为 <span style="border-bottom:1px dotted currentColor" data-gap="74-11">1 Mbps</span> 的链路。每个用户交替处于活动期和空闲期，活动时以 <span style="border-bottom:1px dotted currentColor" data-gap="74-12">100 kbps</span> 的恒定速率产生数据，空闲时不产生数据。进一步假设每个用户只在 <span style="border-bottom:1px dotted currentColor" data-gap="74-13">10</span>% 的时间里处于活动状态（其余 <span style="border-bottom:1px dotted currentColor" data-gap="74-14">90</span>% 的时间都在悠闲地喝咖啡）。采用电路交换时，必须始终为每个用户预留 <span style="border-bottom:1px dotted currentColor" data-gap="74-15">100 kbps</span> 的速率。例如，若采用时分复用（TDM）电路交换，把一秒长的帧分为 <span style="border-bottom:1px dotted currentColor" data-gap="75-1">10</span> 个时隙，每个时隙长 <span style="border-bottom:1px dotted currentColor" data-gap="75-2">100 ms</span>，那么每个用户将分得一个 <span style="border-bottom:1px dotted currentColor" data-gap="75-3">时隙。</span>
 
 > 中文第 8 版第 40 页　旧版假设用户共用一条 1 Mbps 链路，每人有 10% 的时间以 100 kbps 发送数据。电路交换把每秒划成 10 个各长 100 毫秒的时隙，每人固定占用一个。
 
 <a id="b42"></a>
 
-因此，这条电路交换链路只能同时支持 <span data-gap="75-4">[…]</span> 个用户。采用分组交换时，某个特定用户处于活动状态的概率为 <span data-gap="75-5">[…]</span>（即 <span data-gap="75-6">[…]</span>%）。如果共有 <span data-gap="75-7">[…]</span> 个用户，同时处于活动状态的用户达到或超过 <span data-gap="75-8">[…]</span> 个的概率约为 <span data-gap="75-9">[…]</span>（课后习题 P8 概述了如何求得这一概率）。当同时活动的用户不超过 <span data-gap="75-10">[…]</span> 个时（这种情况出现的概率为 <span data-gap="75-11">[…]</span>），数据的总到达速率小于或等于链路的输出速率 <span data-gap="75-12">[…]</span>。因此，当活动用户不超过 <span data-gap="75-13">[…]</span> 个时，与电路交换一样，用户的分组通过链路时基本上没有时延。当同时活动的用户超过 <span data-gap="75-14">[…]</span> 个时，分组的总到达速率超过链路的输出能力，输出队列便开始增长。（队列会持续增长，直到总输入速率回落到 <span data-gap="75-15">[…]</span> 以下，队列长度才会开始缩短。）在这个例子中，同时活动的用户超过 <span data-gap="75-16">[…]</span> 个的概率极小，因此分组交换能提供与电路交换基本相同的性能，所能容纳的用户数却是电路交换的三倍以上。
+因此，这条电路交换链路只能同时支持 $10\ (=1\,\mathrm{Mbps}/100\,\mathrm{kbps})$ 个用户。采用分组交换时，某个特定用户处于活动状态的概率为 <span style="border-bottom:1px dotted currentColor" data-gap="75-5">0.1</span>（即 <span style="border-bottom:1px dotted currentColor" data-gap="75-6">10</span>%）。如果共有 <span style="border-bottom:1px dotted currentColor" data-gap="75-7">35</span> 个用户，同时处于活动状态的用户达到或超过 <span style="border-bottom:1px dotted currentColor" data-gap="75-8">11</span> 个的概率约为 <span style="border-bottom:1px dotted currentColor" data-gap="75-9">0.0004</span>（课后习题 P8 概述了如何求得这一概率）。当同时活动的用户不超过 <span style="border-bottom:1px dotted currentColor" data-gap="75-10">10</span> 个时（这种情况出现的概率为 <span style="border-bottom:1px dotted currentColor" data-gap="75-11">0.9996</span>），数据的总到达速率小于或等于链路的输出速率 <span style="border-bottom:1px dotted currentColor" data-gap="75-12">1 Mbps</span>。因此，当活动用户不超过 <span style="border-bottom:1px dotted currentColor" data-gap="75-13">10</span> 个时，与电路交换一样，用户的分组通过链路时基本上没有时延。当同时活动的用户超过 <span style="border-bottom:1px dotted currentColor" data-gap="75-14">10</span> 个时，分组的总到达速率超过链路的输出能力，输出队列便开始增长。（队列会持续增长，直到总输入速率回落到 <span style="border-bottom:1px dotted currentColor" data-gap="75-15">1 Mbps</span> 以下，队列长度才会开始缩短。）在这个例子中，同时活动的用户超过 <span style="border-bottom:1px dotted currentColor" data-gap="75-16">10</span> 个的概率极小，因此分组交换能提供与电路交换基本相同的性能，所能容纳的用户数却是电路交换的三倍以上。
 
 > 中文第 8 版第 40 页　旧版以 35 个用户为例，同时活跃的用户达到 11 个或更多的概率约为 0.0004，不超过 10 个的概率约为 0.9996。
 
 <a id="b43"></a>
 
-现在来看第二个简单的例子。假设有 <span data-gap="75-17">[…]</span> 个用户，其中一个用户突然产生了一千个长度为 <span data-gap="75-18">[…]</span> 的分组，而其他用户则保持静默，不产生分组。在每帧有 <span data-gap="75-19">[…]</span> 个时隙、每个时隙含 <span data-gap="75-20">[…]</span> 的 TDM 电路交换中，活动用户在每帧中只能利用自己的那一个时隙传输数据，而每帧其余九个时隙都处于空闲状态。要经过 <span data-gap="75-21">[…]</span>，才能把这个活动用户的一百万比特数据全部传送完。采用分组交换时，由于没有其他用户产生分组，也就无须把其他分组和活动用户的分组复用在一起，因此该活动用户可以按链路的全部速率 <span data-gap="75-22">[…]</span> 连续发送分组。在这种情况下，活动用户的全部数据在 <span data-gap="75-23">[…]</span> 内就能传送完毕。
+现在来看第二个简单的例子。假设有 <span style="border-bottom:1px dotted currentColor" data-gap="75-17">10</span> 个用户，其中一个用户突然产生了一千个长度为 <span style="border-bottom:1px dotted currentColor" data-gap="75-18">1,000 比特</span> 的分组，而其他用户则保持静默，不产生分组。在每帧有 <span style="border-bottom:1px dotted currentColor" data-gap="75-19">10</span> 个时隙、每个时隙含 <span style="border-bottom:1px dotted currentColor" data-gap="75-20">1,000 比特</span> 的 TDM 电路交换中，活动用户在每帧中只能利用自己的那一个时隙传输数据，而每帧其余九个时隙都处于空闲状态。要经过 <span style="border-bottom:1px dotted currentColor" data-gap="75-21">10 秒</span>，才能把这个活动用户的一百万比特数据全部传送完。采用分组交换时，由于没有其他用户产生分组，也就无须把其他分组和活动用户的分组复用在一起，因此该活动用户可以按链路的全部速率 <span style="border-bottom:1px dotted currentColor" data-gap="75-22">1 Mbps</span> 连续发送分组。在这种情况下，活动用户的全部数据在 <span style="border-bottom:1px dotted currentColor" data-gap="75-23">1 秒</span> 内就能传送完毕。
 
 > 中文第 8 版第 40 页　旧版假定 10 位用户中仅一位发送 1,000 个各长 1,000 比特的分组。该用户在 10 个时隙中固定占一个时需 10 秒，独占 1 Mbps 链路时只需 1 秒。
 
@@ -264,7 +262,7 @@ $$
 
 <a id="b58"></a>
 
-如 [图 1.16](net-1-3.md#b60) 所示，谷歌的私有网络通过与较低层的 ISP 建立对等互联关系（双方互不结算），设法“绕过”因特网的较高层。谷歌可以与这些 ISP 直接相连，也可以在 IXP 与它们相连 \[Labovitz 2010\]。但由于很多接入 ISP 仍然只能经由 <span style="border-bottom:1px dotted currentColor" data-gap="80-1">第一层</span> 网络转接才能到达，谷歌网络也连接到 <span style="border-bottom:1px dotted currentColor" data-gap="80-2">第一层</span> ISP，并根据与这些 ISP 交换的流量向它们付费。通过自建网络，内容提供商既能减少支付给高层 ISP 的费用，也能更好地控制自己的服务最终如何送达用户。截至 2020 年，亚马逊、谷歌、IBM 和微软这些云服务提供商合起来，已经能在不经过 <span data-gap="80-4">[…]</span> ISP 的情况下到达因特网的 <span data-gap="80-3">[…]</span> \[Arnold 2020\]。
+如 [图 1.16](net-1-3.md#b60) 所示，谷歌的私有网络通过与较低层的 ISP 建立对等互联关系（双方互不结算），设法“绕过”因特网的较高层。谷歌可以与这些 ISP 直接相连，也可以在 IXP 与它们相连 \[Labovitz 2010\]。但由于很多接入 ISP 仍然只能经由 <span style="border-bottom:1px dotted currentColor" data-gap="80-1">第一层</span> 网络转接才能到达，谷歌网络也连接到 <span style="border-bottom:1px dotted currentColor" data-gap="80-2">第一层</span> ISP，并根据与这些 ISP 交换的流量向它们付费。通过自建网络，内容提供商既能减少支付给高层 ISP 的费用，也能更好地控制自己的服务最终如何送达用户。截至 2020 年，亚马逊、谷歌、IBM 和微软这些云服务提供商合起来，已经能在不经过 <span style="border-bottom:1px dotted currentColor" data-gap="80-4">第一层</span> ISP 的情况下到达因特网的 <span data-gap="80-3">[…]</span> \[Arnold 2020\]。
 
 <a id="b60"></a>
 

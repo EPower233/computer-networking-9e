@@ -2,7 +2,7 @@
 
 原版第 548–561 页 · [中文](../zh/net-5-7.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-5-7)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-5-7)
 
 参校 · 中文第 8 版第 298 页 · 5.7 网络管理、SNMP 和 NETCONF/YANG
 
@@ -131,7 +131,7 @@ Given the request-response nature of SNMP, it is worth noting here that although
 
 <a id="b29"></a>
 
-SNMP has evolved through three versions. The designers of <span data-gap="556-1">[…]</span> have said that “<span data-gap="556-2">[…]</span> can be thought of as <span data-gap="556-3">[…]</span> with additional security and administration capabilities” \[RFC 3410\]. Certainly, there are changes in <span data-gap="556-4">[…]</span> over <span data-gap="556-5">[…]</span>, but nowhere are those changes more evident than in the area of administration and security. The central role of security in <span data-gap="556-6">[…]</span> was particularly important, since the lack of adequate security resulted in SNMP being used primarily for monitoring rather than control (for example, `SetRequest` is rarely used in <span data-gap="556-7">[…]</span>). Once again, we see that security—a topic we’ll cover in detail in [Chapter 8](net-8.md) — is of critical concern, but once again a concern whose importance had been realized perhaps a bit late and only then “added on.”
+SNMP has evolved through three versions. The designers of <span style="border-bottom:1px dotted currentColor" data-gap="556-1">SNMPv3</span> have said that “<span style="border-bottom:1px dotted currentColor" data-gap="556-2">SNMPv3</span> can be thought of as <span style="border-bottom:1px dotted currentColor" data-gap="556-3">SNMPv2</span> with additional security and administration capabilities” \[RFC 3410\]. Certainly, there are changes in <span style="border-bottom:1px dotted currentColor" data-gap="556-4">SNMPv3</span> over <span style="border-bottom:1px dotted currentColor" data-gap="556-5">SNMPv2</span>, but nowhere are those changes more evident than in the area of administration and security. The central role of security in <span style="border-bottom:1px dotted currentColor" data-gap="556-6">SNMPv3</span> was particularly important, since the lack of adequate security resulted in SNMP being used primarily for monitoring rather than control (for example, `SetRequest` is rarely used in <span style="border-bottom:1px dotted currentColor" data-gap="556-7">SNMPv1</span>). Once again, we see that security—a topic we’ll cover in detail in [Chapter 8](net-8.md) — is of critical concern, but once again a concern whose importance had been realized perhaps a bit late and only then “added on.”
 
 > 中文第 8 版第 302 页　（仅供参校）第 8 版在此比较 SNMPv3 与 SNMPv2，强调前者增加了安全和管理功能，末尾用来说明 SetRequest 很少使用的版本是 SNMPv1。
 

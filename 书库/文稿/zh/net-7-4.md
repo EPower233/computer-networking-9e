@@ -2,7 +2,7 @@
 
 原版第 760–771 页 · [English](../en/net-7-4.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-7-4)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-7-4)
 
 参校 · 中文第 8 版第 388 页 · 7.4 蜂窝网络
 
@@ -16,7 +16,7 @@
 
 <a id="b2"></a>
 
-你也许会问，为什么核心网在移动蜂窝网络的体系结构中占据如此重要的地位，在传统 IP 网络中却并非如此？答案无疑要到 <span style="border-bottom:1px dotted currentColor" data-gap="760-5">5G</span> 的起源，也就是移动蜂窝电话系统中去寻找。<span data-gap="760-6">[…]</span> 和 <span data-gap="760-7">[…]</span> 蜂窝网络基本上只提供电话服务。<span data-gap="760-8">[…]</span> 网络仍以电话业务为主，分组数据作为一项附加服务嫁接其上。这些早期的蜂窝网络支持用户身份管理（如通过 SIM 卡）、设备在一家运营商网络内的移动、设备在不同运营商网络之间的漫游，以及服务的计量、计费、支付和结算。当时已经部署的因特网并不支持这些服务。如今，<span data-gap="760-9">[…]</span> 和 <span data-gap="760-10">[…]</span> 网络都已成为“全 IP”网络，采用了许多由传统 IP 网络率先推出的服务。尽管如此，传统因特网 ISP 仍未提供对身份管理、移动性、漫游和服务计费等服务的原生支持。这些服务主要在 <span style="border-bottom:1px dotted currentColor" data-gap="760-11">5G</span> 核心网中实现，至今仍是 <span data-gap="760-12">[…]</span> 网络与传统 IP 网络之间的一项重要区别。
+你也许会问，为什么核心网在移动蜂窝网络的体系结构中占据如此重要的地位，在传统 IP 网络中却并非如此？答案无疑要到 <span style="border-bottom:1px dotted currentColor" data-gap="760-5">5G</span> 的起源，也就是移动蜂窝电话系统中去寻找。<span style="border-bottom:1px dotted currentColor" data-gap="760-6">1G</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="760-7">2G</span> 蜂窝网络基本上只提供电话服务。<span style="border-bottom:1px dotted currentColor" data-gap="760-8">3G</span> 网络仍以电话业务为主，分组数据作为一项附加服务嫁接其上。这些早期的蜂窝网络支持用户身份管理（如通过 SIM 卡）、设备在一家运营商网络内的移动、设备在不同运营商网络之间的漫游，以及服务的计量、计费、支付和结算。当时已经部署的因特网并不支持这些服务。如今，<span style="border-bottom:1px dotted currentColor" data-gap="760-9">4G</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="760-10">5G</span> 网络都已成为“全 IP”网络，采用了许多由传统 IP 网络率先推出的服务。尽管如此，传统因特网 ISP 仍未提供对身份管理、移动性、漫游和服务计费等服务的原生支持。这些服务主要在 <span style="border-bottom:1px dotted currentColor" data-gap="760-11">5G</span> 核心网中实现，至今仍是 <span style="border-bottom:1px dotted currentColor" data-gap="760-12">4G/5G</span> 网络与传统 IP 网络之间的一项重要区别。
 
 <a id="b3"></a>
 
@@ -28,7 +28,7 @@
 
 <a id="b5"></a>
 
-[图 7.40](net-7-4.md#b7) 改编自 \[3GPP 23.501 2024\]，展示了 <span style="border-bottom:1px dotted currentColor" data-gap="761-2">5G</span> 核心网的若干关键组成部分。<span style="border-bottom:1px dotted currentColor" data-gap="761-3">5G</span> 核心网采用基于服务的体系结构（SBA），用网络功能（NF）及其提供的服务来定义核心网的体系结构要素。虽然 <span style="border-bottom:1px dotted currentColor" data-gap="761-4">5G</span> 规范并未规定如何实现这些功能，但正如本章多幅图所示，基于服务的描述很自然地就可以对应到在逻辑上集中的数据中心内实现的微服务。这种做法与 <span data-gap="761-5">[…]</span> 及更早的蜂窝网络体系结构有显著差异。那些体系结构定义了传统的网络“实体”，各实体通过协议交互，通常由独立的单功能设备（“盒子”）实现。或许是为了体现与 <span data-gap="761-6">[…]</span> 的这种差异，<span style="border-bottom:1px dotted currentColor" data-gap="761-7">5G</span> 服务要素的名称和缩写与 <span data-gap="761-8">[…]</span> 中的对应要素完全不同。这有时会让学习蜂窝网络的同学感到头疼，蜂窝网络领域的各种名称和缩略词实在让人应接不暇。
+[图 7.40](net-7-4.md#b7) 改编自 \[3GPP 23.501 2024\]，展示了 <span style="border-bottom:1px dotted currentColor" data-gap="761-2">5G</span> 核心网的若干关键组成部分。<span style="border-bottom:1px dotted currentColor" data-gap="761-3">5G</span> 核心网采用基于服务的体系结构（SBA），用网络功能（NF）及其提供的服务来定义核心网的体系结构要素。虽然 <span style="border-bottom:1px dotted currentColor" data-gap="761-4">5G</span> 规范并未规定如何实现这些功能，但正如本章多幅图所示，基于服务的描述很自然地就可以对应到在逻辑上集中的数据中心内实现的微服务。这种做法与 <span style="border-bottom:1px dotted currentColor" data-gap="761-5">4G</span> 及更早的蜂窝网络体系结构有显著差异。那些体系结构定义了传统的网络“实体”，各实体通过协议交互，通常由独立的单功能设备（“盒子”）实现。或许是为了体现与 <span style="border-bottom:1px dotted currentColor" data-gap="761-6">4G</span> 的这种差异，<span style="border-bottom:1px dotted currentColor" data-gap="761-7">5G</span> 服务要素的名称和缩写与 <span style="border-bottom:1px dotted currentColor" data-gap="761-8">4G</span> 中的对应要素完全不同。这有时会让学习蜂窝网络的同学感到头疼，蜂窝网络领域的各种名称和缩略词实在让人应接不暇。
 
 > 中文第 8 版第 399 页　（仅供参校）第 8 版以 4G 核心网对照 5G 的网络功能划分，举例说明 4G 的移动性管理实体 MME 在 5G 中由 AMF 和 SMF 分担相关职责。
 
@@ -77,7 +77,7 @@
 
 <a id="b12"></a>
 
-- 接入和移动性管理功能（AMF）在授权设备接入 <span style="border-bottom:1px dotted currentColor" data-gap="763-1">5G</span> 网络的服务、建立这种接入以及管理设备移动性（见 [第 7.5 节](net-7-5.md)）方面起着关键作用。可以说，AMF 是 <span style="border-bottom:1px dotted currentColor" data-gap="763-2">5G</span> 控制平面的核心网络功能。我们将看到，AMF 与许多其他网络功能协作以实现自身的服务。例如，AMF 与鉴权服务器功能（AUSF）交互，以鉴别希望加入 <span style="border-bottom:1px dotted currentColor" data-gap="763-3">5G</span> 网络的设备的身份。AMF 还是唯一交换控制 <span data-gap="763-4">[…]</span> 的控制平面网络功能
+- 接入和移动性管理功能（AMF）在授权设备接入 <span style="border-bottom:1px dotted currentColor" data-gap="763-1">5G</span> 网络的服务、建立这种接入以及管理设备移动性（见 [第 7.5 节](net-7-5.md)）方面起着关键作用。可以说，AMF 是 <span style="border-bottom:1px dotted currentColor" data-gap="763-2">5G</span> 控制平面的核心网络功能。我们将看到，AMF 与许多其他网络功能协作以实现自身的服务。例如，AMF 与鉴权服务器功能（AUSF）交互，以鉴别希望加入 <span style="border-bottom:1px dotted currentColor" data-gap="763-3">5G</span> 网络的设备的身份。AMF 还是唯一交换控制 <span style="border-bottom:1px dotted currentColor" data-gap="763-4">报文（与用户设备和基站交换）</span> 的控制平面网络功能
 
 <a id="b13"></a>
 
@@ -121,11 +121,11 @@
 
 <a id="b23"></a>
 
-在 [第 7.3 节](net-7-3.md) 中详细研究了 RAN 协议栈之后，现在我们把注意力转向基站以及 <span style="border-bottom:1px dotted currentColor" data-gap="766-1">5G</span> 核心网中用户平面功能的数据平面协议栈。如 [第 7.4.3 节](net-7-4.md#b26) 所述，设备加入网络时，会话管理功能将在基站与该设备的用户平面功能之间建立一条隧道。当用户平面功能从外部因特网收到发往其数据平面中某台设备的数据报时，它会使用 GPRS 隧道协议（GTP）\[3GPP TS 29.281 2022\]，将该数据报封装进一个 UDP 报文段中。这个 UDP 数据报随后成为一个新 IP 数据报的有效载荷。与其他任何以该基站为目的地的 IP 数据报一样，这个新 IP 数据报也从用户平面功能经回传网转发到基站。在接收端，基站对用户平面功能通过隧道发来的 UDP 数据报进行解封装，取出其中封装的发往该设备的 IP 数据报，再经 RAN 将该 IP 数据报转发给设备。与研究混合 <span data-gap="766-2">[…]</span> 网络中的隧道技术时（[第 4.3 节](net-4-3.md)）一样，请仔细查看 [图 7.41](net-7-4.md#b22) 中“数据报套数据报”的内外各层地址。
+在 [第 7.3 节](net-7-3.md) 中详细研究了 RAN 协议栈之后，现在我们把注意力转向基站以及 <span style="border-bottom:1px dotted currentColor" data-gap="766-1">5G</span> 核心网中用户平面功能的数据平面协议栈。如 [第 7.4.3 节](net-7-4.md#b26) 所述，设备加入网络时，会话管理功能将在基站与该设备的用户平面功能之间建立一条隧道。当用户平面功能从外部因特网收到发往其数据平面中某台设备的数据报时，它会使用 GPRS 隧道协议（GTP）\[3GPP TS 29.281 2022\]，将该数据报封装进一个 UDP 报文段中。这个 UDP 数据报随后成为一个新 IP 数据报的有效载荷。与其他任何以该基站为目的地的 IP 数据报一样，这个新 IP 数据报也从用户平面功能经回传网转发到基站。在接收端，基站对用户平面功能通过隧道发来的 UDP 数据报进行解封装，取出其中封装的发往该设备的 IP 数据报，再经 RAN 将该 IP 数据报转发给设备。与研究混合 <span style="border-bottom:1px dotted currentColor" data-gap="766-2">IPv4/IPv6</span> 网络中的隧道技术时（[第 4.3 节](net-4-3.md)）一样，请仔细查看 [图 7.41](net-7-4.md#b22) 中“数据报套数据报”的内外各层地址。
 
 <a id="b24"></a>
 
-隧道协议的细节相当简单，参见 \[3GPP TS 29.281 2022\]。这里我们略过这些细节，考虑一个更基本的问题：究竟为什么要使用隧道技术？我们在 [第 4 章](net-4.md) 中了解到，隧道技术能让 <span style="border-bottom:1px dotted currentColor" data-gap="766-3">IPv4</span> 网络和 <span style="border-bottom:1px dotted currentColor" data-gap="766-4">IPv6</span> 网络互操作。但在纯 <span data-gap="766-5">[…]</span> 网络中运行时，把一个数据报封装在另一个数据报里有什么好处呢？答案就在于设备的移动性，即设备在蜂窝网络提供商的网络中移动时，会改变自己所连接的基站（[第 7.4 节](net-7-4.md)）。
+隧道协议的细节相当简单，参见 \[3GPP TS 29.281 2022\]。这里我们略过这些细节，考虑一个更基本的问题：究竟为什么要使用隧道技术？我们在 [第 4 章](net-4.md) 中了解到，隧道技术能让 <span style="border-bottom:1px dotted currentColor" data-gap="766-3">IPv4</span> 网络和 <span style="border-bottom:1px dotted currentColor" data-gap="766-4">IPv6</span> 网络互操作。但在纯 <span style="border-bottom:1px dotted currentColor" data-gap="766-5">5G</span> 网络中运行时，把一个数据报封装在另一个数据报里有什么好处呢？答案就在于设备的移动性，即设备在蜂窝网络提供商的网络中移动时，会改变自己所连接的基站（[第 7.4 节](net-7-4.md)）。
 
 > 校注　此处引用第 7.4 节。5G 设备更换基站时的切换过程见第 7.5.3 节及图 7.45。
 
@@ -147,7 +147,7 @@
 
 <a id="b29"></a>
 
-大多数手机用户都知道，<span data-gap="767-5">[…]</span> 设备需要一张实体 SIM（用户识别模块）卡，或者近些年出现的纯软件 eSIM，才能接入 <span data-gap="767-6">[…]</span> 网络。你的 SIM 向全球所有蜂窝网络提供商唯一地标识你和你的“归属”网络。在蜂窝网络世界里，你的 SIM 就是你的全球网络身份！
+大多数手机用户都知道，<span style="border-bottom:1px dotted currentColor" data-gap="767-5">4G/5G</span> 设备需要一张实体 SIM（用户识别模块）卡，或者近些年出现的纯软件 eSIM，才能接入 <span style="border-bottom:1px dotted currentColor" data-gap="767-6">4G/5G</span> 网络。你的 SIM 向全球所有蜂窝网络提供商唯一地标识你和你的“归属”网络。在蜂窝网络世界里，你的 SIM 就是你的全球网络身份！
 
 <a id="b30"></a>
 
@@ -155,17 +155,17 @@
 
 <a id="b31"></a>
 
-- IMSI：国际移动用户标识。IMSI 由三部分组成：<span data-gap="768-1">[…]</span> 位（以 <span data-gap="768-2">[…]</span> 为基数）的移动国家码（MCC）、<span data-gap="768-3">[…]</span> 位或 <span data-gap="768-4">[…]</span> 位的移动网络码（MNC）和移动用户识别号（MSIN）。MCC 和 MNC 共同确定 SIM 的归属网络，即向你提供 SIM 卡并与你签订服务合约的蜂窝网络提供商。MSIN 在归属网络中唯一地标识该 SIM。SIM 还保存着你的手机号码以及与之关联的一组蜂窝服务，你在接入归属网络时可以使用这些服务。当你所在的地区不在归属网络的服务范围内时，你可以接入其他提供商的网络，这称为在受访网络上漫游。根据你与归属网络签订的服务合约，以及归属网络与受访网络之间的计费和结算机制，你在受访网络上可用的服务可能有所不同。也有一些网络你根本就无法加入，这会让人十分沮丧。
+- IMSI：国际移动用户标识。IMSI 由三部分组成：<span style="border-bottom:1px dotted currentColor" data-gap="768-1">3</span> 位（以 <span style="border-bottom:1px dotted currentColor" data-gap="768-2">10</span> 为基数）的移动国家码（MCC）、<span style="border-bottom:1px dotted currentColor" data-gap="768-3">2</span> 位或 <span style="border-bottom:1px dotted currentColor" data-gap="768-4">3</span> 位的移动网络码（MNC）和移动用户识别号（MSIN）。MCC 和 MNC 共同确定 SIM 的归属网络，即向你提供 SIM 卡并与你签订服务合约的蜂窝网络提供商。MSIN 在归属网络中唯一地标识该 SIM。SIM 还保存着你的手机号码以及与之关联的一组蜂窝服务，你在接入归属网络时可以使用这些服务。当你所在的地区不在归属网络的服务范围内时，你可以接入其他提供商的网络，这称为在受访网络上漫游。根据你与归属网络签订的服务合约，以及归属网络与受访网络之间的计费和结算机制，你在受访网络上可用的服务可能有所不同。也有一些网络你根本就无法加入，这会让人十分沮丧。
 
 > 中文第 8 版第 390 页　（仅供参校）第 8 版在介绍 SIM 卡时只概述了 IMSI 的作用，本版转而分述 MCC、MNC、MSIN 三部分，不能据旧版的总长度说明推定各字段位数。
 
 <a id="b32"></a>
 
-- SIM 上还存储着密钥和个人识别码（PIN）。在设备加入 <span data-gap="768-5">[…]</span> 网络时，密钥用于鉴别设备的身份，详见下文和 [第 8 章](net-8.md)。
+- SIM 上还存储着密钥和个人识别码（PIN）。在设备加入 <span style="border-bottom:1px dotted currentColor" data-gap="768-5">5G</span> 网络时，密钥用于鉴别设备的身份，详见下文和 [第 8 章](net-8.md)。
 
 <a id="b33"></a>
 
-- 本地区域标识信息列出当前所在的网络和最近访问过的网络。本地标识用于确定设备在 <span data-gap="768-8">[…]</span> 时可以优先尝试接入哪些网络
+- 本地区域标识信息列出当前所在的网络和最近访问过的网络。本地标识用于确定设备在 <span style="border-bottom:1px dotted currentColor" data-gap="768-8">寻找可加入的网络</span> 时可以优先尝试接入哪些网络
 
 <a id="b34"></a>
 
@@ -173,7 +173,7 @@
 
 <a id="b35"></a>
 
-设备要加入 <span style="border-bottom:1px dotted currentColor" data-gap="768-6">5G</span> 网络时，需要执行两组重要操作。第一组是注册，设备先向网络表明身份，再接受网络的身份鉴别，网络对设备也要这样做。第二组是建立 PDU 会话，为设备分配 IP 地址，并在设备与用户平面功能之间创建一条数据平面路径。“PDU”是“协议数据单元”（Protocol Data Unit）的缩写，在 <span data-gap="768-7">[…]</span> 术语中就是“分组”。完成这些步骤后，设备就完全接入了网络，可以出发了（边移动边通信）！
+设备要加入 <span style="border-bottom:1px dotted currentColor" data-gap="768-6">5G</span> 网络时，需要执行两组重要操作。第一组是注册，设备先向网络表明身份，再接受网络的身份鉴别，网络对设备也要这样做。第二组是建立 PDU 会话，为设备分配 IP 地址，并在设备与用户平面功能之间创建一条数据平面路径。“PDU”是“协议数据单元”（Protocol Data Unit）的缩写，在 <span style="border-bottom:1px dotted currentColor" data-gap="768-7">3GPP</span> 术语中就是“分组”。完成这些步骤后，设备就完全接入了网络，可以出发了（边移动边通信）！
 
 <a id="b36"></a>
 
@@ -193,12 +193,12 @@
 
 <a id="b40"></a>
 
-- 注册。前面我们在 [第 7.3.4 节](net-7-3.md#b159) 中了解到，设备与基站通过交换连接建立请求和响应报文，在彼此之间建立一条 RAN 信令信道。交换完这些报文后，基站为设备选择一个 AMF 实例，并向该 AMF 发送该设备的注册请求。然后，AMF 联系设备，请求并接收设备身份信息。如 [图 7.42](net-7-4.md#b39) 所示，这些信息随后被传给鉴权功能，后者与设备进行双向身份鉴别。我们将把 <span data-gap="770-1">[…]</span> 身份鉴别留到 [第 8 章](net-8.md) 再作详细讨论。注意，如果设备要加入的网络并非其归属网络，受访网络本地的鉴权功能将充当设备归属网络中鉴权功能的代理，实际的身份鉴别由归属网络中的鉴权功能执行。身份鉴别成功后，AMF 在本地 UDM 中登记设备的身份和订购的服务信息，并向设备返回注册接受报文。
+- 注册。前面我们在 [第 7.3.4 节](net-7-3.md#b159) 中了解到，设备与基站通过交换连接建立请求和响应报文，在彼此之间建立一条 RAN 信令信道。交换完这些报文后，基站为设备选择一个 AMF 实例，并向该 AMF 发送该设备的注册请求。然后，AMF 联系设备，请求并接收设备身份信息。如 [图 7.42](net-7-4.md#b39) 所示，这些信息随后被传给鉴权功能，后者与设备进行双向身份鉴别。我们将把 <span style="border-bottom:1px dotted currentColor" data-gap="770-1">5G</span> 身份鉴别留到 [第 8 章](net-8.md) 再作详细讨论。注意，如果设备要加入的网络并非其归属网络，受访网络本地的鉴权功能将充当设备归属网络中鉴权功能的代理，实际的身份鉴别由归属网络中的鉴权功能执行。身份鉴别成功后，AMF 在本地 UDM 中登记设备的身份和订购的服务信息，并向设备返回注册接受报文。
 
 <a id="b41"></a>
 
-- 会话建立。设备向 AMF 发送 PDU 会话建立请求，从而启动建立其数据平面的过程。AMF 随后选择一个 SMF，由它负责在设备接入网络期间建立和管理该设备的数据平面。SMF 通过用户数据管理功能核实设备请求的会话参数符合规定后，选择一个用户平面功能实例，并在设备的基站与该用户平面功能之间为设备建立隧道。然后，SMF 经由 AMF 和基站向设备返回隧道信息、<span data-gap="770-2">[…]</span> 地址信息和其他会话信息。最后一步是基站与设备交互，配置该设备的 RAN 数据平面。这一步完成后，设备就可以向因特网发送数据报了！
+- 会话建立。设备向 AMF 发送 PDU 会话建立请求，从而启动建立其数据平面的过程。AMF 随后选择一个 SMF，由它负责在设备接入网络期间建立和管理该设备的数据平面。SMF 通过用户数据管理功能核实设备请求的会话参数符合规定后，选择一个用户平面功能实例，并在设备的基站与该用户平面功能之间为设备建立隧道。然后，SMF 经由 AMF 和基站向设备返回隧道信息、<span style="border-bottom:1px dotted currentColor" data-gap="770-2">IPv4</span> 地址信息和其他会话信息。最后一步是基站与设备交互，配置该设备的 RAN 数据平面。这一步完成后，设备就可以向因特网发送数据报了！
 
 <a id="b42"></a>
 
-上面我们只描述了注册和会话建立过程中设备、基站和各种网络功能之间最重要的交互。需要指出的是，策略控制功能和计费功能也会参与会话建立，如需配置 <span data-gap="771-1">[…]</span>，还要执行额外的步骤。有关这一过程的完整讨论，参见 \[3GPP TS 23.502 2024\] 中围绕图 4.2.2.2.2-1 和图 4.3.2.2.1 的说明（足足有 <span data-gap="771-2">[…]</span> 页，内容相当密集！）。
+上面我们只描述了注册和会话建立过程中设备、基站和各种网络功能之间最重要的交互。需要指出的是，策略控制功能和计费功能也会参与会话建立，如需配置 <span style="border-bottom:1px dotted currentColor" data-gap="771-1">IPv6</span>，还要执行额外的步骤。有关这一过程的完整讨论，参见 \[3GPP TS 23.502 2024\] 中围绕图 4.2.2.2.2-1 和图 4.3.2.2.1 的说明（足足有 <span data-gap="771-2">[…]</span> 页，内容相当密集！）。

@@ -2,7 +2,7 @@
 
 原版第 267–275 页 · [中文](../zh/net-3-3.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-3-3)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-3-3)
 
 参校 · 中文第 8 版第 146 页 · 3.3 无连接运输 UDP
 
@@ -32,7 +32,7 @@ Now you might be wondering why an application developer would ever choose to bui
 
 <a id="b6"></a>
 
-- <em>No connection establishment.</em> As we’ll discuss later, TCP uses a three-way handshake before it starts to transfer data. UDP just blasts away without any formal preliminaries. Thus UDP does not introduce any additional setup delay to establish a connection. This is probably the principal reason why DNS usually runs over UDP rather than TCP—DNS would be much slower if it ran over TCP. We learned in [Section 2.2](net-2-2.md) that <span data-gap="269-1">[…]</span> and <span data-gap="269-2">[…]</span> use TCP rather than UDP, since reliability is critical for Web pages with text. But, as we discussed in [Section 2.2](net-2-2.md), the TCP connection-establishment delay in `HTTP` is an important contributor to the delays associated with downloading Web documents. Indeed, <span style="border-bottom:1px dotted currentColor" data-gap="269-3">HTTP/3</span> uses the QUIC protocol (Quick UDP Internet Connection, \[RFC 9000; RFC 9002\]), which uses UDP as its underlying transport protocol and implements reliability in the application layer on top of UDP. We’ll take a closer look at QUIC in [Section 3.8](net-3-8.md).
+- <em>No connection establishment.</em> As we’ll discuss later, TCP uses a three-way handshake before it starts to transfer data. UDP just blasts away without any formal preliminaries. Thus UDP does not introduce any additional setup delay to establish a connection. This is probably the principal reason why DNS usually runs over UDP rather than TCP—DNS would be much slower if it ran over TCP. We learned in [Section 2.2](net-2-2.md) that <span style="border-bottom:1px dotted currentColor" data-gap="269-1">HTTP/1</span> and <span style="border-bottom:1px dotted currentColor" data-gap="269-2">HTTP/2</span> use TCP rather than UDP, since reliability is critical for Web pages with text. But, as we discussed in [Section 2.2](net-2-2.md), the TCP connection-establishment delay in `HTTP` is an important contributor to the delays associated with downloading Web documents. Indeed, <span style="border-bottom:1px dotted currentColor" data-gap="269-3">HTTP/3</span> uses the QUIC protocol (Quick UDP Internet Connection, \[RFC 9000; RFC 9002\]), which uses UDP as its underlying transport protocol and implements reliability in the application layer on top of UDP. We’ll take a closer look at QUIC in [Section 3.8](net-3-8.md).
 
 <a id="b7"></a>
 
@@ -95,7 +95,7 @@ The UDP segment structure, shown in [Figure 3.7](net-3-3.md#b17), is defined in 
 
 <a id="b19"></a>
 
-The UDP checksum provides for error detection. That is, the checksum is used to determine whether bits within the UDP segment have been altered (for example, by noise in the links or while stored in a router) as it moved from source to destination. UDP at the sender side performs the <span data-gap="273-1">[…]</span> complement of the sum of all the <span style="border-bottom:1px dotted currentColor" data-gap="273-2">16-bit</span> words in the segment, with any overflow encountered during the sum being wrapped around. This result is put in the checksum field of the UDP segment. Here we give a simple example of the checksum calculation. You can find details about efficient implementation of the calculation in RFC 1071 and performance over real data in \[Stone 1998; Stone 2000\]. As an example, suppose that we have the following three <span style="border-bottom:1px dotted currentColor" data-gap="273-3">16-bit</span> words:
+The UDP checksum provides for error detection. That is, the checksum is used to determine whether bits within the UDP segment have been altered (for example, by noise in the links or while stored in a router) as it moved from source to destination. UDP at the sender side performs the <span style="border-bottom:1px dotted currentColor" data-gap="273-1">ones’</span> complement of the sum of all the <span style="border-bottom:1px dotted currentColor" data-gap="273-2">16-bit</span> words in the segment, with any overflow encountered during the sum being wrapped around. This result is put in the checksum field of the UDP segment. Here we give a simple example of the checksum calculation. You can find details about efficient implementation of the calculation in RFC 1071 and performance over real data in \[Stone 1998; Stone 2000\]. As an example, suppose that we have the following three <span style="border-bottom:1px dotted currentColor" data-gap="273-3">16-bit</span> words:
 
 <a id="b20"></a>
 
@@ -131,7 +131,7 @@ Adding the third word to the above sum gives
 
 <a id="b25"></a>
 
-Note that this last addition had overflow, which was wrapped around. The <span data-gap="274-1">[…]</span> complement is obtained by converting all the 0s to <span style="border-bottom:1px dotted currentColor" data-gap="274-2">1s</span> and converting all the <span style="border-bottom:1px dotted currentColor" data-gap="274-3">1s</span> to <span style="border-bottom:1px dotted currentColor" data-gap="274-4">0s</span>. Thus, the <span data-gap="274-5">[…]</span> complement of the sum `0100101011000010` is `1011010100111101`, which becomes the checksum. At the receiver, all four <span style="border-bottom:1px dotted currentColor" data-gap="274-6">16-bit</span> words are added, including the checksum. If no errors are introduced into the packet, then clearly the sum at the receiver will be `1111111111111111`. If one of the bits is a <span style="border-bottom:1px dotted currentColor" data-gap="274-7">0</span>, then we know that errors have been introduced into the packet.
+Note that this last addition had overflow, which was wrapped around. The <span style="border-bottom:1px dotted currentColor" data-gap="274-1">ones’</span> complement is obtained by converting all the 0s to <span style="border-bottom:1px dotted currentColor" data-gap="274-2">1s</span> and converting all the <span style="border-bottom:1px dotted currentColor" data-gap="274-3">1s</span> to <span style="border-bottom:1px dotted currentColor" data-gap="274-4">0s</span>. Thus, the <span style="border-bottom:1px dotted currentColor" data-gap="274-5">ones’</span> complement of the sum `0100101011000010` is `1011010100111101`, which becomes the checksum. At the receiver, all four <span style="border-bottom:1px dotted currentColor" data-gap="274-6">16-bit</span> words are added, including the checksum. If no errors are introduced into the packet, then clearly the sum at the receiver will be `1111111111111111`. If one of the bits is a <span style="border-bottom:1px dotted currentColor" data-gap="274-7">0</span>, then we know that errors have been introduced into the packet.
 
 > 校注　原页在 complement 前留有空缺。对照本页列出的两串比特，第二串是第一串逐位取反的结果。本书讨论因特网检验和时据此译作“反码”。
 
@@ -143,7 +143,7 @@ You may wonder why UDP provides a checksum in the first place, as many link-laye
 
 <a id="b27"></a>
 
-Because IP is supposed to run over just about any <span data-gap="274-8">[…]</span> protocol, it is useful for the transport layer to provide error checking as a safety measure. Although UDP provides error checking, it does not do anything to recover from an error. Some implementations of UDP simply discard the damaged segment; others pass the damaged segment to the application with a warning.
+Because IP is supposed to run over just about any <span style="border-bottom:1px dotted currentColor" data-gap="274-8">link-layer</span> protocol, it is useful for the transport layer to provide error checking as a safety measure. Although UDP provides error checking, it does not do anything to recover from an error. Some implementations of UDP simply discard the damaged segment; others pass the damaged segment to the application with a warning.
 
 <a id="b28"></a>
 

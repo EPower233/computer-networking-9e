@@ -2,7 +2,7 @@
 
 原版第 653–663 页 · [English](../en/net-6-6.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-6-6)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-6-6)
 
 参校 · 中文第 8 版第 350 页 · 6.6 数据中心网络
 
@@ -26,7 +26,7 @@ Google、Microsoft、Amazon 和阿里巴巴等因特网公司都已建成规模�
 
 <a id="b4"></a>
 
-主机是数据中心里的“工蜂”。数据中心的主机称为刀片服务器，外形像比萨饼盒，通常是配有 CPU、内存和磁盘存储器的通用商用主机。主机一层层装在机架中，每个机架通常装有 <span data-gap="654-1">[…]</span> 到 <span data-gap="654-2">[…]</span> 台刀片服务器。每个机架顶部都有一台交换机，恰如其分地称为机架顶部（TOR）交换机，负责将机架中的各台主机彼此互连，并将它们与数据中心内的其他交换机相连。具体来说，机架中的每台主机都有一个连接到本机架 TOR 交换机的网络接口，每台 TOR 交换机还另有一些端口，可以连接其他交换机。如今，主机与 TOR 交换机之间通常采用 <span data-gap="654-3">[…]</span> 或 <span data-gap="654-4">[…]</span> 的以太网连接 \[FB 2019; Greenberg 2015; Roy 2015; Singh 2015\]。每台主机还会获分配一个自己的数据中心内部 IP 地址。
+主机是数据中心里的“工蜂”。数据中心的主机称为刀片服务器，外形像比萨饼盒，通常是配有 CPU、内存和磁盘存储器的通用商用主机。主机一层层装在机架中，每个机架通常装有 <span style="border-bottom:1px dotted currentColor" data-gap="654-1">20</span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="654-2">40</span> 台刀片服务器。每个机架顶部都有一台交换机，恰如其分地称为机架顶部（TOR）交换机，负责将机架中的各台主机彼此互连，并将它们与数据中心内的其他交换机相连。具体来说，机架中的每台主机都有一个连接到本机架 TOR 交换机的网络接口，每台 TOR 交换机还另有一些端口，可以连接其他交换机。如今，主机与 TOR 交换机之间通常采用 <span style="border-bottom:1px dotted currentColor" data-gap="654-3">40 Gbps</span> 或 <span style="border-bottom:1px dotted currentColor" data-gap="654-4">100 Gbps</span> 的以太网连接 \[FB 2019; Greenberg 2015; Roy 2015; Singh 2015\]。每台主机还会获分配一个自己的数据中心内部 IP 地址。
 
 <a id="b5"></a>
 
@@ -62,7 +62,7 @@ Google、Microsoft、Amazon 和阿里巴巴等公司运营的云数据中心同�
 
 <a id="b13"></a>
 
-上面介绍的传统层次式体系结构虽然解决了规模问题，但主机之间的通信容量有限 \[Greenberg 2009b\]。为了理解这个限制，再看 [图 6.31](net-6-6.md#b7)，假设每台主机都通过一条 <span data-gap="656-4">[…]</span> 的链路连接到本机架的 TOR 交换机，而交换机之间的链路为 <span data-gap="656-5">[…]</span> 的以太网链路。同一个机架内的两台主机始终可以按 <span data-gap="656-6">[…]</span> 的全速通信，只受主机网络接口控制器速率的限制。不过，如果数据中心网络中有许多条流同时传输，位于不同机架的两台主机之间所能达到的最大速率就可能低得多。为了深入理解这个问题，考虑一种流量模式，其中有 <span data-gap="657-1">[…]</span> 对分处不同机架的主机，它们之间有 <span data-gap="656-7">[…]</span> 条流同时传输。具体来说，假设在 [图 6.31](net-6-6.md#b7) 中，机架 <span data-gap="657-3">[…]</span> 中的 <span data-gap="657-2">[…]</span> 台主机各向机架 <span data-gap="657-4">[…]</span> 中对应的主机发送一条流。同样，机架 <span data-gap="657-5">[…]</span> 和 <span data-gap="657-6">[…]</span> 中成对的主机之间有十条并发流，机架 <span data-gap="657-7">[…]</span> 和 <span data-gap="657-8">[…]</span> 之间有十条并发流，机架 <span data-gap="657-9">[…]</span> 和 <span data-gap="657-10">[…]</span> 之间也有十条并发流。如果每条流与经过同一链路的其他流均分该链路的容量，那么经过速率为 <span data-gap="657-12">[…]</span> 的 A 到 B 链路（以及速率为 <span data-gap="657-13">[…]</span> 的 B 到 C 链路）的 <span data-gap="657-11">[…]</span> 条流，每条只能分得 <span data-gap="657-14">[…]</span>，远低于网络接口速率 <span data-gap="657-15">[…]</span>。 对于那些需要沿层次结构向上经过更高层的主机间数据流，这个问题就更加突出。
+上面介绍的传统层次式体系结构虽然解决了规模问题，但主机之间的通信容量有限 \[Greenberg 2009b\]。为了理解这个限制，再看 [图 6.31](net-6-6.md#b7)，假设每台主机都通过一条 <span style="border-bottom:1px dotted currentColor" data-gap="656-4">10 Gbps</span> 的链路连接到本机架的 TOR 交换机，而交换机之间的链路为 <span style="border-bottom:1px dotted currentColor" data-gap="656-5">100 Gbps</span> 的以太网链路。同一个机架内的两台主机始终可以按 <span style="border-bottom:1px dotted currentColor" data-gap="656-6">10 Gbps</span> 的全速通信，只受主机网络接口控制器速率的限制。不过，如果数据中心网络中有许多条流同时传输，位于不同机架的两台主机之间所能达到的最大速率就可能低得多。为了深入理解这个问题，考虑一种流量模式，其中有 <span style="border-bottom:1px dotted currentColor" data-gap="657-1">40</span> 对分处不同机架的主机，它们之间有 <span style="border-bottom:1px dotted currentColor" data-gap="656-7">40</span> 条流同时传输。具体来说，假设在 [图 6.31](net-6-6.md#b7) 中，机架 <span style="border-bottom:1px dotted currentColor" data-gap="657-3">1</span> 中的 <span style="border-bottom:1px dotted currentColor" data-gap="657-2">10</span> 台主机各向机架 <span style="border-bottom:1px dotted currentColor" data-gap="657-4">5</span> 中对应的主机发送一条流。同样，机架 <span style="border-bottom:1px dotted currentColor" data-gap="657-5">2</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="657-6">6</span> 中成对的主机之间有十条并发流，机架 <span style="border-bottom:1px dotted currentColor" data-gap="657-7">3</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="657-8">7</span> 之间有十条并发流，机架 <span style="border-bottom:1px dotted currentColor" data-gap="657-9">4</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="657-10">8</span> 之间也有十条并发流。如果每条流与经过同一链路的其他流均分该链路的容量，那么经过速率为 <span style="border-bottom:1px dotted currentColor" data-gap="657-12">100 Gbps</span> 的 A 到 B 链路（以及速率为 <span style="border-bottom:1px dotted currentColor" data-gap="657-13">100 Gbps</span> 的 B 到 C 链路）的 <span style="border-bottom:1px dotted currentColor" data-gap="657-11">40</span> 条流，每条只能分得 $100\,\mathrm{Gbps}/40=2.5\,\mathrm{Gbps}$，远低于网络接口速率 <span style="border-bottom:1px dotted currentColor" data-gap="657-15">10 Gbps</span>。 对于那些需要沿层次结构向上经过更高层的主机间数据流，这个问题就更加突出。
 
 > 中文第 8 版第 352 页　（仅供参校）第 8 版图 6-30 对应本版图 6.31 的分层网络示例，主机接入速率为 10 Gbps，机架 1 至 4 分别向机架 5 至 8 发送 10 条流，共 40 条流均分 100 Gbps 链路，每条为 2.5 Gbps。
 
@@ -76,11 +76,11 @@ Google、Microsoft、Amazon 和阿里巴巴等公司运营的云数据中心同�
 
 <a id="b16"></a>
 
-- 第二种办法是在条件允许时，尽量把相关服务和数据部署在彼此靠近的位置（如同一个机架或相邻机架上）\[Roy 2015; Singh 2015\]，以尽可能减少经由第 <span data-gap="657-16">[…]</span> 层或第 <span data-gap="657-17">[…]</span> 层交换机进行的机架间通信。但这种方法的作用有限，因为数据中心的一项关键要求是能够灵活地安排计算任务和服务的位置 \[Greenberg 2009b; Farrington 2010\]。例如，一个大型因特网搜索引擎可能运行在分布于多个机架的数千台主机上，任意两台主机之间都需要相当大的带宽。同样，云计算服务（如亚马逊云服务或微软 Azure）可能希望将组成某个客户的服务的多台虚拟机部署到可用容量最大的物理主机上，而无须考虑这些主机在数据中心的位置。如果这些物理主机分散在多个机架上，前面描述的网络瓶颈就可能导致性能不佳。
+- 第二种办法是在条件允许时，尽量把相关服务和数据部署在彼此靠近的位置（如同一个机架或相邻机架上）\[Roy 2015; Singh 2015\]，以尽可能减少经由第 <span style="border-bottom:1px dotted currentColor" data-gap="657-16">2</span> 层或第 <span style="border-bottom:1px dotted currentColor" data-gap="657-17">1</span> 层交换机进行的机架间通信。但这种方法的作用有限，因为数据中心的一项关键要求是能够灵活地安排计算任务和服务的位置 \[Greenberg 2009b; Farrington 2010\]。例如，一个大型因特网搜索引擎可能运行在分布于多个机架的数千台主机上，任意两台主机之间都需要相当大的带宽。同样，云计算服务（如亚马逊云服务或微软 Azure）可能希望将组成某个客户的服务的多台虚拟机部署到可用容量最大的物理主机上，而无须考虑这些主机在数据中心的位置。如果这些物理主机分散在多个机架上，前面描述的网络瓶颈就可能导致性能不佳。
 
 <a id="b17"></a>
 
-- 最后一项解决措施是提高机架顶部交换机（TOR 交换机，常称为接入交换机）与第 <span style="border-bottom:1px dotted currentColor" data-gap="658-1">2</span> 层交换机（常称为汇聚交换机）之间，以及第 <span style="border-bottom:1px dotted currentColor" data-gap="658-2">2</span> 层交换机与第 <span style="border-bottom:1px dotted currentColor" data-gap="658-3">1</span> 层交换机（常称为核心交换机）之间的互联程度。例如，如 [图 6.32](net-6-6.md#b19) 所示，可以将每台 TOR 交换机连接到两台第 <span style="border-bottom:1px dotted currentColor" data-gap="658-4">2</span> 层交换机，从而在机架之间提供多条不共用链路和中间交换机的路径。在 [图 6.32](net-6-6.md#b19) 中，第一台与第二台第 <span data-gap="658-5">[…]</span> 层交换机之间有 4 条不同的路径，合起来为前两台第 <span data-gap="658-7">[…]</span> 层交换机提供了 <span data-gap="658-6">[…]</span> 的总容量。提高层与层之间的互联程度有两个显著好处，既增加了交换机之间的容量，又提高了可靠性（因为有多条路径可选）。在 Facebook 的数据中心 \[FB 2019\] 中，每台 TOR 交换机都 <span data-gap="658-8">[…]</span>。
+- 最后一项解决措施是提高机架顶部交换机（TOR 交换机，常称为接入交换机）与第 <span style="border-bottom:1px dotted currentColor" data-gap="658-1">2</span> 层交换机（常称为汇聚交换机）之间，以及第 <span style="border-bottom:1px dotted currentColor" data-gap="658-2">2</span> 层交换机与第 <span style="border-bottom:1px dotted currentColor" data-gap="658-3">1</span> 层交换机（常称为核心交换机）之间的互联程度。例如，如 [图 6.32](net-6-6.md#b19) 所示，可以将每台 TOR 交换机连接到两台第 <span style="border-bottom:1px dotted currentColor" data-gap="658-4">2</span> 层交换机，从而在机架之间提供多条不共用链路和中间交换机的路径。在 [图 6.32](net-6-6.md#b19) 中，第一台与第二台第 <span style="border-bottom:1px dotted currentColor" data-gap="658-5">2</span> 层交换机之间有 4 条不同的路径，合起来为前两台第 <span style="border-bottom:1px dotted currentColor" data-gap="658-7">2</span> 层交换机提供了 <span style="border-bottom:1px dotted currentColor" data-gap="658-6">400 Gbps</span> 的总容量。提高层与层之间的互联程度有两个显著好处，既增加了交换机之间的容量，又提高了可靠性（因为有多条路径可选）。在 Facebook 的数据中心 \[FB 2019\] 中，每台 TOR 交换机都 <span style="border-bottom:1px dotted currentColor" data-gap="658-8">连接到 4 台不同的第 2 层交换机，而每台第 2 层交换机又连接到 4 台不同的第 1 层交换机</span>。
 
 > 中文第 8 版第 353 页　（仅供参校）第 8 版图 6-31 对应本版图 6.32，4 条路径提供的聚合容量为 400 Gbps，后文所举 Facebook 数据中心的每台 TOR 交换机连接 4 台不同的第二层交换机。
 
@@ -130,7 +130,7 @@ Google、Microsoft、Amazon 和阿里巴巴等公司运营的云数据中心同�
 
 <a id="b29"></a>
 
-由于一个数据中心由单个组织管理，Google、微软和 Facebook 等一些规模最大的数据中心运营商纷纷接受类似 SDN 的逻辑集中控制理念，或许是很自然的。例如，我们学过 Google 的 Orion SDN 平台，它用于控制和管理 Google 的数据中心网络以及连接这些数据中心的 <span data-gap="660-1">[…]</span> 广域网。如 [第 5.5 节](net-5-5.md) 所示，它们的体系结构也体现了数据平面（由相对简单的通用交换机组成）与基于软件的控制平面之间的明确分离。由于这些数据中心规模极为庞大，我们在 [第 5.7 节](net-5-7.md) 中接触过的自动化配置和运行状态管理也至关重要 \[Vahdat 2024\]。
+由于一个数据中心由单个组织管理，Google、微软和 Facebook 等一些规模最大的数据中心运营商纷纷接受类似 SDN 的逻辑集中控制理念，或许是很自然的。例如，我们学过 Google 的 Orion SDN 平台，它用于控制和管理 Google 的数据中心网络以及连接这些数据中心的 <span style="border-bottom:1px dotted currentColor" data-gap="660-1">B4</span> 广域网。如 [第 5.5 节](net-5-5.md) 所示，它们的体系结构也体现了数据平面（由相对简单的通用交换机组成）与基于软件的控制平面之间的明确分离。由于这些数据中心规模极为庞大，我们在 [第 5.7 节](net-5-7.md) 中接触过的自动化配置和运行状态管理也至关重要 \[Vahdat 2024\]。
 
 <a id="b30"></a>
 
@@ -146,7 +146,7 @@ Google、Microsoft、Amazon 和阿里巴巴等公司运营的云数据中心同�
 
 <a id="b33"></a>
 
-与广域因特网不同，数据中心网络的运行环境不仅容量非常高（<span data-gap="661-2">[…]</span> 和 <span data-gap="661-3">[…]</span> 的链路如今已很常见），而且时延极低（微秒级）。因此，缓冲区很小，TCP 及其变体等协议的拥塞控制机制在数据中心的可扩展性不佳。在数据中心，拥塞控制协议必须反应迅速，并且要在丢包率极低的条件下运行，因为丢包恢复和超时可能使效率变得极低。针对这一问题，人们已提出并部署了多种方案，从专为数据中心设计的 TCP 变体 \[Alizadeh 2010\] 到在标准以太网上实现远程直接内存访问（RDMA）技术 \[Zhu 2015; Moshref 2016; Guo 2016\]，都有应用。人们还运用调度理论开发出将流调度与速率控制分离的机制，从而可以采用非常简单的拥塞控制协议，同时保持较高的链路利用率 \[Alizadeh 2013; Hong 2012\]。
+与广域因特网不同，数据中心网络的运行环境不仅容量非常高（<span style="border-bottom:1px dotted currentColor" data-gap="661-2">40 Gbps</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="661-3">100 Gbps</span> 的链路如今已很常见），而且时延极低（微秒级）。因此，缓冲区很小，TCP 及其变体等协议的拥塞控制机制在数据中心的可扩展性不佳。在数据中心，拥塞控制协议必须反应迅速，并且要在丢包率极低的条件下运行，因为丢包恢复和超时可能使效率变得极低。针对这一问题，人们已提出并部署了多种方案，从专为数据中心设计的 TCP 变体 \[Alizadeh 2010\] 到在标准以太网上实现远程直接内存访问（RDMA）技术 \[Zhu 2015; Moshref 2016; Guo 2016\]，都有应用。人们还运用调度理论开发出将流调度与速率控制分离的机制，从而可以采用非常简单的拥塞控制协议，同时保持较高的链路利用率 \[Alizadeh 2013; Hong 2012\]。
 
 <a id="b34"></a>
 
@@ -154,7 +154,7 @@ Google、Microsoft、Amazon 和阿里巴巴等公司运营的云数据中心同�
 
 <a id="b35"></a>
 
-另一个重要趋势是采用基于货运集装箱的模块化数据中心（MDC）\[YouTube 2009; Waldrop 2007\]。采用 MDC 时，工厂在一个标准的 <span data-gap="661-4">[…]</span> 货运集装箱内建成一个“微型数据中心”，再把集装箱运到数据中心所在地。每个集装箱里紧密排列着数十个机架，机架上分层放置着多达数千台主机。在数据中心所在地，多个集装箱彼此互联，并与因特网相连。预制的集装箱一旦部署到数据中心，往往很难检修。因此，每个集装箱都按性能平稳降级的方式设计。随着时间推移，陆续有组件（服务器和交换机）发生故障，集装箱仍能继续运行，只是性能有所下降。当许多组件都已发生故障，性能降到某个阈值以下时，就把整个集装箱移走，换上一个新的。
+另一个重要趋势是采用基于货运集装箱的模块化数据中心（MDC）\[YouTube 2009; Waldrop 2007\]。采用 MDC 时，工厂在一个标准的 <span style="border-bottom:1px dotted currentColor" data-gap="661-4">12 米</span> 货运集装箱内建成一个“微型数据中心”，再把集装箱运到数据中心所在地。每个集装箱里紧密排列着数十个机架，机架上分层放置着多达数千台主机。在数据中心所在地，多个集装箱彼此互联，并与因特网相连。预制的集装箱一旦部署到数据中心，往往很难检修。因此，每个集装箱都按性能平稳降级的方式设计。随着时间推移，陆续有组件（服务器和交换机）发生故障，集装箱仍能继续运行，只是性能有所下降。当许多组件都已发生故障，性能降到某个阈值以下时，就把整个集装箱移走，换上一个新的。
 
 <a id="b36"></a>
 

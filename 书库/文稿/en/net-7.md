@@ -2,7 +2,7 @@
 
 原版第 677–679 页 · [中文](../zh/net-7.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-7)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-7)
 
 参校 · 中文第 8 版第 367 页 · 第 7 章　无线网络和移动网络
 

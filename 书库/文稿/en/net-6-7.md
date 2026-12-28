@@ -2,7 +2,7 @@
 
 原版第 664–672 页 · [中文](../zh/net-6-7.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-6-7)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-6-7)
 
 参校 · 中文第 8 版第 355 页 · 6.7 Web 页面请求的历程
 
@@ -38,7 +38,7 @@ When Bob first connects his laptop to the network, he can’t do anything (e.g.,
 
 <a id="b7"></a>
 
-<strong>2.</strong> The IP datagram containing the DHCP request message is then placed within an <strong>Ethernet frame</strong> ([Section 6.4.2](net-6-4.md#b40)). The Ethernet frame has a destination MAC addresses of <span data-gap="666-1">[…]</span> so that the frame will be broadcast to all devices connected to the switch (hopefully including a DHCP server); the frame’s source MAC address is that of Bob’s laptop, <span style="border-bottom:1px dotted currentColor" data-gap="666-2">00:16:D3:23:68:8A</span>.
+<strong>2.</strong> The IP datagram containing the DHCP request message is then placed within an <strong>Ethernet frame</strong> ([Section 6.4.2](net-6-4.md#b40)). The Ethernet frame has a destination MAC addresses of <span style="border-bottom:1px dotted currentColor" data-gap="666-1">FF:FF:FF:FF:FF:FF</span> so that the frame will be broadcast to all devices connected to the switch (hopefully including a DHCP server); the frame’s source MAC address is that of Bob’s laptop, <span style="border-bottom:1px dotted currentColor" data-gap="666-2">00:16:D3:23:68:8A</span>.
 
 > 中文第 8 版第 356 页　（仅供参校）第 8 版此处封装 DHCP 请求的以太网帧采用广播目的地址 FF:FF:FF:FF:FF:FF。
 
@@ -52,7 +52,7 @@ When Bob first connects his laptop to the network, he can’t do anything (e.g.,
 
 <a id="b10"></a>
 
-<strong>5.</strong> Let’s suppose that the DHCP server running within the router can allocate IP addresses in the <strong>CIDR</strong> ([Section 4.3.3](net-4-3.md#b66)) block <span data-gap="666-4">[…]</span>. In this example, all IP addresses used within the school are thus within Comcast’s address block. Let’s suppose the DHCP server allocates address <span style="border-bottom:1px dotted currentColor" data-gap="666-5">68.85.2.101</span> to Bob’s laptop. The DHCP server creates a <strong>DHCP ACK message</strong> ([Section 4.3.3](net-4-3.md#b66)) containing this IP address, as well as the IP address of the DNS server <span style="border-bottom:1px dotted currentColor" data-gap="666-6">(68.87.71.226)</span>, the IP address for the default gateway router <span style="border-bottom:1px dotted currentColor" data-gap="666-7">(68.85.2.1)</span>, and the subnet block <span data-gap="666-8">[…]</span> (equivalently, the “network mask”). The DHCP message is put inside a UDP segment, which is put inside an IP datagram, which is put inside an Ethernet frame. The Ethernet frame has a source MAC address of the router’s interface to the home network <span style="border-bottom:1px dotted currentColor" data-gap="666-9">(00:22:6B:45:1F:1B)</span> and a destination MAC address of Bob’s laptop <span style="border-bottom:1px dotted currentColor" data-gap="666-10">(00:16:D3:23:68:8A)</span>.
+<strong>5.</strong> Let’s suppose that the DHCP server running within the router can allocate IP addresses in the <strong>CIDR</strong> ([Section 4.3.3](net-4-3.md#b66)) block <span style="border-bottom:1px dotted currentColor" data-gap="666-4">68.85.2.0/24</span>. In this example, all IP addresses used within the school are thus within Comcast’s address block. Let’s suppose the DHCP server allocates address <span style="border-bottom:1px dotted currentColor" data-gap="666-5">68.85.2.101</span> to Bob’s laptop. The DHCP server creates a <strong>DHCP ACK message</strong> ([Section 4.3.3](net-4-3.md#b66)) containing this IP address, as well as the IP address of the DNS server <span style="border-bottom:1px dotted currentColor" data-gap="666-6">(68.87.71.226)</span>, the IP address for the default gateway router <span style="border-bottom:1px dotted currentColor" data-gap="666-7">(68.85.2.1)</span>, and the subnet block <span style="border-bottom:1px dotted currentColor" data-gap="666-8">(68.85.2.0/24)</span> (equivalently, the “network mask”). The DHCP message is put inside a UDP segment, which is put inside an IP datagram, which is put inside an Ethernet frame. The Ethernet frame has a source MAC address of the router’s interface to the home network <span style="border-bottom:1px dotted currentColor" data-gap="666-9">(00:22:6B:45:1F:1B)</span> and a destination MAC address of Bob’s laptop <span style="border-bottom:1px dotted currentColor" data-gap="666-10">(00:16:D3:23:68:8A)</span>.
 
 > 中文第 8 版第 356 页　（仅供参校）第 8 版中 DHCP 服务器的地址池和 DHCP ACK 给出的子网地址块均为 68.85.2.0/24，分给 Bob 的地址为 68.85.2.101。
 
@@ -62,7 +62,7 @@ When Bob first connects his laptop to the network, he can’t do anything (e.g.,
 
 <a id="b12"></a>
 
-<strong>7.</strong> Bob’s laptop receives the Ethernet frame containing the DHCP ACK, extracts the IP datagram from the Ethernet frame, extracts the UDP segment from the IP datagram, and extracts the DHCP ACK message from the UDP segment. Bob’s DHCP client then records its IP address and the IP address of its DNS server. It also installs the address of the default gateway into its <strong>IP forwarding table</strong> ([Section 4.1](net-4-1.md)). Bob’s laptop will send all datagrams with destination address outside of its subnet <span data-gap="667-2">[…]</span> to the default gateway. At this point, Bob’s laptop has initialized its networking <span data-gap="667-3">[…]</span>
+<strong>7.</strong> Bob’s laptop receives the Ethernet frame containing the DHCP ACK, extracts the IP datagram from the Ethernet frame, extracts the UDP segment from the IP datagram, and extracts the DHCP ACK message from the UDP segment. Bob’s DHCP client then records its IP address and the IP address of its DNS server. It also installs the address of the default gateway into its <strong>IP forwarding table</strong> ([Section 4.1](net-4-1.md)). Bob’s laptop will send all datagrams with destination address outside of its subnet <span style="border-bottom:1px dotted currentColor" data-gap="667-2">68.85.2.0/24</span> to the default gateway. At this point, Bob’s laptop has initialized its networking <span style="border-bottom:1px dotted currentColor" data-gap="667-3">components and is ready to start fetching the Web page. (This example uses only the last two steps of the four-step DHCP exchange described in Chapter 4.)</span>
 
 <a id="b13"></a>
 
@@ -74,7 +74,7 @@ When Bob types the URL for www.google.com into his Web browser, he begins the lo
 
 <a id="b15"></a>
 
-<strong>8.</strong> The operating system on Bob’s laptop thus creates a <strong>DNS query message</strong> ([Section 2.5.3](net-2-5.md#b11)), putting the string “www.google.com” in the question section of the DNS message. This DNS message is then placed within a UDP segment with a destination port of <span data-gap="668-1">[…]</span> (DNS server). The UDP segment is then placed within an IP datagram with an IP destination address of <span style="border-bottom:1px dotted currentColor" data-gap="668-2">68.87.71.226</span> (the address of the DNS server returned in the DHCP ACK in step 5) and a source IP address of <span style="border-bottom:1px dotted currentColor" data-gap="668-3">68.85.2.101</span>.
+<strong>8.</strong> The operating system on Bob’s laptop thus creates a <strong>DNS query message</strong> ([Section 2.5.3](net-2-5.md#b11)), putting the string “www.google.com” in the question section of the DNS message. This DNS message is then placed within a UDP segment with a destination port of <span style="border-bottom:1px dotted currentColor" data-gap="668-1">53</span> (DNS server). The UDP segment is then placed within an IP datagram with an IP destination address of <span style="border-bottom:1px dotted currentColor" data-gap="668-2">68.87.71.226</span> (the address of the DNS server returned in the DHCP ACK in step 5) and a source IP address of <span style="border-bottom:1px dotted currentColor" data-gap="668-3">68.85.2.101</span>.
 
 > 中文第 8 版第 357 页　（仅供参校）第 8 版中，承载 DNS 查询的 UDP 报文段的目的端口为 53。
 
@@ -84,7 +84,7 @@ When Bob types the URL for www.google.com into his Web browser, he begins the lo
 
 <a id="b17"></a>
 
-<strong>10.</strong> Bob’s laptop creates an <strong>ARP query</strong> message with a target IP address of <span style="border-bottom:1px dotted currentColor" data-gap="668-5">68.85.2.1</span> (the default gateway), places the ARP message within an Ethernet frame with a broadcast destination address <span data-gap="668-6">[…]</span> and sends the Ethernet frame to the switch, which delivers the frame to all connected devices, including the gateway router.
+<strong>10.</strong> Bob’s laptop creates an <strong>ARP query</strong> message with a target IP address of <span style="border-bottom:1px dotted currentColor" data-gap="668-5">68.85.2.1</span> (the default gateway), places the ARP message within an Ethernet frame with a broadcast destination address <span style="border-bottom:1px dotted currentColor" data-gap="668-6">(FF:FF:FF:FF:FF:FF)</span> and sends the Ethernet frame to the switch, which delivers the frame to all connected devices, including the gateway router.
 
 > 中文第 8 版第 357 页　（仅供参校）第 8 版对默认网关 68.85.2.1 发出 ARP 查询时，目的 MAC 地址为 FF:FF:FF:FF:FF:FF，应答中的网关 MAC 地址为 00:22:6B:45:1F:1B。
 
@@ -98,7 +98,7 @@ When Bob types the URL for www.google.com into his Web browser, he begins the lo
 
 <a id="b20"></a>
 
-<strong>13.</strong> Bob’s laptop can now (<em>finally!</em>) address the Ethernet frame containing the DNS query to the gateway router’s MAC address. Note that the IP datagram in this frame has an IP destination address of <span style="border-bottom:1px dotted currentColor" data-gap="669-2">68.87.71.226</span> (the DNS server), while the frame has a destination address of <span data-gap="669-3">[…]</span>
+<strong>13.</strong> Bob’s laptop can now (<em>finally!</em>) address the Ethernet frame containing the DNS query to the gateway router’s MAC address. Note that the IP datagram in this frame has an IP destination address of <span style="border-bottom:1px dotted currentColor" data-gap="669-2">68.87.71.226</span> (the DNS server), while the frame has a destination address of <span style="border-bottom:1px dotted currentColor" data-gap="669-3">00:22:6B:45:1F:1B (the gateway router). Bob’s laptop sends this frame to the switch, which delivers it to the gateway router.</span>
 
 <a id="b21"></a>
 

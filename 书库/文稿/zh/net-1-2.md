@@ -2,7 +2,7 @@
 
 原版第 48–63 页 · [English](../en/net-1-2.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-1-2)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-1-2)
 
 参校 · 中文第 8 版第 25 页 · 1.2 网络边缘
 
@@ -24,7 +24,7 @@
 
 <a id="b4"></a>
 
-端系统也称为主机，因为它们承载（即运行）着应用程序，如 Web 浏览器程序、Web 服务器程序、电子邮件客户端程序或电子邮件服务器程序。在本书中，主机和端系统这两个术语可以互换使用，即 <span data-gap="49-1">[…]</span>。主机有时又分为两类，即客户和服务器。通俗地说，客户往往是台式机、笔记本电脑、智能手机等，而服务器通常是功能更强大的机器，用于存储和分发网页、流式传送视频、转发电子邮件等。如今，向我们提供搜索结果、电子邮件、网页、视频和移动应用内容的服务器，大多位于大型数据中心。例如，截至 2024 年底，Google 在四大洲拥有 <span data-gap="49-2">[…]</span> 个数据中心 \[Google data centers 2024\]，共有数百万台服务器。[图 1.3](net-1-2.md#b3) 中画出了两个这样的数据中心，“案例回顾”专栏会更详细地介绍数据中心。
+端系统也称为主机，因为它们承载（即运行）着应用程序，如 Web 浏览器程序、Web 服务器程序、电子邮件客户端程序或电子邮件服务器程序。在本书中，主机和端系统这两个术语可以互换使用，即 $\text{主机}=\text{端系统}$。主机有时又分为两类，即客户和服务器。通俗地说，客户往往是台式机、笔记本电脑、智能手机等，而服务器通常是功能更强大的机器，用于存储和分发网页、流式传送视频、转发电子邮件等。如今，向我们提供搜索结果、电子邮件、网页、视频和移动应用内容的服务器，大多位于大型数据中心。例如，截至 2024 年底，Google 在四大洲拥有 <span style="border-bottom:1px dotted currentColor" data-gap="49-2">23</span> 个数据中心 \[Google data centers 2024\]，共有数百万台服务器。[图 1.3](net-1-2.md#b3) 中画出了两个这样的数据中心，“案例回顾”专栏会更详细地介绍数据中心。
 
 > 中文第 8 版第 26 页　旧版在这里以“主机 = 端系统”概括两个术语在本书中的关系。
 
@@ -46,7 +46,7 @@ Google、微软、亚马逊和阿里巴巴等因特网公司已经建起了规�
 
 <a id="b9"></a>
 
-数据中心里的“工蜂”就是主机。它们提供内容（如网页和视频），存储电子邮件和文档，还协同执行大规模分布式计算。数据中心里的主机称为刀片服务器，外形像比萨饼盒，通常是配有 CPU、内存和磁盘存储器的通用主机。这些主机层层叠放在机架中，每个机架通常装有 <span data-gap="50-1">[…]</span> 至 <span data-gap="50-2">[…]</span> 台刀片服务器。各个机架再按照精心设计并不断演进的数据中心网络方案互连起来。[第 6 章](net-6.md) 将更详细地讨论数据中心网络。
+数据中心里的“工蜂”就是主机。它们提供内容（如网页和视频），存储电子邮件和文档，还协同执行大规模分布式计算。数据中心里的主机称为刀片服务器，外形像比萨饼盒，通常是配有 CPU、内存和磁盘存储器的通用主机。这些主机层层叠放在机架中，每个机架通常装有 <span style="border-bottom:1px dotted currentColor" data-gap="50-1">20</span> 至 <span style="border-bottom:1px dotted currentColor" data-gap="50-2">40</span> 台刀片服务器。各个机架再按照精心设计并不断演进的数据中心网络方案互连起来。[第 6 章](net-6.md) 将更详细地讨论数据中心网络。
 
 > 中文第 8 版第 27 页　旧版数据中心示例中，每个机架通常容纳 20 至 40 台刀片服务器。
 
@@ -94,15 +94,15 @@ Google、微软、亚马逊和阿里巴巴等因特网公司已经建起了规�
 
 <a id="b20"></a>
 
-- 一个高速下行信道，占用 <span data-gap="52-1">[…]</span> 至 <span data-gap="52-2">[…]</span> 频段
+- 一个高速下行信道，占用 <span style="border-bottom:1px dotted currentColor" data-gap="52-1">50 kHz</span> 至 <span style="border-bottom:1px dotted currentColor" data-gap="52-2">1 MHz</span> 频段
 
 <a id="b21"></a>
 
-- 一个中速上行信道，占用 <span data-gap="52-3">[…]</span> 至 <span data-gap="52-4">[…]</span> 频段
+- 一个中速上行信道，占用 <span style="border-bottom:1px dotted currentColor" data-gap="52-3">4 kHz</span> 至 <span style="border-bottom:1px dotted currentColor" data-gap="52-4">50 kHz</span> 频段
 
 <a id="b22"></a>
 
-- 一个普通双向电话信道，占用 <span data-gap="52-5">[…]</span> 至 <span data-gap="52-6">[…]</span> 频段
+- 一个普通双向电话信道，占用 <span style="border-bottom:1px dotted currentColor" data-gap="52-5">0</span> 至 <span style="border-bottom:1px dotted currentColor" data-gap="52-6">4 kHz</span> 频段
 
 <a id="b23"></a>
 
@@ -110,11 +110,11 @@ Google、微软、亚马逊和阿里巴巴等因特网公司已经建起了规�
 
 <a id="b24"></a>
 
-最新的 DSL 标准 \[ITU DSL 2019\] 规定，短距离下行传输速率最高可达 <span data-gap="53-1">[…]</span>，上行传输速率最高可达 <span data-gap="53-2">[…]</span>。由于下行和上行速率不同，这种接入方式称为非对称接入。实际达到的下行和上行传输速率可能低于上述数值，因为 DSL 提供商在提供分档服务（不同价格对应不同速率）时，可能会有意限制住户的速率。最高速率还受住户与中心局之间的距离、双绞线的线径和电气干扰程度的限制。工程师在设计 DSL 时，专门针对的是住户与中心局相距较近的情况。一般来说，如果住户与中心局的距离超出 <span data-gap="53-3">[…]</span> 到 <span data-gap="53-4">[…]</span> 这一限度，就必须改用其他方式接入因特网。
+最新的 DSL 标准 \[ITU DSL 2019\] 规定，短距离下行传输速率最高可达 <span data-gap="53-1">[…]</span>，上行传输速率最高可达 <span data-gap="53-2">[…]</span>。由于下行和上行速率不同，这种接入方式称为非对称接入。实际达到的下行和上行传输速率可能低于上述数值，因为 DSL 提供商在提供分档服务（不同价格对应不同速率）时，可能会有意限制住户的速率。最高速率还受住户与中心局之间的距离、双绞线的线径和电气干扰程度的限制。工程师在设计 DSL 时，专门针对的是住户与中心局相距较近的情况。一般来说，如果住户与中心局的距离超出 <span style="border-bottom:1px dotted currentColor" data-gap="53-3">5</span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="53-4">10 英里</span> 这一限度，就必须改用其他方式接入因特网。
 
 <a id="b25"></a>
 
-DSL 利用的是电话公司现有的本地电话基础设施，电缆因特网接入利用的则是有线电视公司现有的有线电视基础设施。住户从为其提供有线电视服务的同一家公司获得电缆因特网接入服务。如 [图 1.6](net-1-2.md#b27) 所示，光纤把有线电视前端连接到各个小区的接线点，再从接线点用传统的同轴电缆连接到各家住宅和公寓。每个小区接线点通常为 <span data-gap="53-5">[…]</span> 至 <span data-gap="53-6">[…]</span> 户家庭提供服务。由于这种系统同时使用了光纤和同轴电缆，因此常称为光纤同轴混合网（HFC）。
+DSL 利用的是电话公司现有的本地电话基础设施，电缆因特网接入利用的则是有线电视公司现有的有线电视基础设施。住户从为其提供有线电视服务的同一家公司获得电缆因特网接入服务。如 [图 1.6](net-1-2.md#b27) 所示，光纤把有线电视前端连接到各个小区的接线点，再从接线点用传统的同轴电缆连接到各家住宅和公寓。每个小区接线点通常为 <span style="border-bottom:1px dotted currentColor" data-gap="53-5">500</span> 至 <span style="border-bottom:1px dotted currentColor" data-gap="53-6">5,000</span> 户家庭提供服务。由于这种系统同时使用了光纤和同轴电缆，因此常称为光纤同轴混合网（HFC）。
 
 <a id="b27"></a>
 
@@ -126,7 +126,7 @@ DSL 利用的是电话公司现有的本地电话基础设施，电缆因特网�
 
 <a id="b28"></a>
 
-电缆因特网接入需要专用的调制解调器，称为电缆调制解调器。与 DSL 调制解调器一样，电缆调制解调器通常也是外置设备，通过以太网端口连接到家用 PC。（我们将在 [第 6 章](net-6.md) 详细讨论以太网。）在有线电视前端，电缆调制解调器端接系统（CMTS）发挥的作用与 DSL 网络中的 DSLAM 类似，即把下游众多住户的电缆调制解调器发来的模拟信号转换回数字形式。电缆调制解调器将 HFC 网络划分为两个信道，一个下行信道和一个上行信道。与 DSL 一样，这种接入通常也是非对称的，分配给下行信道的传输速率通常高于上行信道。DOCSIS <span data-gap="54-1">[…]</span> 和 <span data-gap="54-2">[…]</span> 标准规定的下行比特率分别为 <span data-gap="54-3">[…]</span> 和 <span data-gap="54-4">[…]</span>，上行速率分别为 <span data-gap="54-5">[…]</span> 和 <span data-gap="54-6">[…]</span>。与 DSL 网络的情况一样，如果签约的数据速率较低或传输媒体存在损伤，实际速率就可能达不到所能支持的最高速率。
+电缆因特网接入需要专用的调制解调器，称为电缆调制解调器。与 DSL 调制解调器一样，电缆调制解调器通常也是外置设备，通过以太网端口连接到家用 PC。（我们将在 [第 6 章](net-6.md) 详细讨论以太网。）在有线电视前端，电缆调制解调器端接系统（CMTS）发挥的作用与 DSL 网络中的 DSLAM 类似，即把下游众多住户的电缆调制解调器发来的模拟信号转换回数字形式。电缆调制解调器将 HFC 网络划分为两个信道，一个下行信道和一个上行信道。与 DSL 一样，这种接入通常也是非对称的，分配给下行信道的传输速率通常高于上行信道。DOCSIS <span style="border-bottom:1px dotted currentColor" data-gap="54-1">2.0</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="54-2">3.0</span> 标准规定的下行比特率分别为 <span style="border-bottom:1px dotted currentColor" data-gap="54-3">40 Mbps</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="54-4">1.2 Gbps</span>，上行速率分别为 <span style="border-bottom:1px dotted currentColor" data-gap="54-5">30 Mbps</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="54-6">100 Mbps</span>。与 DSL 网络的情况一样，如果签约的数据速率较低或传输媒体存在损伤，实际速率就可能达不到所能支持的最高速率。
 
 <a id="b29"></a>
 
@@ -142,7 +142,7 @@ DSL 利用的是电话公司现有的本地电话基础设施，电缆因特网�
 
 <a id="b32"></a>
 
-这里我们简要介绍 Verizon 的 FiOS 服务所采用的 PON。[图 1.7](net-1-2.md#b34) 展示了采用 PON 分配体系结构的 FTTH。每个住户都有一个光网络终端（ONT），通过专用光纤连接到小区分光器。分光器将多个住户（通常少于 <span data-gap="55-1">[…]</span> 户）汇接到一根共享光纤上，这根光纤连接到电话公司中心局里的光线路终端（OLT）。OLT 负责光信号和电信号之间的转换，并通过电话公司的路由器接入因特网。用户在家中将家用路由器（通常是无线路由器）接到 ONT 上，通过这台家用路由器访问因特网。在 PON 体系结构中，从 OLT 发往分光器的所有分组都会在分光器处被复制（与有线电视前端的情形类似）。
+这里我们简要介绍 Verizon 的 FiOS 服务所采用的 PON。[图 1.7](net-1-2.md#b34) 展示了采用 PON 分配体系结构的 FTTH。每个住户都有一个光网络终端（ONT），通过专用光纤连接到小区分光器。分光器将多个住户（通常少于 <span style="border-bottom:1px dotted currentColor" data-gap="55-1">100</span> 户）汇接到一根共享光纤上，这根光纤连接到电话公司中心局里的光线路终端（OLT）。OLT 负责光信号和电信号之间的转换，并通过电话公司的路由器接入因特网。用户在家中将家用路由器（通常是无线路由器）接到 ONT 上，通过这台家用路由器访问因特网。在 PON 体系结构中，从 OLT 发往分光器的所有分组都会在分光器处被复制（与有线电视前端的情形类似）。
 
 <a id="b34"></a>
 
@@ -154,7 +154,7 @@ DSL 利用的是电话公司现有的本地电话基础设施，电缆因特网�
 
 <a id="b35"></a>
 
-固定无线因特网（FWI）也已成为一种流行的因特网接入技术。FWI 既能为住户提供高速接入，又无须从电话公司的中心局到住户家中敷设昂贵且容易出故障的线缆。采用 <span data-gap="56-1">[…]</span> 固定无线接入时，服务提供商的基站利用波束成形技术，以无线方式将数据发送给住户家中的调制解调器。WiFi 无线路由器与该调制解调器相连（两者也可能集成在一起），连接方式与 WiFi 无线路由器连接电缆或 DSL 调制解调器的方式类似。除了 DSL、电缆、FTTH 和 FWI 外，低地球轨道（LEO）卫星也越来越多地用于宽带因特网接入，特别是在农村和偏远地区。SpaceX 旗下的星链等企业部署了大型卫星星座，在提供高速接入的同时，信号传播时延远低于地球静止轨道卫星。
+固定无线因特网（FWI）也已成为一种流行的因特网接入技术。FWI 既能为住户提供高速接入，又无须从电话公司的中心局到住户家中敷设昂贵且容易出故障的线缆。采用 <span style="border-bottom:1px dotted currentColor" data-gap="56-1">5G</span> 固定无线接入时，服务提供商的基站利用波束成形技术，以无线方式将数据发送给住户家中的调制解调器。WiFi 无线路由器与该调制解调器相连（两者也可能集成在一起），连接方式与 WiFi 无线路由器连接电缆或 DSL 调制解调器的方式类似。除了 DSL、电缆、FTTH 和 FWI 外，低地球轨道（LEO）卫星也越来越多地用于宽带因特网接入，特别是在农村和偏远地区。SpaceX 旗下的星链等企业部署了大型卫星星座，在提供高速接入的同时，信号传播时延远低于地球静止轨道卫星。
 
 <a id="b36"></a>
 
@@ -162,7 +162,7 @@ DSL 利用的是电话公司现有的本地电话基础设施，电缆因特网�
 
 <a id="b37"></a>
 
-在企业园区和大学校园里，人们使用局域网（LAN）把端系统连接到边缘路由器，家庭中也越来越多地采用这种方式。尽管局域网技术种类繁多，但在企业、大学和家庭网络中，以太网是迄今为止最普及的接入技术。如 [图 1.8](net-1-2.md#b39) 所示，以太网用户用双绞铜线连接到以太网交换机，[第 6 章](net-6.md) 将详细讨论这项技术。随后，这台以太网交换机或由多台这样的交换机互连而成的网络，再接入范围更广的因特网。采用以太网接入时，用户到以太网交换机的接入速率通常为 <span data-gap="56-2">[…]</span> 至数十 Gbps，而服务器的接入速率则可能达到 <span data-gap="56-3">[…]</span> <span data-gap="56-4">[…]</span>。
+在企业园区和大学校园里，人们使用局域网（LAN）把端系统连接到边缘路由器，家庭中也越来越多地采用这种方式。尽管局域网技术种类繁多，但在企业、大学和家庭网络中，以太网是迄今为止最普及的接入技术。如 [图 1.8](net-1-2.md#b39) 所示，以太网用户用双绞铜线连接到以太网交换机，[第 6 章](net-6.md) 将详细讨论这项技术。随后，这台以太网交换机或由多台这样的交换机互连而成的网络，再接入范围更广的因特网。采用以太网接入时，用户到以太网交换机的接入速率通常为 <span style="border-bottom:1px dotted currentColor" data-gap="56-2">100 Mbps</span> 至数十 Gbps，而服务器的接入速率则可能达到 <span style="border-bottom:1px dotted currentColor" data-gap="56-3">1 Gbps</span> <span style="border-bottom:1px dotted currentColor" data-gap="56-4">甚至 10 Gbps</span>。
 
 <a id="b39"></a>
 
@@ -198,7 +198,7 @@ DSL 利用的是电话公司现有的本地电话基础设施，电缆因特网�
 
 <a id="b46"></a>
 
-电信公司已在所谓的第四代 <span style="border-bottom:1px dotted currentColor" data-gap="58-1">（4G）</span> 无线通信技术上投入巨资。该技术在实际使用中可提供高达 <span data-gap="58-2">[…]</span> 的下载速度。速度更快的广域接入技术，即第五代 <span style="border-bottom:1px dotted currentColor" data-gap="58-3">（5G）</span> 广域无线网络，也已开始部署。我们将在 [第 7 章](net-7.md) 介绍无线网络和移动性的基本原理，以及 WiFi、<span style="border-bottom:1px dotted currentColor" data-gap="58-4">4G</span>、<span style="border-bottom:1px dotted currentColor" data-gap="58-5">5G</span> 等技术。
+电信公司已在所谓的第四代 <span style="border-bottom:1px dotted currentColor" data-gap="58-1">（4G）</span> 无线通信技术上投入巨资。该技术在实际使用中可提供高达 <span style="border-bottom:1px dotted currentColor" data-gap="58-2">60 Mbps</span> 的下载速度。速度更快的广域接入技术，即第五代 <span style="border-bottom:1px dotted currentColor" data-gap="58-3">（5G）</span> 广域无线网络，也已开始部署。我们将在 [第 7 章](net-7.md) 介绍无线网络和移动性的基本原理，以及 WiFi、<span style="border-bottom:1px dotted currentColor" data-gap="58-4">4G</span>、<span style="border-bottom:1px dotted currentColor" data-gap="58-5">5G</span> 等技术。
 
 <a id="b47"></a>
 
@@ -222,17 +222,17 @@ DSL 利用的是电话公司现有的本地电话基础设施，电缆因特网�
 
 <a id="b52"></a>
 
-双绞铜线是成本最低、使用最广泛的导引型传输介质。电话网使用它已有一百多年。实际上，电话机到本地电话交换机之间的有线连接有超过 <span data-gap="60-1">[…]</span>% 使用双绞铜线。我们多数人都在家里（也许是父母或祖父母家！）和工作场所见过双绞线。双绞线由两根直径各约为 <span data-gap="60-2">[…]</span> 的绝缘铜线按规则的螺旋形绞合而成。将导线绞在一起，可以减少附近类似线对产生的电气干扰。通常，人们把许多线对捆在一起，外面包上防护层，制成一根电缆。每个线对构成一条通信链路。建筑物内的计算机网络，也就是局域网，通常使用非屏蔽双绞线（UTP）。如今，使用双绞线的局域网数据速率在 <span data-gap="60-3">[…]</span> 到 <span data-gap="60-4">[…]</span> 之间。实际能达到的数据速率取决于导线粗细以及发送器与接收器之间的距离。
+双绞铜线是成本最低、使用最广泛的导引型传输介质。电话网使用它已有一百多年。实际上，电话机到本地电话交换机之间的有线连接有超过 <span style="border-bottom:1px dotted currentColor" data-gap="60-1">99</span>% 使用双绞铜线。我们多数人都在家里（也许是父母或祖父母家！）和工作场所见过双绞线。双绞线由两根直径各约为 <span style="border-bottom:1px dotted currentColor" data-gap="60-2">1 mm</span> 的绝缘铜线按规则的螺旋形绞合而成。将导线绞在一起，可以减少附近类似线对产生的电气干扰。通常，人们把许多线对捆在一起，外面包上防护层，制成一根电缆。每个线对构成一条通信链路。建筑物内的计算机网络，也就是局域网，通常使用非屏蔽双绞线（UTP）。如今，使用双绞线的局域网数据速率在 <span style="border-bottom:1px dotted currentColor" data-gap="60-3">10 Mbps</span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="60-4">10 Gbps</span> 之间。实际能达到的数据速率取决于导线粗细以及发送器与接收器之间的距离。
 
 <a id="b53"></a>
 
-20 世纪 80 年代光纤技术问世时，许多人嫌双绞线的比特率比较低，对它不屑一顾。甚至有人认为，光纤技术将彻底取代双绞线。可双绞线并没有就此退场。现代双绞线技术，如 <span data-gap="60-5">[…]</span> 类电缆，在长达一百米的距离上能达到 <span data-gap="60-6">[…]</span> 的数据速率。最终，双绞线成为高速局域网组网的主流方案。
+20 世纪 80 年代光纤技术问世时，许多人嫌双绞线的比特率比较低，对它不屑一顾。甚至有人认为，光纤技术将彻底取代双绞线。可双绞线并没有就此退场。现代双绞线技术，如 <span style="border-bottom:1px dotted currentColor" data-gap="60-5">6a</span> 类电缆，在长达一百米的距离上能达到 <span style="border-bottom:1px dotted currentColor" data-gap="60-6">10 Gbps</span> 的数据速率。最终，双绞线成为高速局域网组网的主流方案。
 
 > 中文第 8 版第 33 页　旧版以 6a 类双绞线电缆为例，在长达 100 米的距离上可达到 10 Gbps。
 
 <a id="b54"></a>
 
-如前所述，双绞线也广泛用于住宅因特网接入。我们已经看到，拨号调制解调器技术在双绞线上可提供高达 <span data-gap="60-7">[…]</span> 的接入速率。我们还看到，借助 DSL（数字用户线）技术，住宅用户可以通过双绞线以几十 Mbps 的速率接入因特网（前提是用户住在离 ISP 的本地局较近的地方）。
+如前所述，双绞线也广泛用于住宅因特网接入。我们已经看到，拨号调制解调器技术在双绞线上可提供高达 <span style="border-bottom:1px dotted currentColor" data-gap="60-7">56 kbps</span> 的接入速率。我们还看到，借助 DSL（数字用户线）技术，住宅用户可以通过双绞线以几十 Mbps 的速率接入因特网（前提是用户住在离 ISP 的本地局较近的地方）。
 
 <a id="b55"></a>
 
@@ -248,7 +248,7 @@ DSL 利用的是电话公司现有的本地电话基础设施，电缆因特网�
 
 <a id="b58"></a>
 
-光纤是一种纤细、柔韧的介质，可以传导光脉冲，每个脉冲代表一个比特。单根光纤能支持极高的比特率，达到每秒数百亿甚至数千亿比特。光纤不受电磁干扰，在长达 <span data-gap="61-1">[…]</span> 千米的距离上信号衰减很小，而且很难被窃听。这些特点使光纤成为长距离导引型传输的首选介质，尤其适用于跨洋链路。美国及其他地区的许多长途电话网如今已全部采用光纤。光纤在因特网骨干网中也十分普遍。不过，光发送器、接收器和交换机等光器件价格昂贵，阻碍了光纤在短距离传输中的部署，例如用于局域网或住宅接入网的入户段。光载波（OC）标准规定的链路速率从 <span data-gap="61-2">[…]</span> 到 <span data-gap="61-3">[…]</span>。这些规格通常称为 <span data-gap="61-4">[…]</span>，其中链路速率等于 <span data-gap="61-13">[…]</span>。现行标准包括 <span data-gap="61-5">[…]</span>、<span data-gap="61-6">[…]</span>、<span data-gap="61-7">[…]</span>、<span data-gap="61-8">[…]</span>、<span data-gap="61-9">[…]</span>、<span data-gap="61-10">[…]</span>、<span data-gap="61-11">[…]</span>、<span data-gap="61-12">[…]</span>。
+光纤是一种纤细、柔韧的介质，可以传导光脉冲，每个脉冲代表一个比特。单根光纤能支持极高的比特率，达到每秒数百亿甚至数千亿比特。光纤不受电磁干扰，在长达 <span style="border-bottom:1px dotted currentColor" data-gap="61-1">100</span> 千米的距离上信号衰减很小，而且很难被窃听。这些特点使光纤成为长距离导引型传输的首选介质，尤其适用于跨洋链路。美国及其他地区的许多长途电话网如今已全部采用光纤。光纤在因特网骨干网中也十分普遍。不过，光发送器、接收器和交换机等光器件价格昂贵，阻碍了光纤在短距离传输中的部署，例如用于局域网或住宅接入网的入户段。光载波（OC）标准规定的链路速率从 <span style="border-bottom:1px dotted currentColor" data-gap="61-2">51.8 Mbps</span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="61-3">39.8 Gbps</span>。这些规格通常称为 <span style="border-bottom:1px dotted currentColor" data-gap="61-4">OC-n</span>，其中链路速率等于 $n\times 51.8\,\mathrm{Mbps}$。现行标准包括 <span style="border-bottom:1px dotted currentColor" data-gap="61-5">OC-1</span>、<span style="border-bottom:1px dotted currentColor" data-gap="61-6">OC-3</span>、<span style="border-bottom:1px dotted currentColor" data-gap="61-7">OC-12</span>、<span style="border-bottom:1px dotted currentColor" data-gap="61-8">OC-24</span>、<span style="border-bottom:1px dotted currentColor" data-gap="61-9">OC-48</span>、<span style="border-bottom:1px dotted currentColor" data-gap="61-10">OC-96</span>、<span style="border-bottom:1px dotted currentColor" data-gap="61-11">OC-192</span>、<span style="border-bottom:1px dotted currentColor" data-gap="61-12">OC-768</span>。
 
 > 中文第 8 版第 33 页　旧版以约 51.8 Mbps 为基准，把 OC-n 的链路速率近似写作 n × 51.8 Mbps。所列等级为 OC-1、OC-3、OC-12、OC-24、OC-48、OC-96、OC-192 和 OC-768。
 
@@ -274,7 +274,7 @@ DSL 利用的是电话公司现有的本地电话基础设施，电缆因特网�
 
 <a id="b64"></a>
 
-地球静止卫星始终位于地球上同一地点的上空。要实现这种相对静止的状态，需要将卫星送入距地面 <span data-gap="62-1">[…]</span> 千米的轨道。从地面站到卫星再返回地面站的距离非常远，因而会产生高达 <span data-gap="63-1">[…]</span> 的信号传播时延。即便如此，速率可达数百 Mbps 的卫星链路仍常用于无法通过 DSL 或有线电视网络接入因特网的地区。地球静止卫星也是全球定位系统（GPS）的核心组成部分，许多基于位置的因特网应用都依赖这一系统。
+地球静止卫星始终位于地球上同一地点的上空。要实现这种相对静止的状态，需要将卫星送入距地面 <span style="border-bottom:1px dotted currentColor" data-gap="62-1">36,000</span> 千米的轨道。从地面站到卫星再返回地面站的距离非常远，因而会产生高达 <span style="border-bottom:1px dotted currentColor" data-gap="63-1">280 毫秒</span> 的信号传播时延。即便如此，速率可达数百 Mbps 的卫星链路仍常用于无法通过 DSL 或有线电视网络接入因特网的地区。地球静止卫星也是全球定位系统（GPS）的核心组成部分，许多基于位置的因特网应用都依赖这一系统。
 
 > 中文第 8 版第 34 页　旧版给出的地球静止卫星轨道高度约为 36,000 千米，信号从地面站经卫星再到地面站的传播时延举例为 280 毫秒。
 

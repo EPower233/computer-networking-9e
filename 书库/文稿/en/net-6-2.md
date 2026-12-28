@@ -2,7 +2,7 @@
 
 原版第 582–590 页 · [中文](../zh/net-6-2.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-6-2)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-6-2)
 
 参校 · 中文第 8 版第 316 页 · 6.2 差错检测和纠正技术
 
@@ -54,7 +54,7 @@ Receiver operation is also simple with a single parity bit. The receiver need on
 
 <a id="b11"></a>
 
-But what happens if an even number of bit errors occur? You should convince yourself that this would result in an undetected error. If the probability of bit errors is small and errors can be assumed to occur independently from one bit to the next, the probability of multiple bit errors in a packet would be extremely small. In this case, a single parity bit might suffice. However, measurements have shown that, rather than occurring independently, errors are often clustered together in “bursts.” Under burst error conditions, the probability of undetected errors in a frame protected by single-bit parity can approach <span data-gap="584-9">[…]</span> percent \[Spragins 1991\]. Clearly, a more robust error-detection scheme is needed (and, fortunately, is used in practice!). But before examining error-detection schemes that are used in practice, let’s consider a simple generalization of one-bit parity that will provide us with insight into error-correction techniques.
+But what happens if an even number of bit errors occur? You should convince yourself that this would result in an undetected error. If the probability of bit errors is small and errors can be assumed to occur independently from one bit to the next, the probability of multiple bit errors in a packet would be extremely small. In this case, a single parity bit might suffice. However, measurements have shown that, rather than occurring independently, errors are often clustered together in “bursts.” Under burst error conditions, the probability of undetected errors in a frame protected by single-bit parity can approach <span style="border-bottom:1px dotted currentColor" data-gap="584-9">50</span> percent \[Spragins 1991\]. Clearly, a more robust error-detection scheme is needed (and, fortunately, is used in practice!). But before examining error-detection schemes that are used in practice, let’s consider a simple generalization of one-bit parity that will provide us with insight into error-correction techniques.
 
 <a id="b12"></a>
 
@@ -72,7 +72,7 @@ $$
 
 <a id="b15"></a>
 
-Suppose now that a single bit error occurs in the original <span style="border-bottom:1px dotted currentColor" data-gap="585-6"><em>d</em> bits</span> of information. With this <strong>two-dimensional parity</strong> scheme, the parity of both the column and the row containing the flipped bit will be in error. The receiver can thus not only <em>detect</em> the fact that a single bit error has occurred, but can use the column and row indices of the column and row with parity errors to actually identify the bit that was corrupted and <em>correct</em> that error! [Figure 6.5](net-6-2.md#b14) shows an example in which the <span style="border-bottom:1px dotted currentColor" data-gap="585-7">1</span>-valued bit in position <span style="border-bottom:1px dotted currentColor" data-gap="585-8">(2,2)</span> is corrupted and switched to a <span style="border-bottom:1px dotted currentColor" data-gap="585-9">0</span>—an error that is both detectable and correctable at the receiver. Although our discussion has focused on the original <span style="border-bottom:1px dotted currentColor" data-gap="585-10"><em>d</em> bits</span> of information, a single error in the parity bits themselves is also detectable and correctable. Two-dimensional parity can also detect (but not correct!) any combination of two errors in a packet. Other properties of the two- <span data-gap="586-9">[…]</span>
+Suppose now that a single bit error occurs in the original <span style="border-bottom:1px dotted currentColor" data-gap="585-6"><em>d</em> bits</span> of information. With this <strong>two-dimensional parity</strong> scheme, the parity of both the column and the row containing the flipped bit will be in error. The receiver can thus not only <em>detect</em> the fact that a single bit error has occurred, but can use the column and row indices of the column and row with parity errors to actually identify the bit that was corrupted and <em>correct</em> that error! [Figure 6.5](net-6-2.md#b14) shows an example in which the <span style="border-bottom:1px dotted currentColor" data-gap="585-7">1</span>-valued bit in position <span style="border-bottom:1px dotted currentColor" data-gap="585-8">(2,2)</span> is corrupted and switched to a <span style="border-bottom:1px dotted currentColor" data-gap="585-9">0</span>—an error that is both detectable and correctable at the receiver. Although our discussion has focused on the original <span style="border-bottom:1px dotted currentColor" data-gap="585-10"><em>d</em> bits</span> of information, a single error in the parity bits themselves is also detectable and correctable. Two-dimensional parity can also detect (but not correct!) any combination of two errors in a packet. Other properties of the two-<span style="border-bottom:1px dotted currentColor" data-gap="586-9">dimensional parity scheme are explored in the problems at the end of this chapter.</span>
 
 <a id="b16"></a>
 
@@ -84,7 +84,7 @@ The ability of the receiver to both detect and correct errors is known as <stron
 
 <a id="b18"></a>
 
-In checksumming techniques, the <span style="border-bottom:1px dotted currentColor" data-gap="586-1"><em>d</em> bits</span> of data in [Figure 6.4](net-6-2.md#b9) are treated as a sequence of <span data-gap="586-2">[…]</span> integers. One simple checksumming method is to simply sum these <span data-gap="586-3">[…]</span> integers and use the resulting sum as the error-detection bits. The <strong>Internet checksum</strong> is based on this approach—bytes of data are treated as <span style="border-bottom:1px dotted currentColor" data-gap="586-4">16-bit</span> integers and summed. The <span data-gap="586-5">[…]</span> complement of this sum then forms the Internet checksum that is carried in the segment header. As discussed in [Section 3.3](net-3-3.md), the receiver checks the checksum by taking the <span data-gap="586-6">[…]</span> complement sum of the received data (including the checksum) and checking whether the result is all <span style="border-bottom:1px dotted currentColor" data-gap="586-7">1 bits</span>. If any of the bits are <span style="border-bottom:1px dotted currentColor" data-gap="586-8">0</span>, an error is indicated. RFC 1071 discusses the Internet checksum algorithm and its implementation in detail. In the TCP and UDP protocols, the Internet checksum is computed over all fields (header and data fields included). In IP, the checksum is computed over the IP header (since the UDP or TCP segment has its own checksum). In other protocols, for example, XTP \[Strayer 1992\], one checksum is computed over the header and another checksum is computed over the <span data-gap="587-1">[…]</span>
+In checksumming techniques, the <span style="border-bottom:1px dotted currentColor" data-gap="586-1"><em>d</em> bits</span> of data in [Figure 6.4](net-6-2.md#b9) are treated as a sequence of <span style="border-bottom:1px dotted currentColor" data-gap="586-2">k-bit</span> integers. One simple checksumming method is to simply sum these <span style="border-bottom:1px dotted currentColor" data-gap="586-3">k-bit</span> integers and use the resulting sum as the error-detection bits. The <strong>Internet checksum</strong> is based on this approach—bytes of data are treated as <span style="border-bottom:1px dotted currentColor" data-gap="586-4">16-bit</span> integers and summed. The <span style="border-bottom:1px dotted currentColor" data-gap="586-5">1s</span> complement of this sum then forms the Internet checksum that is carried in the segment header. As discussed in [Section 3.3](net-3-3.md), the receiver checks the checksum by taking the <span style="border-bottom:1px dotted currentColor" data-gap="586-6">1s</span> complement sum of the received data (including the checksum) and checking whether the result is all <span style="border-bottom:1px dotted currentColor" data-gap="586-7">1 bits</span>. If any of the bits are <span style="border-bottom:1px dotted currentColor" data-gap="586-8">0</span>, an error is indicated. RFC 1071 discusses the Internet checksum algorithm and its implementation in detail. In the TCP and UDP protocols, the Internet checksum is computed over all fields (header and data fields included). In IP, the checksum is computed over the IP header (since the UDP or TCP segment has its own checksum). In other protocols, for example, XTP \[Strayer 1992\], one checksum is computed over the header and another checksum is computed over the <span style="border-bottom:1px dotted currentColor" data-gap="587-1">entire packet.</span>
 
 > 中文第 8 版第 318 页　（仅供参校）第 8 版先把数据分为 k 比特的整数，因特网检验和的例子取 k = 16，和的反码作为检验和，接收端将检验和一起计入反码加法，检查结果是否全为 1。
 
@@ -98,11 +98,11 @@ Checksumming methods require relatively little packet overhead. For example, the
 
 <a id="b21"></a>
 
-An error-detection technique used widely in today’s computer networks is based on <strong>cyclic redundancy check (CRC) codes</strong>. CRC codes are also known as <strong>polynomial codes</strong>, since it is possible to view the bit string to be sent as a polynomial whose coefficients are the <span data-gap="587-3">[…]</span> and <span data-gap="587-4">[…]</span> values in the bit string, with operations on the bit string interpreted as polynomial arithmetic.
+An error-detection technique used widely in today’s computer networks is based on <strong>cyclic redundancy check (CRC) codes</strong>. CRC codes are also known as <strong>polynomial codes</strong>, since it is possible to view the bit string to be sent as a polynomial whose coefficients are the <span style="border-bottom:1px dotted currentColor" data-gap="587-3">0</span> and <span style="border-bottom:1px dotted currentColor" data-gap="587-4">1</span> values in the bit string, with operations on the bit string interpreted as polynomial arithmetic.
 
 <a id="b22"></a>
 
-CRC codes operate as follows. Consider the <span style="border-bottom:1px dotted currentColor" data-gap="587-5"><em>d</em>-bit</span> piece of data, <span style="border-bottom:1px dotted currentColor" data-gap="587-6"><em>D</em></span>, that the sending node wants to send to the receiving node. The sender and receiver must first agree on an <span data-gap="587-7">[…]</span> <span data-gap="587-8">[…]</span> pattern, known as a <strong>generator</strong>, which we will denote as <span style="border-bottom:1px dotted currentColor" data-gap="587-9"><em>G</em></span>. We will require that the most significant (leftmost) bit of <span style="border-bottom:1px dotted currentColor" data-gap="587-10"><em>G</em></span> be a <span data-gap="587-11">[…]</span>. The key idea behind CRC codes is shown in [Figure 6.6](net-6-2.md#b24). For a given piece of data, <span style="border-bottom:1px dotted currentColor" data-gap="587-12"><em>D</em></span>, the sender will choose <span style="border-bottom:1px dotted currentColor" data-gap="587-13"><em>r</em></span> additional bits, <span style="border-bottom:1px dotted currentColor" data-gap="587-14"><em>R</em></span>, and append them to <span style="border-bottom:1px dotted currentColor" data-gap="587-15"><em>D</em></span> such that the resulting <span style="border-bottom:1px dotted currentColor" data-gap="587-16"><em>d</em> + <em>r</em></span> bit pattern (interpreted as a binary number) is exactly divisible by <span style="border-bottom:1px dotted currentColor" data-gap="587-17"><em>G</em></span> (i.e., has no remainder) using modulo-<span data-gap="588-1">[…]</span> arithmetic. The process of error checking with CRCs is thus simple: The receiver divides the <span style="border-bottom:1px dotted currentColor" data-gap="588-2"><em>d</em> + <em>r</em></span> received bits by <span style="border-bottom:1px dotted currentColor" data-gap="588-3"><em>G</em></span>. If the remainder is nonzero, the receiver knows that an error has occurred; otherwise the data is accepted as being correct.
+CRC codes operate as follows. Consider the <span style="border-bottom:1px dotted currentColor" data-gap="587-5"><em>d</em>-bit</span> piece of data, <span style="border-bottom:1px dotted currentColor" data-gap="587-6"><em>D</em></span>, that the sending node wants to send to the receiving node. The sender and receiver must first agree on an $r+1$ <span style="border-bottom:1px dotted currentColor" data-gap="587-8">bit</span> pattern, known as a <strong>generator</strong>, which we will denote as <span style="border-bottom:1px dotted currentColor" data-gap="587-9"><em>G</em></span>. We will require that the most significant (leftmost) bit of <span style="border-bottom:1px dotted currentColor" data-gap="587-10"><em>G</em></span> be a <span style="border-bottom:1px dotted currentColor" data-gap="587-11">1</span>. The key idea behind CRC codes is shown in [Figure 6.6](net-6-2.md#b24). For a given piece of data, <span style="border-bottom:1px dotted currentColor" data-gap="587-12"><em>D</em></span>, the sender will choose <span style="border-bottom:1px dotted currentColor" data-gap="587-13"><em>r</em></span> additional bits, <span style="border-bottom:1px dotted currentColor" data-gap="587-14"><em>R</em></span>, and append them to <span style="border-bottom:1px dotted currentColor" data-gap="587-15"><em>D</em></span> such that the resulting <span style="border-bottom:1px dotted currentColor" data-gap="587-16"><em>d</em> + <em>r</em></span> bit pattern (interpreted as a binary number) is exactly divisible by <span style="border-bottom:1px dotted currentColor" data-gap="587-17"><em>G</em></span> (i.e., has no remainder) using modulo-<span style="border-bottom:1px dotted currentColor" data-gap="588-1">2</span> arithmetic. The process of error checking with CRCs is thus simple: The receiver divides the <span style="border-bottom:1px dotted currentColor" data-gap="588-2"><em>d</em> + <em>r</em></span> received bits by <span style="border-bottom:1px dotted currentColor" data-gap="588-3"><em>G</em></span>. If the remainder is nonzero, the receiver knows that an error has occurred; otherwise the data is accepted as being correct.
 
 > 中文第 8 版第 319 页　（仅供参校）第 8 版的生成多项式 G 用 r + 1 比特表示，最高位为 1，要求拼接后的比特串在模 2 运算下能被 G 整除。
 
@@ -116,7 +116,7 @@ CRC codes operate as follows. Consider the <span style="border-bottom:1px dotted
 
 <a id="b25"></a>
 
-All CRC calculations are done in modulo-<span data-gap="588-4">[…]</span> arithmetic without carries in addition or borrows in subtraction. This means that addition and subtraction are identical, and both are equivalent to the bitwise exclusive-or (XOR) of the operands. Thus, for example,
+All CRC calculations are done in modulo-<span style="border-bottom:1px dotted currentColor" data-gap="588-4">2</span> arithmetic without carries in addition or borrows in subtraction. This means that addition and subtraction are identical, and both are equivalent to the bitwise exclusive-or (XOR) of the operands. Thus, for example,
 
 <a id="b26"></a>
 
@@ -138,19 +138,17 @@ Also, we similarly have
 
 <a id="b29"></a>
 
-Multiplication and division are the same as in base-<span data-gap="588-5">[…]</span> arithmetic, except that any required addition or subtraction is done without carries or borrows. As in regular binary arithmetic, multiplication by <span data-gap="588-6">[…]</span> left shifts a bit pattern by <span data-gap="588-7">[…]</span> places. Thus, given <span style="border-bottom:1px dotted currentColor" data-gap="588-8"><em>D</em></span> and <span style="border-bottom:1px dotted currentColor" data-gap="588-9"><em>R</em></span>, the quantity <span style="border-bottom:1px dotted currentColor" data-gap="588-10"><em>D</em> · 2<sup><em>r</em></sup> XOR <em>R</em></span> yields the <span style="border-bottom:1px dotted currentColor" data-gap="588-11"><em>d</em> + <em>r</em></span> bit pattern shown in [Figure 6.6](net-6-2.md#b24). We’ll use this algebraic characterization of the <span style="border-bottom:1px dotted currentColor" data-gap="588-12"><em>d</em> + <em>r</em></span> bit pattern from [Figure 6.6](net-6-2.md#b24) in our discussion below.
+Multiplication and division are the same as in base-<span style="border-bottom:1px dotted currentColor" data-gap="588-5">2</span> arithmetic, except that any required addition or subtraction is done without carries or borrows. As in regular binary arithmetic, multiplication by $2^k$ left shifts a bit pattern by $k$ places. Thus, given <span style="border-bottom:1px dotted currentColor" data-gap="588-8"><em>D</em></span> and <span style="border-bottom:1px dotted currentColor" data-gap="588-9"><em>R</em></span>, the quantity <span style="border-bottom:1px dotted currentColor" data-gap="588-10"><em>D</em> · 2<sup><em>r</em></sup> XOR <em>R</em></span> yields the <span style="border-bottom:1px dotted currentColor" data-gap="588-11"><em>d</em> + <em>r</em></span> bit pattern shown in [Figure 6.6](net-6-2.md#b24). We’ll use this algebraic characterization of the <span style="border-bottom:1px dotted currentColor" data-gap="588-12"><em>d</em> + <em>r</em></span> bit pattern from [Figure 6.6](net-6-2.md#b24) in our discussion below.
 
 > 中文第 8 版第 319 页　（仅供参校）第 8 版用乘以 2ᵏ 表示将比特串左移 k 位。
 
 <a id="b30"></a>
 
-Let us now turn to the crucial question of how the sender computes <span style="border-bottom:1px dotted currentColor" data-gap="588-13"><em>R</em></span>. Recall that we want to find <span style="border-bottom:1px dotted currentColor" data-gap="588-14"><em>R</em></span> such that there is an <span data-gap="588-15">[…]</span> such that
+Let us now turn to the crucial question of how the sender computes <span style="border-bottom:1px dotted currentColor" data-gap="588-13"><em>R</em></span>. Recall that we want to find <span style="border-bottom:1px dotted currentColor" data-gap="588-14"><em>R</em></span> such that there is an $n$ such that
 
 > 中文第 8 版第 319 页　（仅供参校）第 8 版先写 D × 2ʳ XOR R = nG，两边再与 R 异或得到 D × 2ʳ = nG XOR R，即 R 是 D × 2ʳ 除以 G 的模 2 除法余数。
 
 <a id="b31"></a>
-
-<span data-gap="588-16">[…]</span><br>仅供参校 · 中文第 8 版 / Chinese 8th ed. · PDF p. 319
 
 $$
 D\cdot2^r\mathbin{\mathrm{XOR}}R=nG
@@ -158,11 +156,9 @@ $$
 
 <a id="b32"></a>
 
-That is, we want to choose <span style="border-bottom:1px dotted currentColor" data-gap="589-1"><em>R</em></span> such that <span style="border-bottom:1px dotted currentColor" data-gap="589-2"><em>G</em></span> divides into <span style="border-bottom:1px dotted currentColor" data-gap="589-3"><em>D</em> · 2<sup><em>r</em></sup> XOR <em>R</em></span> without remainder. If we XOR (that is, add modulo-<span data-gap="589-4">[…]</span>, without carry) <span style="border-bottom:1px dotted currentColor" data-gap="589-5"><em>R</em></span> to both sides of the above equation, we get
+That is, we want to choose <span style="border-bottom:1px dotted currentColor" data-gap="589-1"><em>R</em></span> such that <span style="border-bottom:1px dotted currentColor" data-gap="589-2"><em>G</em></span> divides into <span style="border-bottom:1px dotted currentColor" data-gap="589-3"><em>D</em> · 2<sup><em>r</em></sup> XOR <em>R</em></span> without remainder. If we XOR (that is, add modulo-<span style="border-bottom:1px dotted currentColor" data-gap="589-4">2</span>, without carry) <span style="border-bottom:1px dotted currentColor" data-gap="589-5"><em>R</em></span> to both sides of the above equation, we get
 
 <a id="b33"></a>
-
-<span data-gap="589-6">[…]</span><br>仅供参校 · 中文第 8 版 / Chinese 8th ed. · PDF p. 319
 
 $$
 D\cdot2^r=nG\mathbin{\mathrm{XOR}}R
@@ -174,15 +170,13 @@ This equation tells us that if we divide <span style="border-bottom:1px dotted c
 
 <a id="b35"></a>
 
-<span data-gap="589-11">[…]</span><br>仅供参校 · 中文第 8 版 / Chinese 8th ed. · PDF p. 320
-
 $$
 R=\operatorname{remainder}\frac{D\cdot2^r}{G}
 $$
 
 <a id="b36"></a>
 
-[Figure 6.7](net-6-2.md#b38) illustrates this calculation for the case of <span style="border-bottom:1px dotted currentColor" data-gap="589-12"><em>D</em> = 101110</span>, <span style="border-bottom:1px dotted currentColor" data-gap="589-13"><em>d</em> = 6</span>, <span style="border-bottom:1px dotted currentColor" data-gap="589-14"><em>G</em> = 1001</span>, and <span style="border-bottom:1px dotted currentColor" data-gap="589-15"><em>r</em> = 3</span>. The <span style="border-bottom:1px dotted currentColor" data-gap="589-16">9 bits</span> transmitted in this case are <span style="border-bottom:1px dotted currentColor" data-gap="589-17">101 110 011</span>. You should check these calculations for yourself and also check that indeed <span data-gap="589-18">[…]</span>.
+[Figure 6.7](net-6-2.md#b38) illustrates this calculation for the case of <span style="border-bottom:1px dotted currentColor" data-gap="589-12"><em>D</em> = 101110</span>, <span style="border-bottom:1px dotted currentColor" data-gap="589-13"><em>d</em> = 6</span>, <span style="border-bottom:1px dotted currentColor" data-gap="589-14"><em>G</em> = 1001</span>, and <span style="border-bottom:1px dotted currentColor" data-gap="589-15"><em>r</em> = 3</span>. The <span style="border-bottom:1px dotted currentColor" data-gap="589-16">9 bits</span> transmitted in this case are <span style="border-bottom:1px dotted currentColor" data-gap="589-17">101 110 011</span>. You should check these calculations for yourself and also check that indeed $D\cdot2^r=101011\cdot G\mathbin{\mathrm{XOR}}R$.
 
 > 中文第 8 版第 320 页　（仅供参校）第 8 版图 6-7 中，商为 101011，余数为 011，正文所列等式为 D × 2ʳ = 101011 × G XOR R。
 
@@ -198,16 +192,18 @@ $$
 
 <a id="b39"></a>
 
-International standards have been defined for <span data-gap="590-1">[…]</span>, <span data-gap="590-2">[…]</span>, <span data-gap="590-3">[…]</span>, and <span data-gap="590-4">[…]</span> generators, <span style="border-bottom:1px dotted currentColor" data-gap="590-5"><em>G</em></span>. The <span data-gap="590-6">[…]</span> <span data-gap="590-7">[…]</span> standard, which has been adopted in a number of link-level IEEE protocols, uses a generator of
+International standards have been defined for <span style="border-bottom:1px dotted currentColor" data-gap="590-1">8-</span>, <span style="border-bottom:1px dotted currentColor" data-gap="590-2">12-</span>, <span style="border-bottom:1px dotted currentColor" data-gap="590-3">16-</span>, and <span style="border-bottom:1px dotted currentColor" data-gap="590-4">32-bit</span> generators, <span style="border-bottom:1px dotted currentColor" data-gap="590-5"><em>G</em></span>. The <span style="border-bottom:1px dotted currentColor" data-gap="590-6">CRC-32</span> <span style="border-bottom:1px dotted currentColor" data-gap="590-7">32-bit</span> standard, which has been adopted in a number of link-level IEEE protocols, uses a generator of
 
 > 中文第 8 版第 320 页　（仅供参校）第 8 版依次举出 8、12、16、32 比特的 CRC 标准，给出的 CRC-32 生成多项式比特串为 100000100110000010001110110110111。
 
 <a id="b40"></a>
 
-<span data-gap="590-8">[…]</span>
+$$
+G_{\text{CRC-32}}=100000100110000010001110110110111
+$$
 
 <a id="b41"></a>
 
-Each of the CRC standards can detect burst errors of fewer than <span data-gap="590-9">[…]</span> bits. (This means that all consecutive bit errors of <span data-gap="590-10">[…]</span> or fewer will be detected.) Furthermore, under appropriate assumptions, a burst of length greater than <span data-gap="590-11">[…]</span> bits is detected with probability <span data-gap="590-12">[…]</span>. Also, each of the CRC standards can detect any odd number of bit errors. See \[Williams 1993\] for a discussion of implementing CRC checks. The theory behind CRC codes and even more powerful codes is beyond the scope of this text. The text \[Schwartz 1980\] provides an excellent introduction to this topic.
+Each of the CRC standards can detect burst errors of fewer than $r+1$ bits. (This means that all consecutive bit errors of <span style="border-bottom:1px dotted currentColor" data-gap="590-10">r bits</span> or fewer will be detected.) Furthermore, under appropriate assumptions, a burst of length greater than $r+1$ bits is detected with probability $1-0.5^r$. Also, each of the CRC standards can detect any odd number of bit errors. See \[Williams 1993\] for a discussion of implementing CRC checks. The theory behind CRC codes and even more powerful codes is beyond the scope of this text. The text \[Schwartz 1980\] provides an excellent introduction to this topic.
 
 > 中文第 8 版第 320 页　（仅供参校）第 8 版把第一种情形写作突发差错长度小于 r + 1 比特，即不超过 r 比特，对长度大于 r + 1 比特的情形，在相应假设下给出的检出概率为 1 − 0.5ʳ。

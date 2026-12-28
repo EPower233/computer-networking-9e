@@ -2,7 +2,7 @@
 
 原版第 99–108 页 · [中文](../zh/net-1-5.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-1-5)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-1-5)
 
 参校 · 中文第 8 版第 51 页 · 1.5 协议层次及其服务模型
 
@@ -52,13 +52,13 @@ A layered architecture allows us to discuss a well-defined, specific part of a l
 
 <a id="b11"></a>
 
-But enough about airlines. Let’s now turn our attention to network protocols. To provide structure to the design of network protocols, network designers organize protocols—and the network hardware and software that implement the protocols—in <strong>layers</strong>. Each protocol belongs to one of the layers, just as each function in the airline architecture in [Figure 1.23](net-1-5.md#b7) belonged to a layer. We are again interested in the <strong>services</strong> that a layer offers to the layer above—the so-called <strong>service model</strong> of a layer. Just as in the case of our airline example, each layer provides its service by (1) performing certain actions within that layer and by (2) using the services of the layer directly below it. For example, the services provided by layer <span data-gap="102-1">[…]</span> may include reliable delivery of messages from one edge of the network to the other. This might be implemented by using an unreliable edge-to-edge message delivery service of layer <span data-gap="102-2">[…]</span> and adding layer <span data-gap="102-3">[…]</span> functionality to detect and retransmit lost messages
+But enough about airlines. Let’s now turn our attention to network protocols. To provide structure to the design of network protocols, network designers organize protocols—and the network hardware and software that implement the protocols—in <strong>layers</strong>. Each protocol belongs to one of the layers, just as each function in the airline architecture in [Figure 1.23](net-1-5.md#b7) belonged to a layer. We are again interested in the <strong>services</strong> that a layer offers to the layer above—the so-called <strong>service model</strong> of a layer. Just as in the case of our airline example, each layer provides its service by (1) performing certain actions within that layer and by (2) using the services of the layer directly below it. For example, the services provided by layer $n$ may include reliable delivery of messages from one edge of the network to the other. This might be implemented by using an unreliable edge-to-edge message delivery service of layer $n-1$ and adding layer $n$ functionality to detect and retransmit lost messages
 
 > 中文第 8 版第 52 页　旧版以第 n 层和第 n−1 层说明相邻两层的分工。下一层提供不可靠的传送，第 n 层负责检测丢失并重传，以实现可靠交付。
 
 <a id="b12"></a>
 
-A protocol layer can be implemented in software, in hardware, or in a combination of the two. Application-layer protocols—such as HTTP and SMTP—are almost always implemented in software in the end systems; so are transport-layer protocols. Because the physical layer and data link layers are responsible for handling communication over a specific link, they are typically implemented in a network interface card (for example, Ethernet or WiFi interface cards) associated with a given link. The network layer is often a mixed implementation of hardware and software. Also note that just as the functions in the layered airline architecture were distributed among the various airports and flight control centers that make up the system, so too is a layer <em>n</em> protocol <em>distributed</em> among the end systems, packet switches, and other components that make up the network. That is, there’s often a piece of a layer <span data-gap="102-4">[…]</span> protocol in each of these network components.
+A protocol layer can be implemented in software, in hardware, or in a combination of the two. Application-layer protocols—such as HTTP and SMTP—are almost always implemented in software in the end systems; so are transport-layer protocols. Because the physical layer and data link layers are responsible for handling communication over a specific link, they are typically implemented in a network interface card (for example, Ethernet or WiFi interface cards) associated with a given link. The network layer is often a mixed implementation of hardware and software. Also note that just as the functions in the layered airline architecture were distributed among the various airports and flight control centers that make up the system, so too is a layer <em>n</em> protocol <em>distributed</em> among the end systems, packet switches, and other components that make up the network. That is, there’s often a piece of a layer $n$ protocol in each of these network components.
 
 <a id="b13"></a>
 

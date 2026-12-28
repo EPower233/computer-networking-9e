@@ -2,7 +2,7 @@
 
 原版第 857–867 页 · [中文](../zh/net-8-6.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-8-6)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-8-6)
 
 参校 · 中文第 8 版第 442 页 · 8.6 使 TCP 连接安全的 TLS
 
@@ -12,15 +12,15 @@ In the previous section, we saw how cryptographic techniques can provide confide
 
 <a id="b1"></a>
 
-Recall that we learned in [Section 2.2.6](net-2-2.md#b87) that, strictly speaking, TLS is an application-layer protocol that provides security services between the client and server processes using TLS. Historically, TLS has been implemented on top of TCP, securing the underlying process-to-process services provided by TCP. We learned in [Section 2.2.6](net-2-2.md#b87) that TLS is now also run on top of UDP as part of the QUIC protocol, which provides transport services for <span data-gap="857-1">[…]</span>.
+Recall that we learned in [Section 2.2.6](net-2-2.md#b87) that, strictly speaking, TLS is an application-layer protocol that provides security services between the client and server processes using TLS. Historically, TLS has been implemented on top of TCP, securing the underlying process-to-process services provided by TCP. We learned in [Section 2.2.6](net-2-2.md#b87) that TLS is now also run on top of UDP as part of the QUIC protocol, which provides transport services for <span style="border-bottom:1px dotted currentColor" data-gap="857-1">HTTP/3</span>.
 
 <a id="b2"></a>
 
-TLS has its roots in the earlier Secure Socket Layer (SSL) protocol that was published and developed for Netscape. Indeed, RFC 2246, which specified <span data-gap="857-2">[…]</span> noted “The differences between this protocol and <span data-gap="857-3">[…]</span> are not dramatic.” We briefly note that the basic ideas behind securing TCP had predated Netscape’s work (e.g., see \[Woo1994\]).
+TLS has its roots in the earlier Secure Socket Layer (SSL) protocol that was published and developed for Netscape. Indeed, RFC 2246, which specified <span data-gap="857-2">[…]</span> noted “The differences between this protocol and <span style="border-bottom:1px dotted currentColor" data-gap="857-3">SSL 3.0</span> are not dramatic.” We briefly note that the basic ideas behind securing TCP had predated Netscape’s work (e.g., see \[Woo1994\]).
 
 <a id="b3"></a>
 
-TLS enjoys broad deployment. TLS is supported by all popular Web browsers and Web servers, is used by default in <span data-gap="857-4">[…]</span>, and is used by Gmail and essentially all Internet commerce sites (including Amazon, eBay, and TaoBao). Hundreds of billions of dollars are spent over TLS every year. In fact, if you have ever purchased anything over the Internet with your credit card, the communication between your browser and the server for this purchase almost certainly went over TLS. (You can identify that TLS is being used by your browser when the URL begins with “https:” rather than “http:”.) The current version of TLS is <span data-gap="858-1">[…]</span>, specified in RFC 8446. <span data-gap="858-2">[…]</span> improves over earlier versions by introducing faster initial handshakes (as discussed in [Section 2.2.6](net-2-2.md#b87)) and by removing older and less secure cryptographic algorithms and procedures.
+TLS enjoys broad deployment. TLS is supported by all popular Web browsers and Web servers, is used by default in <span data-gap="857-4">[…]</span>, and is used by Gmail and essentially all Internet commerce sites (including Amazon, eBay, and TaoBao). Hundreds of billions of dollars are spent over TLS every year. In fact, if you have ever purchased anything over the Internet with your credit card, the communication between your browser and the server for this purchase almost certainly went over TLS. (You can identify that TLS is being used by your browser when the URL begins with “https:” rather than “http:”.) The current version of TLS is <span style="border-bottom:1px dotted currentColor" data-gap="858-1">TLS 1.3</span>, specified in RFC 8446. <span style="border-bottom:1px dotted currentColor" data-gap="858-2">TLS 1.3</span> improves over earlier versions by introducing faster initial handshakes (as discussed in [Section 2.2.6](net-2-2.md#b87)) and by removing older and less secure cryptographic algorithms and procedures.
 
 <a id="b4"></a>
 
@@ -76,19 +76,19 @@ In principle, the MS, now shared by Bob and Alice, could be used as the symmetri
 
 <a id="b17"></a>
 
-- <span data-gap="860-1">[…]</span> encryption key for data sent from Bob to Alice
+- $E_B\colon\ \text{session}$ encryption key for data sent from Bob to Alice
 
 <a id="b18"></a>
 
-- <span data-gap="860-2">[…]</span> HMAC key for data sent from Bob to Alice, where HMAC \[RFC 2104\] is a standardized hashed message authentication code (MAC) that we encountered in [Section 8.3.2](net-8-3.md#b19)
+- $M_B\colon\ \text{session}$ HMAC key for data sent from Bob to Alice, where HMAC \[RFC 2104\] is a standardized hashed message authentication code (MAC) that we encountered in [Section 8.3.2](net-8-3.md#b19)
 
 <a id="b19"></a>
 
-- <span data-gap="860-3">[…]</span> encryption key for data sent from Alice to Bob
+- $E_A\colon\ \text{session}$ encryption key for data sent from Alice to Bob
 
 <a id="b20"></a>
 
-- <span data-gap="860-4">[…]</span> HMAC key for data sent from Alice to Bob
+- $M_A\colon\ \text{session}$ HMAC key for data sent from Alice to Bob
 
 <a id="b21"></a>
 
@@ -100,7 +100,7 @@ Alice and Bob each generate the four keys from the MS. This could be done by sim
 
 <a id="b23"></a>
 
-Now that Alice and Bob share the same four session keys (<span data-gap="860-5">[…]</span>, <span data-gap="860-6">[…]</span>, <span data-gap="860-7">[…]</span>, and <span data-gap="860-8">[…]</span>), they can start to send secured data to each other over the TCP connection. Since TCP is a byte-stream protocol, a natural approach would be for TLS to encrypt application data on the fly and then pass the encrypted data on the fly to TCP. But if we were to do this, where would we put the HMAC for the integrity check? We certainly do not want to wait until the end of the TCP session to verify the integrity of all of Bob’s data that was sent over the entire session! To address this issue, TLS breaks the data stream into records, appends an HMAC to each record for integrity checking, and then encrypts the <span data-gap="861-1">[…]</span>. To create the HMAC, Bob inputs the record data along with the key <span data-gap="861-2">[…]</span> into a hash function, as discussed in [Section 8.3](net-8-3.md). To encrypt the package <span data-gap="861-3">[…]</span>, Bob uses his session encryption key <span data-gap="861-4">[…]</span>. This encrypted package is then passed to TCP for transport over the Internet.
+Now that Alice and Bob share the same four session keys ($E_B$, $M_B$, $E_A$, and $M_A$), they can start to send secured data to each other over the TCP connection. Since TCP is a byte-stream protocol, a natural approach would be for TLS to encrypt application data on the fly and then pass the encrypted data on the fly to TCP. But if we were to do this, where would we put the HMAC for the integrity check? We certainly do not want to wait until the end of the TCP session to verify the integrity of all of Bob’s data that was sent over the entire session! To address this issue, TLS breaks the data stream into records, appends an HMAC to each record for integrity checking, and then encrypts the $\text{record}+\text{HMAC}$. To create the HMAC, Bob inputs the record data along with the key $M_B$ into a hash function, as discussed in [Section 8.3](net-8-3.md). To encrypt the package $\text{record}+\text{HMAC}$, Bob uses his session encryption key $E_B$. This encrypted package is then passed to TCP for transport over the Internet.
 
 <a id="b24"></a>
 
@@ -164,7 +164,7 @@ The TLS protocol has undergone a number of changes as it has evolved from <span 
 
 <a id="b39"></a>
 
-The goal of the <span data-gap="863-5">[…]</span> handshake is for the client and server to securely agree on the cipher suite that will be used to provide confidentiality, data integrity, and authentication; to perform authentication; and to agree on a new shared Master Secret known as an ephemeral key. This ephemeral key is then used to derive other shared keys that are used later in the TLS-protected session. The common case <span data-gap="863-6">[…]</span> handshake has the following steps:
+The goal of the <span style="border-bottom:1px dotted currentColor" data-gap="863-5">TLS 1.3</span> handshake is for the client and server to securely agree on the cipher suite that will be used to provide confidentiality, data integrity, and authentication; to perform authentication; and to agree on a new shared Master Secret known as an ephemeral key. This ephemeral key is then used to derive other shared keys that are used later in the TLS-protected session. The common case <span style="border-bottom:1px dotted currentColor" data-gap="863-6">TLS 1.3</span> handshake has the following steps:
 
 <a id="b40"></a>
 
@@ -172,7 +172,7 @@ The goal of the <span data-gap="863-5">[…]</span> handshake is for the client 
 
 <a id="b41"></a>
 
-- <strong><em>Server Hello, Finished.</em></strong> The <span data-gap="864-2">[…]</span> server says “hello” followed by an immediate “goodbye.” The server Hello message includes the server’s certificate, chosen cipher suite, and a server-generated nonce. Since the client Hello message contains the client’s (public) values needed for DH key agreement, the server generates its own public and private DH values and then generates the shared Master Secret from the client’s public value and its own private DH value. It includes its public DH values in the Server Hello message to the client.
+- <strong><em>Server Hello, Finished.</em></strong> The <span style="border-bottom:1px dotted currentColor" data-gap="864-2">TLS 1.3</span> server says “hello” followed by an immediate “goodbye.” The server Hello message includes the server’s certificate, chosen cipher suite, and a server-generated nonce. Since the client Hello message contains the client’s (public) values needed for DH key agreement, the server generates its own public and private DH values and then generates the shared Master Secret from the client’s public value and its own private DH value. It includes its public DH values in the Server Hello message to the client.
 
 <a id="b42"></a>
 
@@ -180,7 +180,7 @@ The goal of the <span data-gap="863-5">[…]</span> handshake is for the client 
 
 <a id="b43"></a>
 
-Once the Client Finished message has been sent, the client can immediately send application messages (e.g., an HTTP GET message) to the server, with these messages and replies now being protected by TLS. As shown in [Figure 8.26](net-8-6.md#b45), only a single RTT is required by <span data-gap="865-1">[…]</span>—a decrease from the two or more RTTs needed by earlier TLS versions.
+Once the Client Finished message has been sent, the client can immediately send application messages (e.g., an HTTP GET message) to the server, with these messages and replies now being protected by TLS. As shown in [Figure 8.26](net-8-6.md#b45), only a single RTT is required by <span style="border-bottom:1px dotted currentColor" data-gap="865-1">TLS 1.3</span>—a decrease from the two or more RTTs needed by earlier TLS versions.
 
 <a id="b45"></a>
 
@@ -192,7 +192,7 @@ Once the Client Finished message has been sent, the client can immediately send 
 
 <a id="b46"></a>
 
-When <span data-gap="865-2">[…]</span> is run on top of TCP, a TCP connection must first be established before the TCP handshake can proceed. Thus, when running <span data-gap="865-3">[…]</span> over TCP, two RTTs are needed before the client can begin to send data (such as the initial HTTP request message). In contrast, when using QUIC, <span data-gap="865-4">[…]</span> does not run on top of QUIC but is instead <em>integrated</em> into it. Within QUIC, the <span data-gap="865-5">[…]</span> Client Hello message is part of the QUIC connection establishment message, which is sent over UDP. Thus, when using QUIC, the client needs to wait only one RTT before it can start to send data to the server. With QUIC, it is also possible for <em>zero</em> RTTs to be needed (i.e., a client can immediately begin sending TLS-protected data to a client) in the case that the client and server have previously communicated and had agreed then on TLS parameters to be used in a future TLS connection.
+When <span style="border-bottom:1px dotted currentColor" data-gap="865-2">TLS 1.3</span> is run on top of TCP, a TCP connection must first be established before the TCP handshake can proceed. Thus, when running <span style="border-bottom:1px dotted currentColor" data-gap="865-3">TLS 1.3</span> over TCP, two RTTs are needed before the client can begin to send data (such as the initial HTTP request message). In contrast, when using QUIC, <span style="border-bottom:1px dotted currentColor" data-gap="865-4">TLS 1.3</span> does not run on top of QUIC but is instead <em>integrated</em> into it. Within QUIC, the <span style="border-bottom:1px dotted currentColor" data-gap="865-5">TLS 1.3</span> Client Hello message is part of the QUIC connection establishment message, which is sent over UDP. Thus, when using QUIC, the client needs to wait only one RTT before it can start to send data to the server. With QUIC, it is also possible for <em>zero</em> RTTs to be needed (i.e., a client can immediately begin sending TLS-protected data to a client) in the case that the client and server have previously communicated and had agreed then on TLS parameters to be used in a future TLS connection.
 
 <a id="b47"></a>
 
@@ -200,7 +200,7 @@ You may be wondering why there are nonces In the TLS handshake. Don’t sequence
 
 <a id="b48"></a>
 
-<span data-gap="866-1">[…]</span> records containing TLS handshake messages and subsequent application-layer data have the format shown for the almost-TLS record in [Figure 8.25](net-8-6.md#b34), except that an explicit HMAC is not needed, due to the AEAD algorithm that provides both confidentiality and integrity for transmitted data.
+<span style="border-bottom:1px dotted currentColor" data-gap="866-1">TLS 1.3</span> records containing TLS handshake messages and subsequent application-layer data have the format shown for the almost-TLS record in [Figure 8.25](net-8-6.md#b34), except that an explicit HMAC is not needed, due to the AEAD algorithm that provides both confidentiality and integrity for transmitted data.
 
 <a id="b49"></a>
 
@@ -212,4 +212,4 @@ At some point, either Bob or Alice will want to end the TLS session. One approac
 
 <a id="b51"></a>
 
-This completes our introduction to TLS. We’ve seen that it uses many of the cryptography principles discussed in [Sections 8.2](net-8-2.md) and 8.3. Readers who want to explore TLS on yet a deeper level can read Rescorla’s foundational book on SSL/TLS \[Rescorla 2001\] as well as more recent updates regarding <span data-gap="867-1">[…]</span> <span data-gap="867-2">[…]</span>
+This completes our introduction to TLS. We’ve seen that it uses many of the cryptography principles discussed in [Sections 8.2](net-8-2.md) and 8.3. Readers who want to explore TLS on yet a deeper level can read Rescorla’s foundational book on SSL/TLS \[Rescorla 2001\] as well as more recent updates regarding <span style="border-bottom:1px dotted currentColor" data-gap="867-1">TLS 1.3</span> <span style="border-bottom:1px dotted currentColor" data-gap="867-2">specifically \[Cloudflare TLS 2018, Cloudflare TLS 2025\].</span>

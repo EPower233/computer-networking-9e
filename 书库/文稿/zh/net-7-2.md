@@ -2,7 +2,7 @@
 
 原版第 684–711 页 · [English](../en/net-7-2.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-7-2)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-7-2)
 
 参校 · 中文第 8 版第 370 页 · 7.2 无线链路和网络特征
 
@@ -40,11 +40,11 @@
 
 <a id="b8"></a>
 
-- 频率：<span data-gap="685-2">[…]</span> 时间，以赫兹（Hz）为单位。例如，频率为 1 兆赫兹（MHz）的波有 <span data-gap="685-3">[…]</span>。
+- 频率：<span style="border-bottom:1px dotted currentColor" data-gap="685-2">1 除以一个周期所需的</span> 时间，以赫兹（Hz）为单位。例如，频率为 1 兆赫兹（MHz）的波有 <span style="border-bottom:1px dotted currentColor" data-gap="685-3">每秒一百万次的振荡频率</span>。
 
 <a id="b9"></a>
 
-- 相位：截至时刻 <span data-gap="685-4">[…]</span> 已经走过的一个周期的比例。如 [图 7.2](net-7-2.md#b11) 所示，测量相位要从一个参考时刻算起，通常选在波的振幅为零且正在增大时。相位通常也用角度表示，即从 <span style="border-bottom:1px dotted currentColor" data-gap="685-5">0</span> 度到 <span style="border-bottom:1px dotted currentColor" data-gap="685-6">360</span> 度。因此，如果相位等于一个周期的 <span data-gap="685-7">[…]</span>%，那么对应的相位角就是 <span data-gap="685-8">[…]</span> 度。
+- 相位：截至时刻 $t$ 已经走过的一个周期的比例。如 [图 7.2](net-7-2.md#b11) 所示，测量相位要从一个参考时刻算起，通常选在波的振幅为零且正在增大时。相位通常也用角度表示，即从 <span style="border-bottom:1px dotted currentColor" data-gap="685-5">0</span> 度到 <span style="border-bottom:1px dotted currentColor" data-gap="685-6">360</span> 度。因此，如果相位等于一个周期的 <span data-gap="685-7">[…]</span>%，那么对应的相位角就是 <span data-gap="685-8">[…]</span> 度。
 
 <a id="b11"></a>
 
@@ -56,7 +56,7 @@
 
 <a id="b12"></a>
 
-电磁波具有方向性，传播速度约为光速，即 <span data-gap="686-1">[…]</span>。
+电磁波具有方向性，传播速度约为光速，即 $3\times 10^8\ \mathrm{m/s}$。
 
 <a id="b13"></a>
 
@@ -84,13 +84,13 @@
 
 <a id="b19"></a>
 
-有了功率谱密度的概念，现在我们可以严格定义无线电信号的带宽了。带宽是无线网络物理层的一个关键概念。顾名思义，无线电信号的带宽就是该信号所占频率范围的宽度（以 Hz 为单位）。[图 7.3](net-7-2.md#b18)(b) 中信号的带宽为 <span style="border-bottom:1px dotted currentColor" data-gap="687-1">22 </span> MHz，其功率均匀地分布在 <span style="border-bottom:1px dotted currentColor" data-gap="687-2">2.427</span> GHz 到 <span style="border-bottom:1px dotted currentColor" data-gap="687-3">2.449</span> GHz 之间。我们将在 [第 7.6 节](net-7-6.md) 中看到，这条宽度为 <span style="border-bottom:1px dotted currentColor" data-gap="687-4">22</span> MHz 的特定“信道”，即带宽为 <span style="border-bottom:1px dotted currentColor" data-gap="687-5">22 </span> MHz 的无线电信道，对应于 WiFi 网络中的 <span data-gap="687-6">[…]</span> 号信道。
+有了功率谱密度的概念，现在我们可以严格定义无线电信号的带宽了。带宽是无线网络物理层的一个关键概念。顾名思义，无线电信号的带宽就是该信号所占频率范围的宽度（以 Hz 为单位）。[图 7.3](net-7-2.md#b18)(b) 中信号的带宽为 <span style="border-bottom:1px dotted currentColor" data-gap="687-1">22 </span> MHz，其功率均匀地分布在 <span style="border-bottom:1px dotted currentColor" data-gap="687-2">2.427</span> GHz 到 <span style="border-bottom:1px dotted currentColor" data-gap="687-3">2.449</span> GHz 之间。我们将在 [第 7.6 节](net-7-6.md) 中看到，这条宽度为 <span style="border-bottom:1px dotted currentColor" data-gap="687-4">22</span> MHz 的特定“信道”，即带宽为 <span style="border-bottom:1px dotted currentColor" data-gap="687-5">22 </span> MHz 的无线电信道，对应于 WiFi 网络中的 <span style="border-bottom:1px dotted currentColor" data-gap="687-6">6</span> 号信道。
 
 > 校注　本段指向第 7.6 节。WiFi 的信道划分见第 7.3.2 节图 7.23。图 7.3(b) 展示的是 22 MHz 宽的理想信号，图 7.23(a) 标注的是 20 MHz 信道。
 
 <a id="b20"></a>
 
-特别要注意，无线物理层中信号“带宽”的这一精确定义，即无线电信号所占频带的宽度，与网络领域其他地方较为宽泛地用“带宽”一词指代链路比特传输速率或容量的做法很不一样。学生们常常把这两个概念混淆，这是可以理解的。首先请注意，无线电信号的带宽以赫兹为单位，链路的传输速率则以比特每秒（bps）为单位。我们将看到，无线电信道的带宽（以赫兹为单位）与无线链路所能达到的比特传输速率（以比特每秒为单位）有关。一般来说，带宽越大，所能达到的比特传输速率就越高。例如，一条宽度为 <span data-gap="687-7">[…]</span> MHz 的 <span data-gap="687-8">[…]</span> WiFi 信道（见 [第 7.3.2 节](net-7-3.md#b46)）支持的最大传输速率为 <span data-gap="687-9">[…]</span> Mbps，而一条 <span data-gap="687-10">[…]</span> <span data-gap="687-11">[…]</span> WiFi 信道的最大传输速率为 <span data-gap="687-12">[…]</span> Mbps \[Intel 2024\]。不过，我们将看到，无线电信道带宽（以赫兹为单位）与链路传输带宽（以比特每秒为单位）之间的关系相当复杂。在本章中，我们将谨慎地使用“带宽”一词，专指无线电信号所占频带的宽度。
+特别要注意，无线物理层中信号“带宽”的这一精确定义，即无线电信号所占频带的宽度，与网络领域其他地方较为宽泛地用“带宽”一词指代链路比特传输速率或容量的做法很不一样。学生们常常把这两个概念混淆，这是可以理解的。首先请注意，无线电信号的带宽以赫兹为单位，链路的传输速率则以比特每秒（bps）为单位。我们将看到，无线电信道的带宽（以赫兹为单位）与无线链路所能达到的比特传输速率（以比特每秒为单位）有关。一般来说，带宽越大，所能达到的比特传输速率就越高。例如，一条宽度为 <span style="border-bottom:1px dotted currentColor" data-gap="687-7">20</span> MHz 的 <span style="border-bottom:1px dotted currentColor" data-gap="687-8">802.11n</span> WiFi 信道（见 [第 7.3.2 节](net-7-3.md#b46)）支持的最大传输速率为 <span data-gap="687-9">[…]</span> Mbps，而一条 <span style="border-bottom:1px dotted currentColor" data-gap="687-10">宽度为 40 MHz 的</span> <span style="border-bottom:1px dotted currentColor" data-gap="687-11">802.11n</span> WiFi 信道的最大传输速率为 <span data-gap="687-12">[…]</span> Mbps \[Intel 2024\]。不过，我们将看到，无线电信道带宽（以赫兹为单位）与链路传输带宽（以比特每秒为单位）之间的关系相当复杂。在本章中，我们将谨慎地使用“带宽”一词，专指无线电信号所占频带的宽度。
 
 <a id="b21"></a>
 
@@ -98,7 +98,7 @@
 
 <a id="b22"></a>
 
-- 产生干扰的发射机。某些无线电频段专供“免许可”使用，这意味着许多工业设备和消费电子设备只要遵守功率限制，就可以在该频段内发射无线电波。<span data-gap="688-1">[…]</span> 频段就是其中之一，婴儿监视器、车库门遥控器和许多其他家用设备都可以在这个频段内发射信号。更重要的是，许多网络（如 WiFi、蓝牙和 Zigbee（IEEE 802.15.4）网络）在彼此没有协调的情况下使用免许可的 <span data-gap="688-2">[…]</span> 频段。当然，自己的 WiFi 网络使用这个频段时没什么问题，但在你的网络看来，附近其他人的网络发出的信号就像噪声一样！俗话说得好：“一个人的网络传输，就是另一个人的噪声。”
+- 产生干扰的发射机。某些无线电频段专供“免许可”使用，这意味着许多工业设备和消费电子设备只要遵守功率限制，就可以在该频段内发射无线电波。<span style="border-bottom:1px dotted currentColor" data-gap="688-1">2.4 GHz</span> 频段就是其中之一，婴儿监视器、车库门遥控器和许多其他家用设备都可以在这个频段内发射信号。更重要的是，许多网络（如 WiFi、蓝牙和 Zigbee（IEEE 802.15.4）网络）在彼此没有协调的情况下使用免许可的 <span style="border-bottom:1px dotted currentColor" data-gap="688-2">2.4 GHz</span> 频段。当然，自己的 WiFi 网络使用这个频段时没什么问题，但在你的网络看来，附近其他人的网络发出的信号就像噪声一样！俗话说得好：“一个人的网络传输，就是另一个人的噪声。”
 
 > 中文第 8 版第 370 页　（仅供参校）第 8 版以 2.4 GHz 频段为例，说明同频段运行的无绳电话与 802.11b 无线局域网可能相互干扰。
 
@@ -128,11 +128,13 @@
 
 <a id="b29"></a>
 
-<span data-gap="689-6">[…]</span>
+$$
+\mathrm{SNR}_{\mathrm{dB}}=10\log_{10}\!\left(\frac{P_{\mathrm{signal}}}{P_{\mathrm{noise}}}\right)
+$$
 
 <a id="b30"></a>
 
-注意，信噪比为 <span data-gap="689-1">[…]</span> 意味着信号功率与噪声功率相等。对于 WiFi 网络，接收信号可以接受的最低信噪比约为 <span data-gap="689-2">[…]</span> \[Meraki 2023\]。对于 LTE，按所采用的调制技术不同，可以接受的最低信噪比介于 −<span data-gap="689-3">[…]</span> 和 <span data-gap="689-4">[…]</span> 之间，见 [第 7.2.2 节](net-7-2.md#b88) \[Rohde and Schwarz 2013\]。
+注意，信噪比为 <span style="border-bottom:1px dotted currentColor" data-gap="689-1">0</span> 意味着信号功率与噪声功率相等。对于 WiFi 网络，接收信号可以接受的最低信噪比约为 <span data-gap="689-2">[…]</span> \[Meraki 2023\]。对于 LTE，按所采用的调制技术不同，可以接受的最低信噪比介于 −<span data-gap="689-3">[…]</span> 和 <span data-gap="689-4">[…]</span> 之间，见 [第 7.2.2 节](net-7-2.md#b88) \[Rohde and Schwarz 2013\]。
 
 <a id="b31"></a>
 
@@ -140,7 +142,9 @@
 
 <a id="b32"></a>
 
-<span data-gap="689-5">[…]</span>
+$$
+C=B\log_2\!\left(1+\frac{P_{\mathrm{signal}}}{P_{\mathrm{noise}}}\right)
+$$
 
 <a id="b33"></a>
 
@@ -170,7 +174,7 @@
 
 <a id="b39"></a>
 
-其中，<span data-gap="690-2">[…]</span> 和 <span data-gap="690-3">[…]</span> 分别表示发射功率和接收功率，<span data-gap="690-4">[…]</span> 表示信号的频率，<span style="border-bottom:1px dotted currentColor" data-gap="690-5"><em>d</em></span> 表示发射机与接收机之间的距离。
+其中，$P_{\mathrm{transmitted}}$ 和 $P_{\mathrm{received}}$ 分别表示发射功率和接收功率，$f$ 表示信号的频率，<span style="border-bottom:1px dotted currentColor" data-gap="690-5"><em>d</em></span> 表示发射机与接收机之间的距离。
 
 <a id="b40"></a>
 
@@ -236,7 +240,7 @@
 
 <a id="b55"></a>
 
-今天大多数无线蜂窝网络和 WiFi 网络的基站及设备所配备的天线，跟你祖父母那一辈（甚至你父母那一辈）用过的天线已经大不相同了！从 21 世纪初开始，无线网络逐渐从发射端和接收端各配一根天线的系统，转向在收发两端都使用多根天线的多输入多输出（MIMO）天线系统。我们将看到，这些创新的 MIMO 技术使无线电网络得以显著提高发射端与接收端之间的链路吞吐量（每秒成功接收的比特数）。接收端使用多根天线有一个显而易见的好处。粗略地说，采用 <span data-gap="694-1">[…]</span> 根接收天线，接收信号的总功率就能达到原来的 <span data-gap="694-2">[…]</span> 倍。不过，MIMO 系统的本领可远不止这些！
+今天大多数无线蜂窝网络和 WiFi 网络的基站及设备所配备的天线，跟你祖父母那一辈（甚至你父母那一辈）用过的天线已经大不相同了！从 21 世纪初开始，无线网络逐渐从发射端和接收端各配一根天线的系统，转向在收发两端都使用多根天线的多输入多输出（MIMO）天线系统。我们将看到，这些创新的 MIMO 技术使无线电网络得以显著提高发射端与接收端之间的链路吞吐量（每秒成功接收的比特数）。接收端使用多根天线有一个显而易见的好处。粗略地说，采用 $N$ 根接收天线，接收信号的总功率就能达到原来的 $N$ 倍。不过，MIMO 系统的本领可远不止这些！
 
 <a id="b56"></a>
 
@@ -260,7 +264,7 @@ MIMO 系统采用以下两种有根本区别的方式之一，利用发射天线
 
 <a id="b61"></a>
 
-假设发射机发送原始信号 <span style="border-bottom:1px dotted currentColor" data-gap="695-1"><em>x</em></span>。上方的天线接收到信号 <span style="border-bottom:1px dotted currentColor" data-gap="695-2"><em>y</em><sub>1</sub> = <em>H</em><sub>1,1</sub>(<em>x</em>)</span>，其中函数 <span style="border-bottom:1px dotted currentColor" data-gap="695-3"><em>H</em><sub>1,1</sub></span>() 表示发送信号在从唯一的发射天线传播到上方接收天线的过程中发生了怎样的变化（如幅度和相位的变化）。同样，下方的天线接收到另一个不同的信号 <span style="border-bottom:1px dotted currentColor" data-gap="695-4"><em>y</em><sub>2</sub> = <em>H</em><sub>1,2</sub>(<em>x</em>)</span>。可是，接收机该怎样处理收到的这两个不同信号呢？这就需要物理层的信号处理技术了。简单地把信号“加”在一起，实质上只是重现了单天线的多径效应。我们可以改为选择信噪比（SNR）最大的 <span data-gap="695-5">[…]</span> 信号。也可以先对齐所接收信号的相位（传输过程可能引起相移），再将信号相干相加，或许还可以按两个信号的信噪比对各自的贡献加权。从多个接收信号中恢复原始信号有许多技术，这里只举了其中两种 \[Goldsmith 2005; Tze 2005\]。
+假设发射机发送原始信号 <span style="border-bottom:1px dotted currentColor" data-gap="695-1"><em>x</em></span>。上方的天线接收到信号 <span style="border-bottom:1px dotted currentColor" data-gap="695-2"><em>y</em><sub>1</sub> = <em>H</em><sub>1,1</sub>(<em>x</em>)</span>，其中函数 <span style="border-bottom:1px dotted currentColor" data-gap="695-3"><em>H</em><sub>1,1</sub></span>() 表示发送信号在从唯一的发射天线传播到上方接收天线的过程中发生了怎样的变化（如幅度和相位的变化）。同样，下方的天线接收到另一个不同的信号 <span style="border-bottom:1px dotted currentColor" data-gap="695-4"><em>y</em><sub>2</sub> = <em>H</em><sub>1,2</sub>(<em>x</em>)</span>。可是，接收机该怎样处理收到的这两个不同信号呢？这就需要物理层的信号处理技术了。简单地把信号“加”在一起，实质上只是重现了单天线的多径效应。我们可以改为选择信噪比（SNR）最大的 $y_i$ 信号。也可以先对齐所接收信号的相位（传输过程可能引起相移），再将信号相干相加，或许还可以按两个信号的信噪比对各自的贡献加权。从多个接收信号中恢复原始信号有许多技术，这里只举了其中两种 \[Goldsmith 2005; Tze 2005\]。
 
 <a id="b62"></a>
 
@@ -268,7 +272,7 @@ MIMO 系统采用以下两种有根本区别的方式之一，利用发射天线
 
 <a id="b63"></a>
 
-接收机的任务是根据接收到的信号 <span style="border-bottom:1px dotted currentColor" data-gap="696-11"><em>y</em><sub>1</sub></span>、<span style="border-bottom:1px dotted currentColor" data-gap="696-12"><em>y</em><sub>2</sub></span>，确定原始信号 <span style="border-bottom:1px dotted currentColor" data-gap="696-9"><em>x</em><sub>1</sub></span>、<span style="border-bottom:1px dotted currentColor" data-gap="696-10"><em>x</em><sub>2</sub></span>。当然，在实践中，<span data-gap="696-13">[…]</span>() 和 <span data-gap="696-14">[…]</span>() 都是未知的，不过如果收发双方相互配合，就可以对它们做出估计。再注意到[图 7.9](net-7-2.md#b60)(b) 中有两个方程（一个对应 <span style="border-bottom:1px dotted currentColor" data-gap="696-15"><em>y</em><sub>1</sub></span>，一个对应 <span style="border-bottom:1px dotted currentColor" data-gap="696-16"><em>y</em><sub>2</sub></span>）和两个未知量（<span style="border-bottom:1px dotted currentColor" data-gap="696-17"><em>x</em><sub>1</sub></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="696-18"><em>x</em><sub>2</sub></span>），我们便能大致想到，接收机可以采用哪一类信号处理算法来算出原始信号 <span style="border-bottom:1px dotted currentColor" data-gap="696-19"><em>x</em><sub>1</sub></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="696-20"><em>x</em><sub>2</sub></span>。在实践中，发送方还可以通过编码和调制，帮助接收方更准确地估计 <span style="border-bottom:1px dotted currentColor" data-gap="696-21"><em>x</em><sub>1</sub></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="696-22"><em>x</em><sub>2</sub></span>。
+接收机的任务是根据接收到的信号 <span style="border-bottom:1px dotted currentColor" data-gap="696-11"><em>y</em><sub>1</sub></span>、<span style="border-bottom:1px dotted currentColor" data-gap="696-12"><em>y</em><sub>2</sub></span>，确定原始信号 <span style="border-bottom:1px dotted currentColor" data-gap="696-9"><em>x</em><sub>1</sub></span>、<span style="border-bottom:1px dotted currentColor" data-gap="696-10"><em>x</em><sub>2</sub></span>。当然，在实践中，$H_{1,1}$() 和 $H_{2,1}$() 都是未知的，不过如果收发双方相互配合，就可以对它们做出估计。再注意到[图 7.9](net-7-2.md#b60)(b) 中有两个方程（一个对应 <span style="border-bottom:1px dotted currentColor" data-gap="696-15"><em>y</em><sub>1</sub></span>，一个对应 <span style="border-bottom:1px dotted currentColor" data-gap="696-16"><em>y</em><sub>2</sub></span>）和两个未知量（<span style="border-bottom:1px dotted currentColor" data-gap="696-17"><em>x</em><sub>1</sub></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="696-18"><em>x</em><sub>2</sub></span>），我们便能大致想到，接收机可以采用哪一类信号处理算法来算出原始信号 <span style="border-bottom:1px dotted currentColor" data-gap="696-19"><em>x</em><sub>1</sub></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="696-20"><em>x</em><sub>2</sub></span>。在实践中，发送方还可以通过编码和调制，帮助接收方更准确地估计 <span style="border-bottom:1px dotted currentColor" data-gap="696-21"><em>x</em><sub>1</sub></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="696-22"><em>x</em><sub>2</sub></span>。
 
 <a id="b64"></a>
 
@@ -324,7 +328,7 @@ MIMO 信号处理技术的理论和实践远远超出了这里所能涵盖的范
 
 <a id="b77"></a>
 
-在蜂窝网络中，MIMO 技术还用来从一个发送方向多个接收方同时发送数据。这称为多用户 MIMO（MU-MIMO），有时也称为大规模 MIMO。如[图 7.10](net-7-2.md#b76)(b) 所示，MU-MIMO 使用不同的天线子集，同时向多台不同的设备发送数据。每个天线子集又利用 MIMO 空间分集，向一台设备发送多个携带相同信息的信号。此外，MU-MIMO 还经常采用刚刚介绍过的波束成形技术，如[图 7.10](net-7-2.md#b76)(b) 所示。现代 <span data-gap="698-3">[…]</span> 基站使用的 MU-MIMO 天线可以包含一个由多达 <span data-gap="698-4">[…]</span> 个波束成形发射单元组成的阵列，以及数量相同或相近的接收天线单元 \[Ericsson 2024; Samsung 2021\]。
+在蜂窝网络中，MIMO 技术还用来从一个发送方向多个接收方同时发送数据。这称为多用户 MIMO（MU-MIMO），有时也称为大规模 MIMO。如[图 7.10](net-7-2.md#b76)(b) 所示，MU-MIMO 使用不同的天线子集，同时向多台不同的设备发送数据。每个天线子集又利用 MIMO 空间分集，向一台设备发送多个携带相同信息的信号。此外，MU-MIMO 还经常采用刚刚介绍过的波束成形技术，如[图 7.10](net-7-2.md#b76)(b) 所示。现代 <span style="border-bottom:1px dotted currentColor" data-gap="698-3">5G</span> 基站使用的 MU-MIMO 天线可以包含一个由多达 <span data-gap="698-4">[…]</span> 个波束成形发射单元组成的阵列，以及数量相同或相近的接收天线单元 \[Ericsson 2024; Samsung 2021\]。
 
 <a id="b78"></a>
 
@@ -360,13 +364,13 @@ MIMO 信号处理技术的理论和实践远远超出了这里所能涵盖的范
 
 | 频段（通称） | 网络类型 | 许可（L）或免许可（U） | 备注 |
 | --- | --- | --- | --- |
-| <span data-gap="700-1">[…]</span> | WiFi、蓝牙、Zigbee | U | WiFi：<span data-gap="700-2">[…]</span>。见第 7.3.2 节。蓝牙：见[第 7.6.1 节](net-7-6.md#b1)。 |
-| <span data-gap="700-3">[…]</span> | WiFi | U | <span data-gap="700-4">[…]</span>。见第 7.3.2 节。 |
-| <span data-gap="700-5">[…]</span> | WiFi | U | <span data-gap="700-6">[…]</span> ax/be。见第 7.3.2 节。 |
-| <span data-gap="700-7">[…]</span>（蜂窝网络的各种“低频段”频率） | 蜂窝网络 | L | <span data-gap="700-8">[…]</span>。见[第 7.2.2 节](net-7-2.md#b88)。低频段的覆盖距离较远（<span data-gap="700-9">[…]</span> 英里），但速率较低。 |
-| （蜂窝网络的各种“中频段”频率） | 蜂窝网络 | L | <span data-gap="701-1">[…]</span>。见[第 7.3.3 节](net-7-3.md#b98)。中频段是兼顾覆盖距离 <span data-gap="701-2">[…]</span> 和传输速率 <span data-gap="701-3">[…]</span> 的“最佳平衡点”。 |
-| <span data-gap="701-4">[…]</span> 公民宽带无线电服务（CBRS） | 蜂窝网络 | L/U | CBRS 也称为“专用 <span data-gap="701-5">[…]</span>”。 |
-| （蜂窝网络的各种“高频段”频率） | 蜂窝网络 | L | <span data-gap="701-6">[…]</span>。见第 7.3.2 节。高频段的频率也称为“毫米波”频率，覆盖距离短（<span data-gap="701-7">[…]</span> 英里），但速率高（<span data-gap="701-8">[…]</span>）。 |
+| <span style="border-bottom:1px dotted currentColor" data-gap="700-1">2.4 GHz</span> | WiFi、蓝牙、Zigbee | U | WiFi：<span style="border-bottom:1px dotted currentColor" data-gap="700-2">802.11 b/g/n/ax</span>。见第 7.3.2 节。蓝牙：见[第 7.6.1 节](net-7-6.md#b1)。 |
+| <span style="border-bottom:1px dotted currentColor" data-gap="700-3">5 GHz</span> | WiFi | U | <span data-gap="700-4">[…]</span>。见第 7.3.2 节。 |
+| <span style="border-bottom:1px dotted currentColor" data-gap="700-5">6 GHz</span> | WiFi | U | <span style="border-bottom:1px dotted currentColor" data-gap="700-6">802.11</span> ax/be。见第 7.3.2 节。 |
+| <span data-gap="700-7">[…]</span>（蜂窝网络的各种“低频段”频率） | 蜂窝网络 | L | <span style="border-bottom:1px dotted currentColor" data-gap="700-8">2G/3G/4G/5G</span>。见[第 7.2.2 节](net-7-2.md#b88)。低频段的覆盖距离较远（<span style="border-bottom:1px dotted currentColor" data-gap="700-9">数十</span> 英里），但速率较低。 |
+| （蜂窝网络的各种“中频段”频率） | 蜂窝网络 | L | <span style="border-bottom:1px dotted currentColor" data-gap="701-1">2G/3G/4G/5G</span>。见[第 7.3.3 节](net-7-3.md#b98)。中频段是兼顾覆盖距离 <span data-gap="701-2">[…]</span> 和传输速率 <span data-gap="701-3">[…]</span> 的“最佳平衡点”。 |
+| <span style="border-bottom:1px dotted currentColor" data-gap="701-4">3.5 GHz</span> 公民宽带无线电服务（CBRS） | 蜂窝网络 | L/U | CBRS 也称为“专用 <span style="border-bottom:1px dotted currentColor" data-gap="701-5">5G</span>”。 |
+| （蜂窝网络的各种“高频段”频率） | 蜂窝网络 | L | <span style="border-bottom:1px dotted currentColor" data-gap="701-6">5G</span>。见第 7.3.2 节。高频段的频率也称为“毫米波”频率，覆盖距离短（<span data-gap="701-7">[…]</span> 英里），但速率高（<span data-gap="701-8">[…]</span>）。 |
 
 <a id="b86"></a>
 
@@ -410,15 +414,19 @@ MIMO 信号处理技术的理论和实践远远超出了这里所能涵盖的范
 
 <a id="b96"></a>
 
-<span data-gap="703-1">[…]</span>
+$$
+b_1\,b_2\,b_3\,b_4\,b_5\,b_6\,b_7\,b_8
+$$
 
 <a id="b97"></a>
 
-可以扩充为 <span data-gap="703-4">[…]</span>（其中 <span data-gap="703-2">[…]</span> 表示第 <span data-gap="703-3">[…]</span> 个比特的副本）：
+可以扩充为 <span style="border-bottom:1px dotted currentColor" data-gap="703-4">16 位</span>（其中 $b_i'$ 表示第 $i$ 个比特的副本）：
 
 <a id="b98"></a>
 
-<span data-gap="703-5">[…]</span>
+$$
+b_1\,b_1'\;b_2\,b_2'\;b_3\,b_3'\;b_4\,b_4'\;b_5\,b_5'\;b_6\,b_6'\;b_7\,b_7'\;b_8\,b_8'
+$$
 
 <a id="b99"></a>
 
@@ -474,7 +482,7 @@ MIMO 信号处理技术的理论和实践远远超出了这里所能涵盖的范
 
 <a id="b112"></a>
 
-- 振幅调制。在振幅调制（也称为幅移键控，ASK）中，通过让载波信号的振幅在几个离散值之间变化，将比特值编码到载波信号中。[图 7.12](net-7-2.md#b111) 中的“振幅调制”时间轴展示了如何将载波信号的振幅分别设为 <span data-gap="705-3">[…]</span> 或 <span data-gap="705-4">[…]</span>，来编码图中顶部所示的、需要在不同时间段内传输的 <span style="border-bottom:1px dotted currentColor" data-gap="705-1">比特 0</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="705-2">比特 1</span>。
+- 振幅调制。在振幅调制（也称为幅移键控，ASK）中，通过让载波信号的振幅在几个离散值之间变化，将比特值编码到载波信号中。[图 7.12](net-7-2.md#b111) 中的“振幅调制”时间轴展示了如何将载波信号的振幅分别设为 <span style="border-bottom:1px dotted currentColor" data-gap="705-3">0</span> 或 <span style="border-bottom:1px dotted currentColor" data-gap="705-4">1</span>，来编码图中顶部所示的、需要在不同时间段内传输的 <span style="border-bottom:1px dotted currentColor" data-gap="705-1">比特 0</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="705-2">比特 1</span>。
 
 <a id="b113"></a>
 
@@ -514,7 +522,7 @@ MIMO 信号处理技术的理论和实践远远超出了这里所能涵盖的范
 
 <a id="b122"></a>
 
-QPSK 中的 4 个符号可以用一种称为星座图的图简洁地表示出来。星座图上的一个点表示符号的相位（从正东方向，即 <span data-gap="707-6">[…]</span> 的位置开始，沿逆时针方向量取的角度）和振幅（用该点到原点的距离表示）。[图 7.14](net-7-2.md#b124) 中的红点表示 4 个 QPSK 符号。例如，位于右上象限的符号的相位为 <span style="border-bottom:1px dotted currentColor" data-gap="707-7">45</span> 度。正如我们所料，[图 7.14](net-7-2.md#b124) 所示的 4 个 QPSK 符号的相位仍然分别为 <span style="border-bottom:1px dotted currentColor" data-gap="707-8">45°</span>、<span style="border-bottom:1px dotted currentColor" data-gap="707-9">135°</span>、<span style="border-bottom:1px dotted currentColor" data-gap="707-10">225°</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="707-11">315°</span>，而且振幅都相同。
+QPSK 中的 4 个符号可以用一种称为星座图的图简洁地表示出来。星座图上的一个点表示符号的相位（从正东方向，即 <span style="border-bottom:1px dotted currentColor" data-gap="707-6">3 点钟</span> 的位置开始，沿逆时针方向量取的角度）和振幅（用该点到原点的距离表示）。[图 7.14](net-7-2.md#b124) 中的红点表示 4 个 QPSK 符号。例如，位于右上象限的符号的相位为 <span style="border-bottom:1px dotted currentColor" data-gap="707-7">45</span> 度。正如我们所料，[图 7.14](net-7-2.md#b124) 所示的 4 个 QPSK 符号的相位仍然分别为 <span style="border-bottom:1px dotted currentColor" data-gap="707-8">45°</span>、<span style="border-bottom:1px dotted currentColor" data-gap="707-9">135°</span>、<span style="border-bottom:1px dotted currentColor" data-gap="707-10">225°</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="707-11">315°</span>，而且振幅都相同。
 
 <a id="b124"></a>
 
@@ -530,7 +538,7 @@ QPSK 中的 4 个符号可以用一种称为星座图的图简洁地表示出来
 
 <a id="b126"></a>
 
-在 QPSK 中，只调制信号的相位。在正交幅度调制（QAM）中，则同时调制信号的相位和幅度。用星座图可以很直观地说明 QAM。[图 7.15](net-7-2.md#b128) 给出了 <span style="border-bottom:1px dotted currentColor" data-gap="708-1">4-QAM</span>、<span style="border-bottom:1px dotted currentColor" data-gap="708-2">16-QAM</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="708-3">64-QAM</span> 的星座图。“-QAM”前面的数字表示该种 QAM 的符号数。<span style="border-bottom:1px dotted currentColor" data-gap="708-4">4-QAM</span> 本质上与 QPSK 相同，有 <span style="border-bottom:1px dotted currentColor" data-gap="708-5">4</span> 个符号。[图 7.15](net-7-2.md#b128) 还给出了每个符号所编码的比特值，其中 <span style="border-bottom:1px dotted currentColor" data-gap="708-7">4-QAM</span> 为 <span style="border-bottom:1px dotted currentColor" data-gap="708-6">2 位</span>，<span style="border-bottom:1px dotted currentColor" data-gap="708-9">16-QAM</span> 为 <span style="border-bottom:1px dotted currentColor" data-gap="708-8">4 位</span>，<span style="border-bottom:1px dotted currentColor" data-gap="708-11">64-QAM</span> 为 <span style="border-bottom:1px dotted currentColor" data-gap="708-10">6 位</span>。<span data-gap="708-15">[…]</span> 和 WiFi 网络采用了 <span data-gap="708-12">[…]</span>、<span data-gap="708-13">[…]</span> 和 <span data-gap="708-14">[…]</span>，而在 <span data-gap="708-17">[…]</span> 和 <span data-gap="708-18">[…]</span> 标准中，还出现了更高阶的 QAM <span data-gap="708-16">[…]</span>。
+在 QPSK 中，只调制信号的相位。在正交幅度调制（QAM）中，则同时调制信号的相位和幅度。用星座图可以很直观地说明 QAM。[图 7.15](net-7-2.md#b128) 给出了 <span style="border-bottom:1px dotted currentColor" data-gap="708-1">4-QAM</span>、<span style="border-bottom:1px dotted currentColor" data-gap="708-2">16-QAM</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="708-3">64-QAM</span> 的星座图。“-QAM”前面的数字表示该种 QAM 的符号数。<span style="border-bottom:1px dotted currentColor" data-gap="708-4">4-QAM</span> 本质上与 QPSK 相同，有 <span style="border-bottom:1px dotted currentColor" data-gap="708-5">4</span> 个符号。[图 7.15](net-7-2.md#b128) 还给出了每个符号所编码的比特值，其中 <span style="border-bottom:1px dotted currentColor" data-gap="708-7">4-QAM</span> 为 <span style="border-bottom:1px dotted currentColor" data-gap="708-6">2 位</span>，<span style="border-bottom:1px dotted currentColor" data-gap="708-9">16-QAM</span> 为 <span style="border-bottom:1px dotted currentColor" data-gap="708-8">4 位</span>，<span style="border-bottom:1px dotted currentColor" data-gap="708-11">64-QAM</span> 为 <span style="border-bottom:1px dotted currentColor" data-gap="708-10">6 位</span>。<span style="border-bottom:1px dotted currentColor" data-gap="708-15">4G/5G</span> 和 WiFi 网络采用了 <span style="border-bottom:1px dotted currentColor" data-gap="708-12">16-QAM</span>、<span style="border-bottom:1px dotted currentColor" data-gap="708-13">64-QAM</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="708-14">256-QAM</span>，而在 <span style="border-bottom:1px dotted currentColor" data-gap="708-17">WiFi 6</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="708-18">WiFi 7</span> 标准中，还出现了更高阶的 QAM <span style="border-bottom:1px dotted currentColor" data-gap="708-16">（1024-QAM）</span>。
 
 <a id="b128"></a>
 

@@ -2,7 +2,7 @@
 
 原版第 684–711 页 · [中文](../zh/net-7-2.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-7-2)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-7-2)
 
 参校 · 中文第 8 版第 370 页 · 7.2 无线链路和网络特征
 
@@ -40,11 +40,11 @@ At the most basic level, a time-varying electric current in an antenna at one lo
 
 <a id="b8"></a>
 
-- <em>frequency</em>: <span data-gap="685-2">[…]</span> time, measured in Hertz (Hz). A one-megahertz (MHz) wave, for example, has <span data-gap="685-3">[…]</span>;
+- <em>frequency</em>: <span style="border-bottom:1px dotted currentColor" data-gap="685-2">1/cycle</span> time, measured in Hertz (Hz). A one-megahertz (MHz) wave, for example, has <span style="border-bottom:1px dotted currentColor" data-gap="685-3">one million cycles per second</span>;
 
 <a id="b9"></a>
 
-- <em>phase</em>: the fraction of a cycle covered up until time <span data-gap="685-4">[…]</span>. As shown in [Figure 7.2](net-7-2.md#b11), phase is measured from a reference point in time, typically, when the wave’s amplitude is zero and increasing. Phase is also typically expressed in angular units, i.e., from <span style="border-bottom:1px dotted currentColor" data-gap="685-5">0</span> to <span style="border-bottom:1px dotted currentColor" data-gap="685-6">360</span> degrees. Thus, if the phase were equal to <span data-gap="685-7">[…]</span> percent of a cycle, this would correspond to a phase of <span data-gap="685-8">[…]</span> degrees.
+- <em>phase</em>: the fraction of a cycle covered up until time $t$. As shown in [Figure 7.2](net-7-2.md#b11), phase is measured from a reference point in time, typically, when the wave’s amplitude is zero and increasing. Phase is also typically expressed in angular units, i.e., from <span style="border-bottom:1px dotted currentColor" data-gap="685-5">0</span> to <span style="border-bottom:1px dotted currentColor" data-gap="685-6">360</span> degrees. Thus, if the phase were equal to <span data-gap="685-7">[…]</span> percent of a cycle, this would correspond to a phase of <span data-gap="685-8">[…]</span> degrees.
 
 <a id="b11"></a>
 
@@ -56,7 +56,7 @@ At the most basic level, a time-varying electric current in an antenna at one lo
 
 <a id="b12"></a>
 
-Electromagnetic waves have a direction and propagate at approximately the speed of light, <span data-gap="686-1">[…]</span>.
+Electromagnetic waves have a direction and propagate at approximately the speed of light, $3\times 10^8\ \mathrm{m/s}$.
 
 <a id="b13"></a>
 
@@ -84,13 +84,13 @@ The idealized electromagnetic wave in [Figure 7.2](net-7-2.md#b11) has just one 
 
 <a id="b19"></a>
 
-Equipped with the concept of power spectral density, we can now carefully define the notion of a radio signal’s <strong>bandwidth</strong>— a key physical-layer concept in wireless networks. A radio signal’s bandwidth, as its name suggests, is the width (measured in Hz) of the range of frequencies occupied by the signal. The signal in [Figure 7.3(b)](net-7-2.md#b18), has a bandwidth of <span style="border-bottom:1px dotted currentColor" data-gap="687-1">22 </span>MHz, with its power spread evenly between <span style="border-bottom:1px dotted currentColor" data-gap="687-2">2.427</span> and <span style="border-bottom:1px dotted currentColor" data-gap="687-3">2.449</span> GHz. We’ll see in [Section 7.6](net-7-6.md) that this particular <span style="border-bottom:1px dotted currentColor" data-gap="687-4">22</span>-MHz-wide “channel”—i.e., a radio channel with a <span style="border-bottom:1px dotted currentColor" data-gap="687-5">22 </span>MHz bandwidth—corresponds to channel <span data-gap="687-6">[…]</span> in a WiFi network.
+Equipped with the concept of power spectral density, we can now carefully define the notion of a radio signal’s <strong>bandwidth</strong>— a key physical-layer concept in wireless networks. A radio signal’s bandwidth, as its name suggests, is the width (measured in Hz) of the range of frequencies occupied by the signal. The signal in [Figure 7.3(b)](net-7-2.md#b18), has a bandwidth of <span style="border-bottom:1px dotted currentColor" data-gap="687-1">22 </span>MHz, with its power spread evenly between <span style="border-bottom:1px dotted currentColor" data-gap="687-2">2.427</span> and <span style="border-bottom:1px dotted currentColor" data-gap="687-3">2.449</span> GHz. We’ll see in [Section 7.6](net-7-6.md) that this particular <span style="border-bottom:1px dotted currentColor" data-gap="687-4">22</span>-MHz-wide “channel”—i.e., a radio channel with a <span style="border-bottom:1px dotted currentColor" data-gap="687-5">22 </span>MHz bandwidth—corresponds to channel <span style="border-bottom:1px dotted currentColor" data-gap="687-6">6</span> in a WiFi network.
 
 > 校注　本段指向第 7.6 节。WiFi 的信道划分见第 7.3.2 节图 7.23。图 7.3(b) 展示的是 22 MHz 宽的理想信号，图 7.23(a) 标注的是 20 MHz 信道。
 
 <a id="b20"></a>
 
-It’s important to note that this precise notion of signal “bandwidth” in the wireless physical layer—the width of the frequency band occupied by a radio signal—is <em>very different</em> from the rather informal use of the term “bandwidth” elsewhere in networking to refer to a link’s bit transmission rate or capacity. Students are often understandably confused by this. For starters, note that radio signal bandwidth is measured in Hertz, while a link’s transmission rate is measured in bits per second (bps). As we’ll see, a radio channel’s bandwidth (in Hertz) <em>is</em> related to the rate at which bits can be transmitted across a radio link (in bits per second). In general, the larger the bandwidth, the higher the rate at which bits can be transmitted. For example, a <span data-gap="687-7">[…]</span>-MHz-wide <span data-gap="687-8">[…]</span> WiFi channel ([Section 7.3.2](net-7-3.md#b46)) supports a maximum transmission rate of <span data-gap="687-9">[…]</span> Mbps, while a <span data-gap="687-10">[…]</span> <span data-gap="687-11">[…]</span> WiFi channel has a maximum transmission rate of <span data-gap="687-12">[…]</span> Mbps \[Intel 2024\]. But as we will see, the relationship between radio channel bandwidth (measured in Hertz) and link transmission bandwidth (measured in bits per second) is rather complex. We’ll be careful to use the term “bandwidth” in this chapter to mean the width of the frequency band occupied by a radio signal.
+It’s important to note that this precise notion of signal “bandwidth” in the wireless physical layer—the width of the frequency band occupied by a radio signal—is <em>very different</em> from the rather informal use of the term “bandwidth” elsewhere in networking to refer to a link’s bit transmission rate or capacity. Students are often understandably confused by this. For starters, note that radio signal bandwidth is measured in Hertz, while a link’s transmission rate is measured in bits per second (bps). As we’ll see, a radio channel’s bandwidth (in Hertz) <em>is</em> related to the rate at which bits can be transmitted across a radio link (in bits per second). In general, the larger the bandwidth, the higher the rate at which bits can be transmitted. For example, a <span style="border-bottom:1px dotted currentColor" data-gap="687-7">20</span>-MHz-wide <span style="border-bottom:1px dotted currentColor" data-gap="687-8">802.11n</span> WiFi channel ([Section 7.3.2](net-7-3.md#b46)) supports a maximum transmission rate of <span data-gap="687-9">[…]</span> Mbps, while a <span style="border-bottom:1px dotted currentColor" data-gap="687-10">40-MHz-wide</span> <span style="border-bottom:1px dotted currentColor" data-gap="687-11">802.11n</span> WiFi channel has a maximum transmission rate of <span data-gap="687-12">[…]</span> Mbps \[Intel 2024\]. But as we will see, the relationship between radio channel bandwidth (measured in Hertz) and link transmission bandwidth (measured in bits per second) is rather complex. We’ll be careful to use the term “bandwidth” in this chapter to mean the width of the frequency band occupied by a radio signal.
 
 <a id="b21"></a>
 
@@ -98,7 +98,7 @@ We know from our everyday experience (e.g., from listening to AM, FM, or satelli
 
 <a id="b22"></a>
 
-- <em>Interfering transmitters</em>. Certain radio frequency bands are reserved for “unlicensed” use, meaning that <em>many</em> industrial and consumer devices can transmit radio waves in that band, subject to power restrictions. One of these bands is the <span data-gap="688-1">[…]</span> band, where baby monitors, garage door openers, and many other home devices can all transmit signals. Even more importantly, many networks—WiFi, Bluetooth and Zigbee (IEEE 802.15.4) networks, for example—use the unlicensed <span data-gap="688-2">[…]</span> band and do so in an uncoordinated manner. Of course, it’s fine when it’s <em>your</em> WiFi network using this band, but nearby networks owned by <em>others</em> look just like noise to your network! As the saying goes, “One person’s network transmission is another person’s noise.”
+- <em>Interfering transmitters</em>. Certain radio frequency bands are reserved for “unlicensed” use, meaning that <em>many</em> industrial and consumer devices can transmit radio waves in that band, subject to power restrictions. One of these bands is the <span style="border-bottom:1px dotted currentColor" data-gap="688-1">2.4 GHz</span> band, where baby monitors, garage door openers, and many other home devices can all transmit signals. Even more importantly, many networks—WiFi, Bluetooth and Zigbee (IEEE 802.15.4) networks, for example—use the unlicensed <span style="border-bottom:1px dotted currentColor" data-gap="688-2">2.4 GHz</span> band and do so in an uncoordinated manner. Of course, it’s fine when it’s <em>your</em> WiFi network using this band, but nearby networks owned by <em>others</em> look just like noise to your network! As the saying goes, “One person’s network transmission is another person’s noise.”
 
 > 中文第 8 版第 370 页　（仅供参校）第 8 版以 2.4 GHz 频段为例，说明同频段运行的无绳电话与 802.11b 无线局域网可能相互干扰。
 
@@ -128,11 +128,13 @@ The ratio of the signal power to noise power is known as the <strong>signal-to-n
 
 <a id="b29"></a>
 
-<span data-gap="689-6">[…]</span>
+$$
+\mathrm{SNR}_{\mathrm{dB}}=10\log_{10}\!\left(\frac{P_{\mathrm{signal}}}{P_{\mathrm{noise}}}\right)
+$$
 
 <a id="b30"></a>
 
-Note that an SNR value of <span data-gap="689-1">[…]</span> means that there is an equal amount of signal and noise. For WiFi networks, a minimum acceptable value of SNR in a received signal is around <span data-gap="689-2">[…]</span> \[Meraki 2023\]; the minimum acceptable value for LTE ranges from –<span data-gap="689-3">[…]</span> to <span data-gap="689-4">[…]</span>, depending on the modulation technique used; see [Section 7.2.2](net-7-2.md#b88) \[Rohde and Schwarz 2013\].
+Note that an SNR value of <span style="border-bottom:1px dotted currentColor" data-gap="689-1">0</span> means that there is an equal amount of signal and noise. For WiFi networks, a minimum acceptable value of SNR in a received signal is around <span data-gap="689-2">[…]</span> \[Meraki 2023\]; the minimum acceptable value for LTE ranges from –<span data-gap="689-3">[…]</span> to <span data-gap="689-4">[…]</span>, depending on the modulation technique used; see [Section 7.2.2](net-7-2.md#b88) \[Rohde and Schwarz 2013\].
 
 <a id="b31"></a>
 
@@ -140,7 +142,9 @@ With the concepts of power, bandwidth and noise in hand, we’re now ready to st
 
 <a id="b32"></a>
 
-<span data-gap="689-5">[…]</span>
+$$
+C=B\log_2\!\left(1+\frac{P_{\mathrm{signal}}}{P_{\mathrm{noise}}}\right)
+$$
 
 <a id="b33"></a>
 
@@ -170,7 +174,7 @@ A radio signal can change in important ways as it propagates from transmitter to
 
 <a id="b39"></a>
 
-where <span data-gap="690-2">[…]</span> and <span data-gap="690-3">[…]</span> are the transmitted and received powers, respectively, <span data-gap="690-4">[…]</span> is a signal’s frequency, and <span style="border-bottom:1px dotted currentColor" data-gap="690-5"><em>d</em></span> is the distance between the transmitter and receiver.
+where $P_{\mathrm{transmitted}}$ and $P_{\mathrm{received}}$ are the transmitted and received powers, respectively, $f$ is a signal’s frequency, and <span style="border-bottom:1px dotted currentColor" data-gap="690-5"><em>d</em></span> is the distance between the transmitter and receiver.
 
 <a id="b40"></a>
 
@@ -236,7 +240,7 @@ Multipath also places constraints on the maximum rate at which a transmitter can
 
 <a id="b55"></a>
 
-The antennas deployed in most of today’s wireless cellular and WiFi base stations and devices aren’t <em>at all</em> like your grandparent’s (or even your parent’s) antennas! Beginning in the early 2000s wireless networks began moving from systems with a single antenna at the transmitter and a single antenna at the receiver, to <strong>multiple-input and multiple-output (MIMO)</strong> antennas that use multiple antennas at both the transmitter and receiver. As we’ll see, these innovative MIMO technologies have allowed radio networks to significantly increase link throughput (the number of bits per second successfully received) between transmitter and receiver. One immediate advantage of having multiple antennas at the receiver should be apparent –<span data-gap="694-1">[…]</span> receiver antennas means (to a first approximation) that the total received signal has <span data-gap="694-2">[…]</span> times more power. But MIMO systems are about much more than that!
+The antennas deployed in most of today’s wireless cellular and WiFi base stations and devices aren’t <em>at all</em> like your grandparent’s (or even your parent’s) antennas! Beginning in the early 2000s wireless networks began moving from systems with a single antenna at the transmitter and a single antenna at the receiver, to <strong>multiple-input and multiple-output (MIMO)</strong> antennas that use multiple antennas at both the transmitter and receiver. As we’ll see, these innovative MIMO technologies have allowed radio networks to significantly increase link throughput (the number of bits per second successfully received) between transmitter and receiver. One immediate advantage of having multiple antennas at the receiver should be apparent –$N$ receiver antennas means (to a first approximation) that the total received signal has $N$ times more power. But MIMO systems are about much more than that!
 
 <a id="b56"></a>
 
@@ -260,7 +264,7 @@ MIMO gains its advantages over single-antenna systems by exploiting the multiple
 
 <a id="b61"></a>
 
-Suppose that the transmitter sends an original signal, <span style="border-bottom:1px dotted currentColor" data-gap="695-1"><em>x</em></span>. The upper antenna receives a signal <span style="border-bottom:1px dotted currentColor" data-gap="695-2"><em>y</em><sub>1</sub> = <em>H</em><sub>1,1</sub>(<em>x</em>)</span>, where the <span style="border-bottom:1px dotted currentColor" data-gap="695-3"><em>H</em><sub>1,1</sub></span><em>()</em> function represents how the transmitted signal has been changed (e.g., in amplitude and phase) between the single transmitter antenna and the upper receiver antenna. Similarly, the lower antenna receives a different signal <span style="border-bottom:1px dotted currentColor" data-gap="695-4"><em>y</em><sub>2</sub> = <em>H</em><sub>1,2</sub>(<em>x</em>)</span>. But what should the receiver do with these two different received signals? This is where physical-layer signal-processing techniques come in. Simply “adding” the signals together would essentially just recreate the effects of single-antenna multipath. One might instead choose to select the <span data-gap="695-5">[…]</span> signal with the largest SNR. Or one might first choose to align the phases of the received signals (which may have been shifted as a result of transmission) and <em>then</em> coherently add the signals together, perhaps weighting the contributions of the two signals by their SNRs. These are but two of the many techniques that can be used to recover the original signal from multiple received signals \[Goldsmith 2005; Tze 2005\].
+Suppose that the transmitter sends an original signal, <span style="border-bottom:1px dotted currentColor" data-gap="695-1"><em>x</em></span>. The upper antenna receives a signal <span style="border-bottom:1px dotted currentColor" data-gap="695-2"><em>y</em><sub>1</sub> = <em>H</em><sub>1,1</sub>(<em>x</em>)</span>, where the <span style="border-bottom:1px dotted currentColor" data-gap="695-3"><em>H</em><sub>1,1</sub></span><em>()</em> function represents how the transmitted signal has been changed (e.g., in amplitude and phase) between the single transmitter antenna and the upper receiver antenna. Similarly, the lower antenna receives a different signal <span style="border-bottom:1px dotted currentColor" data-gap="695-4"><em>y</em><sub>2</sub> = <em>H</em><sub>1,2</sub>(<em>x</em>)</span>. But what should the receiver do with these two different received signals? This is where physical-layer signal-processing techniques come in. Simply “adding” the signals together would essentially just recreate the effects of single-antenna multipath. One might instead choose to select the $y_i$ signal with the largest SNR. Or one might first choose to align the phases of the received signals (which may have been shifted as a result of transmission) and <em>then</em> coherently add the signals together, perhaps weighting the contributions of the two signals by their SNRs. These are but two of the many techniques that can be used to recover the original signal from multiple received signals \[Goldsmith 2005; Tze 2005\].
 
 <a id="b62"></a>
 
@@ -268,7 +272,7 @@ Suppose that the transmitter sends an original signal, <span style="border-botto
 
 <a id="b63"></a>
 
-The receiver’s task is to determine the original signals <span style="border-bottom:1px dotted currentColor" data-gap="696-9"><em>x</em><sub>1</sub></span>, <span style="border-bottom:1px dotted currentColor" data-gap="696-10"><em>x</em><sub>2</sub></span>, given the received signals, <span style="border-bottom:1px dotted currentColor" data-gap="696-11"><em>y</em><sub>1</sub></span>, <span style="border-bottom:1px dotted currentColor" data-gap="696-12"><em>y</em><sub>2</sub></span>. Of course, <span data-gap="696-13">[…]</span><em>()</em> and <span data-gap="696-14">[…]</span><em>()</em> are unknown in practice, but they <em>can</em> be estimated if the sender and receiver work together. This, together with the observation that [Figure 7.9(b)](net-7-2.md#b60) has two equations (one for <span style="border-bottom:1px dotted currentColor" data-gap="696-15"><em>y</em><sub>1</sub></span>, one for <span style="border-bottom:1px dotted currentColor" data-gap="696-16"><em>y</em><sub>2</sub></span>) with two unknowns (<span style="border-bottom:1px dotted currentColor" data-gap="696-17"><em>x</em><sub>1</sub></span> and <span style="border-bottom:1px dotted currentColor" data-gap="696-18"><em>x</em><sub>2</sub></span>), hints at the type of signal processing algorithms that might be used at the receiver to compute the original signals, <span style="border-bottom:1px dotted currentColor" data-gap="696-19"><em>x</em><sub>1</sub></span> and <span style="border-bottom:1px dotted currentColor" data-gap="696-20"><em>x</em><sub>2</sub></span>. In practice, a sender can also perform coding and modulation that helps the receiver improve its estimates for <span style="border-bottom:1px dotted currentColor" data-gap="696-21"><em>x</em><sub>1</sub></span> and <span style="border-bottom:1px dotted currentColor" data-gap="696-22"><em>x</em><sub>2</sub></span>.
+The receiver’s task is to determine the original signals <span style="border-bottom:1px dotted currentColor" data-gap="696-9"><em>x</em><sub>1</sub></span>, <span style="border-bottom:1px dotted currentColor" data-gap="696-10"><em>x</em><sub>2</sub></span>, given the received signals, <span style="border-bottom:1px dotted currentColor" data-gap="696-11"><em>y</em><sub>1</sub></span>, <span style="border-bottom:1px dotted currentColor" data-gap="696-12"><em>y</em><sub>2</sub></span>. Of course, $H_{1,1}$<em>()</em> and $H_{2,1}$<em>()</em> are unknown in practice, but they <em>can</em> be estimated if the sender and receiver work together. This, together with the observation that [Figure 7.9(b)](net-7-2.md#b60) has two equations (one for <span style="border-bottom:1px dotted currentColor" data-gap="696-15"><em>y</em><sub>1</sub></span>, one for <span style="border-bottom:1px dotted currentColor" data-gap="696-16"><em>y</em><sub>2</sub></span>) with two unknowns (<span style="border-bottom:1px dotted currentColor" data-gap="696-17"><em>x</em><sub>1</sub></span> and <span style="border-bottom:1px dotted currentColor" data-gap="696-18"><em>x</em><sub>2</sub></span>), hints at the type of signal processing algorithms that might be used at the receiver to compute the original signals, <span style="border-bottom:1px dotted currentColor" data-gap="696-19"><em>x</em><sub>1</sub></span> and <span style="border-bottom:1px dotted currentColor" data-gap="696-20"><em>x</em><sub>2</sub></span>. In practice, a sender can also perform coding and modulation that helps the receiver improve its estimates for <span style="border-bottom:1px dotted currentColor" data-gap="696-21"><em>x</em><sub>1</sub></span> and <span style="border-bottom:1px dotted currentColor" data-gap="696-22"><em>x</em><sub>2</sub></span>.
 
 <a id="b64"></a>
 
@@ -324,7 +328,7 @@ Our MIMO discussion above has implicitly focused so far on <strong>Single-user M
 
 <a id="b77"></a>
 
-In cellular networks, MIMO techniques are also used to send from one sender to <em>many</em> receivers <em>simultaneously</em>. This is known as <strong>Multi-user MIMO (MU-MIMO)</strong>, or sometimes as Massive MIMO. MU-MIMO uses different subsets of its antennas to transmit to multiple different devices at the same time, as shown in [Figure 7.10(b)](net-7-2.md#b76). Each subset of antennas, in turn, uses MIMO spatial diversity to transmit multiple signals with the same information to a device. In addition, MU-MIMO often employs beamforming as just described and shown in [Figure 7.10(b)](net-7-2.md#b76). A modern MU-MIMO antenna for a <span data-gap="698-3">[…]</span> base station can contain an array of up to <span data-gap="698-4">[…]</span> beamforming transmitter elements, and an equal or similar number of receiving antenna elements \[Ericsson 2024; Samsung 2021\].
+In cellular networks, MIMO techniques are also used to send from one sender to <em>many</em> receivers <em>simultaneously</em>. This is known as <strong>Multi-user MIMO (MU-MIMO)</strong>, or sometimes as Massive MIMO. MU-MIMO uses different subsets of its antennas to transmit to multiple different devices at the same time, as shown in [Figure 7.10(b)](net-7-2.md#b76). Each subset of antennas, in turn, uses MIMO spatial diversity to transmit multiple signals with the same information to a device. In addition, MU-MIMO often employs beamforming as just described and shown in [Figure 7.10(b)](net-7-2.md#b76). A modern MU-MIMO antenna for a <span style="border-bottom:1px dotted currentColor" data-gap="698-3">5G</span> base station can contain an array of up to <span data-gap="698-4">[…]</span> beamforming transmitter elements, and an equal or similar number of receiving antenna elements \[Ericsson 2024; Samsung 2021\].
 
 <a id="b78"></a>
 
@@ -360,13 +364,13 @@ Table 7.1: Most common US spectrum bands used by wireless networks (non-exhausti
 
 | Spectrum band (informal name) | Network Type | (L)icensed (U)nlicensed | Comments |
 | --- | --- | --- | --- |
-| <span data-gap="700-1">[…]</span> | WiFi, Bluetooth, Zigbee | U | WiFi: <span data-gap="700-2">[…]</span>. See Section 7.3.2. Bluetooth: See [Section 7.6.1](net-7-6.md#b1). |
-| <span data-gap="700-3">[…]</span> | WiFi | U | <span data-gap="700-4">[…]</span>. See Section 7.3.2. |
-| <span data-gap="700-5">[…]</span> | WiFi | U | <span data-gap="700-6">[…]</span> ax/be. See Section 7.3.2. |
-| <span data-gap="700-7">[…]</span> (various cellular “low-band” frequencies) | cellular | L | <span data-gap="700-8">[…]</span>. See [Section 7.2.2](net-7-2.md#b88). Low-band frequences cover longer distances (<span data-gap="700-9">[…]</span> of miles), but at lower speeds. |
-| (various cellular “mid-band” frequencies) | cellular | L | <span data-gap="701-1">[…]</span>. See [Section 7.3.3](net-7-3.md#b98). Midband frequencies are the “sweet spot,” balancing distances <span data-gap="701-2">[…]</span> and transmission rates <span data-gap="701-3">[…]</span>. |
-| <span data-gap="701-4">[…]</span> Citizens Broadband Radio Service (CBRS) | cellular | L/U | CBRS also known as “Private <span data-gap="701-5">[…]</span>”. |
-| (various cellular “high-band” frequencies) | cellular | L | <span data-gap="701-6">[…]</span>. See Section 7.3.2. High band frequencies, also known as “millimeter wave” frequencies, cover short distances (<span data-gap="701-7">[…]</span> mile), but at high speeds (<span data-gap="701-8">[…]</span> |
+| <span style="border-bottom:1px dotted currentColor" data-gap="700-1">2.4 GHz</span> | WiFi, Bluetooth, Zigbee | U | WiFi: <span style="border-bottom:1px dotted currentColor" data-gap="700-2">802.11 b/g/n/ax</span>. See Section 7.3.2. Bluetooth: See [Section 7.6.1](net-7-6.md#b1). |
+| <span style="border-bottom:1px dotted currentColor" data-gap="700-3">5 GHz</span> | WiFi | U | <span data-gap="700-4">[…]</span>. See Section 7.3.2. |
+| <span style="border-bottom:1px dotted currentColor" data-gap="700-5">6 GHz</span> | WiFi | U | <span style="border-bottom:1px dotted currentColor" data-gap="700-6">802.11</span> ax/be. See Section 7.3.2. |
+| <span data-gap="700-7">[…]</span> (various cellular “low-band” frequencies) | cellular | L | <span style="border-bottom:1px dotted currentColor" data-gap="700-8">2G/3G/4G/5G</span>. See [Section 7.2.2](net-7-2.md#b88). Low-band frequences cover longer distances (<span style="border-bottom:1px dotted currentColor" data-gap="700-9">10s</span> of miles), but at lower speeds. |
+| (various cellular “mid-band” frequencies) | cellular | L | <span style="border-bottom:1px dotted currentColor" data-gap="701-1">2G/3G/4G/5G</span>. See [Section 7.3.3](net-7-3.md#b98). Midband frequencies are the “sweet spot,” balancing distances <span data-gap="701-2">[…]</span> and transmission rates <span data-gap="701-3">[…]</span>. |
+| <span style="border-bottom:1px dotted currentColor" data-gap="701-4">3.5 GHz</span> Citizens Broadband Radio Service (CBRS) | cellular | L/U | CBRS also known as “Private <span style="border-bottom:1px dotted currentColor" data-gap="701-5">5G</span>”. |
+| (various cellular “high-band” frequencies) | cellular | L | <span style="border-bottom:1px dotted currentColor" data-gap="701-6">5G</span>. See Section 7.3.2. High band frequencies, also known as “millimeter wave” frequencies, cover short distances (<span data-gap="701-7">[…]</span> mile), but at high speeds (<span data-gap="701-8">[…]</span> |
 
 <a id="b86"></a>
 
@@ -410,15 +414,19 @@ The transmitted bits might also be reordered, e.g., spreading redundant bits amo
 
 <a id="b96"></a>
 
-<span data-gap="703-1">[…]</span>
+$$
+b_1\,b_2\,b_3\,b_4\,b_5\,b_6\,b_7\,b_8
+$$
 
 <a id="b97"></a>
 
-might be expanded (where <span data-gap="703-2">[…]</span> denotes a copy of the <span data-gap="703-3">[…]</span> bit) to <span data-gap="703-4">[…]</span>:
+might be expanded (where $b_i'$ denotes a copy of the $i\mathrm{th}$ bit) to <span style="border-bottom:1px dotted currentColor" data-gap="703-4">16 bits</span>:
 
 <a id="b98"></a>
 
-<span data-gap="703-5">[…]</span>
+$$
+b_1\,b_1'\;b_2\,b_2'\;b_3\,b_3'\;b_4\,b_4'\;b_5\,b_5'\;b_6\,b_6'\;b_7\,b_7'\;b_8\,b_8'
+$$
 
 <a id="b99"></a>
 
@@ -474,7 +482,7 @@ As shown in [Figure 7.12](net-7-2.md#b111), there are three common approaches fo
 
 <a id="b112"></a>
 
-- <strong><em>Amplitude Modulation</em></strong><em>.</em> In amplitude modulation, also known as amplitude shift keying <strong>(ASK)</strong>, bit values are encoded into the carrier signal by changing the signal’s <strong><em>amplitude</em></strong> among several discrete values. The “amplitude modulation” timeline in [Figure 7.12](net-7-2.md#b111) shows how the <span style="border-bottom:1px dotted currentColor" data-gap="705-1">0-</span> and <span style="border-bottom:1px dotted currentColor" data-gap="705-2">1-bit</span> values at the top of the figure that are to be transmitted during different intervals of time are encoded by setting the carrier signal’s amplitude to <span data-gap="705-3">[…]</span> or <span data-gap="705-4">[…]</span>, respectively.
+- <strong><em>Amplitude Modulation</em></strong><em>.</em> In amplitude modulation, also known as amplitude shift keying <strong>(ASK)</strong>, bit values are encoded into the carrier signal by changing the signal’s <strong><em>amplitude</em></strong> among several discrete values. The “amplitude modulation” timeline in [Figure 7.12](net-7-2.md#b111) shows how the <span style="border-bottom:1px dotted currentColor" data-gap="705-1">0-</span> and <span style="border-bottom:1px dotted currentColor" data-gap="705-2">1-bit</span> values at the top of the figure that are to be transmitted during different intervals of time are encoded by setting the carrier signal’s amplitude to <span style="border-bottom:1px dotted currentColor" data-gap="705-3">0</span> or <span style="border-bottom:1px dotted currentColor" data-gap="705-4">1</span>, respectively.
 
 <a id="b113"></a>
 
@@ -514,7 +522,7 @@ Notice that in QPSK, all signals have the same amplitude but have phase values s
 
 <a id="b122"></a>
 
-The four symbols in QPSK can be succinctly characterized in a diagram known as a <strong>constellation diagram</strong>. A point in a constellation diagram depicts the symbol’s phase (measured in degrees counterclockwise from the east, i.e., <span data-gap="707-6">[…]</span>, position) and amplitude (measured in distance from the origin). The four QPSK symbols are represented as red dots in [Figure 7.14](net-7-2.md#b124). For example, the symbol in the northeast quadrant has a phase of <span style="border-bottom:1px dotted currentColor" data-gap="707-7">45</span> degrees. As we’d expect, the four QPSK symbols shown in [Figure 7.14](net-7-2.md#b124) have the same phases of <span style="border-bottom:1px dotted currentColor" data-gap="707-8">45°</span>, <span style="border-bottom:1px dotted currentColor" data-gap="707-9">135°</span>, <span style="border-bottom:1px dotted currentColor" data-gap="707-10">225°</span>, and <span style="border-bottom:1px dotted currentColor" data-gap="707-11">315°</span> and all have the same amplitude.
+The four symbols in QPSK can be succinctly characterized in a diagram known as a <strong>constellation diagram</strong>. A point in a constellation diagram depicts the symbol’s phase (measured in degrees counterclockwise from the east, i.e., <span style="border-bottom:1px dotted currentColor" data-gap="707-6">3:00</span>, position) and amplitude (measured in distance from the origin). The four QPSK symbols are represented as red dots in [Figure 7.14](net-7-2.md#b124). For example, the symbol in the northeast quadrant has a phase of <span style="border-bottom:1px dotted currentColor" data-gap="707-7">45</span> degrees. As we’d expect, the four QPSK symbols shown in [Figure 7.14](net-7-2.md#b124) have the same phases of <span style="border-bottom:1px dotted currentColor" data-gap="707-8">45°</span>, <span style="border-bottom:1px dotted currentColor" data-gap="707-9">135°</span>, <span style="border-bottom:1px dotted currentColor" data-gap="707-10">225°</span>, and <span style="border-bottom:1px dotted currentColor" data-gap="707-11">315°</span> and all have the same amplitude.
 
 <a id="b124"></a>
 
@@ -530,7 +538,7 @@ The four symbols in QPSK can be succinctly characterized in a diagram known as a
 
 <a id="b126"></a>
 
-In QPSK, only the signal’s phase is modulated. In <strong>quadrature amplitude modulation (QAM)</strong>, a signal’s phase <em>and</em> its amplitude are both modulated. QAM is nicely illustrated using constellation diagrams. [Figure 7.15](net-7-2.md#b128) shows the constellation diagrams for <span style="border-bottom:1px dotted currentColor" data-gap="708-1">4-QAM</span>, <span style="border-bottom:1px dotted currentColor" data-gap="708-2">16-QAM</span> and <span style="border-bottom:1px dotted currentColor" data-gap="708-3">64-QAM</span>. The number preceding “-QAM” refers to the number of symbols in this version of QAM. <span style="border-bottom:1px dotted currentColor" data-gap="708-4">4-QAM</span> is essentially the same as QPSK and has <span style="border-bottom:1px dotted currentColor" data-gap="708-5">4</span> symbols. [Figure 7.15](net-7-2.md#b128) also shows the bit values encoded by a symbol—<span style="border-bottom:1px dotted currentColor" data-gap="708-6">2 bits</span> for <span style="border-bottom:1px dotted currentColor" data-gap="708-7">4-QAM</span>, <span style="border-bottom:1px dotted currentColor" data-gap="708-8">4 bits</span> for <span style="border-bottom:1px dotted currentColor" data-gap="708-9">16-QAM</span>, and <span style="border-bottom:1px dotted currentColor" data-gap="708-10">6 bits</span> for <span style="border-bottom:1px dotted currentColor" data-gap="708-11">64-QAM</span>. <span data-gap="708-12">[…]</span>, <span data-gap="708-13">[…]</span> and <span data-gap="708-14">[…]</span> are used in <span data-gap="708-15">[…]</span> and WiFi networks, with higher order QAMs <span data-gap="708-16">[…]</span> appearing in the <span data-gap="708-17">[…]</span> and <span data-gap="708-18">[…]</span> standards.
+In QPSK, only the signal’s phase is modulated. In <strong>quadrature amplitude modulation (QAM)</strong>, a signal’s phase <em>and</em> its amplitude are both modulated. QAM is nicely illustrated using constellation diagrams. [Figure 7.15](net-7-2.md#b128) shows the constellation diagrams for <span style="border-bottom:1px dotted currentColor" data-gap="708-1">4-QAM</span>, <span style="border-bottom:1px dotted currentColor" data-gap="708-2">16-QAM</span> and <span style="border-bottom:1px dotted currentColor" data-gap="708-3">64-QAM</span>. The number preceding “-QAM” refers to the number of symbols in this version of QAM. <span style="border-bottom:1px dotted currentColor" data-gap="708-4">4-QAM</span> is essentially the same as QPSK and has <span style="border-bottom:1px dotted currentColor" data-gap="708-5">4</span> symbols. [Figure 7.15](net-7-2.md#b128) also shows the bit values encoded by a symbol—<span style="border-bottom:1px dotted currentColor" data-gap="708-6">2 bits</span> for <span style="border-bottom:1px dotted currentColor" data-gap="708-7">4-QAM</span>, <span style="border-bottom:1px dotted currentColor" data-gap="708-8">4 bits</span> for <span style="border-bottom:1px dotted currentColor" data-gap="708-9">16-QAM</span>, and <span style="border-bottom:1px dotted currentColor" data-gap="708-10">6 bits</span> for <span style="border-bottom:1px dotted currentColor" data-gap="708-11">64-QAM</span>. <span style="border-bottom:1px dotted currentColor" data-gap="708-12">16-QAM</span>, <span style="border-bottom:1px dotted currentColor" data-gap="708-13">64-QAM</span> and <span style="border-bottom:1px dotted currentColor" data-gap="708-14">256-QAM</span> are used in <span style="border-bottom:1px dotted currentColor" data-gap="708-15">4G/5G</span> and WiFi networks, with higher order QAMs <span style="border-bottom:1px dotted currentColor" data-gap="708-16">(1024-QAM)</span> appearing in the <span style="border-bottom:1px dotted currentColor" data-gap="708-17">WiFi 6</span> and <span style="border-bottom:1px dotted currentColor" data-gap="708-18">WiFi 7</span> standards.
 
 <a id="b128"></a>
 

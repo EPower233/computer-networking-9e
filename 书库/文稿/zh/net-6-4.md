@@ -2,7 +2,7 @@
 
 原版第 613–644 页 · [English](../en/net-6-4.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-6-4)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-6-4)
 
 参校 · 中文第 8 版第 330 页 · 6.4 交换局域网
 
@@ -32,7 +32,7 @@
 
 <a id="b6"></a>
 
-实际上，拥有链路层地址的是主机和路由器的适配器（即网络接口），严格说来并非主机和路由器本身。因此，有多个网络接口的主机或路由器就会有多个相关联的链路层地址，正如它也会有多个相关联的 IP 地址一样。不过有一点很重要，链路层交换机上那些连接主机和路由器的接口并没有与之关联的链路层地址。这是因为链路层交换机的工作是在主机和路由器之间运送数据报，交换机以透明的方式完成这项工作，也就是说，主机或路由器无须显式地把中间交换机指定为帧的目的地。[图 6.16](net-6-4.md#b8) 说明了这一点。链路层地址又称为局域网地址、物理地址或 MAC 地址。由于 MAC 地址似乎是最流行的叫法，以下我们就把链路层地址称为 MAC 地址。对于大多数局域网（包括以太网和 <span style="border-bottom:1px dotted currentColor" data-gap="614-1">802.11</span> 无线局域网），MAC 地址长 <span style="border-bottom:1px dotted currentColor" data-gap="614-2">6 字节</span>，因此共有 <span data-gap="614-3">[…]</span> 个可能的 MAC 地址。如 [图 6.16](net-6-4.md#b8) 所示，这些 <span style="border-bottom:1px dotted currentColor" data-gap="614-4">6 字节</span> 地址通常用十六进制表示，地址中的每个字节写成两个十六进制数字。 尽管 MAC 地址在设计时原本是永久不变的，如今却可以通过软件改变适配器的 MAC 地址。不过，在本节余下的讨论中，我们仍假设适配器的 MAC 地址固定不变。
+实际上，拥有链路层地址的是主机和路由器的适配器（即网络接口），严格说来并非主机和路由器本身。因此，有多个网络接口的主机或路由器就会有多个相关联的链路层地址，正如它也会有多个相关联的 IP 地址一样。不过有一点很重要，链路层交换机上那些连接主机和路由器的接口并没有与之关联的链路层地址。这是因为链路层交换机的工作是在主机和路由器之间运送数据报，交换机以透明的方式完成这项工作，也就是说，主机或路由器无须显式地把中间交换机指定为帧的目的地。[图 6.16](net-6-4.md#b8) 说明了这一点。链路层地址又称为局域网地址、物理地址或 MAC 地址。由于 MAC 地址似乎是最流行的叫法，以下我们就把链路层地址称为 MAC 地址。对于大多数局域网（包括以太网和 <span style="border-bottom:1px dotted currentColor" data-gap="614-1">802.11</span> 无线局域网），MAC 地址长 <span style="border-bottom:1px dotted currentColor" data-gap="614-2">6 字节</span>，因此共有 $2^{48}$ 个可能的 MAC 地址。如 [图 6.16](net-6-4.md#b8) 所示，这些 <span style="border-bottom:1px dotted currentColor" data-gap="614-4">6 字节</span> 地址通常用十六进制表示，地址中的每个字节写成两个十六进制数字。 尽管 MAC 地址在设计时原本是永久不变的，如今却可以通过软件改变适配器的 MAC 地址。不过，在本节余下的讨论中，我们仍假设适配器的 MAC 地址固定不变。
 
 <a id="b8"></a>
 
@@ -44,7 +44,7 @@
 
 <a id="b9"></a>
 
-MAC 地址有个有趣的性质，任意两个适配器的地址都不相同。想到世界上许多国家都有许多公司制造适配器，这一点似乎很令人惊讶。在台湾制造适配器的公司，怎么确保自己使用的地址与在比利时制造适配器的公司不同呢？答案是，MAC 地址空间由 IEEE 统一管理。具体来说，一家公司想生产适配器时，只需支付一小笔费用，就能买下一块包含 <span data-gap="615-1">[…]</span> 个地址的地址空间。IEEE 分配这块包含 <span data-gap="615-2">[…]</span> 个地址的地址空间时，会固定 MAC 地址的前 <span data-gap="615-3">[…]</span>，让公司为每个适配器自行确定后 <span data-gap="615-4">[…]</span> 的唯一组合。
+MAC 地址有个有趣的性质，任意两个适配器的地址都不相同。想到世界上许多国家都有许多公司制造适配器，这一点似乎很令人惊讶。在台湾制造适配器的公司，怎么确保自己使用的地址与在比利时制造适配器的公司不同呢？答案是，MAC 地址空间由 IEEE 统一管理。具体来说，一家公司想生产适配器时，只需支付一小笔费用，就能买下一块包含 $2^{24}$ 个地址的地址空间。IEEE 分配这块包含 $2^{24}$ 个地址的地址空间时，会固定 MAC 地址的前 <span style="border-bottom:1px dotted currentColor" data-gap="615-3">24 比特</span>，让公司为每个适配器自行确定后 <span style="border-bottom:1px dotted currentColor" data-gap="615-4">24 比特</span> 的唯一组合。
 
 > 中文第 8 版第 332 页　（仅供参校）第 8 版示例中，IEEE 固定地址的前 24 比特，厂商自行分配后 24 比特，因此一个地址块含 2²⁴ 个地址。
 
@@ -58,7 +58,7 @@ MAC 地址有个有趣的性质，任意两个适配器的地址都不相同。�
 
 <a id="b12"></a>
 
-不过，有时发送适配器确实希望局域网上的所有其他适配器都接收并处理它即将发出的帧。这时，发送适配器就在帧的目的地址字段中填入一个特殊的 MAC 广播地址。对于使用 <span style="border-bottom:1px dotted currentColor" data-gap="616-3">6 字节</span> 地址的局域网（如以太网和 <span style="border-bottom:1px dotted currentColor" data-gap="616-4">802.11</span>），广播地址是由 <span data-gap="616-5">[…]</span> 个连续的 <span data-gap="616-6">[…]</span> 组成的串（用十六进制表示即为 <span data-gap="616-7">[…]</span>）。
+不过，有时发送适配器确实希望局域网上的所有其他适配器都接收并处理它即将发出的帧。这时，发送适配器就在帧的目的地址字段中填入一个特殊的 MAC 广播地址。对于使用 <span style="border-bottom:1px dotted currentColor" data-gap="616-3">6 字节</span> 地址的局域网（如以太网和 <span style="border-bottom:1px dotted currentColor" data-gap="616-4">802.11</span>），广播地址是由 <span style="border-bottom:1px dotted currentColor" data-gap="616-5">48</span> 个连续的 <span style="border-bottom:1px dotted currentColor" data-gap="616-6">1</span> 组成的串（用十六进制表示即为 <span style="border-bottom:1px dotted currentColor" data-gap="616-7">FF-FF-FF-FF-FF-FF</span>）。
 
 > 中文第 8 版第 332 页　（仅供参校）第 8 版将 6 字节 MAC 广播地址写为连续 48 个 1，十六进制表示为 FF-FF-FF-FF-FF-FF。
 
@@ -96,11 +96,11 @@ MAC 地址有个有趣的性质，任意两个适配器的地址都不相同。�
 
 <a id="b21"></a>
 
-现在假设 IP 地址为 <span data-gap="618-1">[…]</span> 的主机想向主机 <span data-gap="618-2">[…]</span> 发送一个 IP 数据报。在这个例子中，按照 [第 4.3.3 节](net-4-3.md#b66) 中介绍的编址概念，源和目的地位于同一个子网。为了发送数据报，源主机除了把 IP 数据报交给自己的适配器，还必须把目的主机 <span data-gap="618-3">[…]</span> 的 MAC 地址也交给适配器。随后，发送适配器会构造一个包含目的 MAC 地址的链路层帧，并将该帧发送到局域网中。
+现在假设 IP 地址为 <span style="border-bottom:1px dotted currentColor" data-gap="618-1">222.222.222.220</span> 的主机想向主机 <span style="border-bottom:1px dotted currentColor" data-gap="618-2">222.222.222.222</span> 发送一个 IP 数据报。在这个例子中，按照 [第 4.3.3 节](net-4-3.md#b66) 中介绍的编址概念，源和目的地位于同一个子网。为了发送数据报，源主机除了把 IP 数据报交给自己的适配器，还必须把目的主机 <span style="border-bottom:1px dotted currentColor" data-gap="618-3">222.222.222.222</span> 的 MAC 地址也交给适配器。随后，发送适配器会构造一个包含目的 MAC 地址的链路层帧，并将该帧发送到局域网中。
 
 <a id="b22"></a>
 
-本节要解决的关键问题是，发送主机怎样确定 IP 地址为 <span data-gap="619-1">[…]</span> 的目的主机的 MAC 地址呢？你或许已经猜到了，它使用 ARP。发送主机中的 ARP 模块以同一局域网上的任意 IP 地址为输入，返回相应的 MAC 地址。在眼前的例子中，发送主机 <span data-gap="619-2">[…]</span> 把 IP 地址 <span data-gap="619-3">[…]</span> 提供给它的 ARP 模块，ARP 模块就返回相应的 MAC 地址 <span data-gap="619-4">[…]</span>。
+本节要解决的关键问题是，发送主机怎样确定 IP 地址为 <span style="border-bottom:1px dotted currentColor" data-gap="619-1">222.222.222.222</span> 的目的主机的 MAC 地址呢？你或许已经猜到了，它使用 ARP。发送主机中的 ARP 模块以同一局域网上的任意 IP 地址为输入，返回相应的 MAC 地址。在眼前的例子中，发送主机 <span style="border-bottom:1px dotted currentColor" data-gap="619-2">222.222.222.220</span> 把 IP 地址 <span style="border-bottom:1px dotted currentColor" data-gap="619-3">222.222.222.222</span> 提供给它的 ARP 模块，ARP 模块就返回相应的 MAC 地址 <span style="border-bottom:1px dotted currentColor" data-gap="619-4">49-BD-D2-C7-56-2A</span>。
 
 > 中文第 8 版第 334 页　（仅供参校）第 8 版的同一局域网示例中，发送方为 222.222.222.220，目标 IP 地址为 222.222.222.222，ARP 返回的 MAC 地址为 49-BD-D2-C7-56-2A。
 
@@ -110,7 +110,7 @@ MAC 地址有个有趣的性质，任意两个适配器的地址都不相同。�
 
 <a id="b24"></a>
 
-解释了 ARP 做什么之后，我们来看看它如何工作。每台主机和路由器的内存中都有一张 ARP 表，其中存放着从 IP 地址到 MAC 地址的映射。[图 6.18](net-6-4.md#b26) 展示了主机 <span style="border-bottom:1px dotted currentColor" data-gap="619-5">222.222.222.220</span> 中一张可能的 ARP 表。ARP 表还包含生存时间（TTL）值，用来指明各条映射何时从表中删除。注意，ARP 表不一定包含子网上每台主机和路由器的表项。有些表项可能从来没有加入过这张表，另一些则可能已经过期。表项通常在加入 ARP 表 <span data-gap="619-6">[…]</span> 分钟后过期。
+解释了 ARP 做什么之后，我们来看看它如何工作。每台主机和路由器的内存中都有一张 ARP 表，其中存放着从 IP 地址到 MAC 地址的映射。[图 6.18](net-6-4.md#b26) 展示了主机 <span style="border-bottom:1px dotted currentColor" data-gap="619-5">222.222.222.220</span> 中一张可能的 ARP 表。ARP 表还包含生存时间（TTL）值，用来指明各条映射何时从表中删除。注意，ARP 表不一定包含子网上每台主机和路由器的表项。有些表项可能从来没有加入过这张表，另一些则可能已经过期。表项通常在加入 ARP 表 <span style="border-bottom:1px dotted currentColor" data-gap="619-6">20</span> 分钟后过期。
 
 <a id="b25"></a>
 
@@ -129,7 +129,7 @@ MAC 地址有个有趣的性质，任意两个适配器的地址都不相同。�
 
 <a id="b28"></a>
 
-回到我们的例子，<span style="border-bottom:1px dotted currentColor" data-gap="620-3">222.222.222.220</span> 将一个 ARP 查询分组交给适配器，同时指示适配器将该分组发往 MAC 广播地址，即 <span data-gap="620-4">[…]</span>。适配器将 ARP 分组封装在链路层帧中，以广播地址作为帧的目的地址，将帧发送到子网上。回想我们用社会保障号码和邮寄地址所作的类比，ARP 查询就相当于有人在某家公司（比如 AnyCorp 公司）一间挤满办公隔间的大办公室里高声问道：“邮寄地址为加利福尼亚州帕洛阿尔托市 AnyCorp 公司 <span data-gap="620-6">[…]</span> 室 <span data-gap="620-5">[…]</span> 号隔间的那个人，社会保障号码是多少？”子网上所有其他适配器都会收到包含 ARP 查询的帧，并且（由于使用了广播地址）每个适配器都会把帧中的 ARP 分组向上交给自己的 ARP 模块。各个 ARP 模块都检查自己的 IP 地址是否与 ARP 分组中的目的 IP 地址匹配。匹配的那个模块向发起查询的主机回送一个 ARP 响应分组，给出所需的映射关系。随后，发起查询的主机 <span style="border-bottom:1px dotted currentColor" data-gap="620-7">222.222.222.220</span> 就能更新自己的 ARP 表，并把 IP 数据报封装在链路层帧中发送出去。该帧的目的 MAC 地址就是先前响应 ARP 查询的主机或路由器的 MAC 地址。
+回到我们的例子，<span style="border-bottom:1px dotted currentColor" data-gap="620-3">222.222.222.220</span> 将一个 ARP 查询分组交给适配器，同时指示适配器将该分组发往 MAC 广播地址，即 <span style="border-bottom:1px dotted currentColor" data-gap="620-4">FF-FF-FF-FF-FF-FF</span>。适配器将 ARP 分组封装在链路层帧中，以广播地址作为帧的目的地址，将帧发送到子网上。回想我们用社会保障号码和邮寄地址所作的类比，ARP 查询就相当于有人在某家公司（比如 AnyCorp 公司）一间挤满办公隔间的大办公室里高声问道：“邮寄地址为加利福尼亚州帕洛阿尔托市 AnyCorp 公司 <span style="border-bottom:1px dotted currentColor" data-gap="620-6">112</span> 室 <span style="border-bottom:1px dotted currentColor" data-gap="620-5">13</span> 号隔间的那个人，社会保障号码是多少？”子网上所有其他适配器都会收到包含 ARP 查询的帧，并且（由于使用了广播地址）每个适配器都会把帧中的 ARP 分组向上交给自己的 ARP 模块。各个 ARP 模块都检查自己的 IP 地址是否与 ARP 分组中的目的 IP 地址匹配。匹配的那个模块向发起查询的主机回送一个 ARP 响应分组，给出所需的映射关系。随后，发起查询的主机 <span style="border-bottom:1px dotted currentColor" data-gap="620-7">222.222.222.220</span> 就能更新自己的 ARP 表，并把 IP 数据报封装在链路层帧中发送出去。该帧的目的 MAC 地址就是先前响应 ARP 查询的主机或路由器的 MAC 地址。
 
 <a id="b29"></a>
 
@@ -174,19 +174,19 @@ MAC 地址有个有趣的性质，任意两个适配器的地址都不相同。�
 
 <a id="b36"></a>
 
-还要注意，子网 1 的网络地址为 <span data-gap="622-1">[…]</span>，子网 <span style="border-bottom:1px dotted currentColor" data-gap="622-2">2</span> 的网络地址为 <span data-gap="622-3">[…]</span>。因此，连接到子网 <span style="border-bottom:1px dotted currentColor" data-gap="622-4">1</span> 的所有接口的地址都具有 <span data-gap="622-5">[…]</span> 的形式，连接到子网 <span style="border-bottom:1px dotted currentColor" data-gap="622-6">2</span> 的所有接口的地址都具有 <span data-gap="622-7">[…]</span> 的形式。
+还要注意，子网 1 的网络地址为 <span style="border-bottom:1px dotted currentColor" data-gap="622-1">111.111.111/24</span>，子网 <span style="border-bottom:1px dotted currentColor" data-gap="622-2">2</span> 的网络地址为 <span style="border-bottom:1px dotted currentColor" data-gap="622-3">222.222.222/24</span>。因此，连接到子网 <span style="border-bottom:1px dotted currentColor" data-gap="622-4">1</span> 的所有接口的地址都具有 <span style="border-bottom:1px dotted currentColor" data-gap="622-5">111.111.111.xxx</span> 的形式，连接到子网 <span style="border-bottom:1px dotted currentColor" data-gap="622-6">2</span> 的所有接口的地址都具有 <span style="border-bottom:1px dotted currentColor" data-gap="622-7">222.222.222.xxx</span> 的形式。
 
 > 中文第 8 版第 335 页　（仅供参校）第 8 版图 6-19 的两个子网分别为 111.111.111/24 和 222.222.222/24，相应的接口地址形式为 111.111.111.xxx 和 222.222.222.xxx。
 
 <a id="b37"></a>
 
-现在来考察子网 <span style="border-bottom:1px dotted currentColor" data-gap="622-8">1</span> 上的一台主机如何向子网 <span style="border-bottom:1px dotted currentColor" data-gap="622-9">2</span> 上的一台主机发送数据报。具体来说，假设主机 <span data-gap="622-10">[…]</span> 想向主机 <span data-gap="622-11">[…]</span> 发送一个 IP 数据报。发送主机照例把数据报交给自己的适配器，但还必须向适配器指明一个合适的目的 MAC 地址。适配器应该使用哪个 MAC 地址呢？你或许会猜，应该使用主机 <span data-gap="622-12">[…]</span> 的适配器的 MAC 地址，即 <span data-gap="622-13">[…]</span>。然而，这就猜错了！如果发送适配器使用这个 MAC 地址，那么子网 <span style="border-bottom:1px dotted currentColor" data-gap="622-14">1</span> 上没有一个适配器会把 IP 数据报向上交给自己的网络层，因为帧的目的地址与子网 <span style="border-bottom:1px dotted currentColor" data-gap="622-15">1</span> 上任何一个适配器的 MAC 地址都不匹配。这个数据报就只能一命呜呼，去数据报的天堂报到了。
+现在来考察子网 <span style="border-bottom:1px dotted currentColor" data-gap="622-8">1</span> 上的一台主机如何向子网 <span style="border-bottom:1px dotted currentColor" data-gap="622-9">2</span> 上的一台主机发送数据报。具体来说，假设主机 <span style="border-bottom:1px dotted currentColor" data-gap="622-10">111.111.111.111</span> 想向主机 <span style="border-bottom:1px dotted currentColor" data-gap="622-11">222.222.222.222</span> 发送一个 IP 数据报。发送主机照例把数据报交给自己的适配器，但还必须向适配器指明一个合适的目的 MAC 地址。适配器应该使用哪个 MAC 地址呢？你或许会猜，应该使用主机 <span style="border-bottom:1px dotted currentColor" data-gap="622-12">222.222.222.222</span> 的适配器的 MAC 地址，即 <span style="border-bottom:1px dotted currentColor" data-gap="622-13">49-BD-D2-C7-56-2A</span>。然而，这就猜错了！如果发送适配器使用这个 MAC 地址，那么子网 <span style="border-bottom:1px dotted currentColor" data-gap="622-14">1</span> 上没有一个适配器会把 IP 数据报向上交给自己的网络层，因为帧的目的地址与子网 <span style="border-bottom:1px dotted currentColor" data-gap="622-15">1</span> 上任何一个适配器的 MAC 地址都不匹配。这个数据报就只能一命呜呼，去数据报的天堂报到了。
 
 > 中文第 8 版第 336 页　（仅供参校）第 8 版中，从 111.111.111.111 发往 222.222.222.222 的数据报，在第一跳使用路由器接口 111.111.111.110 的 MAC 地址 E6-E9-00-17-BB-4B。
 
 <a id="b38"></a>
 
-仔细观察 [图 6.19](net-6-4.md#b34) 就会发现，数据报要从 <span data-gap="622-16">[…]</span> 到达子网 <span style="border-bottom:1px dotted currentColor" data-gap="622-17">2</span> 上的主机，必须先发往路由器接口 <span style="border-bottom:1px dotted currentColor" data-gap="622-18">111.111.111.110</span>，这是通往最终目的地的路径上第一跳路由器的 IP 地址。因此，帧应该使用的目的 MAC 地址是路由器接口 <span style="border-bottom:1px dotted currentColor" data-gap="622-19">111.111.111.110</span> 的适配器地址，即 <span style="border-bottom:1px dotted currentColor" data-gap="622-20">E6-E9-00-17-BB-4B</span>。发送主机如何获得与 <span style="border-bottom:1px dotted currentColor" data-gap="622-21">111.111.111.110</span> 对应的 MAC 地址呢？当然是使用 ARP！发送适配器一旦取得这个 MAC 地址，就创建一个帧（其中包含目的地址为 <span data-gap="622-22">[…]</span> 的数据报），并将帧发送到子网 1 上。路由器在子网 <span style="border-bottom:1px dotted currentColor" data-gap="622-23">1</span> 上的适配器发现这个链路层帧是发给自己的，便将帧交给路由器的网络层。太好了，IP 数据报已从源主机成功送到路由器！不过，我们的任务还没完成，还得把数据报从路由器送到目的地。现在，路由器必须确定转发该数据报应使用哪个接口。如 [第 4 章](net-4.md) 所述，这要通过查阅路由器中的转发表来完成。转发表告诉路由器，数据报应通过路由器接口 <span style="border-bottom:1px dotted currentColor" data-gap="623-1">222.222.222.220</span> 转发。 随后，该接口把数据报交给自己的适配器，适配器将数据报封装在一个新帧中，再把该帧发送到子网 <span style="border-bottom:1px dotted currentColor" data-gap="623-2">2</span> 上。这一次，帧的目的 MAC 地址确实就是最终目的地的 MAC 地址了。路由器又是怎样获得这个目的 MAC 地址的呢？当然还是通过 ARP！
+仔细观察 [图 6.19](net-6-4.md#b34) 就会发现，数据报要从 <span style="border-bottom:1px dotted currentColor" data-gap="622-16">111.111.111.111</span> 到达子网 <span style="border-bottom:1px dotted currentColor" data-gap="622-17">2</span> 上的主机，必须先发往路由器接口 <span style="border-bottom:1px dotted currentColor" data-gap="622-18">111.111.111.110</span>，这是通往最终目的地的路径上第一跳路由器的 IP 地址。因此，帧应该使用的目的 MAC 地址是路由器接口 <span style="border-bottom:1px dotted currentColor" data-gap="622-19">111.111.111.110</span> 的适配器地址，即 <span style="border-bottom:1px dotted currentColor" data-gap="622-20">E6-E9-00-17-BB-4B</span>。发送主机如何获得与 <span style="border-bottom:1px dotted currentColor" data-gap="622-21">111.111.111.110</span> 对应的 MAC 地址呢？当然是使用 ARP！发送适配器一旦取得这个 MAC 地址，就创建一个帧（其中包含目的地址为 <span style="border-bottom:1px dotted currentColor" data-gap="622-22">222.222.222.222</span> 的数据报），并将帧发送到子网 1 上。路由器在子网 <span style="border-bottom:1px dotted currentColor" data-gap="622-23">1</span> 上的适配器发现这个链路层帧是发给自己的，便将帧交给路由器的网络层。太好了，IP 数据报已从源主机成功送到路由器！不过，我们的任务还没完成，还得把数据报从路由器送到目的地。现在，路由器必须确定转发该数据报应使用哪个接口。如 [第 4 章](net-4.md) 所述，这要通过查阅路由器中的转发表来完成。转发表告诉路由器，数据报应通过路由器接口 <span style="border-bottom:1px dotted currentColor" data-gap="623-1">222.222.222.220</span> 转发。 随后，该接口把数据报交给自己的适配器，适配器将数据报封装在一个新帧中，再把该帧发送到子网 <span style="border-bottom:1px dotted currentColor" data-gap="623-2">2</span> 上。这一次，帧的目的 MAC 地址确实就是最终目的地的 MAC 地址了。路由器又是怎样获得这个目的 MAC 地址的呢？当然还是通过 ARP！
 
 <a id="b39"></a>
 
@@ -222,7 +222,7 @@ MAC 地址有个有趣的性质，任意两个适配器的地址都不相同。�
 
 <a id="b47"></a>
 
-通过考察 [图 6.20](net-6-4.md#b49) 所示的以太网帧，我们可以了解许多有关以太网的知识。为了给以太网帧的讨论提供一个具体背景，考虑从一台主机向另一台主机发送一个 IP 数据报的情形，两台主机都在同一个以太网局域网上（如 [图 6.17](net-6-4.md#b17) 中的以太网局域网）。（虽然这里以太网帧的有效载荷是 IP 数据报，但要注意，以太网帧也能承载其他网络层分组。）设发送适配器 A 的 MAC 地址为 <span data-gap="625-1">[…]</span>，接收适配器 B 的 MAC 地址为 <span data-gap="625-2">[…]</span>。发送适配器将 IP 数据报封装在以太网帧中，把帧交给物理层。接收适配器从物理层接收帧，取出 IP 数据报，并将其交给网络层。在这一背景下，我们现在来考察 [图 6.20](net-6-4.md#b49) 所示的以太网帧中的 6 个字段。
+通过考察 [图 6.20](net-6-4.md#b49) 所示的以太网帧，我们可以了解许多有关以太网的知识。为了给以太网帧的讨论提供一个具体背景，考虑从一台主机向另一台主机发送一个 IP 数据报的情形，两台主机都在同一个以太网局域网上（如 [图 6.17](net-6-4.md#b17) 中的以太网局域网）。（虽然这里以太网帧的有效载荷是 IP 数据报，但要注意，以太网帧也能承载其他网络层分组。）设发送适配器 A 的 MAC 地址为 <span style="border-bottom:1px dotted currentColor" data-gap="625-1">AA-AA-AA-AA-AA-AA</span>，接收适配器 B 的 MAC 地址为 <span style="border-bottom:1px dotted currentColor" data-gap="625-2">BB-BB-BB-BB-BB-BB</span>。发送适配器将 IP 数据报封装在以太网帧中，把帧交给物理层。接收适配器从物理层接收帧，取出 IP 数据报，并将其交给网络层。在这一背景下，我们现在来考察 [图 6.20](net-6-4.md#b49) 所示的以太网帧中的 6 个字段。
 
 <a id="b48"></a>
 
@@ -236,33 +236,33 @@ MAC 地址有个有趣的性质，任意两个适配器的地址都不相同。�
 
 <a id="b50"></a>
 
-- 数据字段（<span data-gap="625-3">[…]</span> 到 <span data-gap="625-4">[…]</span>）。这个字段携带 IP 数据报。以太网的最大传输单元（MTU）为 <span data-gap="625-5">[…]</span>。这意味着，如果 IP 数据报的长度超过 <span data-gap="625-6">[…]</span>，主机就必须按照 [第 4.3.2 节](net-4-3.md#b17) 中介绍的方式对数据报进行分片。数据字段的最小长度为 <span data-gap="625-7">[…]</span>。因此，如果 IP 数据报短于 <span data-gap="625-8">[…]</span> 字节，就必须向数据字段中加入“填充”内容，将其补足到 <span data-gap="625-9">[…]</span>。采用填充时，交给网络层的数据既包含 IP 数据报，也包含填充内容。网络层利用 IP 数据报首部中的长度字段去除填充内容。
+- 数据字段（<span style="border-bottom:1px dotted currentColor" data-gap="625-3">46</span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="625-4">1500 字节</span>）。这个字段携带 IP 数据报。以太网的最大传输单元（MTU）为 <span style="border-bottom:1px dotted currentColor" data-gap="625-5">1500 字节</span>。这意味着，如果 IP 数据报的长度超过 <span style="border-bottom:1px dotted currentColor" data-gap="625-6">1500 字节</span>，主机就必须按照 [第 4.3.2 节](net-4-3.md#b17) 中介绍的方式对数据报进行分片。数据字段的最小长度为 <span style="border-bottom:1px dotted currentColor" data-gap="625-7">46 字节</span>。因此，如果 IP 数据报短于 <span style="border-bottom:1px dotted currentColor" data-gap="625-8">46</span> 字节，就必须向数据字段中加入“填充”内容，将其补足到 <span style="border-bottom:1px dotted currentColor" data-gap="625-9">46 字节</span>。采用填充时，交给网络层的数据既包含 IP 数据报，也包含填充内容。网络层利用 IP 数据报首部中的长度字段去除填充内容。
 
 > 中文第 8 版第 337 页　（仅供参校）第 8 版以太网帧的数据字段为 46 至 1 500 字节，少于 46 字节时需要填充，MTU 为 1 500 字节。
 
 <a id="b51"></a>
 
-- 目的地址 <span style="border-bottom:1px dotted currentColor" data-gap="626-1">（6 字节）</span>。这个字段包含目的适配器的 MAC 地址 <span data-gap="626-2">[…]</span>。适配器 B 收到一个以太网帧时，如果其目的地址为 <span data-gap="626-3">[…]</span> 或 MAC 广播地址，就将帧的数据字段内容交给网络层。如果帧中的目的 MAC 地址是其他任何地址，适配器 B 就丢弃该帧。
+- 目的地址 <span style="border-bottom:1px dotted currentColor" data-gap="626-1">（6 字节）</span>。这个字段包含目的适配器的 MAC 地址 <span style="border-bottom:1px dotted currentColor" data-gap="626-2">BB-BB-BB-BB-BB-BB</span>。适配器 B 收到一个以太网帧时，如果其目的地址为 <span style="border-bottom:1px dotted currentColor" data-gap="626-3">BB-BB-BB-BB-BB-BB</span> 或 MAC 广播地址，就将帧的数据字段内容交给网络层。如果帧中的目的 MAC 地址是其他任何地址，适配器 B 就丢弃该帧。
 
 <a id="b52"></a>
 
-- 源地址（<span style="border-bottom:1px dotted currentColor" data-gap="626-4">6 字节</span>）。这个字段包含把帧发送到局域网上的适配器的 MAC 地址，在本例中为 <span data-gap="626-5">[…]</span>。
+- 源地址（<span style="border-bottom:1px dotted currentColor" data-gap="626-4">6 字节</span>）。这个字段包含把帧发送到局域网上的适配器的 MAC 地址，在本例中为 <span style="border-bottom:1px dotted currentColor" data-gap="626-5">AA-AA-AA-AA-AA-AA</span>。
 
 <a id="b53"></a>
 
-- 类型字段 <span data-gap="626-6">[…]</span>。类型字段使以太网可以多路复用不同的网络层协议。要理解这一点，得记住主机除了可以使用 IP，还可以使用其他网络层协议。事实上，同一台主机可能支持多种网络层协议，为不同的应用使用不同的协议。因此，以太网帧到达适配器 B 时，适配器 B 需要知道应该把数据字段中的内容交给（即多路分解到）哪个网络层协议。IP 和其他网络层协议（如 Novell IPX 或 AppleTalk）各有自己标准化的类型号。此外，上一节讨论的 ARP 协议也有自己的类型号。如果到达的帧包含一个 ARP 分组（即类型字段的值为十六进制数 <span data-gap="626-7">[…]</span>），该 ARP 分组就会向上多路分解到 ARP 协议。注意，类型字段类似于网络层数据报中的协议字段以及传输层报文段中的端口号字段，所有这些字段都起着把某一层的协议与上一层的协议联系起来的作用。
+- 类型字段 <span style="border-bottom:1px dotted currentColor" data-gap="626-6">（2 字节）</span>。类型字段使以太网可以多路复用不同的网络层协议。要理解这一点，得记住主机除了可以使用 IP，还可以使用其他网络层协议。事实上，同一台主机可能支持多种网络层协议，为不同的应用使用不同的协议。因此，以太网帧到达适配器 B 时，适配器 B 需要知道应该把数据字段中的内容交给（即多路分解到）哪个网络层协议。IP 和其他网络层协议（如 Novell IPX 或 AppleTalk）各有自己标准化的类型号。此外，上一节讨论的 ARP 协议也有自己的类型号。如果到达的帧包含一个 ARP 分组（即类型字段的值为十六进制数 <span style="border-bottom:1px dotted currentColor" data-gap="626-7">0806</span>），该 ARP 分组就会向上多路分解到 ARP 协议。注意，类型字段类似于网络层数据报中的协议字段以及传输层报文段中的端口号字段，所有这些字段都起着把某一层的协议与上一层的协议联系起来的作用。
 
 > 中文第 8 版第 338 页　（仅供参校）第 8 版的以太网类型字段为 2 字节，ARP 对应的类型值为十六进制 0806。
 
 <a id="b54"></a>
 
-- 循环冗余校验（CRC）（<span data-gap="626-8">[…]</span>）。如 [第 6.2.3 节](net-6-2.md#b20) 所述，CRC 字段的作用是让接收适配器（即适配器 B）能够检测帧中的比特差错。
+- 循环冗余校验（CRC）（<span style="border-bottom:1px dotted currentColor" data-gap="626-8">4 字节</span>）。如 [第 6.2.3 节](net-6-2.md#b20) 所述，CRC 字段的作用是让接收适配器（即适配器 B）能够检测帧中的比特差错。
 
 > 中文第 8 版第 338 页　（仅供参校）第 8 版在此标明以太网帧的 CRC 字段长度为 4 字节。
 
 <a id="b55"></a>
 
-- 前导码（<span data-gap="627-1">[…]</span>）。以太网帧以一个长度为 <span data-gap="627-2">[…]</span> 的前导码字段开头。前导码的前 <span data-gap="627-3">[…]</span> 中每个字节的值都是 <span data-gap="627-4">[…]</span>，最后一个字节为 <span data-gap="627-5">[…]</span>。前导码的前 <span data-gap="627-6">[…]</span> 用来“唤醒”接收适配器，并使它们的时钟与发送方的时钟同步。为什么时钟会不同步呢？别忘了，取决于以太网局域网的类型，适配器 A 打算以 <span data-gap="627-7">[…]</span>、<span data-gap="627-8">[…]</span> 或 <span data-gap="627-9">[…]</span> 的速率发送帧。不过，世上没有绝对完美的事，适配器 A 发送帧的速率不会与目标速率完全一致，总会有些偏差，而这种偏差并不 <span data-gap="627-13">[…]</span>
+- 前导码（<span style="border-bottom:1px dotted currentColor" data-gap="627-1">8 字节</span>）。以太网帧以一个长度为 <span style="border-bottom:1px dotted currentColor" data-gap="627-2">8 字节</span> 的前导码字段开头。前导码的前 <span style="border-bottom:1px dotted currentColor" data-gap="627-3">7 字节</span> 中每个字节的值都是 <span style="border-bottom:1px dotted currentColor" data-gap="627-4">10101010</span>，最后一个字节为 <span style="border-bottom:1px dotted currentColor" data-gap="627-5">10101011</span>。前导码的前 <span style="border-bottom:1px dotted currentColor" data-gap="627-6">7 字节</span> 用来“唤醒”接收适配器，并使它们的时钟与发送方的时钟同步。为什么时钟会不同步呢？别忘了，取决于以太网局域网的类型，适配器 A 打算以 <span style="border-bottom:1px dotted currentColor" data-gap="627-7">10 Mbps</span>、<span style="border-bottom:1px dotted currentColor" data-gap="627-8">100 Mbps</span> 或 <span style="border-bottom:1px dotted currentColor" data-gap="627-9">1 Gbps</span> 的速率发送帧。不过，世上没有绝对完美的事，适配器 A 发送帧的速率不会与目标速率完全一致，总会有些偏差，而这种偏差并不 <span style="border-bottom:1px dotted currentColor" data-gap="627-13">是局域网上的其他适配器事先就能知道的。接收适配器只要锁定前导码前 7 个字节中的比特，就能使自己的时钟与适配器 A 的时钟同步。第 8 个字节的最后两个比特是最先出现的两个连续的 1，提醒适配器 B 接下来就是帧的实际内容。</span>
 
 > 中文第 8 版第 338 页　（仅供参校）第 8 版将前同步码计为 8 字节，前 7 字节均为 10101010，最后一字节为 10101011，传输速率举例为 10 Mbps、100 Mbps、1 Gbps。
 
@@ -288,7 +288,7 @@ MAC 地址有个有趣的性质，任意两个适配器的地址都不相同。�
 
 <a id="b61"></a>
 
-Metcalfe 和 Boggs 最初的以太网以 <span data-gap="628-1">[…]</span> 的速率运行，最多能连接 <span data-gap="628-2">[…]</span> 台主机，主机之间的距离可达一英里。Metcalfe 和 Boggs 成功地让施乐 PARC 的大多数研究人员都通过各自的 Alto 计算机进行通信。随后，Metcalfe 促成施乐、Digital 和 Intel 三家公司结成联盟，制定了 <span data-gap="628-3">[…]</span> 以太网标准，并获得 IEEE 批准。施乐对以太网的商业化并没有表现出多大兴趣。1979 年，Metcalfe 创办了自己的公司 <span data-gap="628-4">[…]</span>Com，开发包括以太网在内的网络技术，并推动其商业化。特别是，20 世纪 80 年代初，<span data-gap="628-5">[…]</span>Com 为当时极受欢迎的 IBM 个人计算机开发并销售了以太网卡。
+Metcalfe 和 Boggs 最初的以太网以 <span style="border-bottom:1px dotted currentColor" data-gap="628-1">2.94 Mbps</span> 的速率运行，最多能连接 <span style="border-bottom:1px dotted currentColor" data-gap="628-2">256</span> 台主机，主机之间的距离可达一英里。Metcalfe 和 Boggs 成功地让施乐 PARC 的大多数研究人员都通过各自的 Alto 计算机进行通信。随后，Metcalfe 促成施乐、Digital 和 Intel 三家公司结成联盟，制定了 <span style="border-bottom:1px dotted currentColor" data-gap="628-3">10 Mbps</span> 以太网标准，并获得 IEEE 批准。施乐对以太网的商业化并没有表现出多大兴趣。1979 年，Metcalfe 创办了自己的公司 <span style="border-bottom:1px dotted currentColor" data-gap="628-4">3</span>Com，开发包括以太网在内的网络技术，并推动其商业化。特别是，20 世纪 80 年代初，<span style="border-bottom:1px dotted currentColor" data-gap="628-5">3</span>Com 为当时极受欢迎的 IBM 个人计算机开发并销售了以太网卡。
 
 > 中文第 8 版第 339 页　（仅供参校）第 8 版记载最初的以太网速率为 2.94 Mbps，最多连接 256 台主机，后来的标准为 10 Mbps，Metcalfe 创办的公司名为 3Com。
 
@@ -306,11 +306,11 @@ Metcalfe 和 Boggs 最初的以太网以 <span data-gap="628-1">[…]</span> 的
 
 <a id="b65"></a>
 
-在上面的讨论中，我们说起以太网时，仿佛它只有一种协议标准。实际上，以太网有许多不同的版本，各有一些令人眼花缭乱的缩写，如 <span data-gap="629-1">[…]</span>、<span data-gap="629-2">[…]</span>、<span data-gap="629-3">[…]</span>、<span data-gap="629-4">[…]</span>、<span data-gap="629-5">[…]</span> 和 <span data-gap="629-6">[…]</span>。多年来，<span style="border-bottom:1px dotted currentColor" data-gap="629-7">IEEE 802.3</span> CSMA/CD（以太网）工作组 \[IEEE 802.3 2020\] 已将这些以及其他许多以太网技术标准化。尽管这些缩写看上去颇为费解，实际上却很有规律。缩写的第一部分表示标准规定的速率，<span data-gap="629-8">[…]</span>、<span data-gap="629-9">[…]</span>、<span data-gap="629-10">[…]</span> 或 <span data-gap="629-11">[…]</span> 分别对应于 <span data-gap="629-12">[…]</span> 兆比特（每秒）、<span data-gap="629-13">[…]</span> 兆比特、吉比特、<span data-gap="629-14">[…]</span> 吉比特和 <span data-gap="629-15">[…]</span> 吉比特以太网。“BASE”表示基带以太网，意思是物理媒介只承载以太网流量。几乎所有的 <span data-gap="629-16">[…]</span> 标准都针对基带以太网。缩写的最后一部分指物理媒介本身。以太网既是链路层规范，也是物理层规范，可以使用同轴电缆、铜线和光纤等多种物理媒介。一般来说，“T”指双绞铜线。
+在上面的讨论中，我们说起以太网时，仿佛它只有一种协议标准。实际上，以太网有许多不同的版本，各有一些令人眼花缭乱的缩写，如 <span style="border-bottom:1px dotted currentColor" data-gap="629-1">10BASE-T</span>、<span style="border-bottom:1px dotted currentColor" data-gap="629-2">10BASE-2</span>、<span style="border-bottom:1px dotted currentColor" data-gap="629-3">100BASE-T</span>、<span style="border-bottom:1px dotted currentColor" data-gap="629-4">1000BASE-LX</span>、<span style="border-bottom:1px dotted currentColor" data-gap="629-5">10GBASE-T</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="629-6">40GBASE-T</span>。多年来，<span style="border-bottom:1px dotted currentColor" data-gap="629-7">IEEE 802.3</span> CSMA/CD（以太网）工作组 \[IEEE 802.3 2020\] 已将这些以及其他许多以太网技术标准化。尽管这些缩写看上去颇为费解，实际上却很有规律。缩写的第一部分表示标准规定的速率，<span style="border-bottom:1px dotted currentColor" data-gap="629-8">10</span>、<span style="border-bottom:1px dotted currentColor" data-gap="629-9">100</span>、<span style="border-bottom:1px dotted currentColor" data-gap="629-10">1000、10G</span> 或 <span style="border-bottom:1px dotted currentColor" data-gap="629-11">40G</span> 分别对应于 <span style="border-bottom:1px dotted currentColor" data-gap="629-12">10</span> 兆比特（每秒）、<span style="border-bottom:1px dotted currentColor" data-gap="629-13">100</span> 兆比特、吉比特、<span style="border-bottom:1px dotted currentColor" data-gap="629-14">10</span> 吉比特和 <span style="border-bottom:1px dotted currentColor" data-gap="629-15">40</span> 吉比特以太网。“BASE”表示基带以太网，意思是物理媒介只承载以太网流量。几乎所有的 <span style="border-bottom:1px dotted currentColor" data-gap="629-16">802.3</span> 标准都针对基带以太网。缩写的最后一部分指物理媒介本身。以太网既是链路层规范，也是物理层规范，可以使用同轴电缆、铜线和光纤等多种物理媒介。一般来说，“T”指双绞铜线。
 
 <a id="b66"></a>
 
-从历史上看，以太网最初的构想就是一段同轴电缆。早期的 <span data-gap="629-17">[…]</span> 和 <span data-gap="629-18">[…]</span> 标准规定了使用两种同轴电缆的 <span data-gap="629-19">[…]</span> 以太网，每种电缆的长度都限制在 <span data-gap="629-20">[…]</span> 以内。利用中继器可以延长传输距离。中继器是一种物理层设备，在输入端接收信号，在输出端重新生成信号。同轴电缆与我们把以太网视为广播媒介的看法十分吻合。一个接口发出的所有帧，其他接口都能收到，而以太网的 CSMA/CD 协议很好地解决了多路访问问题。结点只需 <span data-gap="630-1">[…]</span>
+从历史上看，以太网最初的构想就是一段同轴电缆。早期的 <span style="border-bottom:1px dotted currentColor" data-gap="629-17">10BASE-2</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="629-18">10BASE-5</span> 标准规定了使用两种同轴电缆的 <span style="border-bottom:1px dotted currentColor" data-gap="629-19">10 Mbps</span> 以太网，每种电缆的长度都限制在 <span style="border-bottom:1px dotted currentColor" data-gap="629-20">500 米</span> 以内。利用中继器可以延长传输距离。中继器是一种物理层设备，在输入端接收信号，在输出端重新生成信号。同轴电缆与我们把以太网视为广播媒介的看法十分吻合。一个接口发出的所有帧，其他接口都能收到，而以太网的 CSMA/CD 协议很好地解决了多路访问问题。结点只需 <span style="border-bottom:1px dotted currentColor" data-gap="630-1">直接接到电缆上，就组成了一个局域网！</span>
 
 <a id="b67"></a>
 
@@ -318,7 +318,7 @@ Metcalfe 和 Boggs 最初的以太网以 <span data-gap="628-1">[…]</span> 的
 
 <a id="b68"></a>
 
-到了 <span data-gap="630-2">[…]</span>，吉比特以太网已经有了多种标准。顾名思义，吉比特以太网以每秒一吉比特的速率传输比特。早先 <span data-gap="630-3">[…]</span> 和 <span data-gap="630-4">[…]</span> 所用的原有以太网 MAC 协议和帧格式都保留了下来。不过，针对双绞铜线 <span style="border-bottom:1px dotted currentColor" data-gap="630-5">（1000BASE-T）</span>、光纤（<span style="border-bottom:1px dotted currentColor" data-gap="630-6">1000BASE-SX</span>、<span style="border-bottom:1px dotted currentColor" data-gap="630-7">1000BASE-LX</span>、<span style="border-bottom:1px dotted currentColor" data-gap="630-8">1000BASE-LX10</span>、<span style="border-bottom:1px dotted currentColor" data-gap="630-9">1000BASE-BX10</span>）和铜缆 <span style="border-bottom:1px dotted currentColor" data-gap="630-10">（1000BASE-CX）</span>，人们定义了速率更高的物理层。以太网允许的传输距离从双绞线的 <span data-gap="630-11">[…]</span> 米到某些光纤物理层的 <span data-gap="630-12">[…]</span> 千米不等。[图 6.21](net-6-4.md#b70) 展示了这些不同的标准及其共用的以太网 MAC 协议和帧格式。尽管吉比特以太网如今仍在使用，人们已经为 <span data-gap="630-13">[…]</span>、<span data-gap="630-14">[…]</span>、<span data-gap="630-15">[…]</span>、<span data-gap="630-16">[…]</span> 和 <span data-gap="630-17">[…]</span> 制定了更高速的以太网标准。
+到了 <span data-gap="630-2">[…]</span>，吉比特以太网已经有了多种标准。顾名思义，吉比特以太网以每秒一吉比特的速率传输比特。早先 <span data-gap="630-3">[…]</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="630-4">100 Mbps</span> 所用的原有以太网 MAC 协议和帧格式都保留了下来。不过，针对双绞铜线 <span style="border-bottom:1px dotted currentColor" data-gap="630-5">（1000BASE-T）</span>、光纤（<span style="border-bottom:1px dotted currentColor" data-gap="630-6">1000BASE-SX</span>、<span style="border-bottom:1px dotted currentColor" data-gap="630-7">1000BASE-LX</span>、<span style="border-bottom:1px dotted currentColor" data-gap="630-8">1000BASE-LX10</span>、<span style="border-bottom:1px dotted currentColor" data-gap="630-9">1000BASE-BX10</span>）和铜缆 <span style="border-bottom:1px dotted currentColor" data-gap="630-10">（1000BASE-CX）</span>，人们定义了速率更高的物理层。以太网允许的传输距离从双绞线的 <span style="border-bottom:1px dotted currentColor" data-gap="630-11">数十</span> 米到某些光纤物理层的 <span style="border-bottom:1px dotted currentColor" data-gap="630-12">数十</span> 千米不等。[图 6.21](net-6-4.md#b70) 展示了这些不同的标准及其共用的以太网 MAC 协议和帧格式。尽管吉比特以太网如今仍在使用，人们已经为 <span data-gap="630-13">[…]</span>、<span data-gap="630-14">[…]</span>、<span data-gap="630-15">[…]</span>、<span data-gap="630-16">[…]</span> 和 <span data-gap="630-17">[…]</span> 制定了更高速的以太网标准。
 
 <a id="b69"></a>
 
@@ -374,25 +374,25 @@ Metcalfe 和 Boggs 最初的以太网以 <span data-gap="628-1">[…]</span> 的
 
 <a id="b79"></a>
 
-为了理解交换机如何进行过滤和转发，假设一个目的地址为 <span data-gap="632-5">[…]</span> 的帧经接口 <span data-gap="632-6">[…]</span> 到达交换机。交换机以 MAC 地址 <span data-gap="633-1">[…]</span> 为索引查找交换表。可能出现 3 种情况。
+为了理解交换机如何进行过滤和转发，假设一个目的地址为 <span style="border-bottom:1px dotted currentColor" data-gap="632-5">DD-DD-DD-DD-DD-DD</span> 的帧经接口 $x$ 到达交换机。交换机以 MAC 地址 <span style="border-bottom:1px dotted currentColor" data-gap="633-1">DD-DD-DD-DD-DD-DD</span> 为索引查找交换表。可能出现 3 种情况。
 
 > 中文第 8 版第 341 页　（仅供参校）第 8 版中，目的地址 DD-DD-DD-DD-DD-DD 的帧从接口 x 到达，查无表项就向其余接口泛洪，查到 x 就过滤，查到 y ≠ x 就向 y 转发。
 
 <a id="b80"></a>
 
-- 表中没有与 <span data-gap="633-2">[…]</span> 对应的表项。此时，交换机将帧的副本转发到除接口 <span data-gap="633-3">[…]</span> 之外所有接口前的输出缓冲区。换句话说，如果没有与目的地址对应的表项，交换机就广播该帧。
+- 表中没有与 <span style="border-bottom:1px dotted currentColor" data-gap="633-2">DD-DD-DD-DD-DD-DD</span> 对应的表项。此时，交换机将帧的副本转发到除接口 $x$ 之外所有接口前的输出缓冲区。换句话说，如果没有与目的地址对应的表项，交换机就广播该帧。
 
 <a id="b81"></a>
 
-- 表中有一个表项将 <span data-gap="633-4">[…]</span> 与接口 <span data-gap="633-5">[…]</span> 关联起来。这时，帧来自适配器 <span data-gap="633-6">[…]</span> 所在的局域网网段。既然无须把帧转发到任何其他接口，交换机就执行过滤功能，直接丢弃该帧。
+- 表中有一个表项将 <span style="border-bottom:1px dotted currentColor" data-gap="633-4">DD-DD-DD-DD-DD-DD</span> 与接口 $x$ 关联起来。这时，帧来自适配器 <span style="border-bottom:1px dotted currentColor" data-gap="633-6">DD-DD-DD-DD-DD-DD</span> 所在的局域网网段。既然无须把帧转发到任何其他接口，交换机就执行过滤功能，直接丢弃该帧。
 
 <a id="b82"></a>
 
-- 表中有一个表项将 <span data-gap="633-7">[…]</span> 与接口 <span data-gap="633-8">[…]</span> 关联起来。这时，需要将帧转发到连接在接口 <span data-gap="633-9">[…]</span> 上的局域网网段。交换机执行转发功能，把帧放入接口 <span data-gap="633-10">[…]</span> 前的输出缓冲区。
+- 表中有一个表项将 <span style="border-bottom:1px dotted currentColor" data-gap="633-7">DD-DD-DD-DD-DD-DD</span> 与接口 $y\ne x$ 关联起来。这时，需要将帧转发到连接在接口 $y$ 上的局域网网段。交换机执行转发功能，把帧放入接口 $y$ 前的输出缓冲区。
 
 <a id="b83"></a>
 
-下面结合 [图 6.15](net-6-4.md#b2) 中最上方那台交换机及其在 [图 6.22](net-6-4.md#b78) 中的交换表，逐步看看这些规则如何应用。假设一个目的地址为 <span style="border-bottom:1px dotted currentColor" data-gap="633-11">62-FE-F7-11-89-A3</span> 的帧从接口 <span style="border-bottom:1px dotted currentColor" data-gap="633-12">1</span> 到达交换机。交换机查表后发现，目的地位于接口 <span style="border-bottom:1px dotted currentColor" data-gap="633-13">1</span> 所连接的局域网网段上（即电气工程系的网段）。这意味着该帧已经在目的地所在的网段上广播过了。因此，交换机会过滤（即丢弃）该帧。现在假设一个目的地址相同的帧从接口 <span data-gap="633-14">[…]</span> 到达。交换机再次查表，发现目的地位于接口 <span style="border-bottom:1px dotted currentColor" data-gap="633-15">1</span> 的方向，于是将帧转发到接口 <span style="border-bottom:1px dotted currentColor" data-gap="633-16">1</span> 前的输出缓冲区。从这个例子不难看出，只要交换表完整、准确，交换机就可以把帧向目的地转发，无须进行任何广播。
+下面结合 [图 6.15](net-6-4.md#b2) 中最上方那台交换机及其在 [图 6.22](net-6-4.md#b78) 中的交换表，逐步看看这些规则如何应用。假设一个目的地址为 <span style="border-bottom:1px dotted currentColor" data-gap="633-11">62-FE-F7-11-89-A3</span> 的帧从接口 <span style="border-bottom:1px dotted currentColor" data-gap="633-12">1</span> 到达交换机。交换机查表后发现，目的地位于接口 <span style="border-bottom:1px dotted currentColor" data-gap="633-13">1</span> 所连接的局域网网段上（即电气工程系的网段）。这意味着该帧已经在目的地所在的网段上广播过了。因此，交换机会过滤（即丢弃）该帧。现在假设一个目的地址相同的帧从接口 <span style="border-bottom:1px dotted currentColor" data-gap="633-14">2</span> 到达。交换机再次查表，发现目的地位于接口 <span style="border-bottom:1px dotted currentColor" data-gap="633-15">1</span> 的方向，于是将帧转发到接口 <span style="border-bottom:1px dotted currentColor" data-gap="633-16">1</span> 前的输出缓冲区。从这个例子不难看出，只要交换表完整、准确，交换机就可以把帧向目的地转发，无须进行任何广播。
 
 <a id="b84"></a>
 
@@ -437,7 +437,7 @@ Metcalfe 和 Boggs 最初的以太网以 <span data-gap="628-1">[…]</span> 的
 
 <a id="b93"></a>
 
-继续看这个例子。假设交换机的老化时间为 <span data-gap="635-1">[…]</span> 分钟，在 <span data-gap="635-3">[…]</span> 到 <span data-gap="635-4">[…]</span> 之间，没有源地址为 <span data-gap="635-2">[…]</span> 的帧到达交换机。那么到了 <span data-gap="635-5">[…]</span> 时刻，交换机就从表中删除这个地址。
+继续看这个例子。假设交换机的老化时间为 <span style="border-bottom:1px dotted currentColor" data-gap="635-1">60</span> 分钟，在 <span style="border-bottom:1px dotted currentColor" data-gap="635-3">9:32</span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="635-4">10:32</span> 之间，没有源地址为 <span style="border-bottom:1px dotted currentColor" data-gap="635-2">62-FE-F7-11-89-A3</span> 的帧到达交换机。那么到了 <span style="border-bottom:1px dotted currentColor" data-gap="635-5">10:32</span> 时刻，交换机就从表中删除这个地址。
 
 > 中文第 8 版第 342 页　（仅供参校）第 8 版中，9:39 学到的是新地址 01-12-23-34-45-56，随后 60 分钟的老化示例针对另一地址 62-FE-F7-11-89-A3，区间为 9:32 至 10:32。两项的时间不能混用。
 
@@ -459,7 +459,7 @@ Metcalfe 和 Boggs 最初的以太网以 <span data-gap="628-1">[…]</span> 的
 
 <a id="b98"></a>
 
-- 异构链路。由于交换机将各条链路彼此隔离，局域网中的不同链路可以采用不同的速率和不同的传输介质。例如，[图 6.15](net-6-4.md#b2) 中最上方的交换机可能连接着 3 条 <span data-gap="636-1">[…]</span> <span data-gap="636-2">[…]</span> 铜缆链路、2 条 <span data-gap="636-3">[…]</span> <span data-gap="636-4">[…]</span> 光纤链路和 1 条 <span data-gap="636-5">[…]</span> 铜缆链路。因此，交换机十分适合用来混合部署旧设备与新设备。
+- 异构链路。由于交换机将各条链路彼此隔离，局域网中的不同链路可以采用不同的速率和不同的传输介质。例如，[图 6.15](net-6-4.md#b2) 中最上方的交换机可能连接着 3 条 <span style="border-bottom:1px dotted currentColor" data-gap="636-1">1 Gbps</span> <span style="border-bottom:1px dotted currentColor" data-gap="636-2">1000BASE-T</span> 铜缆链路、2 条 <span style="border-bottom:1px dotted currentColor" data-gap="636-3">100 Mbps</span> <span style="border-bottom:1px dotted currentColor" data-gap="636-4">100BASE-FX</span> 光纤链路和 1 条 <span style="border-bottom:1px dotted currentColor" data-gap="636-5">100BASE-T</span> 铜缆链路。因此，交换机十分适合用来混合部署旧设备与新设备。
 
 > 中文第 8 版第 343 页　（仅供参校）第 8 版图 6-15 的混合链路例子采用 3 条 1 Gbps 的 1000BASE-T 铜缆链路、2 条 100 Mbps 的 100BASE-FX 光纤链路和 1 条 100BASE-T 铜缆链路。
 
@@ -477,7 +477,7 @@ Metcalfe 和 Boggs 最初的以太网以 <span data-gap="628-1">[…]</span> 的
 
 <a id="b102"></a>
 
-主机接入交换机后，通常只会收到发给自己的帧。例如，考虑 [图 6.17](net-6-4.md#b17) 中的交换式局域网。当主机 A 向主机 B 发送一个帧，并且交换表中有主机 B 对应的表项时，交换机就只把帧转发给主机 B。即使主机 C 恰好运行着嗅探器，它也无法嗅探到这个从 A 发往 B 的帧。因此，与 <span style="border-bottom:1px dotted currentColor" data-gap="637-1">802.11</span> 局域网或基于集线器的以太网局域网等广播链路环境相比，攻击者在交换式局域网中更难嗅探帧。不过，由于交换机会广播目的地址不在交换表中的帧，C 上的嗅探器仍能嗅探到一些并非发给 C 的帧。此外，嗅探器还能嗅探到以广播地址 <span data-gap="637-2">[…]</span> 为目的地址的所有以太网广播帧。一种众所周知的交换机攻击称为交换机投毒。在这种攻击中，大量具有不同虚假源 MAC 地址的分组涌入交换机，导致交换表被虚假表项填满，不再有空间容纳合法主机的 MAC 地址。这使交换机不得不广播大多数帧，嗅探器便能捕获这些帧 \[Skoudis 2006\]。 由于这种攻击即使对经验丰富的攻击者来说也相当复杂，因此交换机遭受嗅探攻击的风险明显低于集线器和无线局域网。
+主机接入交换机后，通常只会收到发给自己的帧。例如，考虑 [图 6.17](net-6-4.md#b17) 中的交换式局域网。当主机 A 向主机 B 发送一个帧，并且交换表中有主机 B 对应的表项时，交换机就只把帧转发给主机 B。即使主机 C 恰好运行着嗅探器，它也无法嗅探到这个从 A 发往 B 的帧。因此，与 <span style="border-bottom:1px dotted currentColor" data-gap="637-1">802.11</span> 局域网或基于集线器的以太网局域网等广播链路环境相比，攻击者在交换式局域网中更难嗅探帧。不过，由于交换机会广播目的地址不在交换表中的帧，C 上的嗅探器仍能嗅探到一些并非发给 C 的帧。此外，嗅探器还能嗅探到以广播地址 <span style="border-bottom:1px dotted currentColor" data-gap="637-2">FF-FF-FF-FF-FF-FF</span> 为目的地址的所有以太网广播帧。一种众所周知的交换机攻击称为交换机投毒。在这种攻击中，大量具有不同虚假源 MAC 地址的分组涌入交换机，导致交换表被虚假表项填满，不再有空间容纳合法主机的 MAC 地址。这使交换机不得不广播大多数帧，嗅探器便能捕获这些帧 \[Skoudis 2006\]。 由于这种攻击即使对经验丰富的攻击者来说也相当复杂，因此交换机遭受嗅探攻击的风险明显低于集线器和无线局域网。
 
 <a id="b103"></a>
 
@@ -537,7 +537,7 @@ Metcalfe 和 Boggs 最初的以太网以 <span data-gap="628-1">[…]</span> 的
 
 <a id="b116"></a>
 
-- 交换机利用率低。如果机构有 <span data-gap="640-2">[…]</span> 个工作组，而不是三个，就需要 <span data-gap="640-3">[…]</span> 台第一级交换机。如果每组规模都很小，比方说不到 <span data-gap="640-4">[…]</span> 人，那么一台有 <span data-gap="640-5">[…]</span> 个端口的交换机很可能就足以容纳所有人，可是单独使用这样一台交换机又无法提供流量隔离。
+- 交换机利用率低。如果机构有 <span style="border-bottom:1px dotted currentColor" data-gap="640-2">10</span> 个工作组，而不是三个，就需要 <span style="border-bottom:1px dotted currentColor" data-gap="640-3">10</span> 台第一级交换机。如果每组规模都很小，比方说不到 <span style="border-bottom:1px dotted currentColor" data-gap="640-4">10</span> 人，那么一台有 <span style="border-bottom:1px dotted currentColor" data-gap="640-5">96</span> 个端口的交换机很可能就足以容纳所有人，可是单独使用这样一台交换机又无法提供流量隔离。
 
 > 中文第 8 版第 345 页　（仅供参校）第 8 版举例说明，若有 10 个组就要用 10 台第一级交换机，而每组少于 10 人时，一台 96 端口的交换机就能容纳所有人。
 
@@ -547,7 +547,7 @@ Metcalfe 和 Boggs 最初的以太网以 <span data-gap="628-1">[…]</span> 的
 
 <a id="b118"></a>
 
-幸运的是，使用支持虚拟局域网（VLAN）的交换机就能解决上述所有难题。顾名思义，支持 VLAN 的交换机允许在同一套物理局域网基础设施上定义多个虚拟局域网。同一 VLAN 中的主机相互通信时，就好像只有它们连接在这台交换机上，其他主机都没有接入一样。在基于端口的 VLAN 中，网络管理员把交换机的端口（接口）划分为若干组。每个组构成一个 VLAN，每个 VLAN 中的各端口构成一个广播域（即从一个端口发出的广播流量只能到达组内的其他端口）。[图 6.25](net-6-4.md#b120) 展示了一台有 <span style="border-bottom:1px dotted currentColor" data-gap="641-1">16</span> 个端口的交换机。端口 <span style="border-bottom:1px dotted currentColor" data-gap="641-2">2</span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="641-3">8</span> 属于 EE VLAN，端口 <span style="border-bottom:1px dotted currentColor" data-gap="641-4">9</span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="641-5">15</span> 属于 CS VLAN（端口 <span style="border-bottom:1px dotted currentColor" data-gap="641-6">1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="641-7">16</span> 尚未分配）。这种 VLAN 配置解决了前面提到的所有难题。EE VLAN 和 CS VLAN 的帧彼此隔离，[图 6.15](net-6-4.md#b2) 中的两台交换机已由一台交换机取代。如果连接到交换机端口 <span data-gap="641-8">[…]</span> 的用户加入了 CS 系，网络运营商只需重新配置 VLAN 软件，使端口 <span data-gap="641-9">[…]</span> 改为关联到 CS VLAN 即可。 不难想象 VLAN 交换机是如何配置和运行的。网络管理员通过交换机管理软件声明某个端口属于指定的 VLAN（未声明的端口属于默认 VLAN），交换机内部维护一张从端口到 VLAN 的映射表，交换机硬件只在属于同一个 VLAN 的端口之间交付帧。
+幸运的是，使用支持虚拟局域网（VLAN）的交换机就能解决上述所有难题。顾名思义，支持 VLAN 的交换机允许在同一套物理局域网基础设施上定义多个虚拟局域网。同一 VLAN 中的主机相互通信时，就好像只有它们连接在这台交换机上，其他主机都没有接入一样。在基于端口的 VLAN 中，网络管理员把交换机的端口（接口）划分为若干组。每个组构成一个 VLAN，每个 VLAN 中的各端口构成一个广播域（即从一个端口发出的广播流量只能到达组内的其他端口）。[图 6.25](net-6-4.md#b120) 展示了一台有 <span style="border-bottom:1px dotted currentColor" data-gap="641-1">16</span> 个端口的交换机。端口 <span style="border-bottom:1px dotted currentColor" data-gap="641-2">2</span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="641-3">8</span> 属于 EE VLAN，端口 <span style="border-bottom:1px dotted currentColor" data-gap="641-4">9</span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="641-5">15</span> 属于 CS VLAN（端口 <span style="border-bottom:1px dotted currentColor" data-gap="641-6">1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="641-7">16</span> 尚未分配）。这种 VLAN 配置解决了前面提到的所有难题。EE VLAN 和 CS VLAN 的帧彼此隔离，[图 6.15](net-6-4.md#b2) 中的两台交换机已由一台交换机取代。如果连接到交换机端口 <span style="border-bottom:1px dotted currentColor" data-gap="641-8">8</span> 的用户加入了 CS 系，网络运营商只需重新配置 VLAN 软件，使端口 <span style="border-bottom:1px dotted currentColor" data-gap="641-9">8</span> 改为关联到 CS VLAN 即可。 不难想象 VLAN 交换机是如何配置和运行的。网络管理员通过交换机管理软件声明某个端口属于指定的 VLAN（未声明的端口属于默认 VLAN），交换机内部维护一张从端口到 VLAN 的映射表，交换机硬件只在属于同一个 VLAN 的端口之间交付帧。
 
 <a id="b120"></a>
 
@@ -559,7 +559,7 @@ Metcalfe 和 Boggs 最初的以太网以 <span data-gap="628-1">[…]</span> 的
 
 <a id="b121"></a>
 
-然而，把两个 VLAN 完全隔离开来，又带来了一个新难题！怎样才能把电气工程系（EE）的流量发送到计算机科学系（CS）呢？一种办法是把 VLAN 交换机的一个端口（如 [图 6.25](net-6-4.md#b120) 中的端口 <span data-gap="642-1">[…]</span>）连接到外部路由器，并将该端口配置为同时属于 EE 和 CS 两个 VLAN。这样，尽管 EE 系和 CS 系共用同一台物理交换机，逻辑配置看起来却像是两系各有一台交换机，再通过路由器相连。从 EE 系发往 CS 系的 IP 数据报首先穿过 EE VLAN 到达路由器，再由路由器转发回来，经过 CS VLAN 到达 CS 系的主机。好在交换机厂商把 VLAN 交换机和路由器集成到了同一台设备里，网络管理员很容易就能完成这样的配置，无须另设外部路由器。本章末尾有一道习题将更详细地探讨这种情形。
+然而，把两个 VLAN 完全隔离开来，又带来了一个新难题！怎样才能把电气工程系（EE）的流量发送到计算机科学系（CS）呢？一种办法是把 VLAN 交换机的一个端口（如 [图 6.25](net-6-4.md#b120) 中的端口 <span style="border-bottom:1px dotted currentColor" data-gap="642-1">1</span>）连接到外部路由器，并将该端口配置为同时属于 EE 和 CS 两个 VLAN。这样，尽管 EE 系和 CS 系共用同一台物理交换机，逻辑配置看起来却像是两系各有一台交换机，再通过路由器相连。从 EE 系发往 CS 系的 IP 数据报首先穿过 EE VLAN 到达路由器，再由路由器转发回来，经过 CS VLAN 到达 CS 系的主机。好在交换机厂商把 VLAN 交换机和路由器集成到了同一台设备里，网络管理员很容易就能完成这样的配置，无须另设外部路由器。本章末尾有一道习题将更详细地探讨这种情形。
 
 <a id="b122"></a>
 
@@ -567,7 +567,7 @@ Metcalfe 和 Boggs 最初的以太网以 <span data-gap="628-1">[…]</span> 的
 
 <a id="b123"></a>
 
-一种可扩展性更好的 VLAN 交换机互连方法称为 VLAN 干线连接。在[图 6.26](net-6-4.md#b125)(b) 所示的 VLAN 干线连接方案中，每台交换机上都有一个专门的端口（左侧交换机的端口 <span style="border-bottom:1px dotted currentColor" data-gap="642-3">16</span> 和右侧交换机的端口 <span style="border-bottom:1px dotted currentColor" data-gap="642-4">1</span>）配置为干线端口，用来互连两台 VLAN 交换机。干线端口属于所有 VLAN，发往任一 VLAN 的帧都会通过干线链路转发到另一台交换机。不过，这又引出了一个问题。交换机怎么知道从干线端口到达的一帧属于哪个 VLAN 呢？IEEE 为通过 VLAN 干线传输的帧定义了一种扩展的以太网帧格式 <span style="border-bottom:1px dotted currentColor" data-gap="643-1">802.1Q</span>。如 [图 6.27](net-6-4.md#b127) 所示，<span style="border-bottom:1px dotted currentColor" data-gap="643-2">802.1Q</span> 帧是在标准以太网帧的首部中加上一个四字节的 VLAN 标签构成的，标签标识了该帧所属的 VLAN。VLAN 干线发送端的交换机负责把 VLAN 标签插入帧中，干线接收端的交换机负责解析并移除标签。VLAN 标签本身包含一个长度为 <span style="border-bottom:1px dotted currentColor" data-gap="643-3">2 字节</span> 的标签协议标识符（TPID）字段（固定取十六进制值 <span data-gap="643-4">[…]</span>），以及一个长度为 <span style="border-bottom:1px dotted currentColor" data-gap="643-5">2 字节</span> 的标签控制信息字段，后者中有一个长度为 <span data-gap="643-6">[…]</span> 的 VLAN 标识符字段和一个长度为 <span data-gap="643-7">[…]</span> 的优先级字段，优先级字段的用途类似于 IP 数据报的 TOS 字段。
+一种可扩展性更好的 VLAN 交换机互连方法称为 VLAN 干线连接。在[图 6.26](net-6-4.md#b125)(b) 所示的 VLAN 干线连接方案中，每台交换机上都有一个专门的端口（左侧交换机的端口 <span style="border-bottom:1px dotted currentColor" data-gap="642-3">16</span> 和右侧交换机的端口 <span style="border-bottom:1px dotted currentColor" data-gap="642-4">1</span>）配置为干线端口，用来互连两台 VLAN 交换机。干线端口属于所有 VLAN，发往任一 VLAN 的帧都会通过干线链路转发到另一台交换机。不过，这又引出了一个问题。交换机怎么知道从干线端口到达的一帧属于哪个 VLAN 呢？IEEE 为通过 VLAN 干线传输的帧定义了一种扩展的以太网帧格式 <span style="border-bottom:1px dotted currentColor" data-gap="643-1">802.1Q</span>。如 [图 6.27](net-6-4.md#b127) 所示，<span style="border-bottom:1px dotted currentColor" data-gap="643-2">802.1Q</span> 帧是在标准以太网帧的首部中加上一个四字节的 VLAN 标签构成的，标签标识了该帧所属的 VLAN。VLAN 干线发送端的交换机负责把 VLAN 标签插入帧中，干线接收端的交换机负责解析并移除标签。VLAN 标签本身包含一个长度为 <span style="border-bottom:1px dotted currentColor" data-gap="643-3">2 字节</span> 的标签协议标识符（TPID）字段（固定取十六进制值 <span style="border-bottom:1px dotted currentColor" data-gap="643-4">81-00</span>），以及一个长度为 <span style="border-bottom:1px dotted currentColor" data-gap="643-5">2 字节</span> 的标签控制信息字段，后者中有一个长度为 <span style="border-bottom:1px dotted currentColor" data-gap="643-6">12 比特</span> 的 VLAN 标识符字段和一个长度为 <span style="border-bottom:1px dotted currentColor" data-gap="643-7">3 比特</span> 的优先级字段，优先级字段的用途类似于 IP 数据报的 TOS 字段。
 
 > 中文第 8 版第 347 页　（仅供参校）第 8 版列出的标签协议标识符为十六进制 81-00，VLAN 标识符占 12 比特，优先级占 3 比特。
 
@@ -598,4 +598,4 @@ Metcalfe 和 Boggs 最初的以太网以 <span data-gap="628-1">[…]</span> 的
 
 <a id="b128"></a>
 
-以上只简要介绍了 VLAN，重点讨论了基于端口的 VLAN。还应指出，VLAN 也可以用其他几种方式定义。在基于 MAC 地址的 VLAN 中，网络管理员指定属于各 VLAN 的 MAC 地址集合。每当有设备接入某个端口时，就根据设备的 MAC 地址把该端口接入相应的 VLAN。还可以根据网络层协议（如 <span data-gap="644-1">[…]</span>、<span data-gap="644-2">[…]</span> 或 AppleTalk）和其他准则来定义 VLAN。更多细节参见 <span style="border-bottom:1px dotted currentColor" data-gap="644-3">802.1Q</span> 标准 \[IEEE 802.1q 2005\]。VLAN 还可以跨越 IP 路由器进行扩展，把一个个局域网孤岛连接起来，形成一个可以横跨全球的 VLAN \[Yu 2011\]。实际上，我们将在 [第 6.5.2 节](net-6-5.md#b16) 中介绍的 VXLAN（虚拟可扩展局域网）技术，可以创建跨越的地理距离比 VLAN 更大的虚拟局域网。
+以上只简要介绍了 VLAN，重点讨论了基于端口的 VLAN。还应指出，VLAN 也可以用其他几种方式定义。在基于 MAC 地址的 VLAN 中，网络管理员指定属于各 VLAN 的 MAC 地址集合。每当有设备接入某个端口时，就根据设备的 MAC 地址把该端口接入相应的 VLAN。还可以根据网络层协议（如 <span style="border-bottom:1px dotted currentColor" data-gap="644-1">IPv4</span>、<span style="border-bottom:1px dotted currentColor" data-gap="644-2">IPv6</span> 或 AppleTalk）和其他准则来定义 VLAN。更多细节参见 <span style="border-bottom:1px dotted currentColor" data-gap="644-3">802.1Q</span> 标准 \[IEEE 802.1q 2005\]。VLAN 还可以跨越 IP 路由器进行扩展，把一个个局域网孤岛连接起来，形成一个可以横跨全球的 VLAN \[Yu 2011\]。实际上，我们将在 [第 6.5.2 节](net-6-5.md#b16) 中介绍的 VXLAN（虚拟可扩展局域网）技术，可以创建跨越的地理距离比 VLAN 更大的虚拟局域网。

@@ -2,7 +2,7 @@
 
 原版第 772–783 页 · [English](../en/net-7-5.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-7-5)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-7-5)
 
 参校 · 中文第 8 版第 399 页 · 7.5 移动性管理原理
 
@@ -66,7 +66,7 @@
 
 <a id="b13"></a>
 
-另一方面，如果要在提供商的整个网络中支持设备移动性，就需要网络层和／或更高层的支持。例如，核心网需要知道移动设备当前连接的是哪一个接入网，这样才能把从外部因特网发来的数据报转发到相应的子网，再交付给该设备。我们将在 [第 7.5.3 节](net-7-5.md#b24) 中看到，<span style="border-bottom:1px dotted currentColor" data-gap="775-1">5G</span>（以及 <span data-gap="775-2">[…]</span> 和 <span data-gap="775-3">[…]</span>）蜂窝网络采用的就是这种方法。
+另一方面，如果要在提供商的整个网络中支持设备移动性，就需要网络层和／或更高层的支持。例如，核心网需要知道移动设备当前连接的是哪一个接入网，这样才能把从外部因特网发来的数据报转发到相应的子网，再交付给该设备。我们将在 [第 7.5.3 节](net-7-5.md#b24) 中看到，<span style="border-bottom:1px dotted currentColor" data-gap="775-1">5G</span>（以及 <span style="border-bottom:1px dotted currentColor" data-gap="775-2">4G</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="775-3">3G</span>）蜂窝网络采用的就是这种方法。
 
 <a id="b14"></a>
 
@@ -74,7 +74,7 @@
 
 <a id="b15"></a>
 
-无线设备通常还会测量通信范围内所有基站的信号质量，并把这些信息报告给当前连接的基站。我们在 [第 7.3.5 节](net-7-3.md#b179) 中了解到，在 <span data-gap="776-1">[…]</span> 网络中，基站周期性地广播参考信号符号，设备则根据测得的这些参考信号的接收情况，周期性地向基站报告一个 <span data-gap="776-2">[…]</span> 信道质量指示（CQI）。WiFi 设备测量从各个 AP 收到的信号强度，并为每个 AP 返回一个接收信号强度指示。随后，就可以利用这些测量和上报的数值来决定是否应将设备切换到其他基站。设备或网络还可以预测设备未来的移动情况和无线电信号强度（例如，利用机器学习），主动执行切换，无须只依赖当前的测量值。切换决策可以主要由设备发起和控制，也可以主要由网络中各基站的控制平面发起和控制。
+无线设备通常还会测量通信范围内所有基站的信号质量，并把这些信息报告给当前连接的基站。我们在 [第 7.3.5 节](net-7-3.md#b179) 中了解到，在 <span style="border-bottom:1px dotted currentColor" data-gap="776-1">5G</span> 网络中，基站周期性地广播参考信号符号，设备则根据测得的这些参考信号的接收情况，周期性地向基站报告一个 <span style="border-bottom:1px dotted currentColor" data-gap="776-2">4 位</span> 信道质量指示（CQI）。WiFi 设备测量从各个 AP 收到的信号强度，并为每个 AP 返回一个接收信号强度指示。随后，就可以利用这些测量和上报的数值来决定是否应将设备切换到其他基站。设备或网络还可以预测设备未来的移动情况和无线电信号强度（例如，利用机器学习），主动执行切换，无须只依赖当前的测量值。切换决策可以主要由设备发起和控制，也可以主要由网络中各基站的控制平面发起和控制。
 
 <a id="b16"></a>
 
@@ -96,7 +96,7 @@
 
 <a id="b20"></a>
 
-我们在 [第 7.3.2 节](net-7-3.md#b46)（[图 7.22](net-7-3.md#b59)）中了解到，传统的 WiFi 网络称为基本服务集（BSS），其中包含一个 AP 以及连接到该 AP 的一个或多个无线设备。[图 7.44](net-7-5.md#b22) 展示了扩展服务集（ESS）的概念。ESS 由多个 BSS（例如 <span style="border-bottom:1px dotted currentColor" data-gap="777-3">BSS<sub>2</sub></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="777-4">BSS<sub>3</sub></span>）及其接入点集合（例如 [图 7.44](net-7-5.md#b22) 中的 <span style="border-bottom:1px dotted currentColor" data-gap="777-5">AP<sub>2</sub></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="777-6">AP<sub>3</sub></span>）组成。假设 ESS 中的每个 AP 都使用相同的 SSID，那么无论从设备角度看还是从网络层角度看，ESS 在逻辑上都只是一个无线局域网，因为其中的设备和 AP 都位于同一个第 <span data-gap="777-7">[…]</span> 层子网内。事实上，从网络层的角度看，在 [图 7.44](net-7-5.md#b22) 中的 <span style="border-bottom:1px dotted currentColor" data-gap="777-8">BSS<sub>2</sub></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="777-9">BSS<sub>3</sub></span> 之间移动的设备甚至算不上在移动，因为它从未离开自己所在的子网！IEEE 802.11 标准引入了快速基本服务集转换（FT），以加快设备在 ESS 内的各 AP 之间移动时的 <span data-gap="777-10">[…]</span> 身份鉴别过程，同时允许 AP 向设备推荐 ESS 内其他可能适合它连接的 AP。
+我们在 [第 7.3.2 节](net-7-3.md#b46)（[图 7.22](net-7-3.md#b59)）中了解到，传统的 WiFi 网络称为基本服务集（BSS），其中包含一个 AP 以及连接到该 AP 的一个或多个无线设备。[图 7.44](net-7-5.md#b22) 展示了扩展服务集（ESS）的概念。ESS 由多个 BSS（例如 <span style="border-bottom:1px dotted currentColor" data-gap="777-3">BSS<sub>2</sub></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="777-4">BSS<sub>3</sub></span>）及其接入点集合（例如 [图 7.44](net-7-5.md#b22) 中的 <span style="border-bottom:1px dotted currentColor" data-gap="777-5">AP<sub>2</sub></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="777-6">AP<sub>3</sub></span>）组成。假设 ESS 中的每个 AP 都使用相同的 SSID，那么无论从设备角度看还是从网络层角度看，ESS 在逻辑上都只是一个无线局域网，因为其中的设备和 AP 都位于同一个第 <span style="border-bottom:1px dotted currentColor" data-gap="777-7">3</span> 层子网内。事实上，从网络层的角度看，在 [图 7.44](net-7-5.md#b22) 中的 <span style="border-bottom:1px dotted currentColor" data-gap="777-8">BSS<sub>2</sub></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="777-9">BSS<sub>3</sub></span> 之间移动的设备甚至算不上在移动，因为它从未离开自己所在的子网！IEEE 802.11 标准引入了快速基本服务集转换（FT），以加快设备在 ESS 内的各 AP 之间移动时的 <span style="border-bottom:1px dotted currentColor" data-gap="777-10">802.11</span> 身份鉴别过程，同时允许 AP 向设备推荐 ESS 内其他可能适合它连接的 AP。
 
 > 中文第 8 版第 385 页　（仅供参校）第 8 版用 H1 从 BSS1 移到 BSS2 说明跨接入点切换时保持 IP 地址的条件，即设备仍在同一 IP 子网内。本版采用图 7.44 的扩展服务集示例，应按本版图中的编号阅读。
 

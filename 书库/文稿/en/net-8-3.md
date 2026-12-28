@@ -2,7 +2,7 @@
 
 原版第 830–843 页 · [中文](../zh/net-8-3.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-8-3)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-8-3)
 
 参校 · 中文第 8 版第 428 页 · 8.3 报文完整性和数字签名
 
@@ -40,7 +40,7 @@ In this section, we describe a popular message integrity technique that is used 
 
 <a id="b8"></a>
 
-As shown in [Figure 8.7](net-8-3.md#b11), a hash function takes an input, <span data-gap="831-1">[…]</span>, and computes a fixed-size string <span data-gap="831-2">[…]</span> known as a hash. The Internet checksum ([Chapter 3](net-3.md)) and CRCs ([Chapter 6](net-6.md)) meet this definition. A <strong>cryptographic hash function</strong> is required to have the following additional property:
+As shown in [Figure 8.7](net-8-3.md#b11), a hash function takes an input, $m$, and computes a fixed-size string $H(m)$ known as a hash. The Internet checksum ([Chapter 3](net-3.md)) and CRCs ([Chapter 6](net-6.md)) meet this definition. A <strong>cryptographic hash function</strong> is required to have the following additional property:
 
 <a id="b9"></a>
 
@@ -86,11 +86,11 @@ Informally, this property means that it is computationally infeasible for an int
 
 <a id="b17"></a>
 
-The <span data-gap="832-8">[…]</span> hash algorithm of Ron Rivest \[RFC 1321\] is in wide use today. It computes a <span data-gap="832-9">[…]</span> hash in a four-step process consisting of a padding step (adding a one followed by enough zeros so that the length of the message satisfies certain conditions), an append step (appending a <span data-gap="833-1">[…]</span> representation of the message length before padding), an initialization of an accumulator, and a final looping step in which the message’s <span data-gap="833-2">[…]</span>-word blocks are processed (mangled) in four rounds. For a description of <span data-gap="833-3">[…]</span> (including a C source code implementation) see \[RFC 1321\].
+The <span style="border-bottom:1px dotted currentColor" data-gap="832-8">MD5</span> hash algorithm of Ron Rivest \[RFC 1321\] is in wide use today. It computes a <span style="border-bottom:1px dotted currentColor" data-gap="832-9">128-bit</span> hash in a four-step process consisting of a padding step (adding a one followed by enough zeros so that the length of the message satisfies certain conditions), an append step (appending a <span style="border-bottom:1px dotted currentColor" data-gap="833-1">64-bit</span> representation of the message length before padding), an initialization of an accumulator, and a final looping step in which the message’s <span style="border-bottom:1px dotted currentColor" data-gap="833-2">16</span>-word blocks are processed (mangled) in four rounds. For a description of <span style="border-bottom:1px dotted currentColor" data-gap="833-3">MD5</span> (including a C source code implementation) see \[RFC 1321\].
 
 <a id="b18"></a>
 
-The second major hash algorithm in use today is the Secure Hash Algorithm (<span data-gap="833-21">[…]</span>) \[FIPS 1995\]. This algorithm is based on principles similar to those used in the design of <span data-gap="833-4">[…]</span> \[RFC 1320\], the predecessor to <span data-gap="833-5">[…]</span>. <span data-gap="833-6">[…]</span>, a US federal standard, is required for use whenever a cryptographic hash algorithm is needed for federal applications. It produces a <span data-gap="833-7">[…]</span> message digest. The longer output length makes <span data-gap="833-8">[…]</span> more secure.
+The second major hash algorithm in use today is the Secure Hash Algorithm (<span style="border-bottom:1px dotted currentColor" data-gap="833-21">SHA-1</span>) \[FIPS 1995\]. This algorithm is based on principles similar to those used in the design of <span style="border-bottom:1px dotted currentColor" data-gap="833-4">MD4</span> \[RFC 1320\], the predecessor to <span style="border-bottom:1px dotted currentColor" data-gap="833-5">MD5</span>. <span style="border-bottom:1px dotted currentColor" data-gap="833-6">SHA-1</span>, a US federal standard, is required for use whenever a cryptographic hash algorithm is needed for federal applications. It produces a <span style="border-bottom:1px dotted currentColor" data-gap="833-7">160-bit</span> message digest. The longer output length makes <span style="border-bottom:1px dotted currentColor" data-gap="833-8">SHA-1</span> more secure.
 
 <a id="b19"></a>
 
@@ -102,15 +102,15 @@ Let’s now return to the problem of message integrity. Now that we understand h
 
 <a id="b21"></a>
 
-<strong>1.</strong> Alice creates message <span data-gap="833-9">[…]</span> and calculates the hash <span data-gap="833-10">[…]</span> (for example, with <span data-gap="833-11">[…]</span>).
+<strong>1.</strong> Alice creates message $m$ and calculates the hash $H(m)$ (for example, with <span style="border-bottom:1px dotted currentColor" data-gap="833-11">SHA-1</span>).
 
 <a id="b22"></a>
 
-<strong>2.</strong> Alice then appends <span data-gap="833-12">[…]</span> to the message <span data-gap="833-13">[…]</span>, creating an extended message <span data-gap="833-14">[…]</span>, and sends the extended message to Bob.
+<strong>2.</strong> Alice then appends $H(m)$ to the message $m$, creating an extended message $(m,H(m))$, and sends the extended message to Bob.
 
 <a id="b23"></a>
 
-<strong>3.</strong> Bob receives an extended message <span data-gap="833-15">[…]</span> and calculates <span data-gap="833-16">[…]</span>. If <span data-gap="833-17">[…]</span>, Bob concludes that everything is fine.
+<strong>3.</strong> Bob receives an extended message $(m,h)$ and calculates $H(m)$. If $H(m)=h$, Bob concludes that everything is fine.
 
 <a id="b24"></a>
 
@@ -118,19 +118,19 @@ This approach is obviously flawed. Trudy can create a bogus message <span data-g
 
 <a id="b25"></a>
 
-To perform message integrity, in addition to using cryptographic hash functions, Alice and Bob will need a shared secret <span data-gap="834-1">[…]</span>. This shared secret, which is nothing more than a string of bits, is called the <strong>authentication key</strong>. Using this shared secret, message integrity can be performed as follows:
+To perform message integrity, in addition to using cryptographic hash functions, Alice and Bob will need a shared secret $s$. This shared secret, which is nothing more than a string of bits, is called the <strong>authentication key</strong>. Using this shared secret, message integrity can be performed as follows:
 
 <a id="b26"></a>
 
-<strong>1.</strong> Alice creates message <span data-gap="834-2">[…]</span>, concatenates <span data-gap="834-3">[…]</span> with <span data-gap="834-4">[…]</span> to create <span data-gap="834-5">[…]</span>, and calculates the hash <span data-gap="834-6">[…]</span> (for example, with <span data-gap="834-7">[…]</span>). <span data-gap="834-8">[…]</span> is called the <strong>message authentication code (MAC)</strong>.
+<strong>1.</strong> Alice creates message $m$, concatenates $s$ with $m$ to create $m+s$, and calculates the hash $H(m+s)$ (for example, with <span style="border-bottom:1px dotted currentColor" data-gap="834-7">SHA-1</span>). $H(m+s)$ is called the <strong>message authentication code (MAC)</strong>.
 
 <a id="b27"></a>
 
-<strong>2.</strong> Alice then appends the MAC to the message <span data-gap="834-9">[…]</span>, creating an extended message <span data-gap="834-10">[…]</span>, and sends the extended message to Bob.
+<strong>2.</strong> Alice then appends the MAC to the message $m$, creating an extended message $(m,H(m+s))$, and sends the extended message to Bob.
 
 <a id="b28"></a>
 
-<strong>3.</strong> Bob receives an extended message <span data-gap="834-11">[…]</span> and knowing <span data-gap="834-12">[…]</span>, calculates the MAC <span data-gap="834-13">[…]</span>. If <span data-gap="834-14">[…]</span>, Bob concludes that everything is fine.
+<strong>3.</strong> Bob receives an extended message $(m,h)$ and knowing $s$, calculates the MAC $H(m+s)$. If $H(m+s)=h$, Bob concludes that everything is fine.
 
 <a id="b29"></a>
 
@@ -178,7 +178,7 @@ Recall that with public-key cryptography, Bob has both a public and private key,
 
 <a id="b40"></a>
 
-Suppose that Bob wants to digitally sign a document, <em>m</em>. We can think of the document as a file or a message that Bob is going to sign and send. As shown in [Figure 8.10](net-8-3.md#b42), to sign this document, Bob simply uses his private key, <span data-gap="836-1">[…]</span>, to compute <span data-gap="836-2">[…]</span>. At first, it might seem odd that Bob is using his private key (which, as we saw in [Section 8.2](net-8-2.md), was used to decrypt a message that had been encrypted with his public key) to sign a document. But recall that encryption and decryption are nothing more than mathematical operations (exponentiation to the power of <span data-gap="836-3">[…]</span> or <span data-gap="836-4">[…]</span> in RSA; see [Section 8.2](net-8-2.md)) and recall that Bob’s goal is not to scramble or obscure the contents of the document, but rather to sign the document in a manner that is verifiable and nonforgeable. Bob’s digital signature of the document is <span data-gap="836-5">[…]</span>.
+Suppose that Bob wants to digitally sign a document, <em>m</em>. We can think of the document as a file or a message that Bob is going to sign and send. As shown in [Figure 8.10](net-8-3.md#b42), to sign this document, Bob simply uses his private key, $K_B^-$, to compute $K_B^-(m)$. At first, it might seem odd that Bob is using his private key (which, as we saw in [Section 8.2](net-8-2.md), was used to decrypt a message that had been encrypted with his public key) to sign a document. But recall that encryption and decryption are nothing more than mathematical operations (exponentiation to the power of $e$ or $d$ in RSA; see [Section 8.2](net-8-2.md)) and recall that Bob’s goal is not to scramble or obscure the contents of the document, but rather to sign the document in a manner that is verifiable and nonforgeable. Bob’s digital signature of the document is $K_B^-(m)$.
 
 <a id="b42"></a>
 
@@ -190,15 +190,15 @@ Suppose that Bob wants to digitally sign a document, <em>m</em>. We can think of
 
 <a id="b43"></a>
 
-Does the digital signature <span data-gap="837-1">[…]</span> meet our requirements of being verifiable and nonforgeable? Suppose Alice has <span data-gap="837-2">[…]</span> and <span data-gap="837-3">[…]</span>. She wants to prove in court (being litigious) that Bob had indeed signed the document and was the only person who could have possibly signed the document. Alice takes Bob’s public key, <span data-gap="837-4">[…]</span>, and applies it to the digital signature, <span data-gap="837-5">[…]</span>, associated with the document, <span data-gap="837-6">[…]</span>. That is, she computes <span data-gap="837-7">[…]</span>, and voilà, with a dramatic flurry, she produces <span data-gap="837-8">[…]</span>, which exactly matches the original document! Alice then argues that only Bob could have signed the document, for the following reasons:
+Does the digital signature $K_B^-(m)$ meet our requirements of being verifiable and nonforgeable? Suppose Alice has $m$ and $K_B^-(m)$. She wants to prove in court (being litigious) that Bob had indeed signed the document and was the only person who could have possibly signed the document. Alice takes Bob’s public key, $K_B^+$, and applies it to the digital signature, $K_B^-(m)$, associated with the document, $m$. That is, she computes $K_B^+(K_B^-(m))$, and voilà, with a dramatic flurry, she produces $m$, which exactly matches the original document! Alice then argues that only Bob could have signed the document, for the following reasons:
 
 <a id="b44"></a>
 
-- Whoever signed the message must have used the private key, <span data-gap="837-9">[…]</span>, in computing the signature <span data-gap="837-10">[…]</span>, such that <span data-gap="837-11">[…]</span>.
+- Whoever signed the message must have used the private key, $K_B^-$, in computing the signature $K_B^-(m)$, such that $K_B^+(K_B^-(m))=m$.
 
 <a id="b45"></a>
 
-- The only person who could have known the private key, <span data-gap="837-12">[…]</span>, is Bob. Recall from our discussion of RSA in [Section 8.2](net-8-2.md) that knowing the public key, <span data-gap="837-13">[…]</span>, is of no help in learning the private key, <span data-gap="837-14">[…]</span>. Therefore, the only person who could know <span data-gap="837-15">[…]</span> is the person who generated the pair of keys, <span data-gap="837-16">[…]</span>, in the first place, Bob. (Note that this assumes, though, that Bob has not given <span data-gap="837-17">[…]</span> to anyone, nor has anyone stolen <span data-gap="837-18">[…]</span> from Bob.)
+- The only person who could have known the private key, $K_B^-$, is Bob. Recall from our discussion of RSA in [Section 8.2](net-8-2.md) that knowing the public key, $K_B^+$, is of no help in learning the private key, $K_B^-$. Therefore, the only person who could know $K_B^-$ is the person who generated the pair of keys, $(K_B^+,K_B^-)$, in the first place, Bob. (Note that this assumes, though, that Bob has not given $K_B^-$ to anyone, nor has anyone stolen $K_B^-$ from Bob.)
 
 <a id="b46"></a>
 
@@ -206,7 +206,7 @@ It is also important to note that if the original document, <span data-gap="837-
 
 <a id="b47"></a>
 
-One concern with signing data by encryption is that encryption and decryption are computationally expensive. Given the overheads of encryption and decryption, signing data via complete encryption/decryption can be overkill. A more efficient approach is to introduce hash functions into the digital signature. Recall from [Section 8.3.2](net-8-3.md#b19) that a hash algorithm takes a message, <span data-gap="838-1">[…]</span>, of arbitrary length and computes a fixed-length “fingerprint” of the message, denoted by <span data-gap="838-2">[…]</span>. Using a hash function, Bob signs the hash of a message rather than the message itself, that is, Bob calculates <span data-gap="838-3">[…]</span>. Since <span data-gap="838-4">[…]</span> is generally much smaller than the original message <span data-gap="838-5">[…]</span>, the computational effort required to create the digital signature is substantially reduced.
+One concern with signing data by encryption is that encryption and decryption are computationally expensive. Given the overheads of encryption and decryption, signing data via complete encryption/decryption can be overkill. A more efficient approach is to introduce hash functions into the digital signature. Recall from [Section 8.3.2](net-8-3.md#b19) that a hash algorithm takes a message, $m$, of arbitrary length and computes a fixed-length “fingerprint” of the message, denoted by $H(m)$. Using a hash function, Bob signs the hash of a message rather than the message itself, that is, Bob calculates $K_B^-(H(m))$. Since $H(m)$ is generally much smaller than the original message $m$, the computational effort required to create the digital signature is substantially reduced.
 
 <a id="b48"></a>
 
@@ -286,7 +286,7 @@ Let us now see how certificates can be used to combat pizza-ordering pranksters,
 
 <a id="b67"></a>
 
-Both the International Telecommunication Union (ITU) and the IETF have developed standards for CAs. ITU <span data-gap="842-1">[…]</span> \[ITU 2005a\] specifies an authentication service as well as a specific syntax for certificates. \[RFC 1422\] describes CA-based key management for use with secure Internet e-mail. It is compatible with <span data-gap="842-2">[…]</span> but goes beyond <span data-gap="842-3">[…]</span> by establishing procedures and conventions for a key management architecture. [Table 8.4](net-8-3.md#b68) describes some of the important fields in a certificate.
+Both the International Telecommunication Union (ITU) and the IETF have developed standards for CAs. ITU <span style="border-bottom:1px dotted currentColor" data-gap="842-1">X.509</span> \[ITU 2005a\] specifies an authentication service as well as a specific syntax for certificates. \[RFC 1422\] describes CA-based key management for use with secure Internet e-mail. It is compatible with <span style="border-bottom:1px dotted currentColor" data-gap="842-2">X.509</span> but goes beyond <span style="border-bottom:1px dotted currentColor" data-gap="842-3">X.509</span> by establishing procedures and conventions for a key management architecture. [Table 8.4](net-8-3.md#b68) describes some of the important fields in a certificate.
 
 <a id="b68"></a>
 

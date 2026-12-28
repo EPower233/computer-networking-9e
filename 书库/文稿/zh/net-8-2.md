@@ -2,7 +2,7 @@
 
 原版第 809–829 页 · [English](../en/net-8-2.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-8-2)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-8-2)
 
 参校 · 中文第 8 版第 419 页 · 8.2 密码学原理
 
@@ -28,7 +28,7 @@
 
 <a id="b5"></a>
 
-在 [图 8.2](net-8-2.md#b3) 中，Alice 提供一个密钥 <span data-gap="810-1">[…]</span>，即一串数字或字符，作为加密算法的输入。加密算法以密钥和明文报文 <span data-gap="810-2">[…]</span> 为输入，以密文为输出。记号 <span data-gap="810-3">[…]</span> 表示明文报文 <span data-gap="810-5">[…]</span> 的密文形式（使用密钥 <span data-gap="810-4">[…]</span> 加密得到）。具体采用哪种使用密钥 <span data-gap="810-6">[…]</span> 的加密算法，从上下文中即可看出。同样，Bob 将向解密算法提供一个密钥 <span data-gap="810-7">[…]</span>，解密算法以密文和 Bob 的密钥为输入，以原始明文为输出。也就是说，如果 Bob 收到一条加密报文 <span data-gap="810-8">[…]</span>，就通过计算 <span data-gap="810-9">[…]</span> 对它进行解密。在对称密钥系统中，Alice 和 Bob 的密钥相同，而且必须保密。在公开密钥系统中，使用的是一对密钥。其中一个密钥是 Bob 和 Alice 都知道的（事实上，全世界都知道），另一个密钥则只有 Bob 或 Alice 中的一人知道（并非两人都知道）。在接下来的两个小节中，我们将更详细地研究对称密钥系统和公开密钥系统。
+在 [图 8.2](net-8-2.md#b3) 中，Alice 提供一个密钥 $K_A$，即一串数字或字符，作为加密算法的输入。加密算法以密钥和明文报文 $m$ 为输入，以密文为输出。记号 $K_A(m)$ 表示明文报文 $m$ 的密文形式（使用密钥 $K_A$ 加密得到）。具体采用哪种使用密钥 $K_A$ 的加密算法，从上下文中即可看出。同样，Bob 将向解密算法提供一个密钥 $K_B$，解密算法以密文和 Bob 的密钥为输入，以原始明文为输出。也就是说，如果 Bob 收到一条加密报文 $K_A(m)$，就通过计算 $K_B(K_A(m))=m$ 对它进行解密。在对称密钥系统中，Alice 和 Bob 的密钥相同，而且必须保密。在公开密钥系统中，使用的是一对密钥。其中一个密钥是 Bob 和 Alice 都知道的（事实上，全世界都知道），另一个密钥则只有 Bob 或 Alice 中的一人知道（并非两人都知道）。在接下来的两个小节中，我们将更详细地研究对称密钥系统和公开密钥系统。
 
 <a id="b6"></a>
 
@@ -44,7 +44,7 @@ For English text, the Caesar cipher would work by taking each letter in the plai
 
 <a id="b9"></a>
 
-单表密码是对凯撒密码的一种改进，它也用字母表中的一个字母替换另一个字母。不过，替换时不必遵循某个固定模式（如对所有字母都采用 <span data-gap="811-7">[…]</span> 的偏移量），只要每个字母都有唯一的替代字母，反过来也一样，就可以用任意字母替换另一个字母。[图 8.3](net-8-2.md#b11)中的替换规则给出了对明文进行编码的一种可能方式。
+单表密码是对凯撒密码的一种改进，它也用字母表中的一个字母替换另一个字母。不过，替换时不必遵循某个固定模式（如对所有字母都采用 $k$ 的偏移量），只要每个字母都有唯一的替代字母，反过来也一样，就可以用任意字母替换另一个字母。[图 8.3](net-8-2.md#b11)中的替换规则给出了对明文进行编码的一种可能方式。
 
 <a id="b10"></a>
 
@@ -78,7 +78,7 @@ The plaintext message “`bob, i love you. Alice`” becomes “`nkn, s gktc wky
 
 <a id="b17"></a>
 
-500 年前，人们发明了改进单表加密的技术，称为多表加密。多表加密的思想是使用多个单表密码，用特定的单表密码对明文报文中特定位置上的字母进行编码。这样，同一个字母出现在明文报文的不同位置时，编码结果就可能不同。[图 8.4](net-8-2.md#b19)给出了一个多表加密方案的例子。它有两个凯撒密码（分别取 <span data-gap="813-1">[…]</span> 和 <span data-gap="813-2">[…]</span>），各占一行。我们可以选择按 <span data-gap="813-5">[…]</span>、<span data-gap="813-6">[…]</span>、<span data-gap="813-7">[…]</span>、<span data-gap="813-8">[…]</span>、<span data-gap="813-9">[…]</span> 这一循环模式来使用 <span data-gap="813-3">[…]</span> 和 <span data-gap="813-4">[…]</span> 这两个凯撒密码。也就是说，明文的第 1 个字母用 <span data-gap="813-10">[…]</span> 编码，第 2 和第 3 个字母用 <span data-gap="813-11">[…]</span> 编码，第 4 个用 <span data-gap="813-12">[…]</span> 编码，第 5 个用 <span data-gap="813-13">[…]</span> 编码。随后重复这一模式，第 6 个字母用 <span data-gap="813-14">[…]</span> 编码，第 7 个用 <span data-gap="813-15">[…]</span> 编码，依此类推。这样，明文报文“`bob, i love you`.”就加密为“`ghu, n etox dhz`.”。注意，明文报文中的第一个 <em>b</em> 使用 <span data-gap="813-16">[…]</span> 加密，而第二个 <em>b</em> 使用 <span data-gap="813-17">[…]</span> 加密。在这个例子中，加密和解密的“密钥”就是两个凯撒密码的密钥 <span data-gap="813-18">[…]</span> 和模式 <span data-gap="813-19">[…]</span>、<span data-gap="813-20">[…]</span>、<span data-gap="813-21">[…]</span>、<span data-gap="813-22">[…]</span>、<span data-gap="813-23">[…]</span>。
+500 年前，人们发明了改进单表加密的技术，称为多表加密。多表加密的思想是使用多个单表密码，用特定的单表密码对明文报文中特定位置上的字母进行编码。这样，同一个字母出现在明文报文的不同位置时，编码结果就可能不同。[图 8.4](net-8-2.md#b19)给出了一个多表加密方案的例子。它有两个凯撒密码（分别取 $k=5$ 和 $k=19$），各占一行。我们可以选择按 $C_1$、$C_2$、$C_2$、$C_1$、$C_2$ 这一循环模式来使用 $C_1$ 和 $C_2$ 这两个凯撒密码。也就是说，明文的第 1 个字母用 $C_1$ 编码，第 2 和第 3 个字母用 $C_2$ 编码，第 4 个用 $C_1$ 编码，第 5 个用 $C_2$ 编码。随后重复这一模式，第 6 个字母用 $C_1$ 编码，第 7 个用 $C_2$ 编码，依此类推。这样，明文报文“`bob, i love you`.”就加密为“`ghu, n etox dhz`.”。注意，明文报文中的第一个 <em>b</em> 使用 $C_1$ 加密，而第二个 <em>b</em> 使用 $C_2$ 加密。在这个例子中，加密和解密的“密钥”就是两个凯撒密码的密钥 $(k=5\ \text{和}\ k=19)$ 和模式 $C_1$、$C_2$、$C_2$、$C_1$、$C_2$。
 
 <a id="b18"></a>
 
@@ -101,7 +101,7 @@ The plaintext message “`bob, i love you. Alice`” becomes “`nkn, s gktc wky
 
 <a id="b22"></a>
 
-分组密码把待加密的报文分成大小为 <span data-gap="814-1">[…]</span> 的块来处理。例如，如果 <span data-gap="814-2">[…]</span>，就将报文拆分成大小为 <span data-gap="814-3">[…]</span> 的块，并对每个块独立加密。为了对一个块进行编码，分组密码使用一一映射，将一个大小为 <span data-gap="814-4">[…]</span> 的明文块映射为一个大小为 <span data-gap="814-5">[…]</span> 的密文块。来看一个例子。假设 <span data-gap="814-6">[…]</span>，那么分组密码就将 <span data-gap="814-7">[…]</span> 种输入（明文）映射为 <span data-gap="814-8">[…]</span> 种输出（密文）。[表 8.1](net-8-2.md#b23)给出了一种可能的映射。注意，这是一一映射，即不同的输入对应不同的输出。这个分组密码将报文拆分成大小为 <span data-gap="814-9">[…]</span> 的块，并根据上述映射对每个块加密。请验证报文 <span data-gap="814-10">[…]</span> 会被加密成 <span data-gap="814-11">[…]</span>。
+分组密码把待加密的报文分成大小为 <span style="border-bottom:1px dotted currentColor" data-gap="814-1">k 比特</span> 的块来处理。例如，如果 $k=64$，就将报文拆分成大小为 <span style="border-bottom:1px dotted currentColor" data-gap="814-3">64 比特</span> 的块，并对每个块独立加密。为了对一个块进行编码，分组密码使用一一映射，将一个大小为 <span style="border-bottom:1px dotted currentColor" data-gap="814-4">k 比特</span> 的明文块映射为一个大小为 <span style="border-bottom:1px dotted currentColor" data-gap="814-5">k 比特</span> 的密文块。来看一个例子。假设 $k=3$，那么分组密码就将 <span style="border-bottom:1px dotted currentColor" data-gap="814-7">长度为 3 比特的 8</span> 种输入（明文）映射为 <span style="border-bottom:1px dotted currentColor" data-gap="814-8">长度为 3 比特的 8</span> 种输出（密文）。[表 8.1](net-8-2.md#b23)给出了一种可能的映射。注意，这是一一映射，即不同的输入对应不同的输出。这个分组密码将报文拆分成大小为 <span style="border-bottom:1px dotted currentColor" data-gap="814-9">3 比特</span> 的块，并根据上述映射对每个块加密。请验证报文 <span style="border-bottom:1px dotted currentColor" data-gap="814-10">010110001111</span> 会被加密成 <span style="border-bottom:1px dotted currentColor" data-gap="814-11">101000111001</span>。
 
 <a id="b23"></a>
 
@@ -111,10 +111,10 @@ The plaintext message “`bob, i love you. Alice`” becomes “`nkn, s gktc wky
 
 | 输入 | 输出 | 输入 | 输出 |
 | --- | --- | --- | --- |
-| <span data-gap="814-14">[…]</span> | <span data-gap="814-15">[…]</span> | <span data-gap="814-16">[…]</span> | <span data-gap="814-17">[…]</span> |
-| <span data-gap="814-18">[…]</span> | <span data-gap="814-19">[…]</span> | <span data-gap="814-20">[…]</span> | <span data-gap="814-21">[…]</span> |
-| <span data-gap="814-22">[…]</span> | <span data-gap="814-23">[…]</span> | <span data-gap="814-24">[…]</span> | <span data-gap="814-25">[…]</span> |
-| <span data-gap="814-26">[…]</span> | <span data-gap="814-27">[…]</span> | <span data-gap="814-28">[…]</span> | <span data-gap="814-29">[…]</span> |
+| <span style="border-bottom:1px dotted currentColor" data-gap="814-14">000</span> | <span style="border-bottom:1px dotted currentColor" data-gap="814-15">110</span> | <span style="border-bottom:1px dotted currentColor" data-gap="814-16">100</span> | <span style="border-bottom:1px dotted currentColor" data-gap="814-17">011</span> |
+| <span style="border-bottom:1px dotted currentColor" data-gap="814-18">001</span> | <span style="border-bottom:1px dotted currentColor" data-gap="814-19">111</span> | <span style="border-bottom:1px dotted currentColor" data-gap="814-20">101</span> | <span style="border-bottom:1px dotted currentColor" data-gap="814-21">010</span> |
+| <span style="border-bottom:1px dotted currentColor" data-gap="814-22">010</span> | <span style="border-bottom:1px dotted currentColor" data-gap="814-23">101</span> | <span style="border-bottom:1px dotted currentColor" data-gap="814-24">110</span> | <span style="border-bottom:1px dotted currentColor" data-gap="814-25">000</span> |
+| <span style="border-bottom:1px dotted currentColor" data-gap="814-26">011</span> | <span style="border-bottom:1px dotted currentColor" data-gap="814-27">100</span> | <span style="border-bottom:1px dotted currentColor" data-gap="814-28">111</span> | <span style="border-bottom:1px dotted currentColor" data-gap="814-29">001</span> |
 
 <a id="b25"></a>
 
@@ -130,7 +130,7 @@ The brute-force attack for this cipher is to try to decrypt ciphtertext by using
 
 <a id="b28"></a>
 
-分组密码通常改用函数来模拟随机置换表。[图 8.5](net-8-2.md#b30)给出了一个用于 <span data-gap="815-11">[…]</span> 比特的此类函数的例子（改编自 \[Kaufman 2002\]）。该函数首先把一个大小为 <span data-gap="815-12">[…]</span> 的分组拆成 <span data-gap="815-13">[…]</span> 个小块，每个小块包含 <span data-gap="815-14">[…]</span>。每个大小为 <span data-gap="815-15">[…]</span> 的小块都用一张从 <span data-gap="815-16">[…]</span> 映射到 <span data-gap="815-17">[…]</span> 的表来处理，这样的表规模适中。例如，第一个小块用标为 <span data-gap="815-18">[…]</span> 的表来处理。接着，将 <span data-gap="815-19">[…]</span> 个输出小块重新组装成大小为 <span data-gap="815-20">[…]</span> 的分组。然后打乱（置换）分组中 <span data-gap="815-21">[…]</span> 的位置，产生大小为 <span data-gap="815-22">[…]</span> 的输出。这个输出被反馈到 <span data-gap="815-23">[…]</span> 输入端，开始下一轮处理。经过 <span data-gap="815-24">[…]</span> 轮这样的处理，函数给出一个大小为 <span data-gap="815-25">[…]</span> 的密文分组。采用多轮处理的目的是使每个输入比特都影响最终输出比特中的大多数，甚至全部。（如果只用一轮，一个给定的输入比特就只会影响 <span data-gap="815-27">[…]</span> 个输出比特中的 <span data-gap="815-26">[…]</span> 个。）假设打乱位置的函数是公开的，这种分组密码算法的密钥就是那 8 张置换表。
+分组密码通常改用函数来模拟随机置换表。[图 8.5](net-8-2.md#b30)给出了一个用于 $k=64$ 比特的此类函数的例子（改编自 \[Kaufman 2002\]）。该函数首先把一个大小为 <span style="border-bottom:1px dotted currentColor" data-gap="815-12">64 比特</span> 的分组拆成 <span style="border-bottom:1px dotted currentColor" data-gap="815-13">8</span> 个小块，每个小块包含 <span style="border-bottom:1px dotted currentColor" data-gap="815-14">8 比特</span>。每个大小为 <span style="border-bottom:1px dotted currentColor" data-gap="815-15">8 比特</span> 的小块都用一张从 <span style="border-bottom:1px dotted currentColor" data-gap="815-16">8 比特</span> 映射到 <span style="border-bottom:1px dotted currentColor" data-gap="815-17">8 比特</span> 的表来处理，这样的表规模适中。例如，第一个小块用标为 $T_1$ 的表来处理。接着，将 <span style="border-bottom:1px dotted currentColor" data-gap="815-19">8</span> 个输出小块重新组装成大小为 <span style="border-bottom:1px dotted currentColor" data-gap="815-20">64 比特</span> 的分组。然后打乱（置换）分组中 <span style="border-bottom:1px dotted currentColor" data-gap="815-21">64 比特</span> 的位置，产生大小为 <span style="border-bottom:1px dotted currentColor" data-gap="815-22">64 比特</span> 的输出。这个输出被反馈到 <span style="border-bottom:1px dotted currentColor" data-gap="815-23">64 比特</span> 输入端，开始下一轮处理。经过 $n$ 轮这样的处理，函数给出一个大小为 <span style="border-bottom:1px dotted currentColor" data-gap="815-25">64 比特</span> 的密文分组。采用多轮处理的目的是使每个输入比特都影响最终输出比特中的大多数，甚至全部。（如果只用一轮，一个给定的输入比特就只会影响 <span data-gap="815-27">[…]</span> 个输出比特中的 <span data-gap="815-26">[…]</span> 个。）假设打乱位置的函数是公开的，这种分组密码算法的密钥就是那 8 张置换表。
 
 <a id="b30"></a>
 
@@ -166,15 +166,15 @@ As an example, consider the <span data-gap="817-37">[…]</span> block cipher in
 
 <a id="b37"></a>
 
-<strong>1.</strong> 在加密报文（或数据流）之前，发送方生成一个随机的 <span data-gap="818-6">[…]</span> 串，称为初始化向量（IV）。用 <span data-gap="818-7">[…]</span> 表示这个初始化向量。发送方以明文形式将 IV 发送给接收方。
+<strong>1.</strong> 在加密报文（或数据流）之前，发送方生成一个随机的 <span style="border-bottom:1px dotted currentColor" data-gap="818-6">k 比特</span> 串，称为初始化向量（IV）。用 $c(0)$ 表示这个初始化向量。发送方以明文形式将 IV 发送给接收方。
 
 <a id="b38"></a>
 
-<strong>2.</strong> 对于第一个块，发送方计算 <span data-gap="818-8">[…]</span>，即计算第一个明文块与 IV 的异或。随后，发送方将结果输入分组密码算法，得到相应的密文块，即 <span data-gap="818-9">[…]</span>。发送方将加密后的块 <span data-gap="818-10">[…]</span> 发送给接收方。
+<strong>2.</strong> 对于第一个块，发送方计算 $m(1)\oplus c(0)$，即计算第一个明文块与 IV 的异或。随后，发送方将结果输入分组密码算法，得到相应的密文块，即 $c(1)=K_S(m(1)\oplus c(0))$。发送方将加密后的块 $c(1)$ 发送给接收方。
 
 <a id="b39"></a>
 
-<strong>3.</strong> 对于第 <span data-gap="818-11">[…]</span> 个块，发送方根据 <span data-gap="818-12">[…]</span> 生成第 <em>i</em> 个密文块。
+<strong>3.</strong> 对于第 $i$ 个块，发送方根据 $c(i)=K_S(m(i)\oplus c(i-1))$ 生成第 <em>i</em> 个密文块。
 
 <a id="b40"></a>
 
@@ -182,7 +182,7 @@ As an example, consider the <span data-gap="817-37">[…]</span> block cipher in
 
 <a id="b41"></a>
 
-举例来说，现在我们来确定 [表 8.1](net-8-2.md#b23) 中的 <span data-gap="819-2">[…]</span> 分组密码在明文为 <span data-gap="819-3">[…]</span> 且 <span data-gap="819-4">[…]</span> 时所产生的密文。发送方先用 IV 计算 <span data-gap="819-5">[…]</span>，随后计算 <span data-gap="819-6">[…]</span> 和 <span data-gap="819-7">[…]</span>。读者应当验证，接收方知道 IV 和 <span data-gap="819-8">[…]</span> 后就能恢复原始明文。
+举例来说，现在我们来确定 [表 8.1](net-8-2.md#b23) 中的 <span style="border-bottom:1px dotted currentColor" data-gap="819-2">3 比特</span> 分组密码在明文为 <span style="border-bottom:1px dotted currentColor" data-gap="819-3">010010010</span> 且 $\mathrm{IV}=c(0)=001$ 时所产生的密文。发送方先用 IV 计算 $c(1)=K_S(m(1)\oplus c(0))=100$，随后计算 $c(2)=K_S(m(2)\oplus c(1))=K_S(010\oplus 100)=000$ 和 $c(3)=K_S(m(3)\oplus c(2))=K_S(010\oplus 000)=101$。读者应当验证，接收方知道 IV 和 $K_S$ 后就能恢复原始明文。
 
 <a id="b42"></a>
 

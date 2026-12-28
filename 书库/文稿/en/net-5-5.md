@@ -2,13 +2,13 @@
 
 原版第 528–544 页 · [中文](../zh/net-5-5.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-5-5)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-5-5)
 
 参校 · 中文第 8 版第 289 页 · 5.5 SDN 控制平面
 
 <a id="b0"></a>
 
-In this section, we’ll dive into the SDN control plane—the network-wide logic that controls packet forwarding among a network’s SDN-enabled devices, as well as the configuration and management of these devices and their services. Our study here builds on our earlier discussion of generalized SDN forwarding in [Section 4.4](net-4-4.md), so you might want to first review that section, as well as [Section 5.1](net-5-1.md) of this chapter, before continuing on. As in [Section 4.4](net-4-4.md), we’ll again adopt the terminology used in the SDN literature and refer to the network’s forwarding devices as “packet switches” (or just switches, with “packet” being understood), since forwarding decisions can be made on the basis of network-layer source/destination addresses, link-layer source/destination addresses, as well as many other values in transport, network, and link-layer packet-header fields. Our discussion here will also be a good foundation for our discussion of the control plane in <span data-gap="528-1">[…]</span> cellular networks, which adopts an SDN-like approach.
+In this section, we’ll dive into the SDN control plane—the network-wide logic that controls packet forwarding among a network’s SDN-enabled devices, as well as the configuration and management of these devices and their services. Our study here builds on our earlier discussion of generalized SDN forwarding in [Section 4.4](net-4-4.md), so you might want to first review that section, as well as [Section 5.1](net-5-1.md) of this chapter, before continuing on. As in [Section 4.4](net-4-4.md), we’ll again adopt the terminology used in the SDN literature and refer to the network’s forwarding devices as “packet switches” (or just switches, with “packet” being understood), since forwarding decisions can be made on the basis of network-layer source/destination addresses, link-layer source/destination addresses, as well as many other values in transport, network, and link-layer packet-header fields. Our discussion here will also be a good foundation for our discussion of the control plane in <span style="border-bottom:1px dotted currentColor" data-gap="528-1">5G</span> cellular networks, which adopts an SDN-like approach.
 
 <a id="b1"></a>
 
@@ -28,7 +28,7 @@ Four key characteristics of an SDN architecture can be identified \[Kreutz 2015\
 
 <a id="b5"></a>
 
-- <em>A programmable network control plane.</em> The network control plane is programmable through the network-control applications running in the control plane. These applications represent the “brains” of the SDN control plane, using the APIs provided by the SDN controller to specify and control the data plane in the network devices. For example, a routing network-control application might determine the end-end paths between sources and destinations (for example, by executing Dijkstra’s algorithm using the node-state and link-state information maintained by the SDN controller). Another network application might perform access control, that is, determine which packets are to be blocked at a switch, as in our third example in [Section 4.4.3](net-4-4.md#b26). Yet another application might have switches forward packets in a <span data-gap="529-1">[…]</span>
+- <em>A programmable network control plane.</em> The network control plane is programmable through the network-control applications running in the control plane. These applications represent the “brains” of the SDN control plane, using the APIs provided by the SDN controller to specify and control the data plane in the network devices. For example, a routing network-control application might determine the end-end paths between sources and destinations (for example, by executing Dijkstra’s algorithm using the node-state and link-state information maintained by the SDN controller). Another network application might perform access control, that is, determine which packets are to be blocked at a switch, as in our third example in [Section 4.4.3](net-4-4.md#b26). Yet another application might have switches forward packets in a <span style="border-bottom:1px dotted currentColor" data-gap="529-1">way that balances the load, as in our second example in Section 4.4.3.</span>
 
 <a id="b7"></a>
 
@@ -92,7 +92,7 @@ The architecture depicted in [Figure 5.15](net-5-5.md#b17) closely resembles the
 
 <a id="b21"></a>
 
-The OpenFlow protocol \[OpenFlow 2025\] operates between an SDN controller and an SDN-controlled switch or other device implementing the OpenFlow API that we studied earlier in [Section 4.4](net-4-4.md). The OpenFlow protocol operates over TCP, with a default port number of <span data-gap="534-1">[…]</span>.
+The OpenFlow protocol \[OpenFlow 2025\] operates between an SDN controller and an SDN-controlled switch or other device implementing the OpenFlow API that we studied earlier in [Section 4.4](net-4-4.md). The OpenFlow protocol operates over TCP, with a default port number of <span style="border-bottom:1px dotted currentColor" data-gap="534-1">6653</span>.
 
 > 中文第 8 版第 292 页　（仅供参校）第 8 版在介绍 OpenFlow 通信时列出的默认 TCP 端口为 6653。
 
@@ -158,13 +158,13 @@ In order to solidify our understanding of the interaction between SDN-controlled
 
 <a id="b37"></a>
 
-In this example, let’s assume that the link between switch <span data-gap="536-1">[…]</span> and <span data-gap="536-2">[…]</span> goes down; that shortest path routing is implemented, and consequently and that incoming and outgoing flow forwarding rules at <span data-gap="537-1">[…]</span>, <span data-gap="537-2">[…]</span>, and <span data-gap="537-3">[…]</span> are affected, but that <span style="border-bottom:1px dotted currentColor" data-gap="537-4">s3’s</span> operation is unchanged. Let’s also assume that OpenFlow is used as the communication layer protocol, and that the control plane performs no other function other than link-state routing.
+In this example, let’s assume that the link between switch <span style="border-bottom:1px dotted currentColor" data-gap="536-1">s1</span> and <span style="border-bottom:1px dotted currentColor" data-gap="536-2">s2</span> goes down; that shortest path routing is implemented, and consequently and that incoming and outgoing flow forwarding rules at <span style="border-bottom:1px dotted currentColor" data-gap="537-1">s1</span>, <span style="border-bottom:1px dotted currentColor" data-gap="537-2">s2</span>, and <span style="border-bottom:1px dotted currentColor" data-gap="537-3">s4</span> are affected, but that <span style="border-bottom:1px dotted currentColor" data-gap="537-4">s3’s</span> operation is unchanged. Let’s also assume that OpenFlow is used as the communication layer protocol, and that the control plane performs no other function other than link-state routing.
 
 > 中文第 8 版第 293 页　（仅供参校）第 8 版此段将运行不变的交换机写成 s2，却又在下一页第 6 步把 s2 列为更新对象，前后不一致，应以本版拓扑和处理步骤为准。
 
 <a id="b38"></a>
 
-<strong>1.</strong> Switch <span style="border-bottom:1px dotted currentColor" data-gap="537-5">s1</span>, experiencing a link failure between itself and <span data-gap="537-6">[…]</span>, notifies the SDN controller of the link-state change using the OpenFlow <em>port-status</em> message.
+<strong>1.</strong> Switch <span style="border-bottom:1px dotted currentColor" data-gap="537-5">s1</span>, experiencing a link failure between itself and <span style="border-bottom:1px dotted currentColor" data-gap="537-6">s2</span>, notifies the SDN controller of the link-state change using the OpenFlow <em>port-status</em> message.
 
 <a id="b39"></a>
 
@@ -184,7 +184,7 @@ In this example, let’s assume that the link between switch <span data-gap="536
 
 <a id="b43"></a>
 
-<strong>6.</strong> The flow table manager then uses the OpenFlow protocol to update flow table entries at affected switches—<span data-gap="537-7">[…]</span> (which will now route packets destined to <span data-gap="537-8">[…]</span> via <span data-gap="537-9">[…]</span>), <span data-gap="537-10">[…]</span> (which will now begin receiving packets from <span data-gap="537-11">[…]</span> via intermediate switch <span data-gap="537-12">[…]</span>), and <span data-gap="537-13">[…]</span> (which must now forward packets from <span data-gap="537-14">[…]</span> destined to <span data-gap="537-15">[…]</span>).
+<strong>6.</strong> The flow table manager then uses the OpenFlow protocol to update flow table entries at affected switches—<span style="border-bottom:1px dotted currentColor" data-gap="537-7">s1</span> (which will now route packets destined to <span style="border-bottom:1px dotted currentColor" data-gap="537-8">s2</span> via <span style="border-bottom:1px dotted currentColor" data-gap="537-9">s4</span>), <span style="border-bottom:1px dotted currentColor" data-gap="537-10">s2</span> (which will now begin receiving packets from <span style="border-bottom:1px dotted currentColor" data-gap="537-11">s1</span> via intermediate switch <span style="border-bottom:1px dotted currentColor" data-gap="537-12">s4</span>), and <span style="border-bottom:1px dotted currentColor" data-gap="537-13">s4</span> (which must now forward packets from <span style="border-bottom:1px dotted currentColor" data-gap="537-14">s1</span> destined to <span style="border-bottom:1px dotted currentColor" data-gap="537-15">s2</span>).
 
 > 中文第 8 版第 294 页　（仅供参校）第 8 版第 6 步中，s1 与 s2 的直连链路断开后，更新 s1、s2、s4 的流表，使分组按 s1 → s4 → s2 的路径转发。
 
@@ -242,7 +242,7 @@ Open Network Operating System (ONOS<sup>®</sup>) \[ONOS 2025\] is an open-sourc
 
 <a id="b57"></a>
 
-Orion \[Ferguson 2021\] is the second-generation SDN platform used to control Google’s Jupiter datacenter networks \[Singh 2015\] as well as the internal <span data-gap="540-1">[…]</span> wide-area network \[Jain 2013\] that globally connects these data centers. [Figure 5.18](net-5-5.md#b59) presents of high-level view of Orion. Orion’s overall structure and context are remarkably similar to that of ONOS, shown in [Figure 5.17](net-5-5.md#b55). Indeed, the Orion creators note \[Ferguson 2021\] how the “architecture of Orion ... maps to the textbook ONF view” \[ONF 2013\]. We see the Orion SDN core at the center of [Figure 7.18](net-7-3.md#b11), with a northbound interface to the Orion apps, and a southbound interface to the Orion-controlled routers and switches. But we can find many important differences from ONOS beneath this common high-level view.
+Orion \[Ferguson 2021\] is the second-generation SDN platform used to control Google’s Jupiter datacenter networks \[Singh 2015\] as well as the internal <span style="border-bottom:1px dotted currentColor" data-gap="540-1">B4</span> wide-area network \[Jain 2013\] that globally connects these data centers. [Figure 5.18](net-5-5.md#b59) presents of high-level view of Orion. Orion’s overall structure and context are remarkably similar to that of ONOS, shown in [Figure 5.17](net-5-5.md#b55). Indeed, the Orion creators note \[Ferguson 2021\] how the “architecture of Orion ... maps to the textbook ONF view” \[ONF 2013\]. We see the Orion SDN core at the center of [Figure 7.18](net-7-3.md#b11), with a northbound interface to the Orion apps, and a southbound interface to the Orion-controlled routers and switches. But we can find many important differences from ONOS beneath this common high-level view.
 
 > 校注　本段后半将 Orion 架构图引作图 7.18。对照本段开头和第 541 页图内的 Orion core，应参看图 5.18。图 7.18 描绘无线信道的功率谱。
 
@@ -304,7 +304,7 @@ In the 1990s and into the 2000s, data/control plane separation again came to the
 
 <a id="b71"></a>
 
-The Ethane project \[Casado 2007\] pioneered the notion of a network of simple flow-based Ethernet switches with match-plus-action flow tables, a centralized controller that managed flow admission and routing, and the forwarding of unmatched packets from the switch to the controller. A network of more than <span data-gap="543-1">[…]</span> Ethane switches was operational in 2007. Ethane quickly evolved into the OpenFlow project, and the rest (as the saying goes) is history!
+The Ethane project \[Casado 2007\] pioneered the notion of a network of simple flow-based Ethernet switches with match-plus-action flow tables, a centralized controller that managed flow admission and routing, and the forwarding of unmatched packets from the switch to the controller. A network of more than <span style="border-bottom:1px dotted currentColor" data-gap="543-1">300</span> Ethane switches was operational in 2007. Ethane quickly evolved into the OpenFlow project, and the rest (as the saying goes) is history!
 
 <a id="b72"></a>
 

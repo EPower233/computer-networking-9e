@@ -2,7 +2,7 @@
 
 原版第 880–892 页 · [English](../en/net-8-8.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-8-8)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-8-8)
 
 参校 · 中文第 8 版第 452 页 · 8.8 无线局域网和蜂窝网络的安全
 
@@ -12,7 +12,7 @@
 
 <a id="b1"></a>
 
-本节将简要介绍 <span data-gap="880-3">[…]</span>（WiFi）和 <span data-gap="880-4">[…]</span> 环境中的无线安全。若想更深入地了解这一主题，可参阅可读性很强的 <span data-gap="880-5">[…]</span> 安全专著 \[Wright 2015\]、\[Sauter 2021\] 中有关 WiFi 和 <span data-gap="880-6">[…]</span> 安全的精彩论述，以及综述文章 \[Zou 2016\]。
+本节将简要介绍 <span style="border-bottom:1px dotted currentColor" data-gap="880-3">802.11</span>（WiFi）和 <span style="border-bottom:1px dotted currentColor" data-gap="880-4">4G/5G</span> 环境中的无线安全。若想更深入地了解这一主题，可参阅可读性很强的 <span style="border-bottom:1px dotted currentColor" data-gap="880-5">802.11</span> 安全专著 \[Wright 2015\]、\[Sauter 2021\] 中有关 WiFi 和 <span data-gap="880-6">[…]</span> 安全的精彩论述，以及综述文章 \[Zou 2016\]。
 
 <a id="b2"></a>
 
@@ -20,7 +20,7 @@
 
 <a id="b3"></a>
 
-在开始讨论 <span data-gap="880-7">[…]</span> 安全性时，我们先从希望 <span data-gap="880-8">[…]</span> 网络解决的众多安全问题 \[Zou 2016\] 中，挑出两个关键问题：
+在开始讨论 <span style="border-bottom:1px dotted currentColor" data-gap="880-7">802.11</span> 安全性时，我们先从希望 <span style="border-bottom:1px dotted currentColor" data-gap="880-8">802.11</span> 网络解决的众多安全问题 \[Zou 2016\] 中，挑出两个关键问题：
 
 <a id="b4"></a>
 
@@ -40,7 +40,7 @@ WiFi 认证的方式取决于网络的使用环境。在“个人”环境中（
 
 <a id="b8"></a>
 
-[图 8.30](net-8-8.md#b10)展示了新到达的设备与将要认证该设备的 AP 之间的交互。为了完整呈现客户设备加入 WiFi 网络时所经历的各个步骤，[图 8.30](net-8-8.md#b10)中还画出了我们在[第 7.3.4 节](net-7-3.md#b159)介绍过的信标发送和 WLAN 关联过程。个人 WiFi 环境中的认证技术标准称为 Wi-Fi 保护接入 3 个人版（WPA3-Personal）。<span data-gap="882-1">[…]</span> \[WiFi Alliance 2019, WiFi Alliance 2024\] 是 WiFi 联盟制定的一项安全认证计划。自 2018 年起，WiFi 设备要想获得 WiFi 联盟的“WiFi 认证”标志，就必须实现 <span data-gap="882-2">[…]</span>。
+[图 8.30](net-8-8.md#b10)展示了新到达的设备与将要认证该设备的 AP 之间的交互。为了完整呈现客户设备加入 WiFi 网络时所经历的各个步骤，[图 8.30](net-8-8.md#b10)中还画出了我们在[第 7.3.4 节](net-7-3.md#b159)介绍过的信标发送和 WLAN 关联过程。个人 WiFi 环境中的认证技术标准称为 Wi-Fi 保护接入 3 个人版（WPA3-Personal）。<span style="border-bottom:1px dotted currentColor" data-gap="882-1">WPA3</span> \[WiFi Alliance 2019, WiFi Alliance 2024\] 是 WiFi 联盟制定的一项安全认证计划。自 2018 年起，WiFi 设备要想获得 WiFi 联盟的“WiFi 认证”标志，就必须实现 <span style="border-bottom:1px dotted currentColor" data-gap="882-2">WPA3</span>。
 
 <a id="b10"></a>
 
@@ -52,7 +52,7 @@ WiFi 认证的方式取决于网络的使用环境。在“个人”环境中（
 
 <a id="b11"></a>
 
-<span data-gap="882-3">[…]</span>-Personal 在 AP 与想要加入 WiFi 网络的客户设备之间采用基于口令的认证。你大概有过这样的经历，接入同一个 WiFi 网络的所有设备都用同一个口令。你也许还见过咖啡馆把这样的口令贴在墙上，谁都能看到，这意味着这种网络只能防住不知道口令的坏家伙！<span data-gap="882-4">[…]</span> 采用的具体认证协议称为对等实体同时认证（SAE）\[WiFi Alliance 2024; Kumar 2024\]。客户设备收到 AP 的信标报文后，<span data-gap="883-1">[…]</span>-Personal 认证就开始了。信标报文中有一个字段，告知客户 AP 支持 <span data-gap="883-2">[…]</span>-Personal。[图 8.30](net-8-8.md#b10)所示的 SAE 认证协议采用以下 4 步蜻蜓密钥交换协议 \[RFC 7664\]。
+<span style="border-bottom:1px dotted currentColor" data-gap="882-3">WPA3</span>-Personal 在 AP 与想要加入 WiFi 网络的客户设备之间采用基于口令的认证。你大概有过这样的经历，接入同一个 WiFi 网络的所有设备都用同一个口令。你也许还见过咖啡馆把这样的口令贴在墙上，谁都能看到，这意味着这种网络只能防住不知道口令的坏家伙！<span style="border-bottom:1px dotted currentColor" data-gap="882-4">WPA3</span> 采用的具体认证协议称为对等实体同时认证（SAE）\[WiFi Alliance 2024; Kumar 2024\]。客户设备收到 AP 的信标报文后，<span style="border-bottom:1px dotted currentColor" data-gap="883-1">WPA3</span>-Personal 认证就开始了。信标报文中有一个字段，告知客户 AP 支持 <span style="border-bottom:1px dotted currentColor" data-gap="883-2">WPA3</span>-Personal。[图 8.30](net-8-8.md#b10)所示的 SAE 认证协议采用以下 4 步蜻蜓密钥交换协议 \[RFC 7664\]。
 
 <a id="b12"></a>
 
@@ -84,7 +84,7 @@ WiFi 认证的方式取决于网络的使用环境。在“个人”环境中（
 
 <a id="b19"></a>
 
-[图 8.31](net-8-8.md#b21)展示了新到达的客户设备与将要认证它的认证服务器之间的交互。IEEE 802.1X 标准 \[IEEE 802.1x 2010\] 定义了设备通过企业认证服务器进行认证时的认证过程。在 <span data-gap="884-1">[…]</span> 框架内，使用可扩展认证协议（EAP）提供认证。Wi-Fi 保护接入 3 个人版（WPA3-Personal）认证直接采用了 IEEE <span data-gap="884-2">[…]</span> 标准。
+[图 8.31](net-8-8.md#b21)展示了新到达的客户设备与将要认证它的认证服务器之间的交互。IEEE 802.1X 标准 \[IEEE 802.1x 2010\] 定义了设备通过企业认证服务器进行认证时的认证过程。在 <span style="border-bottom:1px dotted currentColor" data-gap="884-1">802.1X</span> 框架内，使用可扩展认证协议（EAP）提供认证。Wi-Fi 保护接入 3 个人版（WPA3-Personal）认证直接采用了 IEEE <span data-gap="884-2">[…]</span> 标准。
 
 <a id="b21"></a>
 
@@ -100,7 +100,7 @@ WiFi 认证的方式取决于网络的使用环境。在“个人”环境中（
 
 <a id="b23"></a>
 
-在介绍 EAP-TTLS 涉及的各个步骤之前，我们先看看整个过程。新到达的客户设备与 AP 之间完成最初的信标发送和 WLAN 关联（见[第 7.3.4 节](net-7-3.md#b159)）后，实际的认证在客户与认证服务器之间进行，AP 只充当透传设备。EAP-TTLS 在很大程度上依赖于客户和认证服务器之间建立的一条 TLS 隧道（我们在[第 8.6 节](net-8-6.md)中学习过），用它保护最内层的 EAP-TTLS 步骤。这些步骤结束后，TLS 隧道被拆除。与 <span data-gap="885-2">[…]</span>-Personal 一样，客户设备与 AP 在第二次握手中使用 PMK 生成密钥，用于在链路层加密 WiFi 信道上交换的帧。
+在介绍 EAP-TTLS 涉及的各个步骤之前，我们先看看整个过程。新到达的客户设备与 AP 之间完成最初的信标发送和 WLAN 关联（见[第 7.3.4 节](net-7-3.md#b159)）后，实际的认证在客户与认证服务器之间进行，AP 只充当透传设备。EAP-TTLS 在很大程度上依赖于客户和认证服务器之间建立的一条 TLS 隧道（我们在[第 8.6 节](net-8-6.md)中学习过），用它保护最内层的 EAP-TTLS 步骤。这些步骤结束后，TLS 隧道被拆除。与 <span style="border-bottom:1px dotted currentColor" data-gap="885-2">WPA3</span>-Personal 一样，客户设备与 AP 在第二次握手中使用 PMK 生成密钥，用于在链路层加密 WiFi 信道上交换的帧。
 
 <a id="b24"></a>
 
@@ -124,7 +124,7 @@ WiFi 认证的方式取决于网络的使用环境。在“个人”环境中（
 
 <a id="b29"></a>
 
-[图 8.32](net-8-8.md#b31)展示了实现上述 <span data-gap="886-1">[…]</span> 安全框架所用的协议。可扩展认证协议（EAP）\[RFC 3748\] 定义了移动设备与认证服务器以简单的请求和响应模式交互时使用的端到端报文格式。如[图 8.32](net-8-8.md#b31)所示，EAP 报文通过 EAPoL（局域网上的 EAP）封装，在 <span data-gap="886-2">[…]</span> 无线链路上传送。接入点随后对这些 EAP 报文进行解封装，再用 RADIUS 协议重新封装，通过 UDP/IP 传送到认证服务器。尽管没有强制要求使用 RADIUS 服务器和协议 \[RFC 2865\]，它们却是事实上的标准组件。预计新近完成标准化的 DIAMETER 协议 \[RFC 3588\] 将来终会取代 RADIUS。
+[图 8.32](net-8-8.md#b31)展示了实现上述 <span style="border-bottom:1px dotted currentColor" data-gap="886-1">802.11</span> 安全框架所用的协议。可扩展认证协议（EAP）\[RFC 3748\] 定义了移动设备与认证服务器以简单的请求和响应模式交互时使用的端到端报文格式。如[图 8.32](net-8-8.md#b31)所示，EAP 报文通过 EAPoL（局域网上的 EAP）封装，在 <span style="border-bottom:1px dotted currentColor" data-gap="886-2">802.11</span> 无线链路上传送。接入点随后对这些 EAP 报文进行解封装，再用 RADIUS 协议重新封装，通过 UDP/IP 传送到认证服务器。尽管没有强制要求使用 RADIUS 服务器和协议 \[RFC 2865\]，它们却是事实上的标准组件。预计新近完成标准化的 DIAMETER 协议 \[RFC 3588\] 将来终会取代 RADIUS。
 
 <a id="b31"></a>
 
@@ -140,7 +140,7 @@ WiFi 认证的方式取决于网络的使用环境。在“个人”环境中（
 
 <a id="b33"></a>
 
-本节介绍 <span data-gap="887-1">[…]</span> 网络中的相互认证和密钥生成机制。这里将遇到的许多方法与我们刚刚在 <span data-gap="887-2">[…]</span> 网络中学过的方法相似，但有一个显著的区别。在蜂窝网络中，移动设备既可以附着到归属网络（即用户订购服务的蜂窝运营商网络），也可能正在受访网络中漫游。在后一种情况下，受访网络和归属网络需要在认证移动设备和生成加密密钥时相互协作。在继续阅读之前，你不妨重读[第 7.3.3 节](net-7-3.md#b98)和[第 7.5 节](net-7-5.md)，重新熟悉一下 <span data-gap="887-3">[…]</span> 网络体系结构。
+本节介绍 <span style="border-bottom:1px dotted currentColor" data-gap="887-1">5G</span> 网络中的相互认证和密钥生成机制。这里将遇到的许多方法与我们刚刚在 <span style="border-bottom:1px dotted currentColor" data-gap="887-2">802.11</span> 网络中学过的方法相似，但有一个显著的区别。在蜂窝网络中，移动设备既可以附着到归属网络（即用户订购服务的蜂窝运营商网络），也可能正在受访网络中漫游。在后一种情况下，受访网络和归属网络需要在认证移动设备和生成加密密钥时相互协作。在继续阅读之前，你不妨重读[第 7.3.3 节](net-7-3.md#b98)和[第 7.5 节](net-7-5.md)，重新熟悉一下 <span style="border-bottom:1px dotted currentColor" data-gap="887-3">5G</span> 网络体系结构。
 
 <a id="b34"></a>
 
@@ -148,7 +148,7 @@ WiFi 认证的方式取决于网络的使用环境。在“个人”环境中（
 
 <a id="b35"></a>
 
-[图 8.33](net-8-8.md#b37)（改编自 \[3GPP TS 33.501\] 中的图 6.1.2-1 和图 6.1.3.1-1）展示了 <span data-gap="888-2">[…]</span> 认证的环境和流程。当新到达的用户设备想要加入 <span data-gap="888-3">[…]</span> 网络时，就会发生这种认证。在继续阅读之前，你不妨重读[第 7.4.3 节](net-7-4.md#b26)中关于 <span data-gap="888-4">[…]</span> 用户身份和注册的内容，特别是复习一下[图 7.42](net-7-4.md#b39)。既然已经学习了 <span data-gap="888-5">[…]</span>-Enterprise 认证，我们立刻就能发现 <span data-gap="888-6">[…]</span> 认证与 <span data-gap="888-7">[…]</span>-Enterprise 认证在结构上有以下几处相似之处。
+[图 8.33](net-8-8.md#b37)（改编自 \[3GPP TS 33.501\] 中的图 6.1.2-1 和图 6.1.3.1-1）展示了 <span style="border-bottom:1px dotted currentColor" data-gap="888-2">5G</span> 认证的环境和流程。当新到达的用户设备想要加入 <span style="border-bottom:1px dotted currentColor" data-gap="888-3">5G</span> 网络时，就会发生这种认证。在继续阅读之前，你不妨重读[第 7.4.3 节](net-7-4.md#b26)中关于 <span style="border-bottom:1px dotted currentColor" data-gap="888-4">5G</span> 用户身份和注册的内容，特别是复习一下[图 7.42](net-7-4.md#b39)。既然已经学习了 <span style="border-bottom:1px dotted currentColor" data-gap="888-5">WPA3</span>-Enterprise 认证，我们立刻就能发现 <span style="border-bottom:1px dotted currentColor" data-gap="888-6">5G</span> 认证与 <span style="border-bottom:1px dotted currentColor" data-gap="888-7">WPA3</span>-Enterprise 认证在结构上有以下几处相似之处。
 
 <a id="b37"></a>
 
@@ -160,31 +160,31 @@ WiFi 认证的方式取决于网络的使用环境。在“个人”环境中（
 
 <a id="b38"></a>
 
-- 认证在设备和认证服务器之间进行。受访网络中的 <span data-gap="889-1">[…]</span> 基站和 <span data-gap="889-2">[…]</span> 核心网主要起透传作用，就像设备与 Wi-Fi 认证服务器之间的 AP 和网络所起的作用一样。
+- 认证在设备和认证服务器之间进行。受访网络中的 <span style="border-bottom:1px dotted currentColor" data-gap="889-1">5G</span> 基站和 <span style="border-bottom:1px dotted currentColor" data-gap="889-2">5G</span> 核心网主要起透传作用，就像设备与 Wi-Fi 认证服务器之间的 AP 和网络所起的作用一样。
 
 <a id="b39"></a>
 
-- 这两种环境都使用 EAP 协议在设备和鉴权服务器之间传送鉴别报文。<span data-gap="889-3">[…]</span> 所采用的一种 EAP 协议是 EAP-AKA′（可扩展鉴别协议——鉴别与密钥协商增强版），[图 8.33](net-8-8.md#b37) 中使用的就是该协议。
+- 这两种环境都使用 EAP 协议在设备和鉴权服务器之间传送鉴别报文。<span style="border-bottom:1px dotted currentColor" data-gap="889-3">5G</span> 所采用的一种 EAP 协议是 EAP-AKA′（可扩展鉴别协议——鉴别与密钥协商增强版），[图 8.33](net-8-8.md#b37) 中使用的就是该协议。
 
 <a id="b40"></a>
 
-- <span data-gap="889-4">[…]</span> 和 WiFi 的身份鉴别都使用设备与鉴权服务器预先共享的秘密。在 <span data-gap="889-5">[…]</span> 中，这个共享秘密保存在设备的 SIM 卡上和设备归属网络（并非受访网络）的鉴权服务器中。
+- <span style="border-bottom:1px dotted currentColor" data-gap="889-4">5G</span> 和 WiFi 的身份鉴别都使用设备与鉴权服务器预先共享的秘密。在 <span style="border-bottom:1px dotted currentColor" data-gap="889-5">5G</span> 中，这个共享秘密保存在设备的 SIM 卡上和设备归属网络（并非受访网络）的鉴权服务器中。
 
 <a id="b41"></a>
 
-- WPA3 企业版和 <span data-gap="889-6">[…]</span> 的 EAP-AKA′ 都使用 TLS 安全地传输鉴别报文。
+- WPA3 企业版和 <span style="border-bottom:1px dotted currentColor" data-gap="889-6">5G</span> 的 EAP-AKA′ 都使用 TLS 安全地传输鉴别报文。
 
 <a id="b42"></a>
 
-WiFi 与 <span data-gap="889-7">[…]</span> 的一个区别当然在于，WiFi 中没有归属网络的概念。这一区别至关重要。注意，<span data-gap="889-8">[…]</span> 的鉴别决策由设备归属网络中的鉴权服务器（AUSF）作出，而不在受访网络中作出。这是因为设备的身份信息和密码信息只存放在两个地方，即设备的 SIM 卡和归属网络中。与受访网络发挥较大作用的 <span data-gap="889-9">[…]</span> 身份鉴别相比，这是一个重大的变化。这一变化反映出一种看法，即对于设备的共享秘密密钥之类的敏感信息，只有归属网络才值得信任，可以直接使用、存储和管理这些信息。
+WiFi 与 <span style="border-bottom:1px dotted currentColor" data-gap="889-7">5G</span> 的一个区别当然在于，WiFi 中没有归属网络的概念。这一区别至关重要。注意，<span style="border-bottom:1px dotted currentColor" data-gap="889-8">5G</span> 的鉴别决策由设备归属网络中的鉴权服务器（AUSF）作出，而不在受访网络中作出。这是因为设备的身份信息和密码信息只存放在两个地方，即设备的 SIM 卡和归属网络中。与受访网络发挥较大作用的 <span style="border-bottom:1px dotted currentColor" data-gap="889-9">4G</span> 身份鉴别相比，这是一个重大的变化。这一变化反映出一种看法，即对于设备的共享秘密密钥之类的敏感信息，只有归属网络才值得信任，可以直接使用、存储和管理这些信息。
 
 <a id="b43"></a>
 
-现在我们更详细地考察 <span data-gap="889-10">[…]</span> 身份鉴别所涉及的各个步骤：
+现在我们更详细地考察 <span style="border-bottom:1px dotted currentColor" data-gap="889-10">5G</span> 身份鉴别所涉及的各个步骤：
 
 <a id="b44"></a>
 
-<strong>1.</strong> 在步骤 1 中，设备向它希望加入的网络的 <span data-gap="890-1">[…]</span> 核心网中的接入和移动性管理功能（AMF）发送注册请求报文。设备在报文中包含其国际移动用户标识（IMSI），用以标识设备的归属网络及其在该网络中的身份。这样，作为 <span data-gap="890-2">[…]</span> 核心网 AMF 的一个逻辑组成部分，安全锚点功能（SEAF）就有足够的信息来定位设备归属网络的 <span data-gap="890-3">[…]</span> 核心网中的鉴权服务器功能（AUSF）了。设备漫游时，归属网络与正要加入的网络不同。SEAF 先建立一条 TLS 隧道（见 [第 8.6 节](net-8-6.md)），使 SEAF 与鉴权服务器之间传送的所有报文本身都能得到鉴别和加密。
+<strong>1.</strong> 在步骤 1 中，设备向它希望加入的网络的 <span style="border-bottom:1px dotted currentColor" data-gap="890-1">5G</span> 核心网中的接入和移动性管理功能（AMF）发送注册请求报文。设备在报文中包含其国际移动用户标识（IMSI），用以标识设备的归属网络及其在该网络中的身份。这样，作为 <span style="border-bottom:1px dotted currentColor" data-gap="890-2">5G</span> 核心网 AMF 的一个逻辑组成部分，安全锚点功能（SEAF）就有足够的信息来定位设备归属网络的 <span style="border-bottom:1px dotted currentColor" data-gap="890-3">5G</span> 核心网中的鉴权服务器功能（AUSF）了。设备漫游时，归属网络与正要加入的网络不同。SEAF 先建立一条 TLS 隧道（见 [第 8.6 节](net-8-6.md)），使 SEAF 与鉴权服务器之间传送的所有报文本身都能得到鉴别和加密。
 
 <a id="b45"></a>
 
@@ -216,12 +216,12 @@ WiFi 与 <span data-gap="889-7">[…]</span> 的一个区别当然在于，WiFi 
 
 <a id="b52"></a>
 
-鉴权服务器还生成一个对称锚点密钥，并将其发送给受访网络。这个一次性密钥是利用设备与鉴权服务器之间的共享秘密计算出来的。因此，设备也能自行计算出相同的锚点密钥值。设备、基站和受访网络中的 <span data-gap="892-1">[…]</span> 核心网功能将利用锚点密钥计算设备在会话期间所需的其他密钥（例如，用于加密的密钥）。因此，这个锚点密钥在许多方面类似于 WiFi 身份鉴别中的成对主密钥。
+鉴权服务器还生成一个对称锚点密钥，并将其发送给受访网络。这个一次性密钥是利用设备与鉴权服务器之间的共享秘密计算出来的。因此，设备也能自行计算出相同的锚点密钥值。设备、基站和受访网络中的 <span style="border-bottom:1px dotted currentColor" data-gap="892-1">5G</span> 核心网功能将利用锚点密钥计算设备在会话期间所需的其他密钥（例如，用于加密的密钥）。因此，这个锚点密钥在许多方面类似于 WiFi 身份鉴别中的成对主密钥。
 
 <a id="b53"></a>
 
-上面我们着重讨论了 <span data-gap="892-2">[…]</span> 设备身份鉴别所涉及的主要步骤。还有一些参数和有条件执行的协议步骤未在上面列出，详见 <span data-gap="892-3">[…]</span> 规范 \[3GPP TS 33.501\] 和 \[RFC 5448\]。除了基本的身份鉴别之外，受访网络还需要知道来访设备可以使用哪些服务（例如语音通话、带宽或数据用量上限、服务质量策略）。参见 \[3GPP TS 29.512 2022\]。
+上面我们着重讨论了 <span style="border-bottom:1px dotted currentColor" data-gap="892-2">5G</span> 设备身份鉴别所涉及的主要步骤。还有一些参数和有条件执行的协议步骤未在上面列出，详见 <span style="border-bottom:1px dotted currentColor" data-gap="892-3">3GPP</span> 规范 \[3GPP TS 33.501\] 和 \[RFC 5448\]。除了基本的身份鉴别之外，受访网络还需要知道来访设备可以使用哪些服务（例如语音通话、带宽或数据用量上限、服务质量策略）。参见 \[3GPP TS 29.512 2022\]。
 
 <a id="b54"></a>
 
-在本节中，我们只是简要概述了 <span data-gap="892-4">[…]</span> 网络中的双向鉴别和密钥协商。正如我们所看到的，它们广泛使用了本章前面研究过的安全技术。上文引用的参考文献以及 \[Cable Labs 2019\] 更为深入地介绍了这些主题。
+在本节中，我们只是简要概述了 <span style="border-bottom:1px dotted currentColor" data-gap="892-4">5G</span> 网络中的双向鉴别和密钥协商。正如我们所看到的，它们广泛使用了本章前面研究过的安全技术。上文引用的参考文献以及 \[Cable Labs 2019\] 更为深入地介绍了这些主题。

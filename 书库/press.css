@@ -669,3 +669,28 @@ html:has(body.reading){scroll-padding-top:0}
 }
 .detail-paper .table-records code{white-space:pre-wrap!important;overflow-wrap:anywhere;word-break:normal}
 .detail-paper .table-records dl :is(dd,dt){overflow-x:auto;scrollbar-width:thin}
+
+/* Section guide and question shortcuts */
+#outline .guide-list{max-height:calc(100dvh - 205px);overflow-y:auto;padding-inline:3px 5px;scrollbar-width:thin;overscroll-behavior:contain}
+#outline .guide-list.has-ex{max-height:clamp(120px,calc(100dvh - 475px),55dvh)}
+#outline .guide-list .jump.now:before{left:-3px}
+#outline .guide-list .jump:focus-visible{outline-offset:-1px}
+#outline .guide-choice{display:none}
+#outline .guide-grid{grid-template-columns:repeat(auto-fill,minmax(60px,1fr))}
+#outline .guide-grid a{position:relative;display:grid;place-items:center;min-height:32px;font-size:13px;font-variant-numeric:tabular-nums}
+#outline .guide-grid .has-answer:after,#outline .guide-key:before{content:"";width:5px;height:5px;background:var(--green);border-radius:50%}
+#outline .guide-grid .has-answer:after{position:absolute;right:4px;top:4px}
+#outline .guide-grid [aria-current].has-answer:after{background:currentColor}
+#outline .guide-key{display:flex;align-items:center;gap:6px;font-size:12px;margin-top:8px}
+#outline .guide-msg .related a{padding:6px 8px}
+body.show-ol #outline .guide-list{max-height:none;overflow:visible}
+body.show-ol #outline .guide-choice{display:flex;gap:4px;margin-bottom:10px}
+body.show-ol #outline .guide-choice button{flex:1;border-radius:6px;min-height:40px;font-size:14px}
+body.show-ol #outline .guide-choice [aria-pressed=true]{background:var(--mint);color:var(--green);font-weight:600}
+body.show-ol #outline .show-numbers .guide-choice~.guide-list,body.show-ol #outline .ol-wrap:not(.show-numbers) .guide-choice~.exercise-guide{display:none}
+body.show-ol #outline .guide-choice~.exercise-guide{margin:0;padding:0;border:0}
+body.show-ol #outline .guide-grid a{min-height:42px;font-size:15px}
+body.show-ol #outline .exercise-guide input{font-size:16px}
+body.show-ol #outline .exercise-guide form button{min-height:40px}
+body.show-ol #outline .guide-list .jump{padding-block:9px}
+#search-status{overflow-wrap:anywhere}

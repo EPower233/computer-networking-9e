@@ -2,7 +2,7 @@
 
 原版第 481–483 页 · [中文](../zh/net-5-1.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-5-1)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-5-1)
 
 参校 · 中文第 8 版第 266 页 · 5.1 概述
 
@@ -12,7 +12,7 @@
 
 <a id="b1"></a>
 
-Let’s quickly set the context for our study of the network control plane by recalling [Figures 4.2](net-4-1.md#b10) and [4.3](net-4-1.md#b18). There, we saw that the forwarding table (in the case of destination-based forwarding) and the flow table (in the case of generalized forwarding) were the principal elements that linked the network layer’s data and control planes. We learned that these tables specify the local data-plane forwarding behavior of a router. We saw that in the case of generalized forwarding, the actions taken could include not only forwarding a packet to a router’s output port, but also dropping a packet, replicating a packet, and/or rewriting layer <span data-gap="481-1">[…]</span>, <span data-gap="481-2">[…]</span> or <span data-gap="481-3">[…]</span> packet-header fields.
+Let’s quickly set the context for our study of the network control plane by recalling [Figures 4.2](net-4-1.md#b10) and [4.3](net-4-1.md#b18). There, we saw that the forwarding table (in the case of destination-based forwarding) and the flow table (in the case of generalized forwarding) were the principal elements that linked the network layer’s data and control planes. We learned that these tables specify the local data-plane forwarding behavior of a router. We saw that in the case of generalized forwarding, the actions taken could include not only forwarding a packet to a router’s output port, but also dropping a packet, replicating a packet, and/or rewriting layer <span style="border-bottom:1px dotted currentColor" data-gap="481-1">2</span>, <span style="border-bottom:1px dotted currentColor" data-gap="481-2">3</span> or <span style="border-bottom:1px dotted currentColor" data-gap="481-3">4</span> packet-header fields.
 
 > 中文第 8 版第 266 页　（仅供参校）第 8 版此处列出的可改写字段分别来自第 2、3、4 层的首部。
 

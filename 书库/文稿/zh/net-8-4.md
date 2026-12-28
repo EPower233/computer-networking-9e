@@ -2,7 +2,7 @@
 
 原版第 844–849 页 · [English](../en/net-8-4.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-8-4)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-8-4)
 
 参校 · 中文第 8 版第 436 页 · 8.4 端点鉴别
 
@@ -64,7 +64,7 @@
 
 <a id="b14"></a>
 
-一种经典的认证方法是使用保密的口令。口令是认证方与被认证者之间的共享秘密。Gmail、Facebook、Telnet、FTP 和许多其他服务都采用口令认证。因此，在协议 <span data-gap="846-1">[…]</span> 中，Alice 将自己的秘密口令发送给 Bob，如[图 8.17](net-8-4.md#b16)所示。
+一种经典的认证方法是使用保密的口令。口令是认证方与被认证者之间的共享秘密。Gmail、Facebook、Telnet、FTP 和许多其他服务都采用口令认证。因此，在协议 <span style="border-bottom:1px dotted currentColor" data-gap="846-1">ap3.0</span> 中，Alice 将自己的秘密口令发送给 Bob，如[图 8.17](net-8-4.md#b16)所示。
 
 <a id="b16"></a>
 
@@ -100,7 +100,7 @@ While it is true that <span data-gap="848-1">[…]</span> prevents Trudy from le
 
 <a id="b23"></a>
 
-一次性随机数（nonce）是协议在其整个生命周期中只会使用一次的数。也就是说，协议一旦使用了某个一次性随机数，就再也不会使用这个数。我们的 <span data-gap="848-3">[…]</span> 协议按以下方式使用一次性随机数：
+一次性随机数（nonce）是协议在其整个生命周期中只会使用一次的数。也就是说，协议一旦使用了某个一次性随机数，就再也不会使用这个数。我们的 <span style="border-bottom:1px dotted currentColor" data-gap="848-3">ap4.0</span> 协议按以下方式使用一次性随机数：
 
 <a id="b24"></a>
 
@@ -112,7 +112,7 @@ While it is true that <span data-gap="848-1">[…]</span> prevents Trudy from le
 
 <a id="b26"></a>
 
-<strong>3.</strong> Alice 用她与 Bob 共享的对称秘密密钥 <span data-gap="849-1">[…]</span> 加密该一次性随机数，并将加密后的一次性随机数 <span data-gap="849-2">[…]</span> (R) 发回给 Bob。与协议 <span data-gap="849-3">[…]</span> 一样，正是因为 Alice 知道 <span data-gap="849-4">[…]</span> 并用它对一个值加密，Bob 才知道自己收到的报文是由 Alice 生成的。一次性随机数用于确保 Alice 此刻在线。
+<strong>3.</strong> Alice 用她与 Bob 共享的对称秘密密钥 $K_{A-B}$ 加密该一次性随机数，并将加密后的一次性随机数 $K_{A-B}$ (R) 发回给 Bob。与协议 <span style="border-bottom:1px dotted currentColor" data-gap="849-3">ap3.1</span> 一样，正是因为 Alice 知道 $K_{A-B}$ 并用它对一个值加密，Bob 才知道自己收到的报文是由 Alice 生成的。一次性随机数用于确保 Alice 此刻在线。
 
 <a id="b27"></a>
 
@@ -120,7 +120,7 @@ While it is true that <span data-gap="848-1">[…]</span> prevents Trudy from le
 
 <a id="b28"></a>
 
-[图 8.18](net-8-4.md#b30) 展示了协议 <span data-gap="849-5">[…]</span>。通过使用整个生命周期内只用一次的值 <span data-gap="849-6">[…]</span>，再检查返回值 <span data-gap="849-7">[…]</span>（<em>R</em>），Bob 就能确信 Alice 既确实是她所声称的那个人（因为她知道加密 <span data-gap="849-8">[…]</span> 所需的秘密密钥的值），又确实在线（因为她加密了 Bob 刚刚生成的一次性随机数 <span data-gap="849-9">[…]</span>）。
+[图 8.18](net-8-4.md#b30) 展示了协议 <span style="border-bottom:1px dotted currentColor" data-gap="849-5">ap4.0</span>。通过使用整个生命周期内只用一次的值 $R$，再检查返回值 $K_{A-B}$（<em>R</em>），Bob 就能确信 Alice 既确实是她所声称的那个人（因为她知道加密 $R$ 所需的秘密密钥的值），又确实在线（因为她加密了 Bob 刚刚生成的一次性随机数 $R$）。
 
 <a id="b30"></a>
 
@@ -132,4 +132,4 @@ While it is true that <span data-gap="848-1">[…]</span> prevents Trudy from le
 
 <a id="b31"></a>
 
-一次性随机数和对称密钥密码技术的使用构成了 <span data-gap="849-10">[…]</span> 的基础。一个自然的问题是，能否将一次性随机数与公开密钥密码技术（代替对称密钥密码技术）结合起来解决身份鉴别问题？章末习题将探讨这个问题。
+一次性随机数和对称密钥密码技术的使用构成了 <span style="border-bottom:1px dotted currentColor" data-gap="849-10">ap4.0</span> 的基础。一个自然的问题是，能否将一次性随机数与公开密钥密码技术（代替对称密钥密码技术）结合起来解决身份鉴别问题？章末习题将探讨这个问题。

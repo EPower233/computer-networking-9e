@@ -2,7 +2,7 @@
 
 原版第 459–470 页 · [English](../en/net-4-4.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-4-4)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-4-4)
 
 参校 · 中文第 8 版第 251 页 · 4.4 泛化转发和 SDN
 
@@ -56,7 +56,7 @@
 
 <a id="b12"></a>
 
-[图 4.29](net-4-4.md#b14) 给出了 OpenFlow <span style="border-bottom:1px dotted currentColor" data-gap="462-2">1.0</span> 的一条匹配加动作规则可以匹配的 <span style="border-bottom:1px dotted currentColor" data-gap="462-1">11</span> 个分组首部字段和入端口 ID。回顾 [第 1.5.2 节](net-1-5.md#b30) 可知，到达分组交换机的链路层（第 <span style="border-bottom:1px dotted currentColor" data-gap="462-3">2</span> 层）帧的有效载荷是一个网络层（第 <span style="border-bottom:1px dotted currentColor" data-gap="462-4">3</span> 层）数据报，而数据报中通常又包含一个传输层（第 <span data-gap="462-5">[…]</span> 层）报文段。首先可以看到，OpenFlow 的匹配抽象允许从三层协议首部中选取字段进行匹配（这可真是公然违背了我们在 [第 1.5 节](net-1-5.md) 中学过的分层原则）。由于我们还没有学习链路层，这里只需知道，[图 4.29](net-4-4.md#b14) 中的源 MAC 地址和目的 MAC 地址分别是与帧的发送接口和接收接口关联的链路层地址。由于转发时也可以用以太网地址代替 IP 地址，可见支持 OpenFlow 的设备既能像路由器（第 <span style="border-bottom:1px dotted currentColor" data-gap="462-6">3</span> 层设备）那样转发数据报，也能像交换机（第 <span style="border-bottom:1px dotted currentColor" data-gap="462-7">2</span> 层设备）那样转发帧。以太网类型字段指明，帧的有效载荷经多路分解后将交给哪个上层协议（例如 IP），而 VLAN 字段则与我们将在 [第 6 章](net-6.md) 中学习的虚拟局域网有关。 OpenFlow <span data-gap="462-9">[…]</span> 规范中可供匹配的值共有 <span data-gap="462-8">[…]</span> 个，在较新的 OpenFlow 规范中已增加到 <span data-gap="462-10">[…]</span> 个 \[Bosshart 2014\]。
+[图 4.29](net-4-4.md#b14) 给出了 OpenFlow <span style="border-bottom:1px dotted currentColor" data-gap="462-2">1.0</span> 的一条匹配加动作规则可以匹配的 <span style="border-bottom:1px dotted currentColor" data-gap="462-1">11</span> 个分组首部字段和入端口 ID。回顾 [第 1.5.2 节](net-1-5.md#b30) 可知，到达分组交换机的链路层（第 <span style="border-bottom:1px dotted currentColor" data-gap="462-3">2</span> 层）帧的有效载荷是一个网络层（第 <span style="border-bottom:1px dotted currentColor" data-gap="462-4">3</span> 层）数据报，而数据报中通常又包含一个传输层（第 <span style="border-bottom:1px dotted currentColor" data-gap="462-5">4</span> 层）报文段。首先可以看到，OpenFlow 的匹配抽象允许从三层协议首部中选取字段进行匹配（这可真是公然违背了我们在 [第 1.5 节](net-1-5.md) 中学过的分层原则）。由于我们还没有学习链路层，这里只需知道，[图 4.29](net-4-4.md#b14) 中的源 MAC 地址和目的 MAC 地址分别是与帧的发送接口和接收接口关联的链路层地址。由于转发时也可以用以太网地址代替 IP 地址，可见支持 OpenFlow 的设备既能像路由器（第 <span style="border-bottom:1px dotted currentColor" data-gap="462-6">3</span> 层设备）那样转发数据报，也能像交换机（第 <span style="border-bottom:1px dotted currentColor" data-gap="462-7">2</span> 层设备）那样转发帧。以太网类型字段指明，帧的有效载荷经多路分解后将交给哪个上层协议（例如 IP），而 VLAN 字段则与我们将在 [第 6 章](net-6.md) 中学习的虚拟局域网有关。 OpenFlow <span style="border-bottom:1px dotted currentColor" data-gap="462-9">1.0</span> 规范中可供匹配的值共有 <span style="border-bottom:1px dotted currentColor" data-gap="462-8">12</span> 个，在较新的 OpenFlow 规范中已增加到 <span style="border-bottom:1px dotted currentColor" data-gap="462-10">41</span> 个 \[Bosshart 2014\]。
 
 > 中文第 8 版第 253 页　（仅供参校）第 8 版图 4-29 及正文将 OpenFlow 1.0 的 11 个首部字段和入端口合计为 12 项，文中引用的后续规范增加到 41 项。
 
@@ -79,7 +79,7 @@
 
 <a id="b16"></a>
 
-流表项还可以使用通配符。例如，流表中的 IP 地址 `128.119.*.*` 可以匹配任何数据报中前 <span data-gap="463-2">[…]</span> 个比特为 <span data-gap="463-1">[…]</span> 的相应地址字段。每个流表项还有一个与之关联的优先级。如果分组与多个流表项匹配，就选取所有匹配项中优先级最高的那一项，并执行其对应的动作。
+流表项还可以使用通配符。例如，流表中的 IP 地址 `128.119.*.*` 可以匹配任何数据报中前 <span style="border-bottom:1px dotted currentColor" data-gap="463-2">16</span> 个比特为 <span style="border-bottom:1px dotted currentColor" data-gap="463-1">128.119</span> 的相应地址字段。每个流表项还有一个与之关联的优先级。如果分组与多个流表项匹配，就选取所有匹配项中优先级最高的那一项，并执行其对应的动作。
 
 > 中文第 8 版第 253 页　（仅供参校）第 8 版用 128.119.\*.\* 匹配前 16 比特对应 128.119 的地址。
 
@@ -117,7 +117,7 @@
 
 <a id="b25"></a>
 
-- 修改字段。在把分组转发到选定的输出端口之前，可以改写 <span data-gap="464-1">[…]</span> 个分组首部字段的值（即 [图 4.29](net-4-4.md#b14) 所示的第 <span data-gap="464-2">[…]</span> 层和第 <span data-gap="464-3">[…]</span> 层的所有字段，IP 协议字段除外）。
+- 修改字段。在把分组转发到选定的输出端口之前，可以改写 <span style="border-bottom:1px dotted currentColor" data-gap="464-1">10</span> 个分组首部字段的值（即 [图 4.29](net-4-4.md#b14) 所示的第 <span style="border-bottom:1px dotted currentColor" data-gap="464-2">2、3</span> 层和第 <span style="border-bottom:1px dotted currentColor" data-gap="464-3">4</span> 层的所有字段，IP 协议字段除外）。
 
 <a id="b26"></a>
 
@@ -141,7 +141,7 @@
 
 <a id="b31"></a>
 
-先看一个非常简单的例子。假设希望实现的转发行为是，把从 <span data-gap="465-1">[…]</span> 或 <span data-gap="465-2">[…]</span> 发往 <span data-gap="465-3">[…]</span> 或 <span data-gap="465-4">[…]</span> 的分组先从 <span style="border-bottom:1px dotted currentColor" data-gap="465-5">s3</span> 转发到 <span style="border-bottom:1px dotted currentColor" data-gap="465-6">s1</span>，再从 <span style="border-bottom:1px dotted currentColor" data-gap="465-7">s1</span> 转发到 <span style="border-bottom:1px dotted currentColor" data-gap="465-8">s2</span>（从而完全不使用 <span data-gap="465-9">[…]</span> 与 <span data-gap="465-10">[…]</span> 之间的链路）。那么 <span style="border-bottom:1px dotted currentColor" data-gap="465-11">s1</span> 中的流表项应为
+先看一个非常简单的例子。假设希望实现的转发行为是，把从 <span style="border-bottom:1px dotted currentColor" data-gap="465-1">h5</span> 或 <span style="border-bottom:1px dotted currentColor" data-gap="465-2">h6</span> 发往 <span style="border-bottom:1px dotted currentColor" data-gap="465-3">h3</span> 或 <span style="border-bottom:1px dotted currentColor" data-gap="465-4">h4</span> 的分组先从 <span style="border-bottom:1px dotted currentColor" data-gap="465-5">s3</span> 转发到 <span style="border-bottom:1px dotted currentColor" data-gap="465-6">s1</span>，再从 <span style="border-bottom:1px dotted currentColor" data-gap="465-7">s1</span> 转发到 <span style="border-bottom:1px dotted currentColor" data-gap="465-8">s2</span>（从而完全不使用 <span style="border-bottom:1px dotted currentColor" data-gap="465-9">s3</span> 与 <span style="border-bottom:1px dotted currentColor" data-gap="465-10">s2</span> 之间的链路）。那么 <span style="border-bottom:1px dotted currentColor" data-gap="465-11">s1</span> 中的流表项应为
 
 > 中文第 8 版第 254 页　（仅供参校）第 8 版例 1 的源主机是 h5 或 h6，目的主机是 h3 或 h4，路径为 s3 → s1 → s2，绕开 s3 与 s2 的直连链路。
 
@@ -156,7 +156,7 @@
 
 <a id="b33"></a>
 
-当然，我们还需要在 <span style="border-bottom:1px dotted currentColor" data-gap="465-12">s3</span> 中设置一个流表项，使从 <span data-gap="465-13">[…]</span> 或 <span data-gap="465-14">[…]</span> 发来的数据报经由输出接口 <span style="border-bottom:1px dotted currentColor" data-gap="465-16">3</span> 转发到 <span style="border-bottom:1px dotted currentColor" data-gap="465-15">s1</span>。
+当然，我们还需要在 <span style="border-bottom:1px dotted currentColor" data-gap="465-12">s3</span> 中设置一个流表项，使从 <span style="border-bottom:1px dotted currentColor" data-gap="465-13">h5</span> 或 <span style="border-bottom:1px dotted currentColor" data-gap="465-14">h6</span> 发来的数据报经由输出接口 <span style="border-bottom:1px dotted currentColor" data-gap="465-16">3</span> 转发到 <span style="border-bottom:1px dotted currentColor" data-gap="465-15">s1</span>。
 
 <a id="b34"></a>
 
@@ -201,7 +201,7 @@
 
 <a id="b40"></a>
 
-还需要在 <span data-gap="467-1">[…]</span> 上设置流表项，把从 <span data-gap="467-2">[…]</span> 收到的数据报转发到 <span data-gap="467-3">[…]</span> 或 <span data-gap="467-4">[…]</span>。此外，还要在 <span data-gap="467-5">[…]</span> 上设置流表项，把接口 <span data-gap="467-6">[…]</span> 从 <span data-gap="467-7">[…]</span> 收到的数据报经接口 <span data-gap="467-8">[…]</span> 转发到 <span data-gap="467-9">[…]</span>。看看你能否推想出 <span data-gap="467-10">[…]</span> 和 <span data-gap="467-11">[…]</span> 上的这些流表项。
+还需要在 <span style="border-bottom:1px dotted currentColor" data-gap="467-1">s1</span> 上设置流表项，把从 <span style="border-bottom:1px dotted currentColor" data-gap="467-2">s2</span> 收到的数据报转发到 <span style="border-bottom:1px dotted currentColor" data-gap="467-3">h1</span> 或 <span style="border-bottom:1px dotted currentColor" data-gap="467-4">h2</span>。此外，还要在 <span style="border-bottom:1px dotted currentColor" data-gap="467-5">s3</span> 上设置流表项，把接口 <span style="border-bottom:1px dotted currentColor" data-gap="467-6">4</span> 从 <span style="border-bottom:1px dotted currentColor" data-gap="467-7">s2</span> 收到的数据报经接口 <span style="border-bottom:1px dotted currentColor" data-gap="467-8">3</span> 转发到 <span style="border-bottom:1px dotted currentColor" data-gap="467-9">s1</span>。看看你能否推想出 <span style="border-bottom:1px dotted currentColor" data-gap="467-10">s1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="467-11">s3</span> 上的这些流表项。
 
 > 中文第 8 版第 255 页　（仅供参校）第 8 版例 2 中，s1 将来自 s2 的数据报送往 h1 或 h2，s3 将从接口 4 收到的 s2 数据报经接口 3 发给 s1。
 
@@ -211,7 +211,7 @@
 
 <a id="b42"></a>
 
-第三个例子考虑防火墙的情形。假设 <span data-gap="467-12">[…]</span> 希望自己的所有接口都只接收由连接在 <span data-gap="467-13">[…]</span> 上的主机发来的流量。
+第三个例子考虑防火墙的情形。假设 <span style="border-bottom:1px dotted currentColor" data-gap="467-12">s2</span> 希望自己的所有接口都只接收由连接在 <span style="border-bottom:1px dotted currentColor" data-gap="467-13">s3</span> 上的主机发来的流量。
 
 <a id="b43"></a>
 
@@ -225,7 +225,7 @@
 
 <a id="b44"></a>
 
-如果 <span data-gap="467-14">[…]</span> 的流表中没有其他表项，那么只有来自 `10.3.*.*` 的流量会被转发给连接在 <span data-gap="467-15">[…]</span> 上的主机。
+如果 <span style="border-bottom:1px dotted currentColor" data-gap="467-14">s2</span> 的流表中没有其他表项，那么只有来自 `10.3.*.*` 的流量会被转发给连接在 <span style="border-bottom:1px dotted currentColor" data-gap="467-15">s2</span> 上的主机。
 
 <a id="b45"></a>
 

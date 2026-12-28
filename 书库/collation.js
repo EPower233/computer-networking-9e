@@ -12,8 +12,8 @@ try{
 const modeNames={
  notes:['原书校注','底本疑误、图表与正文不一致的地方，以及有依据的重绘和排版说明。'],
  compare:['版本参校','记录《计算机网络》新旧两版的内容差异。扫描页码指中文第 8 版。'],
- missing:['待核空缺','《计算机网络》英文第 9 版中仍标为 […] 的位置。可按页码查找，打开原页会显示定位框。'],
- fixed:['有据校补','《计算机网络》的同册证据。打开正文后点带点线的内容，可分别核对空缺和依据。'],
+ missing:['待核空缺','《计算机网络》英文第 9 版中仍标为 […] 的位置。可按 PDF 页码查找，点“阅读正文”可定位到对应段落。'],
+ fixed:['有据校补','同册图文与第 8 版中文译本的核对记录。表内已经核实的原空单元格也列在这里。'],
  kept:['保留原文','以下段落保留英文。纯公式、原图、程序和书目等共用内容不另列。'],
  catalog:['版本对应','按主题找到中文扫描页，非逐页对应。版本差异可能涉及题号、数值或章节顺序。']
 }
@@ -50,7 +50,7 @@ function row({s,sid,i,p,body,ref,tag,id,witness,family}){
  ${body?`<p>${escapeText(body)}</p>`:''}
  <div class="actions">${link(to,'阅读正文')}${S.noRaw?`<span class="meta-ref">英文原版第 ${p} 页</span>`:link(jump+'source/'+s.d+'/'+p+extra,'英文原页 '+p)}
  ${ref?(S.noRaw?`<span class="meta-ref">参校第 ${ref} 页</span>`:link(`书库/references/${family}.pdf#page=${ref}`,'扫描页 '+ref)):''}
- ${witness?(S.noRaw?`<span class="meta-ref">依据原版第 ${witness} 页</span>`:link(jump+'source/26/'+witness,'依据原页 '+witness)):''}</div></div></article>`
+ ${witness?(S.noRaw?`<span class="meta-ref">参见 PDF 第 ${witness} 页</span>`:link(jump+'source/26/'+witness,'依据原页 '+witness)):''}</div></div></article>`
 }
 function show(scroll=false){
  const pages=Math.max(1,Math.ceil(pool.length/size))

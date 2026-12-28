@@ -2,13 +2,13 @@
 
 原版第 528–544 页 · [English](../en/net-5-5.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-5-5)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-5-5)
 
 参校 · 中文第 8 版第 289 页 · 5.5 SDN 控制平面
 
 <a id="b0"></a>
 
-本节将深入探讨 SDN 控制平面，也就是全网范围的控制逻辑。它既控制网络中支持 SDN 的设备之间的分组转发，也负责这些设备及其服务的配置与管理。这里的学习以 [第 4.4 节](net-4-4.md) 中关于 SDN 通用转发的讨论为基础，因此在继续阅读之前，你不妨先回顾该节和本章的 [第 5.1 节](net-5-1.md)。与 [第 4.4 节](net-4-4.md) 一样，我们仍沿用 SDN 文献中的术语，把网络中的转发设备称为“分组交换机”（或简称为“交换机”，省略“分组”二字）。这是因为转发决策的依据可以是网络层的源地址和目的地址、链路层的源地址和目的地址，以及传输层、网络层和链路层分组首部各字段中的许多其他值。这里的讨论也将为我们研究 <span data-gap="528-1">[…]</span> 蜂窝网络的控制平面打下良好基础，因为这种控制平面采用了类似 SDN 的方法。
+本节将深入探讨 SDN 控制平面，也就是全网范围的控制逻辑。它既控制网络中支持 SDN 的设备之间的分组转发，也负责这些设备及其服务的配置与管理。这里的学习以 [第 4.4 节](net-4-4.md) 中关于 SDN 通用转发的讨论为基础，因此在继续阅读之前，你不妨先回顾该节和本章的 [第 5.1 节](net-5-1.md)。与 [第 4.4 节](net-4-4.md) 一样，我们仍沿用 SDN 文献中的术语，把网络中的转发设备称为“分组交换机”（或简称为“交换机”，省略“分组”二字）。这是因为转发决策的依据可以是网络层的源地址和目的地址、链路层的源地址和目的地址，以及传输层、网络层和链路层分组首部各字段中的许多其他值。这里的讨论也将为我们研究 <span style="border-bottom:1px dotted currentColor" data-gap="528-1">5G</span> 蜂窝网络的控制平面打下良好基础，因为这种控制平面采用了类似 SDN 的方法。
 
 <a id="b1"></a>
 
@@ -28,7 +28,7 @@ SDN 体系结构有 4 个关键特征 \[Kreutz 2015\]。
 
 <a id="b5"></a>
 
-- 可编程的网络控制平面。通过运行在控制平面中的网络控制应用，可以对网络控制平面进行编程。这些应用就是 SDN 控制平面的“大脑”，它们使用 SDN 控制器提供的 API，规定并控制网络设备中数据平面的行为。例如，负责路由选择的网络控制应用可以确定源与目的地之间的端到端路径（例如，利用 SDN 控制器维护的结点状态和链路状态信息执行 Dijkstra 算法）。另一个网络应用可以执行访问控制，即确定应在交换机处拦截哪些分组，就像 [第 4.4.3 节](net-4-4.md#b26) 中的第三个例子那样。还有的应用可能让交换机以 <span data-gap="529-1">[…]</span> 的方式转发分组。
+- 可编程的网络控制平面。通过运行在控制平面中的网络控制应用，可以对网络控制平面进行编程。这些应用就是 SDN 控制平面的“大脑”，它们使用 SDN 控制器提供的 API，规定并控制网络设备中数据平面的行为。例如，负责路由选择的网络控制应用可以确定源与目的地之间的端到端路径（例如，利用 SDN 控制器维护的结点状态和链路状态信息执行 Dijkstra 算法）。另一个网络应用可以执行访问控制，即确定应在交换机处拦截哪些分组，就像 [第 4.4.3 节](net-4-4.md#b26) 中的第三个例子那样。还有的应用可能让交换机以 <span style="border-bottom:1px dotted currentColor" data-gap="529-1">实现负载均衡（见第 4.4.3 节的第二个例子）</span> 的方式转发分组。
 
 <a id="b7"></a>
 
@@ -92,7 +92,7 @@ SDN 体系结构有 4 个关键特征 \[Kreutz 2015\]。
 
 <a id="b21"></a>
 
-OpenFlow 协议 \[OpenFlow 2025\] 在 SDN 控制器与受 SDN 控制的交换机或其他设备之间运行，后者实现了我们先前在 [第 4.4 节](net-4-4.md) 中研究过的 OpenFlow API。OpenFlow 协议运行在 TCP 之上，默认端口号为 <span data-gap="534-1">[…]</span>。
+OpenFlow 协议 \[OpenFlow 2025\] 在 SDN 控制器与受 SDN 控制的交换机或其他设备之间运行，后者实现了我们先前在 [第 4.4 节](net-4-4.md) 中研究过的 OpenFlow API。OpenFlow 协议运行在 TCP 之上，默认端口号为 <span style="border-bottom:1px dotted currentColor" data-gap="534-1">6653</span>。
 
 > 中文第 8 版第 292 页　（仅供参校）第 8 版在介绍 OpenFlow 通信时列出的默认 TCP 端口为 6653。
 
@@ -158,13 +158,13 @@ OpenFlow 协议 \[OpenFlow 2025\] 在 SDN 控制器与受 SDN 控制的交换机
 
 <a id="b37"></a>
 
-在这个例子中，假设交换机 <span data-gap="536-1">[…]</span> 和 <span data-gap="536-2">[…]</span> 之间的链路发生故障。由于采用最短路径路由选择，<span data-gap="537-1">[…]</span>、<span data-gap="537-2">[…]</span> 和 <span data-gap="537-3">[…]</span> 上的入流和出流转发规则受到影响，但 <span style="border-bottom:1px dotted currentColor" data-gap="537-4">s3</span> 的运行方式保持不变。再假设通信层协议使用 OpenFlow，控制平面只执行链路状态路由选择这一项功能。
+在这个例子中，假设交换机 <span style="border-bottom:1px dotted currentColor" data-gap="536-1">s1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="536-2">s2</span> 之间的链路发生故障。由于采用最短路径路由选择，<span style="border-bottom:1px dotted currentColor" data-gap="537-1">s1</span>、<span style="border-bottom:1px dotted currentColor" data-gap="537-2">s2</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="537-3">s4</span> 上的入流和出流转发规则受到影响，但 <span style="border-bottom:1px dotted currentColor" data-gap="537-4">s3</span> 的运行方式保持不变。再假设通信层协议使用 OpenFlow，控制平面只执行链路状态路由选择这一项功能。
 
 > 中文第 8 版第 293 页　（仅供参校）第 8 版此段将运行不变的交换机写成 s2，却又在下一页第 6 步把 s2 列为更新对象，前后不一致，应以本版拓扑和处理步骤为准。
 
 <a id="b38"></a>
 
-<strong>1.</strong> 交换机 <span style="border-bottom:1px dotted currentColor" data-gap="537-5">s1</span> 发现自己与 <span data-gap="537-6">[…]</span> 之间的链路发生故障，于是用 OpenFlow 端口状态报文将链路状态的变化通知 SDN 控制器。
+<strong>1.</strong> 交换机 <span style="border-bottom:1px dotted currentColor" data-gap="537-5">s1</span> 发现自己与 <span style="border-bottom:1px dotted currentColor" data-gap="537-6">s2</span> 之间的链路发生故障，于是用 OpenFlow 端口状态报文将链路状态的变化通知 SDN 控制器。
 
 <a id="b39"></a>
 
@@ -184,7 +184,7 @@ OpenFlow 协议 \[OpenFlow 2025\] 在 SDN 控制器与受 SDN 控制的交换机
 
 <a id="b43"></a>
 
-<strong>6.</strong> 随后，流表管理器利用 OpenFlow 协议更新受影响的交换机上的流表项。这些交换机包括 <span data-gap="537-7">[…]</span>（现在要经由 <span data-gap="537-9">[…]</span> 路由发往 <span data-gap="537-8">[…]</span> 的分组）、<span data-gap="537-10">[…]</span>（现在将开始经由中间交换机 <span data-gap="537-12">[…]</span> 接收来自 <span data-gap="537-11">[…]</span> 的分组）和 <span data-gap="537-13">[…]</span>（现在必须转发从 <span data-gap="537-14">[…]</span> 发往 <span data-gap="537-15">[…]</span> 的分组）。
+<strong>6.</strong> 随后，流表管理器利用 OpenFlow 协议更新受影响的交换机上的流表项。这些交换机包括 <span style="border-bottom:1px dotted currentColor" data-gap="537-7">s1</span>（现在要经由 <span style="border-bottom:1px dotted currentColor" data-gap="537-9">s4</span> 路由发往 <span style="border-bottom:1px dotted currentColor" data-gap="537-8">s2</span> 的分组）、<span style="border-bottom:1px dotted currentColor" data-gap="537-10">s2</span>（现在将开始经由中间交换机 <span style="border-bottom:1px dotted currentColor" data-gap="537-12">s4</span> 接收来自 <span style="border-bottom:1px dotted currentColor" data-gap="537-11">s1</span> 的分组）和 <span style="border-bottom:1px dotted currentColor" data-gap="537-13">s4</span>（现在必须转发从 <span style="border-bottom:1px dotted currentColor" data-gap="537-14">s1</span> 发往 <span style="border-bottom:1px dotted currentColor" data-gap="537-15">s2</span> 的分组）。
 
 > 中文第 8 版第 294 页　（仅供参校）第 8 版第 6 步中，s1 与 s2 的直连链路断开后，更新 s1、s2、s4 的流表，使分组按 s1 → s4 → s2 的路径转发。
 
@@ -242,7 +242,7 @@ OpenFlow 协议 \[OpenFlow 2025\] 在 SDN 控制器与受 SDN 控制的交换机
 
 <a id="b57"></a>
 
-Orion \[Ferguson 2021\] 是第二代 SDN 平台，用来控制 Google 的 Jupiter 数据中心网络 \[Singh 2015\]，以及在全球范围内将这些数据中心互连起来的内部 <span data-gap="540-1">[…]</span> 广域网 \[Jain 2013\]。[图 5.18](net-5-5.md#b59) 给出了 Orion 的总体视图。Orion 的整体结构和所处环境与 [图 5.17](net-5-5.md#b55) 所示的 ONOS 极为相似。事实上，Orion 的开发者也指出 \[Ferguson 2021\]，“Orion 的体系结构……与 ONF 的经典视图相对应”\[ONF 2013\]。在 [图 7.18](net-7-3.md#b11) 的中央可以看到 Orion SDN 核心，它通过北向接口连接 Orion 应用，通过南向接口连接 Orion 控制的路由器和交换机。不过，在相似的总体视图之下，Orion 与 ONOS 还有许多重要区别。
+Orion \[Ferguson 2021\] 是第二代 SDN 平台，用来控制 Google 的 Jupiter 数据中心网络 \[Singh 2015\]，以及在全球范围内将这些数据中心互连起来的内部 <span style="border-bottom:1px dotted currentColor" data-gap="540-1">B4</span> 广域网 \[Jain 2013\]。[图 5.18](net-5-5.md#b59) 给出了 Orion 的总体视图。Orion 的整体结构和所处环境与 [图 5.17](net-5-5.md#b55) 所示的 ONOS 极为相似。事实上，Orion 的开发者也指出 \[Ferguson 2021\]，“Orion 的体系结构……与 ONF 的经典视图相对应”\[ONF 2013\]。在 [图 7.18](net-7-3.md#b11) 的中央可以看到 Orion SDN 核心，它通过北向接口连接 Orion 应用，通过南向接口连接 Orion 控制的路由器和交换机。不过，在相似的总体视图之下，Orion 与 ONOS 还有许多重要区别。
 
 > 校注　本段后半将 Orion 架构图引作图 7.18。对照本段开头和第 541 页图内的 Orion core，应参看图 5.18。图 7.18 描绘无线信道的功率谱。
 
@@ -304,7 +304,7 @@ Orion 支持一种网络管理与控制方式，称为“基于意图的网络�
 
 <a id="b71"></a>
 
-Ethane 项目 \[Casado 2007\] 率先提出了这样一种网络构想：网络由简单的、基于流的以太网交换机组成，交换机配有“匹配加动作”流表，由一个集中式控制器管理流的准入和路由选择，交换机把未匹配的分组转发给控制器。2007 年，一个拥有超过 <span data-gap="543-1">[…]</span> 台 Ethane 交换机的网络已投入运行。Ethane 很快就演变成了 OpenFlow 项目，至于后来的故事，套用一句俗话，大家就都知道了！
+Ethane 项目 \[Casado 2007\] 率先提出了这样一种网络构想：网络由简单的、基于流的以太网交换机组成，交换机配有“匹配加动作”流表，由一个集中式控制器管理流的准入和路由选择，交换机把未匹配的分组转发给控制器。2007 年，一个拥有超过 <span style="border-bottom:1px dotted currentColor" data-gap="543-1">300</span> 台 Ethane 交换机的网络已投入运行。Ethane 很快就演变成了 OpenFlow 项目，至于后来的故事，套用一句俗话，大家就都知道了！
 
 <a id="b72"></a>
 

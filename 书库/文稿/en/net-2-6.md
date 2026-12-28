@@ -2,7 +2,7 @@
 
 原版第 226–242 页 · [中文](../zh/net-2-6.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-2-6)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-2-6)
 
 参校 · 中文第 8 版第 121 页 · 2.7 套接字编程
 
@@ -24,7 +24,7 @@ In this section, we’ll examine the key issues in developing a client-server ap
 
 <a id="b4"></a>
 
-We introduce UDP and TCP socket programming by way of a simple UDP application and a simple TCP application. We present the simple UDP and TCP applications in Python <span data-gap="227-1">[…]</span>. We could have written the code in Java, C, or <span data-gap="227-2">[…]</span>, but we chose Python mostly because Python clearly exposes the key socket concepts. With Python there are fewer lines of code, and each line can be explained to the novice programmer without difficulty. But there’s no need to be frightened if you are not familiar with Python. You should be able to easily follow the code if you have experience programming in Java, C, or <span data-gap="227-3">[…]</span>.
+We introduce UDP and TCP socket programming by way of a simple UDP application and a simple TCP application. We present the simple UDP and TCP applications in Python <span style="border-bottom:1px dotted currentColor" data-gap="227-1">3</span>. We could have written the code in Java, C, or <span style="border-bottom:1px dotted currentColor" data-gap="227-2">C++</span>, but we chose Python mostly because Python clearly exposes the key socket concepts. With Python there are fewer lines of code, and each line can be explained to the novice programmer without difficulty. But there’s no need to be frightened if you are not familiar with Python. You should be able to easily follow the code if you have experience programming in Java, C, or <span style="border-bottom:1px dotted currentColor" data-gap="227-3">C++</span>.
 
 <a id="b5"></a>
 
@@ -135,7 +135,7 @@ serverPort = 12000
 
 <a id="b28"></a>
 
-The first line sets the variable `serverName` to the string ‘hostname’. Here, we provide a string containing either the IP address of the server (e.g., “<span data-gap="231-1">[…]</span>”) or the hostname of the server (e.g., “cis.poly.edu”). If we use the hostname, then a DNS lookup will automatically be performed to get the IP address.) The second line sets the integer variable `serverPort` to <span style="border-bottom:1px dotted currentColor" data-gap="231-2">12000</span>.
+The first line sets the variable `serverName` to the string ‘hostname’. Here, we provide a string containing either the IP address of the server (e.g., “<span style="border-bottom:1px dotted currentColor" data-gap="231-1">128.138.32.126</span>”) or the hostname of the server (e.g., “cis.poly.edu”). If we use the hostname, then a DNS lookup will automatically be performed to get the IP address.) The second line sets the integer variable `serverPort` to <span style="border-bottom:1px dotted currentColor" data-gap="231-2">12000</span>.
 
 <a id="b29"></a>
 
@@ -145,7 +145,7 @@ clientSocket = socket(AF_INET, SOCK_DGRAM)
 
 <a id="b30"></a>
 
-This line creates the client’s socket, called `clientSocket`. The first parameter indicates the address family; in particular, `AF_INET` indicates that the underlying network is using <span data-gap="231-3">[…]</span>. (Do not worry about this now—we will discuss <span data-gap="231-4">[…]</span> in [Chapter 4](net-4.md).) The second parameter indicates that the socket is of type `SOCK_DGRAM`, which means it is a UDP socket (rather than a TCP socket). Note that we are not specifying the port number of the client socket when we create it; we are instead letting the operating system do this for us. Now that the client process’s door has been created, we will want to create a message to send through the door.
+This line creates the client’s socket, called `clientSocket`. The first parameter indicates the address family; in particular, `AF_INET` indicates that the underlying network is using <span style="border-bottom:1px dotted currentColor" data-gap="231-3">IPv4</span>. (Do not worry about this now—we will discuss <span style="border-bottom:1px dotted currentColor" data-gap="231-4">IPv4</span> in [Chapter 4](net-4.md).) The second parameter indicates that the socket is of type `SOCK_DGRAM`, which means it is a UDP socket (rather than a TCP socket). Note that we are not specifying the port number of the client socket when we create it; we are instead letting the operating system do this for us. Now that the client process’s door has been created, we will want to create a message to send through the door.
 
 > 中文第 8 版第 124 页　旧版 UDP 示例把 AF\_INET 解释为使用 IPv4 地址族，用 SOCK\_DGRAM 指定数据报套接字。
 
@@ -358,7 +358,7 @@ clientSocket = socket(AF_INET, SOCK_STREAM)
 
 <a id="b72"></a>
 
-This line creates the client’s socket, called `clientSocket`. The first parameter again indicates that the underlying network is using <span data-gap="238-1">[…]</span>. The second parameter indicates that the socket is of type `SOCK_STREAM`, which means it is a TCP socket (rather than a UDP socket). Note that we are again not specifying the port number of the client socket when we create it; we are instead letting the operating system do this for us. Now the next line of code is very different from what we saw in UDPClient:
+This line creates the client’s socket, called `clientSocket`. The first parameter again indicates that the underlying network is using <span style="border-bottom:1px dotted currentColor" data-gap="238-1">IPv4</span>. The second parameter indicates that the socket is of type `SOCK_STREAM`, which means it is a TCP socket (rather than a UDP socket). Note that we are again not specifying the port number of the client socket when we create it; we are instead letting the operating system do this for us. Now the next line of code is very different from what we saw in UDPClient:
 
 > 中文第 8 版第 127 页　旧版 TCP 示例仍用 AF\_INET 指定 IPv4 地址族，第二个参数改用 SOCK\_STREAM 指定流式套接字。
 
@@ -507,7 +507,7 @@ This completes our discussion of socket programming in TCP. You are encouraged t
 
 <a id="b100"></a>
 
-We will close this section with a high-level discussion of how an application developer would use a QUIC API to send messages between a client and server. Consider what happens when a Web browser uses the <span style="border-bottom:1px dotted currentColor" data-gap="241-1">HTTP/3</span> protocol to request a Web page from a server also running <span style="border-bottom:1px dotted currentColor" data-gap="241-2">HTTP/3</span>. Instead of initiating a traditional TCP handshake, the client initiates a QUIC handshake on top of UDP. QUIC incorporates the <span data-gap="241-3">[…]</span> handshake into the QUIC handshake, meaning the connection and encryption setup are done in parallel, and not serially as when <span data-gap="242-1">[…]</span>. Even though UDP is connectionless, QUIC is connection-oriented, allowing the client and server to retain connection information across different HTTP requests for the same or different Web pages.
+We will close this section with a high-level discussion of how an application developer would use a QUIC API to send messages between a client and server. Consider what happens when a Web browser uses the <span style="border-bottom:1px dotted currentColor" data-gap="241-1">HTTP/3</span> protocol to request a Web page from a server also running <span style="border-bottom:1px dotted currentColor" data-gap="241-2">HTTP/3</span>. Instead of initiating a traditional TCP handshake, the client initiates a QUIC handshake on top of UDP. QUIC incorporates the <span style="border-bottom:1px dotted currentColor" data-gap="241-3">TLS 1.3</span> handshake into the QUIC handshake, meaning the connection and encryption setup are done in parallel, and not serially as when <span style="border-bottom:1px dotted currentColor" data-gap="242-1">HTTP/2</span>. Even though UDP is connectionless, QUIC is connection-oriented, allowing the client and server to retain connection information across different HTTP requests for the same or different Web pages.
 
 <a id="b101"></a>
 

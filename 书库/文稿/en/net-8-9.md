@@ -2,7 +2,7 @@
 
 原版第 893–908 页 · [中文](../zh/net-8-9.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-8-9)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-8-9)
 
 参校 · 中文第 8 版第 458 页 · 8.9 防火墙和入侵检测
 
@@ -94,8 +94,8 @@ Table 8.5: Policies and corresponding filtering rules for an organization’s ne
 
 | Policy | Firewall Setting |
 | --- | --- |
-| No outside Web access. | Drop all outgoing packets to any IP address, port <span data-gap="896-3">[…]</span>. |
-| No incoming TCP connections, except those for organization’s public Web server only. | Drop all incoming TCP SYN packets to any IP except <span data-gap="896-4">[…]</span>, port <span data-gap="896-5">[…]</span>. |
+| No outside Web access. | Drop all outgoing packets to any IP address, port <span style="border-bottom:1px dotted currentColor" data-gap="896-3">80</span>. |
+| No incoming TCP connections, except those for organization’s public Web server only. | Drop all incoming TCP SYN packets to any IP except <span style="border-bottom:1px dotted currentColor" data-gap="896-4">130.207.244.203</span>, port <span style="border-bottom:1px dotted currentColor" data-gap="896-5">80</span>. |
 | Prevent Web-radios from eating up the available bandwidth. | Drop all incoming UDP packets—except DNS packets. |
 | Prevent your network from being used for a smurf DoS attack. | Drop all ICMP ping packets going to a “broadcast” address (eg <span data-gap="896-6">[…]</span>). |
 | Prevent your network from being tracerouted. | Drop all outgoing ICMP TTL expired traffic. |
@@ -106,7 +106,7 @@ A filtering policy can be based on a combination of addresses and port numbers. 
 
 <a id="b23"></a>
 
-Firewall rules are implemented in routers with access control lists, with each router interface having its own list. An example of an access control list for an organization <span data-gap="897-4">[…]</span> is shown in [Table 8.6](net-8-9.md#b24). This access control list is for an interface that connects the router to the organization’s external ISPs. Rules are applied to each datagram that passes through the interface from top to bottom. The first two rules together allow internal users to surf the Web: The first rule allows any TCP packet with destination port <span data-gap="897-5">[…]</span> to leave the organization’s network; the second rule allows any TCP packet with source port <span data-gap="897-6">[…]</span> and the ACK bit set to enter the organization’s network. Note that if an external source attempts to establish a TCP connection with an internal host, the connection will be blocked, even if the source or destination port is <span data-gap="897-7">[…]</span>. The second two rules together allow DNS packets to enter and leave the organization’s network. In summary, this rather restrictive access control list blocks all traffic except Web traffic initiated from within the organization and DNS traffic. \[SEI Best Practices 2017\] discusses best practices for network border protection at firewalls.
+Firewall rules are implemented in routers with access control lists, with each router interface having its own list. An example of an access control list for an organization <span data-gap="897-4">[…]</span> is shown in [Table 8.6](net-8-9.md#b24). This access control list is for an interface that connects the router to the organization’s external ISPs. Rules are applied to each datagram that passes through the interface from top to bottom. The first two rules together allow internal users to surf the Web: The first rule allows any TCP packet with destination port <span style="border-bottom:1px dotted currentColor" data-gap="897-5">80</span> to leave the organization’s network; the second rule allows any TCP packet with source port <span style="border-bottom:1px dotted currentColor" data-gap="897-6">80</span> and the ACK bit set to enter the organization’s network. Note that if an external source attempts to establish a TCP connection with an internal host, the connection will be blocked, even if the source or destination port is <span style="border-bottom:1px dotted currentColor" data-gap="897-7">80</span>. The second two rules together allow DNS packets to enter and leave the organization’s network. In summary, this rather restrictive access control list blocks all traffic except Web traffic initiated from within the organization and DNS traffic. \[SEI Best Practices 2017\] discusses best practices for network border protection at firewalls.
 
 <a id="b24"></a>
 
@@ -116,9 +116,9 @@ Table 8.6: An access control list for a router interface
 
 | action | source address | dest address | protocol | source port | dest port | flag bit |
 | --- | --- | --- | --- | --- | --- | --- |
-| allow | <span data-gap="898-3">[…]</span> | outside of <span data-gap="898-4">[…]</span> | TCP | <span data-gap="898-5">[…]</span> | <span data-gap="898-6">[…]</span> | any |
-| allow | outside of <span data-gap="898-7">[…]</span> | <span data-gap="898-8">[…]</span> | TCP | <span data-gap="898-9">[…]</span> | <span data-gap="898-10">[…]</span> | ACK |
-| allow | <span data-gap="898-11">[…]</span> | outside of <span data-gap="898-12">[…]</span> | UDP | <span data-gap="898-13">[…]</span> | <span data-gap="898-14">[…]</span> | — |
+| allow | <span data-gap="898-3">[…]</span> | outside of <span data-gap="898-4">[…]</span> | TCP | <span data-gap="898-5">[…]</span> | <span style="border-bottom:1px dotted currentColor" data-gap="898-6">80</span> | any |
+| allow | outside of <span data-gap="898-7">[…]</span> | <span data-gap="898-8">[…]</span> | TCP | <span style="border-bottom:1px dotted currentColor" data-gap="898-9">80</span> | <span data-gap="898-10">[…]</span> | ACK |
+| allow | <span data-gap="898-11">[…]</span> | outside of <span data-gap="898-12">[…]</span> | UDP | <span data-gap="898-13">[…]</span> | <span style="border-bottom:1px dotted currentColor" data-gap="898-14">53</span> | — |
 | <span data-gap="898-15">[…]</span> | <span data-gap="898-16">[…]</span> | <span data-gap="898-17">[…]</span> | <span data-gap="898-18">[…]</span> | <span data-gap="898-19">[…]</span> | <span data-gap="898-20">[…]</span> | <span data-gap="898-21">[…]</span> |
 
 <a id="b26"></a>
@@ -161,10 +161,10 @@ Table 8.8: Access control list for stateful filter
 
 | action | source address | dest address | protocol | source port | dest port | flag bit | check conxion |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| allow | <span data-gap="899-13">[…]</span> | outside of <span data-gap="899-14">[…]</span> | TCP | <span data-gap="899-15">[…]</span> | <span data-gap="899-16">[…]</span> | any |   |
-| allow | outside of <span data-gap="899-17">[…]</span> | <span data-gap="899-18">[…]</span> | TCP | <span data-gap="899-19">[…]</span> | <span data-gap="899-20">[…]</span> | ACK | X |
-| allow | <span data-gap="899-21">[…]</span> | outside of <span data-gap="899-22">[…]</span> | UDP | <span data-gap="899-23">[…]</span> | <span data-gap="899-24">[…]</span> | — |   |
-| allow | outside of <span data-gap="899-25">[…]</span> | <span data-gap="899-26">[…]</span> | UDP | <span data-gap="899-27">[…]</span> | <span data-gap="899-28">[…]</span> | — | X |
+| allow | <span data-gap="899-13">[…]</span> | outside of <span data-gap="899-14">[…]</span> | TCP | <span data-gap="899-15">[…]</span> | <span style="border-bottom:1px dotted currentColor" data-gap="899-16">80</span> | any |   |
+| allow | outside of <span data-gap="899-17">[…]</span> | <span data-gap="899-18">[…]</span> | TCP | <span style="border-bottom:1px dotted currentColor" data-gap="899-19">80</span> | <span data-gap="899-20">[…]</span> | ACK | X |
+| allow | <span data-gap="899-21">[…]</span> | outside of <span data-gap="899-22">[…]</span> | UDP | <span data-gap="899-23">[…]</span> | <span style="border-bottom:1px dotted currentColor" data-gap="899-24">53</span> | — |   |
+| allow | outside of <span data-gap="899-25">[…]</span> | <span data-gap="899-26">[…]</span> | UDP | <span style="border-bottom:1px dotted currentColor" data-gap="899-27">53</span> | <span data-gap="899-28">[…]</span> | — | X |
 
 <a id="b35"></a>
 

@@ -2,7 +2,7 @@
 
 原版第 256–265 页 · [English](../en/net-3-2.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-3-2)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-3-2)
 
 参校 · 中文第 8 版第 141 页 · 3.2 多路复用与多路分解
 
@@ -36,7 +36,7 @@
 
 <a id="b7"></a>
 
-了解了传输层多路复用和多路分解各自的作用后，我们来看看主机实际上如何完成这些工作。从上面的讨论可知，传输层多路复用有两个要求。（1）套接字要有唯一的标识符。（2）每个报文段都要有专门的字段，指明该报文段应交付给哪个套接字。[图 3.3](net-3-2.md#b9) 所示的这两个专用字段就是源端口号字段和目的端口号字段。（UDP 和 TCP 报文段还包含其他字段，本章后面几节将讨论这些字段。）每个端口号都是一个 <span style="border-bottom:1px dotted currentColor" data-gap="258-1">16 位</span> 的数，取值范围为 <span style="border-bottom:1px dotted currentColor" data-gap="258-2">0</span> 至 <span style="border-bottom:1px dotted currentColor" data-gap="258-3">65535</span>。从 <span data-gap="258-4">[…]</span> 到 <span data-gap="258-5">[…]</span> 的端口号称为熟知端口号，其使用受到限制，即保留给 HTTP（使用端口号 <span style="border-bottom:1px dotted currentColor" data-gap="258-6">80</span>）和 FTP（使用端口号 <span data-gap="258-7">[…]</span>）等众所周知的应用层协议使用。RFC <span data-gap="258-8">[…]</span> 列出了熟知端口号的清单，更新后的清单可在 http://www.iana.org 查到 \[RFC 3232\]。开发新应用时（例如 [第 2.6 节](net-2-6.md) 中开发的简单应用），我们必须为应用分配一个端口号。
+了解了传输层多路复用和多路分解各自的作用后，我们来看看主机实际上如何完成这些工作。从上面的讨论可知，传输层多路复用有两个要求。（1）套接字要有唯一的标识符。（2）每个报文段都要有专门的字段，指明该报文段应交付给哪个套接字。[图 3.3](net-3-2.md#b9) 所示的这两个专用字段就是源端口号字段和目的端口号字段。（UDP 和 TCP 报文段还包含其他字段，本章后面几节将讨论这些字段。）每个端口号都是一个 <span style="border-bottom:1px dotted currentColor" data-gap="258-1">16 位</span> 的数，取值范围为 <span style="border-bottom:1px dotted currentColor" data-gap="258-2">0</span> 至 <span style="border-bottom:1px dotted currentColor" data-gap="258-3">65535</span>。从 <span style="border-bottom:1px dotted currentColor" data-gap="258-4">0</span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="258-5">1023</span> 的端口号称为熟知端口号，其使用受到限制，即保留给 HTTP（使用端口号 <span style="border-bottom:1px dotted currentColor" data-gap="258-6">80</span>）和 FTP（使用端口号 <span style="border-bottom:1px dotted currentColor" data-gap="258-7">21</span>）等众所周知的应用层协议使用。RFC <span style="border-bottom:1px dotted currentColor" data-gap="258-8">1700</span> 列出了熟知端口号的清单，更新后的清单可在 http://www.iana.org 查到 \[RFC 3232\]。开发新应用时（例如 [第 2.6 节](net-2-6.md) 中开发的简单应用），我们必须为应用分配一个端口号。
 
 > 中文第 8 版第 142 页　旧版把端口号写作 16 比特整数，范围为 0 至 65535。其中 0 至 1023 为周知端口号，举例包括 HTTP 的 80 和 FTP 的 21。
 
@@ -68,7 +68,7 @@ clientSocket = socket(AF_INET, SOCK_DGRAM)
 
 <a id="b14"></a>
 
-以这种方式创建 UDP 套接字时，传输层会自动给该套接字分配一个端口号。具体来说，传输层会从 <span data-gap="259-1">[…]</span> 到 <span data-gap="259-2">[…]</span> 的范围内选取一个主机中其他 UDP 端口当前都没有使用的端口号。另一种做法是，在 Python 程序中创建套接字之后再加一行代码，通过套接字的 bind() 方法把一个指定的端口号（比如 <span style="border-bottom:1px dotted currentColor" data-gap="259-3">19157</span>）与这个 UDP 套接字关联起来。
+以这种方式创建 UDP 套接字时，传输层会自动给该套接字分配一个端口号。具体来说，传输层会从 <span style="border-bottom:1px dotted currentColor" data-gap="259-1">1024</span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="259-2">65535</span> 的范围内选取一个主机中其他 UDP 端口当前都没有使用的端口号。另一种做法是，在 Python 程序中创建套接字之后再加一行代码，通过套接字的 bind() 方法把一个指定的端口号（比如 <span style="border-bottom:1px dotted currentColor" data-gap="259-3">19157</span>）与这个 UDP 套接字关联起来。
 
 > 中文第 8 版第 142 页　旧版示例从 1024 至 65535 中选取本机尚未使用的 UDP 端口号。这个示例不表示所有系统都采用相同的自动分配范围。
 

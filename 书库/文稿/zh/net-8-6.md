@@ -2,7 +2,7 @@
 
 原版第 857–867 页 · [English](../en/net-8-6.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-8-6)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-8-6)
 
 参校 · 中文第 8 版第 442 页 · 8.6 使 TCP 连接安全的 TLS
 
@@ -12,15 +12,15 @@
 
 <a id="b1"></a>
 
-回想一下，我们在[第 2.2.6 节](net-2-2.md#b87)中学过，严格地说，TLS 是一个应用层协议，它在使用 TLS 的客户进程和服务器进程之间提供安全服务。以往，TLS 一直在 TCP 之上实现，为底层 TCP 提供的进程间服务提供安全保障。我们在[第 2.2.6 节](net-2-2.md#b87)中还学过，如今 TLS 也作为 QUIC 协议的一部分运行在 UDP 之上，QUIC 为 <span data-gap="857-1">[…]</span> 提供传输服务。
+回想一下，我们在[第 2.2.6 节](net-2-2.md#b87)中学过，严格地说，TLS 是一个应用层协议，它在使用 TLS 的客户进程和服务器进程之间提供安全服务。以往，TLS 一直在 TCP 之上实现，为底层 TCP 提供的进程间服务提供安全保障。我们在[第 2.2.6 节](net-2-2.md#b87)中还学过，如今 TLS 也作为 QUIC 协议的一部分运行在 UDP 之上，QUIC 为 <span style="border-bottom:1px dotted currentColor" data-gap="857-1">HTTP/3</span> 提供传输服务。
 
 <a id="b2"></a>
 
-TLS 起源于更早的安全套接字层（SSL）协议，该协议是为网景公司开发并发布的。事实上，规定了 <span data-gap="857-2">[…]</span> 的 RFC 2246 就指出，“本协议与 <span data-gap="857-3">[…]</span> 之间的差异并不大。”顺便提一下，保护 TCP 安全的基本思想早在网景公司开展这项工作之前就已出现（例如，参见 \[Woo1994\]）。
+TLS 起源于更早的安全套接字层（SSL）协议，该协议是为网景公司开发并发布的。事实上，规定了 <span data-gap="857-2">[…]</span> 的 RFC 2246 就指出，“本协议与 <span style="border-bottom:1px dotted currentColor" data-gap="857-3">SSL 3.0</span> 之间的差异并不大。”顺便提一下，保护 TCP 安全的基本思想早在网景公司开展这项工作之前就已出现（例如，参见 \[Woo1994\]）。
 
 <a id="b3"></a>
 
-TLS 的部署十分广泛。所有流行的 Web 浏览器和 Web 服务器都支持 TLS，<span data-gap="857-4">[…]</span> 默认使用 TLS，Gmail 和几乎所有电子商务网站（包括亚马逊、eBay 和淘宝）也都使用 TLS。每年通过 TLS 完成的消费金额达数千亿美元。事实上，如果你曾在因特网上用信用卡购买过东西，那么几乎可以肯定，你的浏览器与服务器为这次购物进行的通信使用了 TLS。（当 URL 以“https:”而非“http:”开头时，就可以看出浏览器正在使用 TLS。）TLS 的当前版本是 <span data-gap="858-1">[…]</span>，由 RFC 8446 规定。与早期版本相比，<span data-gap="858-2">[…]</span> 采用了更快的初始握手（见[第 2.2.6 节](net-2-2.md#b87)），并移除了较旧、安全性较低的密码算法和过程。
+TLS 的部署十分广泛。所有流行的 Web 浏览器和 Web 服务器都支持 TLS，<span data-gap="857-4">[…]</span> 默认使用 TLS，Gmail 和几乎所有电子商务网站（包括亚马逊、eBay 和淘宝）也都使用 TLS。每年通过 TLS 完成的消费金额达数千亿美元。事实上，如果你曾在因特网上用信用卡购买过东西，那么几乎可以肯定，你的浏览器与服务器为这次购物进行的通信使用了 TLS。（当 URL 以“https:”而非“http:”开头时，就可以看出浏览器正在使用 TLS。）TLS 的当前版本是 <span style="border-bottom:1px dotted currentColor" data-gap="858-1">TLS 1.3</span>，由 RFC 8446 规定。与早期版本相比，<span style="border-bottom:1px dotted currentColor" data-gap="858-2">TLS 1.3</span> 采用了更快的初始握手（见[第 2.2.6 节](net-2-2.md#b87)），并移除了较旧、安全性较低的密码算法和过程。
 
 <a id="b4"></a>
 
@@ -76,19 +76,19 @@ TLS 通过为运行在其上层的应用提供机密性、数据完整性、服�
 
 <a id="b17"></a>
 
-- <span data-gap="860-1">[…]</span> 用于加密 Bob 发往 Alice 的数据的密钥
+- $E_B$ 用于加密 Bob 发往 Alice 的数据的密钥
 
 <a id="b18"></a>
 
-- <span data-gap="860-2">[…]</span> 用于 Bob 发往 Alice 的数据的 HMAC 密钥，其中 HMAC \[RFC 2104\] 是我们在[第 8.3.2 节](net-8-3.md#b19)中见过的一种标准化的基于散列的报文认证码（MAC）
+- $M_B$ 用于 Bob 发往 Alice 的数据的 HMAC 密钥，其中 HMAC \[RFC 2104\] 是我们在[第 8.3.2 节](net-8-3.md#b19)中见过的一种标准化的基于散列的报文认证码（MAC）
 
 <a id="b19"></a>
 
-- <span data-gap="860-3">[…]</span> 用于加密 Alice 发往 Bob 的数据的密钥
+- $E_A$ 用于加密 Alice 发往 Bob 的数据的密钥
 
 <a id="b20"></a>
 
-- <span data-gap="860-4">[…]</span> 用于 Alice 发往 Bob 的数据的 HMAC 密钥
+- $M_A$ 用于 Alice 发往 Bob 的数据的 HMAC 密钥
 
 <a id="b21"></a>
 
@@ -100,7 +100,7 @@ Alice 和 Bob 各自从 MS 生成这 4 个密钥。最简单的做法是直接�
 
 <a id="b23"></a>
 
-现在，Alice 和 Bob 共享相同的 4 个会话密钥（<span data-gap="860-5">[…]</span>、<span data-gap="860-6">[…]</span>、<span data-gap="860-7">[…]</span> 和 <span data-gap="860-8">[…]</span>），可以开始通过 TCP 连接相互发送受保护的数据了。由于 TCP 是字节流协议，一种自然的做法是让 TLS 边接收应用数据边加密，再把加密后的数据随即交给 TCP。但这样一来，用于完整性检验的 HMAC 该放在哪里呢？我们当然不希望等到 TCP 会话结束时，才验证 Bob 在整个会话期间发送的全部数据的完整性！为了解决这个问题，TLS 将数据流拆分成一条条记录，在每条记录后附加一个用于完整性检验的 HMAC，然后对 <span data-gap="861-1">[…]</span> 加密。为了生成 HMAC，Bob 按照[第 8.3 节](net-8-3.md)所述，将记录数据连同密钥 <span data-gap="861-2">[…]</span> 一起输入一个散列函数。为了加密打包后的 <span data-gap="861-3">[…]</span>，Bob 使用自己的会话加密密钥 <span data-gap="861-4">[…]</span>。随后，将这个加密的包交给 TCP，通过因特网传输。
+现在，Alice 和 Bob 共享相同的 4 个会话密钥（$E_B$、$M_B$、$E_A$ 和 $M_A$），可以开始通过 TCP 连接相互发送受保护的数据了。由于 TCP 是字节流协议，一种自然的做法是让 TLS 边接收应用数据边加密，再把加密后的数据随即交给 TCP。但这样一来，用于完整性检验的 HMAC 该放在哪里呢？我们当然不希望等到 TCP 会话结束时，才验证 Bob 在整个会话期间发送的全部数据的完整性！为了解决这个问题，TLS 将数据流拆分成一条条记录，在每条记录后附加一个用于完整性检验的 HMAC，然后对 $\text{记录}+\text{HMAC}$ 加密。为了生成 HMAC，Bob 按照[第 8.3 节](net-8-3.md)所述，将记录数据连同密钥 $M_B$ 一起输入一个散列函数。为了加密打包后的 $\text{记录}+\text{HMAC}$，Bob 使用自己的会话加密密钥 $E_B$。随后，将这个加密的包交给 TCP，通过因特网传输。
 
 <a id="b24"></a>
 
@@ -164,7 +164,7 @@ TLS 协议从 <span data-gap="863-1">[…]</span> 演进到 <span data-gap="863-
 
 <a id="b39"></a>
 
-<span data-gap="863-5">[…]</span> 握手的目标是让客户机与服务器安全地商定用于提供机密性、数据完整性和身份鉴别的密码套件，执行身份鉴别，并商定一个新的共享主秘密，称为临时密钥。随后，这个临时密钥将用于派生其他共享密钥，供受 TLS 保护的会话在后续阶段使用。通常情况下，<span data-gap="863-6">[…]</span> 握手包含以下几个步骤：
+<span style="border-bottom:1px dotted currentColor" data-gap="863-5">TLS 1.3</span> 握手的目标是让客户机与服务器安全地商定用于提供机密性、数据完整性和身份鉴别的密码套件，执行身份鉴别，并商定一个新的共享主秘密，称为临时密钥。随后，这个临时密钥将用于派生其他共享密钥，供受 TLS 保护的会话在后续阶段使用。通常情况下，<span style="border-bottom:1px dotted currentColor" data-gap="863-6">TLS 1.3</span> 握手包含以下几个步骤：
 
 <a id="b40"></a>
 
@@ -172,7 +172,7 @@ TLS 协议从 <span data-gap="863-1">[…]</span> 演进到 <span data-gap="863-
 
 <a id="b41"></a>
 
-- 服务器问候与完成（Server Hello、Finished）。<span data-gap="864-2">[…]</span> 服务器刚说完“你好”，紧接着就说“再见”。Server Hello 报文包含服务器的证书、选定的密码套件和服务器生成的一次性随机数。由于 Client Hello 报文包含 DH 密钥协商所需的客户机端公开值，服务器会生成自己的 DH 公开值和私有值，再利用客户机的公开值和服务器自己的 DH 私有值生成共享主秘密。服务器将自己的 DH 公开值放在发往客户机的 Server Hello 报文中。
+- 服务器问候与完成（Server Hello、Finished）。<span style="border-bottom:1px dotted currentColor" data-gap="864-2">TLS 1.3</span> 服务器刚说完“你好”，紧接着就说“再见”。Server Hello 报文包含服务器的证书、选定的密码套件和服务器生成的一次性随机数。由于 Client Hello 报文包含 DH 密钥协商所需的客户机端公开值，服务器会生成自己的 DH 公开值和私有值，再利用客户机的公开值和服务器自己的 DH 私有值生成共享主秘密。服务器将自己的 DH 公开值放在发往客户机的 Server Hello 报文中。
 
 <a id="b42"></a>
 
@@ -180,7 +180,7 @@ TLS 协议从 <span data-gap="863-1">[…]</span> 演进到 <span data-gap="863-
 
 <a id="b43"></a>
 
-一旦发出 Client Finished 报文，客户机就可以立即向服务器发送应用报文（例如 HTTP GET 报文），此时这些报文及其响应都受到 TLS 保护。如 [图 8.26](net-8-6.md#b45) 所示，<span data-gap="865-1">[…]</span> 只需要一个 RTT，比早期 TLS 版本所需的两个或更多 RTT 有所减少。
+一旦发出 Client Finished 报文，客户机就可以立即向服务器发送应用报文（例如 HTTP GET 报文），此时这些报文及其响应都受到 TLS 保护。如 [图 8.26](net-8-6.md#b45) 所示，<span style="border-bottom:1px dotted currentColor" data-gap="865-1">TLS 1.3</span> 只需要一个 RTT，比早期 TLS 版本所需的两个或更多 RTT 有所减少。
 
 <a id="b45"></a>
 
@@ -192,7 +192,7 @@ TLS 协议从 <span data-gap="863-1">[…]</span> 演进到 <span data-gap="863-
 
 <a id="b46"></a>
 
-当 <span data-gap="865-2">[…]</span> 运行在 TCP 之上时，必须先建立 TCP 连接，才能进行 TLS 握手。因此，在 TCP 之上运行 <span data-gap="865-3">[…]</span> 时，客户机需要经过两个 RTT 才能开始发送数据（例如最初的 HTTP 请求报文）。相比之下，使用 QUIC 时，<span data-gap="865-4">[…]</span> 直接集成在 QUIC 中，并不运行在 QUIC 之上。在 QUIC 中，<span data-gap="865-5">[…]</span> 的 Client Hello 报文是 QUIC 连接建立报文的一部分，通过 UDP 发送。因此，使用 QUIC 时，客户机只需等待一个 RTT，就能开始向服务器发送数据。如果客户机和服务器先前已经通信过，并在当时商定了今后建立 TLS 连接时使用的 TLS 参数，那么使用 QUIC 时所需的 RTT 数甚至可以为零（即客户机可以立即开始向服务器发送受 TLS 保护的数据）。
+当 <span style="border-bottom:1px dotted currentColor" data-gap="865-2">TLS 1.3</span> 运行在 TCP 之上时，必须先建立 TCP 连接，才能进行 TLS 握手。因此，在 TCP 之上运行 <span style="border-bottom:1px dotted currentColor" data-gap="865-3">TLS 1.3</span> 时，客户机需要经过两个 RTT 才能开始发送数据（例如最初的 HTTP 请求报文）。相比之下，使用 QUIC 时，<span style="border-bottom:1px dotted currentColor" data-gap="865-4">TLS 1.3</span> 直接集成在 QUIC 中，并不运行在 QUIC 之上。在 QUIC 中，<span style="border-bottom:1px dotted currentColor" data-gap="865-5">TLS 1.3</span> 的 Client Hello 报文是 QUIC 连接建立报文的一部分，通过 UDP 发送。因此，使用 QUIC 时，客户机只需等待一个 RTT，就能开始向服务器发送数据。如果客户机和服务器先前已经通信过，并在当时商定了今后建立 TLS 连接时使用的 TLS 参数，那么使用 QUIC 时所需的 RTT 数甚至可以为零（即客户机可以立即开始向服务器发送受 TLS 保护的数据）。
 
 <a id="b47"></a>
 
@@ -200,7 +200,7 @@ You may be wondering why there are nonces In the TLS handshake. Don’t sequence
 
 <a id="b48"></a>
 
-包含 TLS 握手报文和后续应用层数据的 <span data-gap="866-1">[…]</span> 记录，其格式与 [图 8.25](net-8-6.md#b34) 所示的简化版 TLS 记录格式相同，唯一的区别是无须显式的 HMAC，因为 AEAD 算法同时为传输的数据提供机密性和完整性。
+包含 TLS 握手报文和后续应用层数据的 <span style="border-bottom:1px dotted currentColor" data-gap="866-1">TLS 1.3</span> 记录，其格式与 [图 8.25](net-8-6.md#b34) 所示的简化版 TLS 记录格式相同，唯一的区别是无须显式的 HMAC，因为 AEAD 算法同时为传输的数据提供机密性和完整性。
 
 <a id="b49"></a>
 
@@ -212,4 +212,4 @@ At some point, either Bob or Alice will want to end the TLS session. One approac
 
 <a id="b51"></a>
 
-至此，我们对 TLS 的介绍就结束了。我们已经看到，TLS 运用了[第 8.2 节](net-8-2.md)和[第 8.3 节](net-8-3.md)讨论过的许多密码学原理。希望更深入探索 TLS 的读者，可以阅读 Rescorla 关于 SSL/TLS 的奠基性著作 \[Rescorla 2001\]，以及有关 <span data-gap="867-1">[…]</span> 的较新资料 <span data-gap="867-2">[…]</span>
+至此，我们对 TLS 的介绍就结束了。我们已经看到，TLS 运用了[第 8.2 节](net-8-2.md)和[第 8.3 节](net-8-3.md)讨论过的许多密码学原理。希望更深入探索 TLS 的读者，可以阅读 Rescorla 关于 SSL/TLS 的奠基性著作 \[Rescorla 2001\]，以及有关 <span style="border-bottom:1px dotted currentColor" data-gap="867-1">TLS 1.3</span> 的较新资料 <span style="border-bottom:1px dotted currentColor" data-gap="867-2">\[Cloudflare TLS 2018, Cloudflare TLS 2025\]。</span>

@@ -2,7 +2,7 @@
 
 原版第 153–180 页 · [English](../en/net-2-2.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-2-2)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-2-2)
 
 参校 · 中文第 8 版第 82 页 · 2.2 Web 和 HTTP
 
@@ -64,7 +64,7 @@ HTTP 规定了 Web 客户端如何向 Web 服务器请求网页，以及服务�
 
 <a id="b13"></a>
 
-HTTP 经历过许多版本。最初的 HTTP 版本 <span data-gap="156-1">[…]</span> 可以追溯到 20 世纪 90 年代初 \[RFC 1945\]。此后，<span data-gap="156-2">[…]</span> \[RFC 7320\] 和 <span style="border-bottom:1px dotted currentColor" data-gap="156-3">HTTP/2</span> \[RFC 7540\] 得到了广泛部署。<span data-gap="156-4">[…]</span>、<span data-gap="156-5">[…]</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="156-6">HTTP/2</span> 都运行在 TCP 之上。近来，<span style="border-bottom:1px dotted currentColor" data-gap="156-7">HTTP/3</span> 已实现标准化 \[RFC 9114\]，并正逐渐普及。我们将在 [第 2.2.7 节](net-2-2.md#b100) 中讨论的 <span style="border-bottom:1px dotted currentColor" data-gap="156-8">HTTP/3</span> 运行在 UDP 之上。
+HTTP 经历过许多版本。最初的 HTTP 版本 <span style="border-bottom:1px dotted currentColor" data-gap="156-1">HTTP/1.0</span> 可以追溯到 20 世纪 90 年代初 \[RFC 1945\]。此后，<span style="border-bottom:1px dotted currentColor" data-gap="156-2">HTTP/1.1</span> \[RFC 7320\] 和 <span style="border-bottom:1px dotted currentColor" data-gap="156-3">HTTP/2</span> \[RFC 7540\] 得到了广泛部署。<span style="border-bottom:1px dotted currentColor" data-gap="156-4">HTTP/1.0</span>、<span style="border-bottom:1px dotted currentColor" data-gap="156-5">HTTP/1.1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="156-6">HTTP/2</span> 都运行在 TCP 之上。近来，<span style="border-bottom:1px dotted currentColor" data-gap="156-7">HTTP/3</span> 已实现标准化 \[RFC 9114\]，并正逐渐普及。我们将在 [第 2.2.7 节](net-2-2.md#b100) 中讨论的 <span style="border-bottom:1px dotted currentColor" data-gap="156-8">HTTP/3</span> 运行在 UDP 之上。
 
 <a id="b14"></a>
 
@@ -80,7 +80,7 @@ HTTP 经历过许多版本。最初的 HTTP 版本 <span data-gap="156-1">[…]<
 
 <a id="b17"></a>
 
-我们先来逐步了解一下，使用非持续连接时，如何把一个 Web 页面从服务器传送到客户。假设这个页面由一个基本 HTML 文件和 <span data-gap="157-1">[…]</span> 幅 JPEG 图像组成，这 <span data-gap="157-2">[…]</span> 个对象都存放在同一台服务器上。再假设基本 HTML 文件的 URL 为
+我们先来逐步了解一下，使用非持续连接时，如何把一个 Web 页面从服务器传送到客户。假设这个页面由一个基本 HTML 文件和 <span style="border-bottom:1px dotted currentColor" data-gap="157-1">10</span> 幅 JPEG 图像组成，这 <span style="border-bottom:1px dotted currentColor" data-gap="157-2">11</span> 个对象都存放在同一台服务器上。再假设基本 HTML 文件的 URL 为
 
 > 中文第 8 版第 84 页　旧版例中的页面含 1 个基本 HTML 文件和 10 幅 JPEG 图像。非持续连接每次只传送一个对象，取回整页共需 11 条 TCP 连接。
 
@@ -112,7 +112,7 @@ http://www.someSchool.edu/someDepartment/home.index
 
 <a id="b24"></a>
 
-<strong>5.</strong> HTTP 客户收到响应报文。TCP 连接终止。报文表明，封装在其中的对象是一个 HTML 文件。客户从响应报文中取出文件，检查这个 HTML 文件，发现其中有对 <span data-gap="158-1">[…]</span> 个 JPEG 对象的引用。
+<strong>5.</strong> HTTP 客户收到响应报文。TCP 连接终止。报文表明，封装在其中的对象是一个 HTML 文件。客户从响应报文中取出文件，检查这个 HTML 文件，发现其中有对 <span style="border-bottom:1px dotted currentColor" data-gap="158-1">10</span> 个 JPEG 对象的引用。
 
 <a id="b25"></a>
 
@@ -124,7 +124,7 @@ http://www.someSchool.edu/someDepartment/home.index
 
 <a id="b27"></a>
 
-上述步骤说明了非持续连接的用法。每条 TCP 连接都在服务器发完对象后关闭，连接不会保留下来供其他对象使用。注意，每条非持续 TCP 连接恰好传送一份请求报文和一份响应报文。因此，在这个例子中，用户请求该 Web 页面时，会建立 <span data-gap="158-2">[…]</span> 条 TCP 连接。
+上述步骤说明了非持续连接的用法。每条 TCP 连接都在服务器发完对象后关闭，连接不会保留下来供其他对象使用。注意，每条非持续 TCP 连接恰好传送一份请求报文和一份响应报文。因此，在这个例子中，用户请求该 Web 页面时，会建立 <span style="border-bottom:1px dotted currentColor" data-gap="158-2">11</span> 条 TCP 连接。
 
 <a id="b28"></a>
 
@@ -148,7 +148,7 @@ http://www.someSchool.edu/someDepartment/home.index
 
 <a id="b33"></a>
 
-采用 <span data-gap="160-1">[…]</span> 和 <span data-gap="160-2">[…]</span> 所用的持续连接时，服务器在发送响应后会保持 TCP 连接打开。同一客户与服务器之间后续的请求和响应可以通过这条连接传送。特别是，整个 Web 页面（在上例中为基本 HTML 文件和 <span data-gap="160-3">[…]</span> 幅图像）可以通过一条持续的 TCP 连接传送。此外，服务器还可以通过一条持续的 TCP 连接，把存放在该服务器上的多个 Web 页面传送给同一个客户。对这些对象的请求可以采用“流水线”方式发出，即接连发出请求，无须等待先前请求的应答。通常，如果连接有一段时间未被使用（这个超时间隔可以配置），HTTP 服务器就会关闭它。当服务器接连收到请求时，也会接连发回各个对象。
+采用 <span style="border-bottom:1px dotted currentColor" data-gap="160-1">HTTP/1.1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="160-2">HTTP/2</span> 所用的持续连接时，服务器在发送响应后会保持 TCP 连接打开。同一客户与服务器之间后续的请求和响应可以通过这条连接传送。特别是，整个 Web 页面（在上例中为基本 HTML 文件和 <span style="border-bottom:1px dotted currentColor" data-gap="160-3">10</span> 幅图像）可以通过一条持续的 TCP 连接传送。此外，服务器还可以通过一条持续的 TCP 连接，把存放在该服务器上的多个 Web 页面传送给同一个客户。对这些对象的请求可以采用“流水线”方式发出，即接连发出请求，无须等待先前请求的应答。通常，如果连接有一段时间未被使用（这个超时间隔可以配置），HTTP 服务器就会关闭它。当服务器接连收到请求时，也会接连发回各个对象。
 
 <a id="b34"></a>
 
@@ -355,7 +355,7 @@ Cookie: 1678
 
 <a id="b77"></a>
 
-前面我们通过 [图 2.7](net-2-2.md#b30) 了解到，从浏览器首次向 Web 服务器请求某个对象，到浏览器收到该对象，最小时延为 <span data-gap="169-1">[…]</span>。其中，浏览器与服务器建立 TCP 连接需要一个 RTT，发送 HTTP 请求并接收 HTTP 响应又需要一个 RTT。我们很快就会了解到，最新版本的 HTTP <span data-gap="169-2">[…]</span> 经过优化，在许多情况下，请求一个网页只需一个 RTT。不过，能否将这一时延进一步缩短到不足一个 RTT 呢？如果时延为零，岂不更好？这听起来似乎有违物理定律，但利用浏览器缓存确实可以做到。所有现代 Web 浏览器都实现了这项技术，它在万维网上得到了广泛应用。据估计，<span data-gap="169-3">[…]</span> 的 Web 请求所收到的 HTTP 响应中，包含我们下面将要学习的这几类明确的浏览器缓存指令 \[Web almanac 2021\]。
+前面我们通过 [图 2.7](net-2-2.md#b30) 了解到，从浏览器首次向 Web 服务器请求某个对象，到浏览器收到该对象，最小时延为 $2\,\mathrm{RTT}$。其中，浏览器与服务器建立 TCP 连接需要一个 RTT，发送 HTTP 请求并接收 HTTP 响应又需要一个 RTT。我们很快就会了解到，最新版本的 HTTP <span style="border-bottom:1px dotted currentColor" data-gap="169-2">（HTTP/3）</span> 经过优化，在许多情况下，请求一个网页只需一个 RTT。不过，能否将这一时延进一步缩短到不足一个 RTT 呢？如果时延为零，岂不更好？这听起来似乎有违物理定律，但利用浏览器缓存确实可以做到。所有现代 Web 浏览器都实现了这项技术，它在万维网上得到了广泛应用。据估计，<span data-gap="169-3">[…]</span> 的 Web 请求所收到的 HTTP 响应中，包含我们下面将要学习的这几类明确的浏览器缓存指令 \[Web almanac 2021\]。
 
 > 中文第 8 版第 85 页　旧版用两个 RTT 估算新建 TCP 连接并取得响应所需的往返时间。传输对象本身的时间另计。
 
@@ -410,7 +410,7 @@ Server: Apache/2.4.62 (Unix)
 
 <a id="b88"></a>
 
-2015 年实现标准化的 <span style="border-bottom:1px dotted currentColor" data-gap="171-1">HTTP/2</span> \[RFC 7540\] 是自 1997 年 <span data-gap="171-2">[…]</span> 实现标准化以来 HTTP 的第一个新版本。自标准化以来，<span style="border-bottom:1px dotted currentColor" data-gap="171-3">HTTP/2</span> 迅速普及。到 2024 年，在排名前 <span data-gap="171-5">[…]</span> 的网站中，约有 <span data-gap="171-4">[…]</span> 支持 <span style="border-bottom:1px dotted currentColor" data-gap="171-6">HTTP/2</span> \[W3Techs\]。包括 Google Chrome、Microsoft Edge、Safari、Opera 和 Firefox 在内的大多数浏览器也支持 <span style="border-bottom:1px dotted currentColor" data-gap="172-1">HTTP/2</span>。近年来，由于[第 2.2.7 节](net-2-2.md#b100)将要讨论的 <span style="border-bottom:1px dotted currentColor" data-gap="172-2">HTTP/3</span> 的出现，其使用率有所下降。
+2015 年实现标准化的 <span style="border-bottom:1px dotted currentColor" data-gap="171-1">HTTP/2</span> \[RFC 7540\] 是自 1997 年 <span style="border-bottom:1px dotted currentColor" data-gap="171-2">HTTP/1.1</span> 实现标准化以来 HTTP 的第一个新版本。自标准化以来，<span style="border-bottom:1px dotted currentColor" data-gap="171-3">HTTP/2</span> 迅速普及。到 2024 年，在排名前 <span style="border-bottom:1px dotted currentColor" data-gap="171-5">1000 万</span> 的网站中，约有 <span data-gap="171-4">[…]</span> 支持 <span style="border-bottom:1px dotted currentColor" data-gap="171-6">HTTP/2</span> \[W3Techs\]。包括 Google Chrome、Microsoft Edge、Safari、Opera 和 Firefox 在内的大多数浏览器也支持 <span style="border-bottom:1px dotted currentColor" data-gap="172-1">HTTP/2</span>。近年来，由于[第 2.2.7 节](net-2-2.md#b100)将要讨论的 <span style="border-bottom:1px dotted currentColor" data-gap="172-2">HTTP/3</span> 的出现，其使用率有所下降。
 
 <a id="b89"></a>
 
@@ -418,11 +418,11 @@ Server: Apache/2.4.62 (Unix)
 
 <a id="b90"></a>
 
-为了理解为什么需要 <span style="border-bottom:1px dotted currentColor" data-gap="172-6">HTTP/2</span>，我们先回顾一下，<span data-gap="172-7">[…]</span> 使用持续 TCP 连接，允许服务器通过一条 TCP 连接把整个 Web 页面发送给客户。每个 Web 页面只用一条 TCP 连接，可以减少服务器上的套接字数量，并使传送的每个 Web 页面都能公平地分得一份网络带宽（下文将讨论）。不过，Web 浏览器的开发者很快就发现，通过一条 TCP 连接传送一个 Web 页面中的所有对象，会出现队首阻塞（HOL 阻塞）问题。要理解队首阻塞，不妨设想一个 Web 页面，其中有一个基本 HTML 页面，页面靠近顶部的位置有一个很大的视频片段，视频下面还有许多小对象。再假设服务器和客户之间的路径上有一条中低速的瓶颈链路（例如一条低速无线链路）。如果只用一条 TCP 连接，视频片段就得花很长时间才能通过瓶颈链路，排在视频片段后面等待的小对象也就被耽搁了。也就是说，排在队首的视频片段阻塞了后面的小对象。<span data-gap="172-8">[…]</span> 浏览器通常通过打开多条并行的 TCP 连接来绕过这个问题，让同一 Web 页面中的各个对象并行地传送到浏览器。 这样，小对象就能更快地到达浏览器并在其中渲染出来，从而缩短用户感受到的时延。
+为了理解为什么需要 <span style="border-bottom:1px dotted currentColor" data-gap="172-6">HTTP/2</span>，我们先回顾一下，<span style="border-bottom:1px dotted currentColor" data-gap="172-7">HTTP/1.1</span> 使用持续 TCP 连接，允许服务器通过一条 TCP 连接把整个 Web 页面发送给客户。每个 Web 页面只用一条 TCP 连接，可以减少服务器上的套接字数量，并使传送的每个 Web 页面都能公平地分得一份网络带宽（下文将讨论）。不过，Web 浏览器的开发者很快就发现，通过一条 TCP 连接传送一个 Web 页面中的所有对象，会出现队首阻塞（HOL 阻塞）问题。要理解队首阻塞，不妨设想一个 Web 页面，其中有一个基本 HTML 页面，页面靠近顶部的位置有一个很大的视频片段，视频下面还有许多小对象。再假设服务器和客户之间的路径上有一条中低速的瓶颈链路（例如一条低速无线链路）。如果只用一条 TCP 连接，视频片段就得花很长时间才能通过瓶颈链路，排在视频片段后面等待的小对象也就被耽搁了。也就是说，排在队首的视频片段阻塞了后面的小对象。<span style="border-bottom:1px dotted currentColor" data-gap="172-8">HTTP/1.1</span> 浏览器通常通过打开多条并行的 TCP 连接来绕过这个问题，让同一 Web 页面中的各个对象并行地传送到浏览器。 这样，小对象就能更快地到达浏览器并在其中渲染出来，从而缩短用户感受到的时延。
 
 <a id="b91"></a>
 
-TCP 拥塞控制（将在 [第 3 章](net-3.md) 中详细讨论）还无意中促使浏览器采用多条并行 TCP 连接，放弃只用一条持续连接的做法。很粗略地说，TCP 拥塞控制的目标是让共享一条瓶颈链路的各条 TCP 连接均分该链路的可用带宽。因此，如果一条瓶颈链路上有 <span data-gap="173-1">[…]</span> 条 TCP 连接在工作，每条连接就大约能得到带宽的 <span data-gap="173-2">[…]</span>。浏览器为传送一个 Web 页面而打开多条并行 TCP 连接，就可以借此“作弊”，抢到更多的链路带宽。许多 <span data-gap="173-3">[…]</span> 浏览器会打开多达六条并行 TCP 连接，既为绕过队首阻塞，也为获得更多带宽。
+TCP 拥塞控制（将在 [第 3 章](net-3.md) 中详细讨论）还无意中促使浏览器采用多条并行 TCP 连接，放弃只用一条持续连接的做法。很粗略地说，TCP 拥塞控制的目标是让共享一条瓶颈链路的各条 TCP 连接均分该链路的可用带宽。因此，如果一条瓶颈链路上有 $n$ 条 TCP 连接在工作，每条连接就大约能得到带宽的 $1/n$。浏览器为传送一个 Web 页面而打开多条并行 TCP 连接，就可以借此“作弊”，抢到更多的链路带宽。许多 <span style="border-bottom:1px dotted currentColor" data-gap="173-3">HTTP/1.1</span> 浏览器会打开多达六条并行 TCP 连接，既为绕过队首阻塞，也为获得更多带宽。
 
 > 中文第 8 版第 94 页　旧版用 n 表示共享瓶颈链路的 TCP 连接数，按近似均分计算，每条连接分得可用带宽的 1/n。
 
@@ -436,7 +436,7 @@ TCP 拥塞控制（将在 [第 3 章](net-3.md) 中详细讨论）还无意中�
 
 <a id="b94"></a>
 
-<span style="border-bottom:1px dotted currentColor" data-gap="173-6">HTTP/2</span> 解决队首阻塞的办法是把每份报文分成小帧，在同一条 TCP 连接上交错传输各份请求报文和响应报文。为了更透彻地理解这一点，我们再来看看前面那个 Web 页面的例子。假设页面由一个很大的视频片段和 <span data-gap="173-7">[…]</span> 个较小的对象组成。这样，任何想显示这个 Web 页面的浏览器都会向服务器并发发出 <span data-gap="173-8">[…]</span> 个请求。为了逐一应答这些请求，服务器需要通过同一条 TCP 连接向浏览器发送 <span data-gap="173-9">[…]</span> 份相互竞争的 HTTP 响应报文。为简单起见，假设所有帧的长度都固定，视频片段由 <span data-gap="173-10">[…]</span> 帧组成，每个小对象则由两帧组成。采用帧交错传输时，先发送视频片段的一帧，然后依次发送各个小对象的第一帧。接着发送视频片段的第二帧，再依次发送各个小对象的最后一帧。这样，总共发完 <span data-gap="173-11">[…]</span> 帧时，所有小对象就都发送完毕了。如果不采用交错传输，要等发完 <span data-gap="173-12">[…]</span> 帧后才能发送小对象。可见，<span style="border-bottom:1px dotted currentColor" data-gap="173-13">HTTP/2</span> 的成帧机制可以显著缩短用户感受到的时延。
+<span style="border-bottom:1px dotted currentColor" data-gap="173-6">HTTP/2</span> 解决队首阻塞的办法是把每份报文分成小帧，在同一条 TCP 连接上交错传输各份请求报文和响应报文。为了更透彻地理解这一点，我们再来看看前面那个 Web 页面的例子。假设页面由一个很大的视频片段和 <span style="border-bottom:1px dotted currentColor" data-gap="173-7">8</span> 个较小的对象组成。这样，任何想显示这个 Web 页面的浏览器都会向服务器并发发出 <span style="border-bottom:1px dotted currentColor" data-gap="173-8">9</span> 个请求。为了逐一应答这些请求，服务器需要通过同一条 TCP 连接向浏览器发送 <span style="border-bottom:1px dotted currentColor" data-gap="173-9">9</span> 份相互竞争的 HTTP 响应报文。为简单起见，假设所有帧的长度都固定，视频片段由 <span style="border-bottom:1px dotted currentColor" data-gap="173-10">1000</span> 帧组成，每个小对象则由两帧组成。采用帧交错传输时，先发送视频片段的一帧，然后依次发送各个小对象的第一帧。接着发送视频片段的第二帧，再依次发送各个小对象的最后一帧。这样，总共发完 <span style="border-bottom:1px dotted currentColor" data-gap="173-11">18</span> 帧时，所有小对象就都发送完毕了。如果不采用交错传输，则总共要发送 <span style="border-bottom:1px dotted currentColor" data-gap="173-12">1016</span> 帧才能发完所有小对象。可见，<span style="border-bottom:1px dotted currentColor" data-gap="173-13">HTTP/2</span> 的成帧机制可以显著缩短用户感受到的时延。
 
 > 中文第 8 版第 94 页　旧版例中，视频有 1,000 帧，另有 8 个小对象，各占 2 帧。交错发送时共发出 18 帧便能发完全部小对象，先传完整段视频再传小对象时则要发出 1,016 帧。
 
@@ -454,7 +454,7 @@ TCP 拥塞控制（将在 [第 3 章](net-3.md) 中详细讨论）还无意中�
 
 <a id="b98"></a>
 
-报文优先级机制允许开发者自定义各请求的相对优先级，以便更好地优化应用性能。刚才我们了解到，成帧子层把报文组织成发往同一请求方的多条并行数据流。客户向服务器并发发送请求时，可以给每份报文分配一个介于 <span data-gap="174-3">[…]</span> 和 <span data-gap="174-4">[…]</span> 之间的权重，借此设定所请求的响应的优先级。数值越大，优先级越高。根据这些权重，服务器可以优先发送那些优先级最高的响应的帧。此外，客户还可以通过指定某份报文所依赖的报文的 ID，来说明各份报文之间的依赖关系。
+报文优先级机制允许开发者自定义各请求的相对优先级，以便更好地优化应用性能。刚才我们了解到，成帧子层把报文组织成发往同一请求方的多条并行数据流。客户向服务器并发发送请求时，可以给每份报文分配一个介于 <span style="border-bottom:1px dotted currentColor" data-gap="174-3">1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="174-4">256</span> 之间的权重，借此设定所请求的响应的优先级。数值越大，优先级越高。根据这些权重，服务器可以优先发送那些优先级最高的响应的帧。此外，客户还可以通过指定某份报文所依赖的报文的 ID，来说明各份报文之间的依赖关系。
 
 > 中文第 8 版第 94 页　旧版介绍的 HTTP/2 优先级方案使用 1 至 256 的权重，数值越大表示优先级越高。
 
@@ -468,7 +468,7 @@ TCP 拥塞控制（将在 [第 3 章](net-3.md) 中详细讨论）还无意中�
 
 <a id="b101"></a>
 
-我们刚刚了解了 HTTP 协议从 <span data-gap="175-1">[…]</span> 到 <span data-gap="175-2">[…]</span> 再到 <span style="border-bottom:1px dotted currentColor" data-gap="175-3">HTTP/2</span> 的演进过程。尽管这 3 个协议有显著差异，却有一个重要的共同点，即都运行在 TCP 之上。不过，这并不意味着 HTTP 将永远运行在 TCP 之上！2022 年由 RFC 9114 标准化的 <span style="border-bottom:1px dotted currentColor" data-gap="175-4">HTTP/3</span> 迅速在因特网界掀起热潮。它在万维网中的市场份额正迅速扩大，涉及电子邮件、音视频流传输和社交媒体等领域，并且已经成为许多流行的 Web 浏览器和智能手机应用默认使用的 HTTP 版本。引人注目的是，<span style="border-bottom:1px dotted currentColor" data-gap="175-5">HTTP/3</span> 竟然改在 UDP 之上运行了！你可能会问，UDP 是一种只提供最基本功能的传输协议，无法可靠地传输数据，因而也无法保证 HTTP 报文的交付，这怎么行呢？我们很快就会揭开这个耐人寻味的谜底。
+我们刚刚了解了 HTTP 协议从 <span style="border-bottom:1px dotted currentColor" data-gap="175-1">HTTP/1.0</span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="175-2">HTTP/1.1</span> 再到 <span style="border-bottom:1px dotted currentColor" data-gap="175-3">HTTP/2</span> 的演进过程。尽管这 3 个协议有显著差异，却有一个重要的共同点，即都运行在 TCP 之上。不过，这并不意味着 HTTP 将永远运行在 TCP 之上！2022 年由 RFC 9114 标准化的 <span style="border-bottom:1px dotted currentColor" data-gap="175-4">HTTP/3</span> 迅速在因特网界掀起热潮。它在万维网中的市场份额正迅速扩大，涉及电子邮件、音视频流传输和社交媒体等领域，并且已经成为许多流行的 Web 浏览器和智能手机应用默认使用的 HTTP 版本。引人注目的是，<span style="border-bottom:1px dotted currentColor" data-gap="175-5">HTTP/3</span> 竟然改在 UDP 之上运行了！你可能会问，UDP 是一种只提供最基本功能的传输协议，无法可靠地传输数据，因而也无法保证 HTTP 报文的交付，这怎么行呢？我们很快就会揭开这个耐人寻味的谜底。
 
 > 校注　原页此句末作 UTP，下一句随即讨论 UDP 的传输服务。译文依上下文作 UDP。
 
@@ -510,11 +510,11 @@ QUIC 是一种可供许多应用使用的通用协议，不过它的首要设计
 
 <a id="b110"></a>
 
-很久以前（大约到 2005 年为止），大多数 Web 事务直接运行在 TCP 之上，不采用任何加密措施。但随着时间的推移，加密和身份鉴别逐渐成为大多数 Web 事务的默认要求，包括网页浏览、网络搜索和基于 Web 的电子邮件。Web 应用通常通过 TLS 获得这些安全服务，[第 2.3 节](net-2-3.md) 中的“聚焦安全”专栏对此有所介绍，[第 8 章](net-8.md) 中还将详细讨论。因此，如今大多数 <span data-gap="177-1">[…]</span> 和 <span data-gap="177-2">[…]</span> Web 事务都使用运行在 TCP 之上的 TLS（如该专栏所述，TLS 运行在应用层的一个子层中）。不过，这种“TLS 运行在 TCP 之上”的设计（通常称为 HTTPS）需要两个握手阶段，先建立 TCP 连接，随后让客户端和服务器共享加密密钥。这可能会给网页浏览等交互式 HTTP 应用带来不希望出现的时延。QUIC 最重要的特性之一，就是将 TLS 握手阶段并入最初建立连接的握手过程，省去了双重握手。“快速 UDP 因特网连接”中的“快速”一词便由此而来。
+很久以前（大约到 2005 年为止），大多数 Web 事务直接运行在 TCP 之上，不采用任何加密措施。但随着时间的推移，加密和身份鉴别逐渐成为大多数 Web 事务的默认要求，包括网页浏览、网络搜索和基于 Web 的电子邮件。Web 应用通常通过 TLS 获得这些安全服务，[第 2.3 节](net-2-3.md) 中的“聚焦安全”专栏对此有所介绍，[第 8 章](net-8.md) 中还将详细讨论。因此，如今大多数 <span style="border-bottom:1px dotted currentColor" data-gap="177-1">HTTP/1.1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="177-2">HTTP/2</span> Web 事务都使用运行在 TCP 之上的 TLS（如该专栏所述，TLS 运行在应用层的一个子层中）。不过，这种“TLS 运行在 TCP 之上”的设计（通常称为 HTTPS）需要两个握手阶段，先建立 TCP 连接，随后让客户端和服务器共享加密密钥。这可能会给网页浏览等交互式 HTTP 应用带来不希望出现的时延。QUIC 最重要的特性之一，就是将 TLS 握手阶段并入最初建立连接的握手过程，省去了双重握手。“快速 UDP 因特网连接”中的“快速”一词便由此而来。
 
 <a id="b111"></a>
 
-更具体地说，QUIC 把较新版本的 TLS，即 <span data-gap="177-3">[…]</span>，直接集成到 QUIC 协议中，从而无须单独进行 TLS 握手。这样，QUIC 只用一次往返就能同时完成连接建立和加密设置，缩短了时延。此外，重新连接时，QUIC 可以使用先前保存的会话和加密参数，无须等待完整的握手过程就能进行 <span data-gap="177-4">[…]</span> 数据传输，进一步缩短连接建立时间。
+更具体地说，QUIC 把较新版本的 TLS，即 <span style="border-bottom:1px dotted currentColor" data-gap="177-3">TLS 1.3</span>，直接集成到 QUIC 协议中，从而无须单独进行 TLS 握手。这样，QUIC 只用一次往返就能同时完成连接建立和加密设置，缩短了时延。此外，重新连接时，QUIC 可以使用先前保存的会话和加密参数，无须等待完整的握手过程就能进行 <span style="border-bottom:1px dotted currentColor" data-gap="177-4">0-RTT</span> 数据传输，进一步缩短连接建立时间。
 
 <a id="b112"></a>
 
@@ -554,7 +554,7 @@ QUIC 改用 UDP 取代 TCP，再对同一条 QUIC 连接中的每个报文分别
 
 <a id="b121"></a>
 
-- 内置加密。QUIC 将 <span data-gap="179-1">[…]</span>（我们将在 [第 8 章](net-8.md) 中学习）直接集成到协议中，默认提供加密通信。这样，运行在 TCP 之上的 TLS 所需的单独握手就可以省去，安全连接的建立也就更快、更高效。
+- 内置加密。QUIC 将 <span style="border-bottom:1px dotted currentColor" data-gap="179-1">TLS 1.3</span>（我们将在 [第 8 章](net-8.md) 中学习）直接集成到协议中，默认提供加密通信。这样，运行在 TCP 之上的 TLS 所需的单独握手就可以省去，安全连接的建立也就更快、更高效。
 
 <a id="b122"></a>
 
@@ -562,7 +562,7 @@ QUIC 改用 UDP 取代 TCP，再对同一条 QUIC 连接中的每个报文分别
 
 <a id="b123"></a>
 
-- <span data-gap="179-2">[…]</span> 握手。对于再次连接的客户端，QUIC 支持 <span data-gap="179-3">[…]</span> 握手，允许客户端立即发送数据，无须等待完整的连接握手结束。这样就能更快地重新连接到相应服务，有利于上网浏览和游戏等对时延敏感的应用。
+- <span style="border-bottom:1px dotted currentColor" data-gap="179-2">0-RTT</span> 握手。对于再次连接的客户端，QUIC 支持 <span style="border-bottom:1px dotted currentColor" data-gap="179-3">0-RTT</span> 握手，允许客户端立即发送数据，无须等待完整的连接握手结束。这样就能更快地重新连接到相应服务，有利于上网浏览和游戏等对时延敏感的应用。
 
 <a id="b124"></a>
 

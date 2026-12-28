@@ -2,7 +2,7 @@
 
 原版第 376–379 页 · [中文](../zh/net-3-8.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-3-8)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-3-8)
 
 参校 · 中文第 8 版第 203 页 · 3.8 运输层功能的演化
 

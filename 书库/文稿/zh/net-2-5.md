@@ -2,7 +2,7 @@
 
 原版第 210–225 页 · [English](../en/net-2-5.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-2-5)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-2-5)
 
 参校 · 中文第 8 版第 114 页 · 2.6 视频流和内容分发网
 
@@ -20,17 +20,17 @@
 
 <a id="b3"></a>
 
-在开始讨论视频流传输之前，我们先简单了解一下视频这种媒体本身。视频是一个图像序列，通常以恒定的速率显示，例如每秒显示 <span data-gap="210-3">[…]</span> 或 <span data-gap="210-4">[…]</span> 幅图像。一幅未经压缩、采用数字编码的图像由一个像素阵列组成，每个像素编码为若干比特，用来表示亮度和颜色。视频的一个重要特点是能够压缩，从而可以在视频质量和比特率之间进行权衡。利用如今现成的压缩算法，基本上可以把视频压缩到任何想要的比特率。当然，比特率越高，图像质量就越好，用户的整体观看体验也就越好。
+在开始讨论视频流传输之前，我们先简单了解一下视频这种媒体本身。视频是一个图像序列，通常以恒定的速率显示，例如每秒显示 <span style="border-bottom:1px dotted currentColor" data-gap="210-3">24</span> 或 <span style="border-bottom:1px dotted currentColor" data-gap="210-4">30</span> 幅图像。一幅未经压缩、采用数字编码的图像由一个像素阵列组成，每个像素编码为若干比特，用来表示亮度和颜色。视频的一个重要特点是能够压缩，从而可以在视频质量和比特率之间进行权衡。利用如今现成的压缩算法，基本上可以把视频压缩到任何想要的比特率。当然，比特率越高，图像质量就越好，用户的整体观看体验也就越好。
 
 <a id="b4"></a>
 
-从网络的角度看，视频最突出的特点或许是比特率高。因特网上的压缩视频，其比特率通常从低画质视频的 <span data-gap="211-1">[…]</span> 到超高清视频的 <span data-gap="211-2">[…]</span> 不等。这意味着巨大的流量和存储需求，高画质视频尤其如此。例如，单是一段时长为一小时的 <span data-gap="211-3">[…]</span> 视频，所需的存储空间和传输流量就各有 <span data-gap="211-4">[…]</span> 吉字节。对流式视频来说，平均端到端吞吐量无疑是最重要的性能指标。为了保证连续播放，网络为流媒体应用提供的平均吞吐量至少要达到压缩视频的比特率。
+从网络的角度看，视频最突出的特点或许是比特率高。因特网上的压缩视频，其比特率通常从低画质视频的 <span style="border-bottom:1px dotted currentColor" data-gap="211-1">100 kbps</span> 到超高清视频的 <span data-gap="211-2">[…]</span> 不等。这意味着巨大的流量和存储需求，高画质视频尤其如此。例如，单是一段时长为一小时的 <span data-gap="211-3">[…]</span> 视频，所需的存储空间和传输流量就各有 <span data-gap="211-4">[…]</span> 吉字节。对流式视频来说，平均端到端吞吐量无疑是最重要的性能指标。为了保证连续播放，网络为流媒体应用提供的平均吞吐量至少要达到压缩视频的比特率。
 
 > 中文第 8 版第 114 页　旧版例子以 2 Mbps 的视频持续 67 分钟为条件，数据量约为 1 GB。第 9 版明确改为一小时，不能直接沿用旧版结果。
 
 <a id="b5"></a>
 
-我们还可以利用压缩技术生成同一视频的多个版本，每个版本的画质不同。例如，可以通过压缩为同一视频生成三个版本，比特率分别为 <span data-gap="211-5">[…]</span>、<span data-gap="211-6">[…]</span> 和 <span data-gap="211-7">[…]</span>。用户随后可以根据当前可用带宽决定观看哪个版本。使用高速因特网连接的用户可能会选择 <span data-gap="211-8">[…]</span> 版本，而用智能手机通过 <span data-gap="211-9">[…]</span> 观看视频的用户可能会选择 <span data-gap="211-10">[…]</span> 版本。
+我们还可以利用压缩技术生成同一视频的多个版本，每个版本的画质不同。例如，可以通过压缩为同一视频生成三个版本，比特率分别为 <span style="border-bottom:1px dotted currentColor" data-gap="211-5">300 kbps</span>、<span style="border-bottom:1px dotted currentColor" data-gap="211-6">1 Mbps</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="211-7">3 Mbps</span>。用户随后可以根据当前可用带宽决定观看哪个版本。使用高速因特网连接的用户可能会选择 <span style="border-bottom:1px dotted currentColor" data-gap="211-8">3 Mbps</span> 版本，而用智能手机通过 <span style="border-bottom:1px dotted currentColor" data-gap="211-9">3G</span> 观看视频的用户可能会选择 <span style="border-bottom:1px dotted currentColor" data-gap="211-10">300 kbps</span> 版本。
 
 > 中文第 8 版第 115 页　旧版用 300 kbps、1 Mbps 和 3 Mbps 三档说明同一视频如何适应不同带宽，举例时分别让高速接入和 3G 手机用户选择最高档和最低档。
 
@@ -48,7 +48,7 @@
 
 <a id="b9"></a>
 
-DASH 允许因特网接入速率不同的客户以不同的编码速率接收视频流。采用低速 <span data-gap="212-1">[…]</span> 连接的客户可以接收低比特率（低画质）版本，采用光纤连接的客户则可以接收高画质版本。如果在会话过程中端到端可用带宽发生变化，DASH 还能让客户适应可用带宽的变化。这一点对移动用户尤其重要，因为他们相对于基站的位置不断变化，可用带宽通常也随之波动。
+DASH 允许因特网接入速率不同的客户以不同的编码速率接收视频流。采用低速 <span style="border-bottom:1px dotted currentColor" data-gap="212-1">3G</span> 连接的客户可以接收低比特率（低画质）版本，采用光纤连接的客户则可以接收高画质版本。如果在会话过程中端到端可用带宽发生变化，DASH 还能让客户适应可用带宽的变化。这一点对移动用户尤其重要，因为他们相对于基站的位置不断变化，可用带宽通常也随之波动。
 
 <a id="b10"></a>
 
@@ -96,7 +96,7 @@ CDN 在部署服务器时通常采用以下两种不同思路之一 \[Huang 2008
 
 <a id="b21"></a>
 
-大多数 CDN 利用 DNS 截取请求并对请求进行重定向。\[Vixie 2009\] 对 DNS 的这种用途作了有趣的讨论。我们用一个简单的例子说明 DNS 通常是如何参与其中的。假设内容提供商 NetCinema 聘请第三方 CDN 公司 KingCDN 向客户分发视频。在 NetCinema 的网页上，每个视频都分配有一个 URL，其中包含字符串“video”和该视频独有的标识符。例如，《变形金刚 <span data-gap="216-1">[…]</span>》可能被分配到 URL http://video.netcinema.com/6Y7B23V。随后会发生 [图 2.20](net-2-5.md#b29) 所示的 6 个步骤。
+大多数 CDN 利用 DNS 截取请求并对请求进行重定向。\[Vixie 2009\] 对 DNS 的这种用途作了有趣的讨论。我们用一个简单的例子说明 DNS 通常是如何参与其中的。假设内容提供商 NetCinema 聘请第三方 CDN 公司 KingCDN 向客户分发视频。在 NetCinema 的网页上，每个视频都分配有一个 URL，其中包含字符串“video”和该视频独有的标识符。例如，《变形金刚 <span style="border-bottom:1px dotted currentColor" data-gap="216-1">7</span>》可能被分配到 URL http://video.netcinema.com/6Y7B23V。随后会发生 [图 2.20](net-2-5.md#b29) 所示的 6 个步骤。
 
 <a id="b22"></a>
 
@@ -196,7 +196,7 @@ Akamai CDN 的核心有两部分。（i）内容复制和放置算法。这些�
 
 <a id="b46"></a>
 
-- 网络互联。Google 运营着自己的全球专用广域网 <span data-gap="220-4">[…]</span> \[Jain 2013\]，用来连接各个数据中心。我们将在 [第 5 章](net-5.md) 中讨论 Google 的 <span data-gap="220-5">[…]</span> 网络的控制与管理。Google 的边缘入网点（PoP）在全球超过 <span data-gap="220-6">[…]</span>（[图 1.15](net-1-3.md#b57)）以及超过 <span data-gap="220-7">[…]</span> 处互联设施中，与 ISP 网络和专用网络相连。
+- 网络互联。Google 运营着自己的全球专用广域网 <span style="border-bottom:1px dotted currentColor" data-gap="220-4">B4</span> \[Jain 2013\]，用来连接各个数据中心。我们将在 [第 5 章](net-5.md) 中讨论 Google 的 <span style="border-bottom:1px dotted currentColor" data-gap="220-5">B4</span> 网络的控制与管理。Google 的边缘入网点（PoP）在全球超过 <span data-gap="220-6">[…]</span>（[图 1.15](net-1-3.md#b57)）以及超过 <span data-gap="220-7">[…]</span> 处互联设施中，与 ISP 网络和专用网络相连。
 
 <a id="b47"></a>
 
@@ -248,7 +248,7 @@ Netflix 的网站承担了许多功能，包括用户注册和登录、计费、
 
 <a id="b59"></a>
 
-2007 年，Netflix 刚推出视频流服务时，聘用了三家第三方 CDN 公司分发视频内容。后来，Netflix 建立了名为 Open Connect 的私有 CDN，现在所有视频流都从那里发出。为了建立自己的 CDN，Netflix 在因特网交换点（IXP）和住宅 ISP 内部都安装了服务器机架。目前，Netflix 已在超过 <span data-gap="223-1">[…]</span> 个地点部署了服务器机架。有关目前安放 Netflix 机架的 IXP 清单，参见 \[Bottger 2018\] \[Netflix Open Connect 2025\]。此外，还有数百个 ISP 站点安放了 Netflix 机架。另见 \[Netflix Open Connect 2025\]，Netflix 在那里向有意合作的 ISP 介绍了如何在自己的网络中安装（免费的）Netflix 机架。机架中的每台服务器都有若干个 <span data-gap="223-2">[…]</span> 以太网端口和超过 <span data-gap="223-3">[…]</span> 太字节的存储空间。每个机架中的服务器数量各不相同。部署在 IXP 的设施通常有数十台服务器，存放着 Netflix 的整个流式视频库，其中包括为支持 DASH 而生成的多个视频版本。Netflix 向 IXP 和 ISP 中的 CDN 服务器填充内容时并不使用拉取式缓存（[第 2.5.4 节](net-2-5.md#b49)），而是在非高峰时段把视频推送到 CDN 服务器上进行分发。 对于无法容纳整个视频库的站点，Netflix 只推送最热门的视频，热门视频名单每天重新确定。YouTube 上的两段视频 \[Netflix Video 1\] 和 \[Netflix Video 2\] 较为详细地介绍了 Netflix 的 CDN 设计，另见 \[Bottger 2018\]。\[Teixeira 2021\] 对 Netflix 的体系结构、算法和运行方式做了精彩而通俗易懂的概述。
+2007 年，Netflix 刚推出视频流服务时，聘用了三家第三方 CDN 公司分发视频内容。后来，Netflix 建立了名为 Open Connect 的私有 CDN，现在所有视频流都从那里发出。为了建立自己的 CDN，Netflix 在因特网交换点（IXP）和住宅 ISP 内部都安装了服务器机架。目前，Netflix 已在超过 <span data-gap="223-1">[…]</span> 个地点部署了服务器机架。有关目前安放 Netflix 机架的 IXP 清单，参见 \[Bottger 2018\] \[Netflix Open Connect 2025\]。此外，还有数百个 ISP 站点安放了 Netflix 机架。另见 \[Netflix Open Connect 2025\]，Netflix 在那里向有意合作的 ISP 介绍了如何在自己的网络中安装（免费的）Netflix 机架。机架中的每台服务器都有若干个 <span style="border-bottom:1px dotted currentColor" data-gap="223-2">10 Gbps</span> 以太网端口和超过 <span style="border-bottom:1px dotted currentColor" data-gap="223-3">100</span> 太字节的存储空间。每个机架中的服务器数量各不相同。部署在 IXP 的设施通常有数十台服务器，存放着 Netflix 的整个流式视频库，其中包括为支持 DASH 而生成的多个视频版本。Netflix 向 IXP 和 ISP 中的 CDN 服务器填充内容时并不使用拉取式缓存（[第 2.5.4 节](net-2-5.md#b49)），而是在非高峰时段把视频推送到 CDN 服务器上进行分发。 对于无法容纳整个视频库的站点，Netflix 只推送最热门的视频，热门视频名单每天重新确定。YouTube 上的两段视频 \[Netflix Video 1\] 和 \[Netflix Video 2\] 较为详细地介绍了 Netflix 的 CDN 设计，另见 \[Bottger 2018\]。\[Teixeira 2021\] 对 Netflix 的体系结构、算法和运行方式做了精彩而通俗易懂的概述。
 
 <a id="b60"></a>
 

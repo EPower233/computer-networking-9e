@@ -2,7 +2,7 @@
 
 原版第 267–275 页 · [English](../en/net-3-3.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-3-3)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-3-3)
 
 参校 · 中文第 8 版第 146 页 · 3.3 无连接运输 UDP
 
@@ -32,7 +32,7 @@ DNS 就是一种通常使用 UDP 的应用层协议。主机中的 DNS 应用要
 
 <a id="b6"></a>
 
-- 无须建立连接。我们稍后会讨论，TCP 在开始传输数据前要先进行三次握手。UDP 无须任何正式的预备步骤，上来就发。因此，UDP 不会引入建立连接所需的额外时延。这可能是 DNS 通常运行在 UDP 而非 TCP 之上的主要原因。如果运行在 TCP 之上，DNS 会慢得多。我们在 [第 2.2 节](net-2-2.md) 中了解到，由于可靠性对包含文本的 Web 页面至关重要，<span data-gap="269-1">[…]</span> 和 <span data-gap="269-2">[…]</span> 采用的是 TCP 而非 UDP。不过，正如 [第 2.2 节](net-2-2.md) 中所讨论的，`HTTP` 中的 TCP 连接建立时延是下载 Web 文档所需时延的重要组成部分。事实上，<span style="border-bottom:1px dotted currentColor" data-gap="269-3">HTTP/3</span> 采用了 QUIC 协议（快速 UDP 因特网连接，\[RFC 9000; RFC 9002\]），它以 UDP 为底层传输协议，在 UDP 之上的应用层实现可靠性。我们将在 [第 3.8 节](net-3-8.md) 中更仔细地考察 QUIC。
+- 无须建立连接。我们稍后会讨论，TCP 在开始传输数据前要先进行三次握手。UDP 无须任何正式的预备步骤，上来就发。因此，UDP 不会引入建立连接所需的额外时延。这可能是 DNS 通常运行在 UDP 而非 TCP 之上的主要原因。如果运行在 TCP 之上，DNS 会慢得多。我们在 [第 2.2 节](net-2-2.md) 中了解到，由于可靠性对包含文本的 Web 页面至关重要，<span style="border-bottom:1px dotted currentColor" data-gap="269-1">HTTP/1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="269-2">HTTP/2</span> 采用的是 TCP 而非 UDP。不过，正如 [第 2.2 节](net-2-2.md) 中所讨论的，`HTTP` 中的 TCP 连接建立时延是下载 Web 文档所需时延的重要组成部分。事实上，<span style="border-bottom:1px dotted currentColor" data-gap="269-3">HTTP/3</span> 采用了 QUIC 协议（快速 UDP 因特网连接，\[RFC 9000; RFC 9002\]），它以 UDP 为底层传输协议，在 UDP 之上的应用层实现可靠性。我们将在 [第 3.8 节](net-3-8.md) 中更仔细地考察 QUIC。
 
 <a id="b7"></a>
 
@@ -95,7 +95,7 @@ DNS 就是一种通常使用 UDP 的应用层协议。主机中的 DNS 应用要
 
 <a id="b19"></a>
 
-UDP 检验和用于差错检测。也就是说，检验和用来判定 UDP 报文段从源到目的地的传送过程中，其中的比特是否发生了改变（例如，受链路噪声影响，或在路由器中存储时发生改变）。发送方的 UDP 将报文段中所有 <span style="border-bottom:1px dotted currentColor" data-gap="273-2">16 位</span> 字相加，求和过程中如有溢出，就将溢出的进位回卷到最低位再相加，然后对所得的和取 <span data-gap="273-1">[…]</span> 反码。结果放入 UDP 报文段的检验和字段。这里我们给出一个计算检验和的简单例子。关于如何高效实现这一计算，详见 RFC 1071，关于它在实际数据上的性能，参见 \[Stone 1998; Stone 2000\]。举例来说，假设有以下三个 <span style="border-bottom:1px dotted currentColor" data-gap="273-3">16 位</span> 字
+UDP 检验和用于差错检测。也就是说，检验和用来判定 UDP 报文段从源到目的地的传送过程中，其中的比特是否发生了改变（例如，受链路噪声影响，或在路由器中存储时发生改变）。发送方的 UDP 将报文段中所有 <span style="border-bottom:1px dotted currentColor" data-gap="273-2">16 位</span> 字相加，求和过程中如有溢出，就将溢出的进位回卷到最低位再相加，然后对所得的和取 <span style="border-bottom:1px dotted currentColor" data-gap="273-1">二进制</span> 反码。结果放入 UDP 报文段的检验和字段。这里我们给出一个计算检验和的简单例子。关于如何高效实现这一计算，详见 RFC 1071，关于它在实际数据上的性能，参见 \[Stone 1998; Stone 2000\]。举例来说，假设有以下三个 <span style="border-bottom:1px dotted currentColor" data-gap="273-3">16 位</span> 字
 
 <a id="b20"></a>
 
@@ -131,7 +131,7 @@ UDP 检验和用于差错检测。也就是说，检验和用来判定 UDP 报�
 
 <a id="b25"></a>
 
-注意，最后一次相加发生了溢出，溢出的进位已回卷相加。将所有的 0 变为 <span style="border-bottom:1px dotted currentColor" data-gap="274-2">1</span>，再将所有的 <span style="border-bottom:1px dotted currentColor" data-gap="274-3">1</span> 变为 <span style="border-bottom:1px dotted currentColor" data-gap="274-4">0</span>，就得到 <span data-gap="274-1">[…]</span> 反码。因此，和 `0100101011000010` 的 <span data-gap="274-5">[…]</span> 反码为 `1011010100111101`，这就是检验和。在接收方，将包括检验和在内的全部四个 <span style="border-bottom:1px dotted currentColor" data-gap="274-6">16 位</span> 字相加。如果分组中没有引入任何差错，那么显然接收方算出的和将是 `1111111111111111`。如果其中有一位是 <span style="border-bottom:1px dotted currentColor" data-gap="274-7">0</span>，就知道分组中出现了差错。
+注意，最后一次相加发生了溢出，溢出的进位已回卷相加。将所有的 0 变为 <span style="border-bottom:1px dotted currentColor" data-gap="274-2">1</span>，再将所有的 <span style="border-bottom:1px dotted currentColor" data-gap="274-3">1</span> 变为 <span style="border-bottom:1px dotted currentColor" data-gap="274-4">0</span>，就得到 <span style="border-bottom:1px dotted currentColor" data-gap="274-1">二进制</span> 反码。因此，和 `0100101011000010` 的 <span style="border-bottom:1px dotted currentColor" data-gap="274-5">二进制</span> 反码为 `1011010100111101`，这就是检验和。在接收方，将包括检验和在内的全部四个 <span style="border-bottom:1px dotted currentColor" data-gap="274-6">16 位</span> 字相加。如果分组中没有引入任何差错，那么显然接收方算出的和将是 `1111111111111111`。如果其中有一位是 <span style="border-bottom:1px dotted currentColor" data-gap="274-7">0</span>，就知道分组中出现了差错。
 
 > 校注　原页在 complement 前留有空缺。对照本页列出的两串比特，第二串是第一串逐位取反的结果。本书讨论因特网检验和时据此译作“反码”。
 
@@ -143,7 +143,7 @@ UDP 检验和用于差错检测。也就是说，检验和用来判定 UDP 报�
 
 <a id="b27"></a>
 
-由于 IP 理应能运行在几乎任何一种 <span data-gap="274-8">[…]</span> 协议之上，因此让传输层提供差错检测作为保障措施很有用。虽然 UDP 提供差错检测，但它不采取任何措施从差错中恢复。有些 UDP 实现直接丢弃受损的报文段，另一些实现则将受损的报文段交给应用，同时发出警告。
+由于 IP 理应能运行在几乎任何一种 <span style="border-bottom:1px dotted currentColor" data-gap="274-8">链路层</span> 协议之上，因此让传输层提供差错检测作为保障措施很有用。虽然 UDP 提供差错检测，但它不采取任何措施从差错中恢复。有些 UDP 实现直接丢弃受损的报文段，另一些实现则将受损的报文段交给应用，同时发出警告。
 
 <a id="b28"></a>
 

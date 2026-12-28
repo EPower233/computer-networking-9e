@@ -2,7 +2,7 @@
 
 原版第 645–652 页 · [English](../en/net-6-5.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-6-5)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-6-5)
 
 参校 · 中文第 8 版第 347 页 · 6.5 链路虚拟化
 
@@ -28,7 +28,7 @@
 
 <a id="b5"></a>
 
-我们从考察支持 MPLS 的路由器所处理的链路层帧的格式入手，开始学习 MPLS。[图 6.28](net-6-5.md#b7) 表明，在支持 MPLS 的设备之间传送的链路层帧，在第 <span style="border-bottom:1px dotted currentColor" data-gap="647-1">2</span> 层（如以太网）首部和第 <span style="border-bottom:1px dotted currentColor" data-gap="647-2">3</span> 层（即 IP）首部之间增加了一个很短的 MPLS 首部。RFC 3032 规定了这类链路上的 MPLS 首部格式，另一些 RFC 还规定了用于 ATM 和帧中继网络的首部。MPLS 首部中的字段包括标签、为实验用途保留的 <span data-gap="647-3">[…]</span>、用于指示一系列“堆叠”的 MPLS 首部到此结束的一个 <span style="border-bottom:1px dotted currentColor" data-gap="647-4">S 位</span>（首部堆叠是个高级话题，这里不作讨论），以及生存时间字段。
+我们从考察支持 MPLS 的路由器所处理的链路层帧的格式入手，开始学习 MPLS。[图 6.28](net-6-5.md#b7) 表明，在支持 MPLS 的设备之间传送的链路层帧，在第 <span style="border-bottom:1px dotted currentColor" data-gap="647-1">2</span> 层（如以太网）首部和第 <span style="border-bottom:1px dotted currentColor" data-gap="647-2">3</span> 层（即 IP）首部之间增加了一个很短的 MPLS 首部。RFC 3032 规定了这类链路上的 MPLS 首部格式，另一些 RFC 还规定了用于 ATM 和帧中继网络的首部。MPLS 首部中的字段包括标签、为实验用途保留的 <span style="border-bottom:1px dotted currentColor" data-gap="647-3">3 比特</span>、用于指示一系列“堆叠”的 MPLS 首部到此结束的一个 <span style="border-bottom:1px dotted currentColor" data-gap="647-4">S 位</span>（首部堆叠是个高级话题，这里不作讨论），以及生存时间字段。
 
 > 中文第 8 版第 348 页　（仅供参校）第 8 版图 6-28 所示的 MPLS 首部中，标签后的实验字段占 3 比特。
 
@@ -118,7 +118,7 @@ MPLS 还有许多其他用途。它可以用于快速恢复 MPLS 转发路径，
 
 <a id="b17"></a>
 
-我们在 [第 6.4.4 节](net-6-4.md#b113) 中学习的 <span style="border-bottom:1px dotted currentColor" data-gap="650-1">802.1Q</span> VLAN 有两个重要局限。第一，VLAN 的数量不能超过 <span data-gap="650-2">[…]</span> 个（受 <span style="border-bottom:1px dotted currentColor" data-gap="650-4">802.1Q</span> VLAN 标签中长度为 <span data-gap="650-3">[…]</span> 的 VLAN 标识符字段限制）。第二，它们必须局限于同一个全程采用交换式以太网的局域网基础设施之内。能否构建规模更大的虚拟局域网？能否将分散在全球各地的第 <span style="border-bottom:1px dotted currentColor" data-gap="650-5">2</span> 层设备连接成一个虚拟局域网？这两个问题的答案都是“能！”办法就是使用一种称为虚拟可扩展局域网（VXLAN）\[RFC 7348\] 的技术。
+我们在 [第 6.4.4 节](net-6-4.md#b113) 中学习的 <span style="border-bottom:1px dotted currentColor" data-gap="650-1">802.1Q</span> VLAN 有两个重要局限。第一，VLAN 的数量不能超过 $2^{12}$ 个（受 <span style="border-bottom:1px dotted currentColor" data-gap="650-4">802.1Q</span> VLAN 标签中长度为 <span style="border-bottom:1px dotted currentColor" data-gap="650-3">12 比特</span> 的 VLAN 标识符字段限制）。第二，它们必须局限于同一个全程采用交换式以太网的局域网基础设施之内。能否构建规模更大的虚拟局域网？能否将分散在全球各地的第 <span style="border-bottom:1px dotted currentColor" data-gap="650-5">2</span> 层设备连接成一个虚拟局域网？这两个问题的答案都是“能！”办法就是使用一种称为虚拟可扩展局域网（VXLAN）\[RFC 7348\] 的技术。
 
 <a id="b18"></a>
 
@@ -134,7 +134,7 @@ MPLS 还有许多其他用途。它可以用于快速恢复 MPLS 转发路径，
 
 <a id="b21"></a>
 
-VXLAN 隧道端点（VTEP）在 VXLAN 中起着至关重要的作用。VTEP 可以是一台普通的物理交换机或路由器，也可以是数据中心中的虚拟交换机或路由器，经过配置后用来实现 VXLAN。在 [图 6.30](net-6-5.md#b20) 中，位于桑尼维尔的主机 A 发送一个以太网帧，其目的 MAC 地址是位于班加罗尔的主机 B 的 MAC 地址。VTEP <span style="border-bottom:1px dotted currentColor" data-gap="651-2"><em>x</em></span> 通过物理链路连接到桑尼维尔的局域网，因此能收到这个帧。它注意到该帧发往主机 B，并且知道主机 B 位于隧道的另一端。于是，VTEP x 把整个以太网帧连同一些附加的 VXLAN 首部信息一起放入一个标准 UDP 数据报的有效载荷中。这些首部信息包含一个长度为 <span data-gap="651-3">[…]</span> 的 VXLAN 网络标识符（VNI），使得每个扩展局域网都可以标识 <span data-gap="651-4">[…]</span> 个 VXLAN。VXLAN 能够支持如此多的虚拟局域网，这对数据中心的应用场景尤其有价值。
+VXLAN 隧道端点（VTEP）在 VXLAN 中起着至关重要的作用。VTEP 可以是一台普通的物理交换机或路由器，也可以是数据中心中的虚拟交换机或路由器，经过配置后用来实现 VXLAN。在 [图 6.30](net-6-5.md#b20) 中，位于桑尼维尔的主机 A 发送一个以太网帧，其目的 MAC 地址是位于班加罗尔的主机 B 的 MAC 地址。VTEP <span style="border-bottom:1px dotted currentColor" data-gap="651-2"><em>x</em></span> 通过物理链路连接到桑尼维尔的局域网，因此能收到这个帧。它注意到该帧发往主机 B，并且知道主机 B 位于隧道的另一端。于是，VTEP x 把整个以太网帧连同一些附加的 VXLAN 首部信息一起放入一个标准 UDP 数据报的有效载荷中。这些首部信息包含一个长度为 <span style="border-bottom:1px dotted currentColor" data-gap="651-3">24 比特</span> 的 VXLAN 网络标识符（VNI），使得每个扩展局域网都可以标识 <span style="border-bottom:1px dotted currentColor" data-gap="651-4">约 1600 万</span> 个 VXLAN。VXLAN 能够支持如此多的虚拟局域网，这对数据中心的应用场景尤其有价值。
 
 <a id="b22"></a>
 

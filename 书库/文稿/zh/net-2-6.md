@@ -2,7 +2,7 @@
 
 原版第 226–242 页 · [English](../en/net-2-6.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-2-6)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-2-6)
 
 参校 · 中文第 8 版第 121 页 · 2.7 套接字编程
 
@@ -24,7 +24,7 @@
 
 <a id="b4"></a>
 
-我们将通过一个简单的 UDP 应用和一个简单的 TCP 应用，介绍 UDP 和 TCP 套接字编程。这两个简单应用都用 Python <span data-gap="227-1">[…]</span> 编写。我们本来也可以用 Java、C 或 <span data-gap="227-2">[…]</span> 编写代码，之所以选择 Python，主要是因为它能清楚地展现套接字的关键概念。用 Python 编写的代码行数较少，每一行都很容易向编程初学者解释清楚。如果你不熟悉 Python，也完全不必担心。只要有用 Java、C 或 <span data-gap="227-3">[…]</span> 编程的经验，你应该就能轻松读懂这些代码。
+我们将通过一个简单的 UDP 应用和一个简单的 TCP 应用，介绍 UDP 和 TCP 套接字编程。这两个简单应用都用 Python <span style="border-bottom:1px dotted currentColor" data-gap="227-1">3</span> 编写。我们本来也可以用 Java、C 或 <span style="border-bottom:1px dotted currentColor" data-gap="227-2">C++</span> 编写代码，之所以选择 Python，主要是因为它能清楚地展现套接字的关键概念。用 Python 编写的代码行数较少，每一行都很容易向编程初学者解释清楚。如果你不熟悉 Python，也完全不必担心。只要有用 Java、C 或 <span style="border-bottom:1px dotted currentColor" data-gap="227-3">C++</span> 编程的经验，你应该就能轻松读懂这些代码。
 
 <a id="b5"></a>
 
@@ -135,7 +135,7 @@ serverPort = 12000
 
 <a id="b28"></a>
 
-第一行把变量 `serverName` 设为字符串 'hostname'。这里需要提供一个字符串，内容可以是服务器的 IP 地址（如“<span data-gap="231-1">[…]</span>”），也可以是服务器的主机名（如“cis.poly.edu”）。如果使用主机名，系统就会自动执行 DNS 查询以获取 IP 地址。第二行将整型变量 `serverPort` 设为 <span style="border-bottom:1px dotted currentColor" data-gap="231-2">12000</span>。
+第一行把变量 `serverName` 设为字符串 'hostname'。这里需要提供一个字符串，内容可以是服务器的 IP 地址（如“<span style="border-bottom:1px dotted currentColor" data-gap="231-1">128.138.32.126</span>”），也可以是服务器的主机名（如“cis.poly.edu”）。如果使用主机名，系统就会自动执行 DNS 查询以获取 IP 地址。第二行将整型变量 `serverPort` 设为 <span style="border-bottom:1px dotted currentColor" data-gap="231-2">12000</span>。
 
 <a id="b29"></a>
 
@@ -145,7 +145,7 @@ clientSocket = socket(AF_INET, SOCK_DGRAM)
 
 <a id="b30"></a>
 
-这一行创建了客户端套接字，名为 `clientSocket`。第一个参数指明地址族，具体来说，`AF_INET` 表示底层网络使用 <span data-gap="231-3">[…]</span>。（现在不必为此费心，我们将在 [第 4 章](net-4.md) 中讨论 <span data-gap="231-4">[…]</span>。）第二个参数指明套接字的类型为 `SOCK_DGRAM`，表示这是一个 UDP 套接字（而非 TCP 套接字）。注意，创建客户端套接字时，我们没有指定它的端口号，而是让操作系统代劳。现在已经为客户进程开好了门，接下来就要创建一条通过这扇门发送的报文。
+这一行创建了客户端套接字，名为 `clientSocket`。第一个参数指明地址族，具体来说，`AF_INET` 表示底层网络使用 <span style="border-bottom:1px dotted currentColor" data-gap="231-3">IPv4</span>。（现在不必为此费心，我们将在 [第 4 章](net-4.md) 中讨论 <span style="border-bottom:1px dotted currentColor" data-gap="231-4">IPv4</span>。）第二个参数指明套接字的类型为 `SOCK_DGRAM`，表示这是一个 UDP 套接字（而非 TCP 套接字）。注意，创建客户端套接字时，我们没有指定它的端口号，而是让操作系统代劳。现在已经为客户进程开好了门，接下来就要创建一条通过这扇门发送的报文。
 
 > 中文第 8 版第 124 页　旧版 UDP 示例把 AF\_INET 解释为使用 IPv4 地址族，用 SOCK\_DGRAM 指定数据报套接字。
 
@@ -358,7 +358,7 @@ clientSocket = socket(AF_INET, SOCK_STREAM)
 
 <a id="b72"></a>
 
-这一行创建了客户的套接字，名为 `clientSocket`。第一个参数仍表示底层网络使用 <span data-gap="238-1">[…]</span>。第二个参数表明套接字的类型为 `SOCK_STREAM`，这说明它是 TCP 套接字（而非 UDP 套接字）。注意，这里创建客户套接字时，我们仍然没有指定端口号，依旧让操作系统代为选择。接下来的这行代码与我们在 UDPClient 中看到的很不相同。
+这一行创建了客户的套接字，名为 `clientSocket`。第一个参数仍表示底层网络使用 <span style="border-bottom:1px dotted currentColor" data-gap="238-1">IPv4</span>。第二个参数表明套接字的类型为 `SOCK_STREAM`，这说明它是 TCP 套接字（而非 UDP 套接字）。注意，这里创建客户套接字时，我们仍然没有指定端口号，依旧让操作系统代为选择。接下来的这行代码与我们在 UDPClient 中看到的很不相同。
 
 > 中文第 8 版第 127 页　旧版 TCP 示例仍用 AF\_INET 指定 IPv4 地址族，第二个参数改用 SOCK\_STREAM 指定流式套接字。
 
@@ -507,7 +507,7 @@ connectionSocket.close()
 
 <a id="b100"></a>
 
-本节最后，我们从总体上介绍应用开发者如何利用 QUIC API 在客户与服务器之间传送报文。考虑一个 Web 浏览器使用 <span style="border-bottom:1px dotted currentColor" data-gap="241-1">HTTP/3</span> 协议向同样运行 <span style="border-bottom:1px dotted currentColor" data-gap="241-2">HTTP/3</span> 的服务器请求 Web 页面时的情形。客户在 UDP 之上发起 QUIC 握手，取代传统的 TCP 握手。QUIC 把 <span data-gap="241-3">[…]</span> 握手融入 QUIC 握手中，这意味着建立连接和设置加密可以并行进行，无须像 <span data-gap="242-1">[…]</span> 时那样串行进行。尽管 UDP 是无连接的，QUIC 却是面向连接的。因此，无论不同的 HTTP 请求针对同一个还是不同的 Web 页面，客户和服务器都可以在这些请求之间保留连接信息。
+本节最后，我们从总体上介绍应用开发者如何利用 QUIC API 在客户与服务器之间传送报文。考虑一个 Web 浏览器使用 <span style="border-bottom:1px dotted currentColor" data-gap="241-1">HTTP/3</span> 协议向同样运行 <span style="border-bottom:1px dotted currentColor" data-gap="241-2">HTTP/3</span> 的服务器请求 Web 页面时的情形。客户在 UDP 之上发起 QUIC 握手，取代传统的 TCP 握手。QUIC 把 <span style="border-bottom:1px dotted currentColor" data-gap="241-3">TLS 1.3</span> 握手融入 QUIC 握手中，这意味着建立连接和设置加密可以并行进行，无须像 <span style="border-bottom:1px dotted currentColor" data-gap="242-1">HTTP/2</span> 时那样串行进行。尽管 UDP 是无连接的，QUIC 却是面向连接的。因此，无论不同的 HTTP 请求针对同一个还是不同的 Web 页面，客户和服务器都可以在这些请求之间保留连接信息。
 
 <a id="b101"></a>
 

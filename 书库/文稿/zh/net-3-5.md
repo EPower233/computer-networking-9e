@@ -2,7 +2,7 @@
 
 原版第 305–339 页 · [English](../en/net-3-5.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-3-5)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-3-5)
 
 参校 · 中文第 8 版第 168 页 · 3.5 面向连接的运输 TCP
 
@@ -62,7 +62,7 @@ TCP/IP 协议是当今因特网赖以运行的基础。设计这一协议时，�
 
 <a id="b13"></a>
 
-TCP 连接一旦建立，两个应用进程就可以相互发送数据。我们来考虑从客户进程向服务器进程发送数据的情形。如 [第 2.6 节](net-2-6.md) 所述，客户进程将一串数据送过套接字（进程的门）。数据一旦穿过这扇门，就交到了运行在客户机上的 TCP 手中。如 [图 3.27](net-3-5.md#b15) 所示，TCP 将这些数据送入该连接的发送缓冲区，这是最初三次握手期间为连接预留的缓冲区之一。TCP 会不时从发送缓冲区取出一些数据块，交给网络层。有趣的是，最初的 TCP 规范 \[RFC 793\] 对 TCP 究竟何时发送缓冲区中的数据规定得十分宽松，只说 TCP 应当“在自己方便的时候将这些数据放入报文段发送”。每次能取出并放入一个报文段的数据量受最大报文段长度（MSS）的限制。 设置 MSS 时，通常先确定本地发送主机能够发送的最大链路层帧的长度，即所谓的最大传输单元（MTU），然后设置 MSS，以确保一个 TCP 报文段中的数据加上 TCP/IP 首部（长度通常为 <span data-gap="308-1">[…]</span>）后，所形成的 IP 数据报能装进一个链路层帧。以太网和 PPP 这两种链路层协议的 MTU 都是 <span data-gap="308-2">[…]</span>。因此，MSS 的一个典型值是 <span data-gap="308-3">[…]</span>。也有人提出先探明路径 MTU，即从源到目的地的所有链路都能发送的最大链路层帧的长度 \[RFC 1191\]，再根据路径 MTU 设置 MSS。注意，MSS 指的是报文段中应用层数据的最大长度，并非包含首部在内的整个 TCP 报文段的最大长度。（这个术语容易让人混淆，但用法早已约定俗成，我们也只好接受。）
+TCP 连接一旦建立，两个应用进程就可以相互发送数据。我们来考虑从客户进程向服务器进程发送数据的情形。如 [第 2.6 节](net-2-6.md) 所述，客户进程将一串数据送过套接字（进程的门）。数据一旦穿过这扇门，就交到了运行在客户机上的 TCP 手中。如 [图 3.27](net-3-5.md#b15) 所示，TCP 将这些数据送入该连接的发送缓冲区，这是最初三次握手期间为连接预留的缓冲区之一。TCP 会不时从发送缓冲区取出一些数据块，交给网络层。有趣的是，最初的 TCP 规范 \[RFC 793\] 对 TCP 究竟何时发送缓冲区中的数据规定得十分宽松，只说 TCP 应当“在自己方便的时候将这些数据放入报文段发送”。每次能取出并放入一个报文段的数据量受最大报文段长度（MSS）的限制。 设置 MSS 时，通常先确定本地发送主机能够发送的最大链路层帧的长度，即所谓的最大传输单元（MTU），然后设置 MSS，以确保一个 TCP 报文段中的数据加上 TCP/IP 首部（长度通常为 <span style="border-bottom:1px dotted currentColor" data-gap="308-1">40 字节</span>）后，所形成的 IP 数据报能装进一个链路层帧。以太网和 PPP 这两种链路层协议的 MTU 都是 <span style="border-bottom:1px dotted currentColor" data-gap="308-2">1,500 字节</span>。因此，MSS 的一个典型值是 <span style="border-bottom:1px dotted currentColor" data-gap="308-3">1,460 字节</span>。也有人提出先探明路径 MTU，即从源到目的地的所有链路都能发送的最大链路层帧的长度 \[RFC 1191\]，再根据路径 MTU 设置 MSS。注意，MSS 指的是报文段中应用层数据的最大长度，并非包含首部在内的整个 TCP 报文段的最大长度。（这个术语容易让人混淆，但用法早已约定俗成，我们也只好接受。）
 
 > 中文第 8 版第 169 页　旧版的普通示例取 MTU 为 1,500 字节，IP 与 TCP 首部合计 40 字节，因而 MSS 为 1,460 字节。
 
@@ -88,7 +88,7 @@ TCP 为来自客户端的每个数据块配上一个 TCP 首部，形成 TCP 报
 
 <a id="b19"></a>
 
-简要了解了 TCP 连接之后，我们来考察 TCP 报文段的结构。TCP 报文段由首部中的各个字段和一个数据字段组成。数据字段中包含一块应用数据。如上所述，MSS 限制了报文段中数据字段的最大长度。TCP 发送大文件（如网页中的一幅图像）时，通常会把文件分成大小为 MSS 的数据块（最后一块除外，它往往小于 MSS）。不过，交互式应用传送的数据块往往小于 MSS。例如，使用 Telnet 和 ssh 等远程登录应用时，TCP 报文段中的数据字段往往只有一个字节。由于 TCP 首部通常长 <span data-gap="309-1">[…]</span>（比 UDP 首部长 <span data-gap="309-2">[…]</span>），因此 Telnet 和 ssh 发出的报文段可能只有 <span data-gap="309-3">[…]</span> 长。
+简要了解了 TCP 连接之后，我们来考察 TCP 报文段的结构。TCP 报文段由首部中的各个字段和一个数据字段组成。数据字段中包含一块应用数据。如上所述，MSS 限制了报文段中数据字段的最大长度。TCP 发送大文件（如网页中的一幅图像）时，通常会把文件分成大小为 MSS 的数据块（最后一块除外，它往往小于 MSS）。不过，交互式应用传送的数据块往往小于 MSS。例如，使用 Telnet 和 ssh 等远程登录应用时，TCP 报文段中的数据字段往往只有一个字节。由于 TCP 首部通常长 <span style="border-bottom:1px dotted currentColor" data-gap="309-1">20 字节</span>（比 UDP 首部长 <span style="border-bottom:1px dotted currentColor" data-gap="309-2">12 字节</span>），因此 Telnet 和 ssh 发出的报文段可能只有 <span style="border-bottom:1px dotted currentColor" data-gap="309-3">21 字节</span> 长。
 
 > 中文第 8 版第 170 页　旧版取 TCP 首部为 20 字节，比 UDP 首部多 12 字节。只承载 1 字节数据时，整个 TCP 报文段为 21 字节。
 
@@ -102,13 +102,13 @@ TCP 为来自客户端的每个数据块配上一个 TCP 首部，形成 TCP 报
 
 <a id="b22"></a>
 
-- 长度为 <span data-gap="310-3">[…]</span> 的接收窗口字段用于流量控制。我们很快就会看到，它用来指明接收方愿意接收的字节数。
+- 长度为 <span style="border-bottom:1px dotted currentColor" data-gap="310-3">16 比特</span> 的接收窗口字段用于流量控制。我们很快就会看到，它用来指明接收方愿意接收的字节数。
 
 > 中文第 8 版第 170 页　旧版中，接收窗口字段本身占 16 比特，所通告的接收量以字节计。
 
 <a id="b23"></a>
 
-- 长度为 <span data-gap="310-4">[…]</span> 的首部长度字段指明 TCP 首部的长度，以每字 <span data-gap="310-5">[…]</span> 的字为单位。由于 TCP 首部中有选项字段，因此首部长度可变。（通常选项字段为空，所以典型的 TCP 首部长度为 <span data-gap="310-6">[…]</span>。）
+- 长度为 <span style="border-bottom:1px dotted currentColor" data-gap="310-4">4 比特</span> 的首部长度字段指明 TCP 首部的长度，以每字 <span style="border-bottom:1px dotted currentColor" data-gap="310-5">32 比特</span> 的字为单位。由于 TCP 首部中有选项字段，因此首部长度可变。（通常选项字段为空，所以典型的 TCP 首部长度为 <span style="border-bottom:1px dotted currentColor" data-gap="310-6">20 字节</span>。）
 
 > 中文第 8 版第 170 页　旧版用 4 比特表示 TCP 首部长度，以 32 比特的字为单位计数。无选项时首部通常为 20 字节。
 
@@ -118,7 +118,7 @@ TCP 为来自客户端的每个数据块配上一个 TCP 首部，形成 TCP 报
 
 <a id="b25"></a>
 
-- 标志字段包含 <span data-gap="311-1">[…]</span>。ACK 比特用于指明确认字段中携带的值是有效的，也就是说，该报文段包含对某个已成功接收的报文段的确认。RST、SYN 和 FIN 比特用于建立和拆除连接，正如我们 <span data-gap="311-3">[…]</span>。
+- 标志字段包含 <span style="border-bottom:1px dotted currentColor" data-gap="311-1">8 个比特</span>。ACK 比特用于指明确认字段中携带的值是有效的，也就是说，该报文段包含对某个已成功接收的报文段的确认。RST、SYN 和 FIN 比特用于建立和拆除连接，正如我们 <span style="border-bottom:1px dotted currentColor" data-gap="311-3">将在本节稍后看到的那样。CWR 和 ECE 用于显式拥塞通知。PSH 位置为 1 时，接收方应立即把数据交给上层。URG 位表示发送应用将部分数据标记为紧急数据。16 比特的紧急数据指针指明紧急数据的终点，TCP 会通知接收应用</span>。
 
 <a id="b26"></a>
 
@@ -130,7 +130,7 @@ TCP 为来自客户端的每个数据块配上一个 TCP 首部，形成 TCP 报
 
 <a id="b28"></a>
 
-根据教学经验，学生们有时会觉得讨论分组格式相当枯燥，甚至有点乏味。如果想从有趣而富于想象力的角度来看 TCP 首部字段，特别是如果你和我们一样喜欢 <span data-gap="311-2">[…]</span>，不妨读一读 \[Pomeranz 2010\]。
+根据教学经验，学生们有时会觉得讨论分组格式相当枯燥，甚至有点乏味。如果想从有趣而富于想象力的角度来看 TCP 首部字段，特别是如果你和我们一样喜欢 <span style="border-bottom:1px dotted currentColor" data-gap="311-2">乐高玩具</span>，不妨读一读 \[Pomeranz 2010\]。
 
 <a id="b29"></a>
 
@@ -156,19 +156,19 @@ TCP 把数据看作一个没有内部结构却有顺序的字节流。TCP 对序
 
 <a id="b34"></a>
 
-现在来考虑确认号。它比序号稍难理解一些。回想一下，TCP 是全双工的，因此主机 A 向主机 B 发送数据的同时，也可能正在从主机 B 接收数据（使用同一条 TCP 连接）。从主机 B 到达的每个报文段都带有一个序号，对应于从 B 流向 A 的数据。主机 A 在自己发送的报文段中填入的确认号，就是主机 A 期望从主机 B 收到的下一个字节的序号。看几个例子有助于理解这里的情形。假设主机 A 已经从 B 收到编号从 <span data-gap="312-7">[…]</span> 到 <span data-gap="312-8">[…]</span> 的所有字节，现在正准备向主机 B 发送一个报文段。主机 A 正在等待主机 B 的数据流中编号为 <span data-gap="312-9">[…]</span> 的字节以及其后的所有字节。因此，主机 A 将 <span data-gap="313-1">[…]</span> 填入 <span data-gap="313-2">[…]</span>。
+现在来考虑确认号。它比序号稍难理解一些。回想一下，TCP 是全双工的，因此主机 A 向主机 B 发送数据的同时，也可能正在从主机 B 接收数据（使用同一条 TCP 连接）。从主机 B 到达的每个报文段都带有一个序号，对应于从 B 流向 A 的数据。主机 A 在自己发送的报文段中填入的确认号，就是主机 A 期望从主机 B 收到的下一个字节的序号。看几个例子有助于理解这里的情形。假设主机 A 已经从 B 收到编号从 <span style="border-bottom:1px dotted currentColor" data-gap="312-7">0</span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="312-8">535</span> 的所有字节，现在正准备向主机 B 发送一个报文段。主机 A 正在等待主机 B 的数据流中编号为 <span style="border-bottom:1px dotted currentColor" data-gap="312-9">536</span> 的字节以及其后的所有字节。因此，主机 A 将 <span style="border-bottom:1px dotted currentColor" data-gap="313-1">536</span> 填入 <span style="border-bottom:1px dotted currentColor" data-gap="313-2">发往主机 B 的报文段的确认号字段</span>。
 
 > 中文第 8 版第 171 页　旧版例中，A 已连续收到编号 0 至 535 的字节，因此给 B 的确认号填 536，表示下一个期望收到的字节编号。
 
 <a id="b35"></a>
 
-再举一个例子。假设主机 A 已从主机 B 收到一个包含第 <span data-gap="313-3">[…]</span> 到第 <span data-gap="313-4">[…]</span> 号字节的报文段，以及另一个包含第 <span data-gap="313-5">[…]</span> 到第 <span data-gap="313-6">[…]</span> 号字节的报文段。由于某种原因，主机 A 还没有收到第 <span data-gap="313-7">[…]</span> 到第 <span data-gap="313-8">[…]</span> 号字节。在这个例子中，为了重建 B 的数据流，主机 A 仍在等待第 <span data-gap="313-9">[…]</span> 号字节（以及后续字节）。因此，A 发往 B 的下一个报文段中的确认号字段将填入 <span data-gap="313-10">[…]</span>。由于 TCP 只确认数据流中第一个缺失字节之前的所有字节，因此称 TCP 提供累积确认。
+再举一个例子。假设主机 A 已从主机 B 收到一个包含第 <span style="border-bottom:1px dotted currentColor" data-gap="313-3">0</span> 到第 <span style="border-bottom:1px dotted currentColor" data-gap="313-4">535</span> 号字节的报文段，以及另一个包含第 <span style="border-bottom:1px dotted currentColor" data-gap="313-5">900</span> 到第 <span style="border-bottom:1px dotted currentColor" data-gap="313-6">1,000</span> 号字节的报文段。由于某种原因，主机 A 还没有收到第 <span style="border-bottom:1px dotted currentColor" data-gap="313-7">536</span> 到第 <span style="border-bottom:1px dotted currentColor" data-gap="313-8">899</span> 号字节。在这个例子中，为了重建 B 的数据流，主机 A 仍在等待第 <span style="border-bottom:1px dotted currentColor" data-gap="313-9">536</span> 号字节（以及后续字节）。因此，A 发往 B 的下一个报文段中的确认号字段将填入 <span style="border-bottom:1px dotted currentColor" data-gap="313-10">536</span>。由于 TCP 只确认数据流中第一个缺失字节之前的所有字节，因此称 TCP 提供累积确认。
 
 > 中文第 8 版第 172 页　旧版例中，A 已收到 0 至 535 和 900 至 1,000 两段字节，缺少 536 至 899。累积确认号仍为 536。
 
 <a id="b36"></a>
 
-上一个例子还引出了一个重要而又微妙的问题。主机 A 在收到第二个报文段（第 <span data-gap="313-13">[…]</span> 到第 <span data-gap="313-14">[…]</span> 号字节）之前，就先收到了第三个报文段（第 <span data-gap="313-11">[…]</span> 到第 <span data-gap="313-12">[…]</span> 号字节）。因此，第三个报文段是失序到达的。微妙之处在于，主机在一条 TCP 连接上收到失序报文段时，该怎样处理呢？有趣的是，TCP 的各份 RFC 对此没有作出任何规定，而是把决定权留给了实现 TCP 的程序员。基本上有两种选择。（1）接收方立即丢弃失序报文段（如前所述，这可以简化接收方的设计）。（2）接收方保留失序到达的字节，等待缺失的字节到达后填补空缺。显然，后一种选择能更有效地利用网络带宽，实际中采用的也是这种做法。
+上一个例子还引出了一个重要而又微妙的问题。主机 A 在收到第二个报文段（第 <span style="border-bottom:1px dotted currentColor" data-gap="313-13">536</span> 到第 <span style="border-bottom:1px dotted currentColor" data-gap="313-14">899</span> 号字节）之前，就先收到了第三个报文段（第 <span style="border-bottom:1px dotted currentColor" data-gap="313-11">900</span> 到第 <span style="border-bottom:1px dotted currentColor" data-gap="313-12">1,000</span> 号字节）。因此，第三个报文段是失序到达的。微妙之处在于，主机在一条 TCP 连接上收到失序报文段时，该怎样处理呢？有趣的是，TCP 的各份 RFC 对此没有作出任何规定，而是把决定权留给了实现 TCP 的程序员。基本上有两种选择。（1）接收方立即丢弃失序报文段（如前所述，这可以简化接收方的设计）。（2）接收方保留失序到达的字节，等待缺失的字节到达后填补空缺。显然，后一种选择能更有效地利用网络带宽，实际中采用的也是这种做法。
 
 <a id="b37"></a>
 
@@ -200,7 +200,7 @@ Telnet 由 RFC 854 定义，是一种常用的远程登录应用层协议。它�
 
 <a id="b44"></a>
 
-如 [图 3.30](net-3-5.md#b43) 所示，双方共发送了三个报文段。第一个报文段从客户发往服务器，数据字段中包含字母“C”的 <span data-gap="315-1">[…]</span> ASCII 编码。如前所述，第一个报文段的序号字段为 <span style="border-bottom:1px dotted currentColor" data-gap="315-2">42</span>。此外，因为客户还没有收到来自服务器的任何数据，所以该报文段的确认号字段为 <span style="border-bottom:1px dotted currentColor" data-gap="315-3">79</span>。
+如 [图 3.30](net-3-5.md#b43) 所示，双方共发送了三个报文段。第一个报文段从客户发往服务器，数据字段中包含字母“C”的 <span style="border-bottom:1px dotted currentColor" data-gap="315-1">1 字节</span> ASCII 编码。如前所述，第一个报文段的序号字段为 <span style="border-bottom:1px dotted currentColor" data-gap="315-2">42</span>。此外，因为客户还没有收到来自服务器的任何数据，所以该报文段的确认号字段为 <span style="border-bottom:1px dotted currentColor" data-gap="315-3">79</span>。
 
 <a id="b45"></a>
 
@@ -250,7 +250,7 @@ EstimatedRTT = 0.875 · EstimatedRTT + 0.125 · SampleRTT
 
 <a id="b56"></a>
 
-[图 3.31](net-3-5.md#b58) 给出了 `gaia.cs.umass.edu`（位于马萨诸塞州阿默斯特）与 `fantasia.eurecom.fr`（位于法国南部）之间一条 TCP 连接在 <span data-gap="318-1">[…]</span> 时的 `SampleRTT` 值和 `EstimatedRTT` 值。显然，在计算 `EstimatedRTT` 的过程中，`SampleRTT` 的波动被平滑掉了。
+[图 3.31](net-3-5.md#b58) 给出了 `gaia.cs.umass.edu`（位于马萨诸塞州阿默斯特）与 `fantasia.eurecom.fr`（位于法国南部）之间一条 TCP 连接在 $\alpha=1/8$ 时的 `SampleRTT` 值和 `EstimatedRTT` 值。显然，在计算 `EstimatedRTT` 的过程中，`SampleRTT` 的波动被平滑掉了。
 
 <a id="b58"></a>
 
@@ -270,7 +270,7 @@ DevRTT = (1 - β) · DevRTT + β · | SampleRTT - EstimatedRTT |
 
 <a id="b61"></a>
 
-注意，`DevRTT` 是 `SampleRTT` 与 `EstimatedRTT` 之差的绝对值的指数加权移动平均。如果 `SampleRTT` 值波动很小，`DevRTT` 就会很小。反之，如果波动很大，`DevRTT` 就会很大。<span style="border-bottom:1px dotted currentColor" data-gap="318-2">β</span> 的推荐取值为 <span data-gap="318-3">[…]</span>。
+注意，`DevRTT` 是 `SampleRTT` 与 `EstimatedRTT` 之差的绝对值的指数加权移动平均。如果 `SampleRTT` 值波动很小，`DevRTT` 就会很小。反之，如果波动很大，`DevRTT` 就会很大。<span style="border-bottom:1px dotted currentColor" data-gap="318-2">β</span> 的推荐取值为 <span style="border-bottom:1px dotted currentColor" data-gap="318-3">0.25</span>。
 
 > 中文第 8 版第 174 页　旧版取 β = 0.25，用于更新往返时间偏差的估计值 DevRTT。这个系数与更新 EstimatedRTT 所用的 α 不同。
 
@@ -300,7 +300,7 @@ TCP 还采用了流水线技术，允许发送方在任意时刻都有多个已�
 
 <a id="b68"></a>
 
-\[RFC 6298\] 建议把 `TimeoutInterval` 的初始值设为 <span data-gap="320-1">[…]</span> 秒。此外，发生超时时，`TimeoutInterval` 的值会加倍，以免后续本来很快就会得到确认的报文段过早超时。不过，一旦收到报文段并更新了 `EstimatedRTT`，就会再次用上面的公式计算 `TimeoutInterval`。
+\[RFC 6298\] 建议把 `TimeoutInterval` 的初始值设为 <span style="border-bottom:1px dotted currentColor" data-gap="320-1">1</span> 秒。此外，发生超时时，`TimeoutInterval` 的值会加倍，以免后续本来很快就会得到确认的报文段过早超时。不过，一旦收到报文段并更新了 `EstimatedRTT`，就会再次用上面的公式计算 `TimeoutInterval`。
 
 > 中文第 8 版第 175 页　旧版所举初始超时间隔为 1 秒。取得往返时间估计后，计算式为 TimeoutInterval = EstimatedRTT + 4 × DevRTT。
 
@@ -310,7 +310,7 @@ TCP 还采用了流水线技术，允许发送方在任意时刻都有多个已�
 
 <a id="b70"></a>
 
-回想一下，因特网的网络层服务（IP 服务）是不可靠的。IP 不保证数据报一定能交付，不保证数据报按序交付，也不保证数据报中数据的完整性。使用 IP 服务时，数据报可能因路由器缓冲区溢出而永远到不了目的地，可能失序到达，数据报中的比特也可能受损（从 <span data-gap="320-2">[…]</span> 翻转为 <span data-gap="320-3">[…]</span>，或反过来）。由于传输层报文段是由 IP 数据报携带着穿越网络的，传输层报文段同样可能遭遇这些问题。
+回想一下，因特网的网络层服务（IP 服务）是不可靠的。IP 不保证数据报一定能交付，不保证数据报按序交付，也不保证数据报中数据的完整性。使用 IP 服务时，数据报可能因路由器缓冲区溢出而永远到不了目的地，可能失序到达，数据报中的比特也可能受损（从 <span style="border-bottom:1px dotted currentColor" data-gap="320-2">0</span> 翻转为 <span style="border-bottom:1px dotted currentColor" data-gap="320-3">1</span>，或反过来）。由于传输层报文段是由 IP 数据报携带着穿越网络的，传输层报文段同样可能遭遇这些问题。
 
 <a id="b71"></a>
 
@@ -407,7 +407,7 @@ TCP 发送方必须处理的第三个主要事件是收到接收方发来的确�
 
 <a id="b86"></a>
 
-在第三种也是最后一种情形中，假设主机 A 与第二个例子中一样发送了那两个报文段。对第一个报文段的确认在网络中丢失了，但就在即将超时之前，主机 A 收到了一个确认号为 <span style="border-bottom:1px dotted currentColor" data-gap="324-8">120</span> 的确认。主机 A 因而知道，主机 B 已收到截至第 <span data-gap="325-1">[…]</span> 号字节（含该字节）的所有数据，所以主机 A 对这两个报文段都不重传。[图 3.35](net-3-5.md#b88) 展示了这种情形。
+在第三种也是最后一种情形中，假设主机 A 与第二个例子中一样发送了那两个报文段。对第一个报文段的确认在网络中丢失了，但就在即将超时之前，主机 A 收到了一个确认号为 <span style="border-bottom:1px dotted currentColor" data-gap="324-8">120</span> 的确认。主机 A 因而知道，主机 B 已收到截至第 <span style="border-bottom:1px dotted currentColor" data-gap="325-1">119</span> 号字节（含该字节）的所有数据，所以主机 A 对这两个报文段都不重传。[图 3.35](net-3-5.md#b88) 展示了这种情形。
 
 > 中文第 8 版第 178 页　旧版例中，确认号 120 表示序号截至 119 的字节已全部收到，因而覆盖了先前丢失的那次确认。
 
@@ -437,7 +437,7 @@ TCP 发送方必须处理的第三个主要事件是收到接收方发来的确�
 
 <a id="b93"></a>
 
-在结束对 TCP 差错恢复机制的研究之前，我们来考虑一个问题。TCP 属于 GBN 协议还是 SR 协议？回想一下，TCP 采用累积确认，对于正确收到但失序到达的报文段，接收方不会单独发送 ACK。因此，如 [图 3.32](net-3-5.md#b76) 所示（另见 [图 3.19](net-3-4.md#b76)），TCP 发送方只需维护已发送但尚未得到确认的字节中的最小序号（`SendBase`），以及下一个待发送字节的序号（`NextSeqNum`）。从这个意义上说，TCP 很像 GBN 一类的协议。不过，TCP 和回退 N 步协议之间也有一些显著差异。许多 TCP 实现会缓存正确收到但失序到达的报文段 \[Stevens 1994\]。再考虑这样一种情形，发送方依次发送报文段 <span data-gap="326-1">[…]</span>、<span data-gap="326-2">[…]</span>、…、<span data-gap="326-3">[…]</span>，所有报文段都按序、无误地到达接收方。进一步假设对分组 <span data-gap="326-4">[…]</span> 的确认丢失了，但其余 <span data-gap="326-5">[…]</span> 个确认都在各自超时之前到达发送方。在这个例子中，GBN 不仅会重传分组 <span data-gap="327-1">[…]</span>，还会重传所有后续分组 <span data-gap="327-2">[…]</span>、<span data-gap="327-3">[…]</span>、…、<span data-gap="327-4">[…]</span>。TCP 则至多重传一个报文段，即报文段 <span data-gap="327-5">[…]</span>。 而且，如果对报文段 <span data-gap="327-7">[…]</span> 的确认在报文段 <span data-gap="327-8">[…]</span> 超时之前到达，那么 TCP 连报文段 <span data-gap="327-6">[…]</span> 也不会重传。
+在结束对 TCP 差错恢复机制的研究之前，我们来考虑一个问题。TCP 属于 GBN 协议还是 SR 协议？回想一下，TCP 采用累积确认，对于正确收到但失序到达的报文段，接收方不会单独发送 ACK。因此，如 [图 3.32](net-3-5.md#b76) 所示（另见 [图 3.19](net-3-4.md#b76)），TCP 发送方只需维护已发送但尚未得到确认的字节中的最小序号（`SendBase`），以及下一个待发送字节的序号（`NextSeqNum`）。从这个意义上说，TCP 很像 GBN 一类的协议。不过，TCP 和回退 N 步协议之间也有一些显著差异。许多 TCP 实现会缓存正确收到但失序到达的报文段 \[Stevens 1994\]。再考虑这样一种情形，发送方依次发送报文段 <span style="border-bottom:1px dotted currentColor" data-gap="326-1">1</span>、<span style="border-bottom:1px dotted currentColor" data-gap="326-2">2</span>、…、$N$，所有报文段都按序、无误地到达接收方。进一步假设对分组 $n<N$ 的确认丢失了，但其余 $N-1$ 个确认都在各自超时之前到达发送方。在这个例子中，GBN 不仅会重传分组 $n$，还会重传所有后续分组 $n+1$、$n+2$、…、$N$。TCP 则至多重传一个报文段，即报文段 $n$。 而且，如果对报文段 $n+1$ 的确认在报文段 $n$ 超时之前到达，那么 TCP 连报文段 $n$ 也不会重传。
 
 <a id="b94"></a>
 
@@ -533,7 +533,7 @@ LastByteSent – LastByteAcked ≤ rwnd
 
 <a id="b117"></a>
 
-- 第 2 步。一旦包含 TCP SYN 报文段的 IP 数据报到达服务器主机（假定它的确到达了！），服务器就从数据报中提取 TCP SYN 报文段，为该连接分配 TCP 缓冲区和变量，并向客户端 TCP 发送一个准许连接的报文段。（我们将在 [第 8 章](net-8.md) 中看到，在完成三次握手的第三步之前就分配这些缓冲区和变量，使得 TCP 容易遭受一种称为 SYN 洪泛的拒绝服务攻击。）这个准许连接的报文段同样不含应用层数据，但其首部含有三项重要信息。首先，SYN 位置为 1。其次，TCP 报文段首部中的确认号字段置为 `client_isn+1`。最后，服务器选择自己的初始序号（`server`<span style="border-bottom:1px dotted currentColor" data-gap="332-1">\_</span>`isn`），并将 <span data-gap="332-2">[…]</span>
+- 第 2 步。一旦包含 TCP SYN 报文段的 IP 数据报到达服务器主机（假定它的确到达了！），服务器就从数据报中提取 TCP SYN 报文段，为该连接分配 TCP 缓冲区和变量，并向客户端 TCP 发送一个准许连接的报文段。（我们将在 [第 8 章](net-8.md) 中看到，在完成三次握手的第三步之前就分配这些缓冲区和变量，使得 TCP 容易遭受一种称为 SYN 洪泛的拒绝服务攻击。）这个准许连接的报文段同样不含应用层数据，但其首部含有三项重要信息。首先，SYN 位置为 1。其次，TCP 报文段首部中的确认号字段置为 `client_isn+1`。最后，服务器选择自己的初始序号（`server`<span style="border-bottom:1px dotted currentColor" data-gap="332-1">\_</span>`isn`），并将 <span style="border-bottom:1px dotted currentColor" data-gap="332-2">其填入序号字段。这个报文段称为 SYNACK，既确认了客户的 SYN，也告知客户服务器的初始序号。• 第 3 步。客户收到 SYNACK 后，为连接分配缓冲区和变量，并向服务器发送确认报文段，将确认号置为 server\_isn + 1，SYN 位置为 0。这个报文段也可以携带应用数据。</span>
 
 > 中文第 8 版第 182 页　旧版在第二步将 server\_isn 填入服务器的序号字段，随后还列出第三步。客户端回送确认号 server\_isn + 1，SYN 位置 0，这一报文段可以携带数据。
 
@@ -551,11 +551,11 @@ LastByteSent – LastByteAcked ≤ rwnd
 
 <a id="b121"></a>
 
-发起三次握手的 TCP 客户必须等到收到服务器发来的 SYNACK 报文，才能知道服务器已经接受连接并初始化了连接状态。由此看来，任何这样的握手协议在建立连接时似乎都免不了一个 RTT 的时延（例如，我们将在 [第 8 章](net-8.md) 学习的 TLS 协议，或在 [第 2 章](net-2.md) 学过且本章稍后还将再次讨论的 QUIC 协议）。然而，如果客户和服务器以前通信过，就有可能利用一种称为“快速打开”的技术把握手时间缩短到零！也就是说，客户可以立即向曾经通信过的面向连接的服务器发送数据，无须执行传统 <span data-gap="333-1">[…]</span> 握手的前两步。
+发起三次握手的 TCP 客户必须等到收到服务器发来的 SYNACK 报文，才能知道服务器已经接受连接并初始化了连接状态。由此看来，任何这样的握手协议在建立连接时似乎都免不了一个 RTT 的时延（例如，我们将在 [第 8 章](net-8.md) 学习的 TLS 协议，或在 [第 2 章](net-2.md) 学过且本章稍后还将再次讨论的 QUIC 协议）。然而，如果客户和服务器以前通信过，就有可能利用一种称为“快速打开”的技术把握手时间缩短到零！也就是说，客户可以立即向曾经通信过的面向连接的服务器发送数据，无须执行传统 <span style="border-bottom:1px dotted currentColor" data-gap="333-1">三次</span> 握手的前两步。
 
 <a id="b122"></a>
 
-快速打开有时也称为 <span data-gap="333-2">[…]</span> 握手。其核心思想是，在传统的三次握手期间，客户还可以请求服务器提供一个快速打开 cookie，其中编码了日后建立连接所需的全部连接信息。客户和服务器都会保存这个 cookie。客户下次想与这台服务器建立连接时，就会在发给服务器的第一份报文中把快速打开 cookie 和应用层数据一起发过去。服务器检查 cookie，如果认为可以接受，就接受这条连接，根据 cookie 确定连接参数，并针对初始报文中包含的客户应用层数据，发回服务器的应用层响应数据。这样，就完全省去了三次握手中在发送数据之前要经历的一个 RTT 的时延。
+快速打开有时也称为 <span style="border-bottom:1px dotted currentColor" data-gap="333-2">0-RTT</span> 握手。其核心思想是，在传统的三次握手期间，客户还可以请求服务器提供一个快速打开 cookie，其中编码了日后建立连接所需的全部连接信息。客户和服务器都会保存这个 cookie。客户下次想与这台服务器建立连接时，就会在发给服务器的第一份报文中把快速打开 cookie 和应用层数据一起发过去。服务器检查 cookie，如果认为可以接受，就接受这条连接，根据 cookie 确定连接参数，并针对初始报文中包含的客户应用层数据，发回服务器的应用层响应数据。这样，就完全省去了三次握手中在发送数据之前要经历的一个 RTT 的时延。
 
 <a id="b123"></a>
 
@@ -563,7 +563,7 @@ LastByteSent – LastByteAcked ≤ rwnd
 
 <a id="b124"></a>
 
-天下没有不散的筵席，TCP 连接也不例外。参与 TCP 连接的两个进程中的任何一个都可以结束连接。连接结束时，主机中分配给它的“资源”（即缓冲区和变量）将被释放。例如，假设客户决定关闭连接，如 [图 3.38](net-3-5.md#b126) 所示。客户应用进程发出关闭命令，使客户端 TCP 向服务器进程发送一个特殊的 TCP 报文段。这个特殊报文段首部中的一个标志位，即 FIN 位（见 [图 3.28](net-3-5.md#b27)），被置为 <span data-gap="334-1">[…]</span>。服务器收到这个报文段后，向客户发回一个确认报文段。随后，服务器发送自己的关闭报文段，其中 FIN 位置为 <span data-gap="334-2">[…]</span>。最后，客户对服务器的关闭报文段进行确认。至此，两台主机上为连接分配的资源就全部释放了。
+天下没有不散的筵席，TCP 连接也不例外。参与 TCP 连接的两个进程中的任何一个都可以结束连接。连接结束时，主机中分配给它的“资源”（即缓冲区和变量）将被释放。例如，假设客户决定关闭连接，如 [图 3.38](net-3-5.md#b126) 所示。客户应用进程发出关闭命令，使客户端 TCP 向服务器进程发送一个特殊的 TCP 报文段。这个特殊报文段首部中的一个标志位，即 FIN 位（见 [图 3.28](net-3-5.md#b27)），被置为 <span style="border-bottom:1px dotted currentColor" data-gap="334-1">1</span>。服务器收到这个报文段后，向客户发回一个确认报文段。随后，服务器发送自己的关闭报文段，其中 FIN 位置为 <span style="border-bottom:1px dotted currentColor" data-gap="334-2">1</span>。最后，客户对服务器的关闭报文段进行确认。至此，两台主机上为连接分配的资源就全部释放了。
 
 <a id="b126"></a>
 
@@ -587,7 +587,7 @@ LastByteSent – LastByteAcked ≤ rwnd
 
 <a id="b130"></a>
 
-假设客户应用决定关闭连接。（注意，服务器也可以选择关闭连接。）这使客户端 TCP 发送一个 FIN 位置为 <span data-gap="336-1">[…]</span> 的 TCP 报文段，并进入 FIN\_WAIT\_1 状态。在 FIN\_WAIT\_1 状态下，客户端 TCP 等待服务器发来一个携带确认的 TCP 报文段。收到这个报文段后，客户端 TCP 进入 FIN\_WAIT\_2 状态。在 FIN\_WAIT\_2 状态下，客户等待服务器再发来一个 FIN 位置为 <span data-gap="336-2">[…]</span> 的报文段。收到这个报文段后，客户端 TCP 对服务器的报文段进行确认，并进入 TIME\_WAIT 状态。TIME\_WAIT 状态使 TCP 客户能在最后的 ACK 丢失时重发这个确认。在 TIME\_WAIT 状态停留的时间随实现而异，典型值为 <span data-gap="336-3">[…]</span> 秒、<span data-gap="336-4">[…]</span> 分钟和 <span data-gap="336-5">[…]</span> 分钟。等待结束后，连接正式关闭，客户端的所有资源（包括端口号）都被释放。
+假设客户应用决定关闭连接。（注意，服务器也可以选择关闭连接。）这使客户端 TCP 发送一个 FIN 位置为 <span style="border-bottom:1px dotted currentColor" data-gap="336-1">1</span> 的 TCP 报文段，并进入 FIN\_WAIT\_1 状态。在 FIN\_WAIT\_1 状态下，客户端 TCP 等待服务器发来一个携带确认的 TCP 报文段。收到这个报文段后，客户端 TCP 进入 FIN\_WAIT\_2 状态。在 FIN\_WAIT\_2 状态下，客户等待服务器再发来一个 FIN 位置为 <span style="border-bottom:1px dotted currentColor" data-gap="336-2">1</span> 的报文段。收到这个报文段后，客户端 TCP 对服务器的报文段进行确认，并进入 TIME\_WAIT 状态。TIME\_WAIT 状态使 TCP 客户能在最后的 ACK 丢失时重发这个确认。在 TIME\_WAIT 状态停留的时间随实现而异，典型值为 <span style="border-bottom:1px dotted currentColor" data-gap="336-3">30</span> 秒、<span style="border-bottom:1px dotted currentColor" data-gap="336-4">1</span> 分钟和 <span style="border-bottom:1px dotted currentColor" data-gap="336-5">2</span> 分钟。等待结束后，连接正式关闭，客户端的所有资源（包括端口号）都被释放。
 
 > 中文第 8 版第 184 页　旧版中，双方各自发起关闭时均将 FIN 位置 1。TIME\_WAIT 的持续时间随实现而异，旧版列举了 30 秒、1 分钟和 2 分钟。
 
@@ -605,7 +605,7 @@ LastByteSent – LastByteAcked ≤ rwnd
 
 <a id="b134"></a>
 
-上面的讨论假设客户端和服务器都已准备好通信，即服务器正在客户端发出 SYN 报文段所指向的端口上监听。现在考虑一下，一台主机收到一个 TCP 报文段，但其中的端口号或源 IP 地址与主机上现有的任何套接字都不匹配，会发生什么情况。例如，假设一台主机收到一个目的端口为 <span data-gap="337-1">[…]</span> 的 TCP SYN 分组，但这台主机并不在 <span data-gap="337-2">[…]</span> 号端口上接受连接（即它没有在 <span data-gap="337-3">[…]</span> 号端口上运行 Web 服务器）。这时，主机会向源主机发送一个特殊的复位报文段。这个 TCP 报文段的 RST 标志位（见 [第 3.5.2 节](net-3-5.md#b18)）被置为 <span data-gap="337-4">[…]</span>。因此，主机发送复位报文段，就是在告诉源主机：“我没有与那个报文段对应的套接字。请不要重发该报文段。”如果主机收到一个 UDP 分组，其目的端口号与现有的任何 UDP 套接字都不匹配，那么主机就会发送一个特殊的 ICMP 数据报，详见 [第 5 章](net-5.md)。
+上面的讨论假设客户端和服务器都已准备好通信，即服务器正在客户端发出 SYN 报文段所指向的端口上监听。现在考虑一下，一台主机收到一个 TCP 报文段，但其中的端口号或源 IP 地址与主机上现有的任何套接字都不匹配，会发生什么情况。例如，假设一台主机收到一个目的端口为 <span style="border-bottom:1px dotted currentColor" data-gap="337-1">80</span> 的 TCP SYN 分组，但这台主机并不在 <span style="border-bottom:1px dotted currentColor" data-gap="337-2">80</span> 号端口上接受连接（即它没有在 <span style="border-bottom:1px dotted currentColor" data-gap="337-3">80</span> 号端口上运行 Web 服务器）。这时，主机会向源主机发送一个特殊的复位报文段。这个 TCP 报文段的 RST 标志位（见 [第 3.5.2 节](net-3-5.md#b18)）被置为 <span style="border-bottom:1px dotted currentColor" data-gap="337-4">1</span>。因此，主机发送复位报文段，就是在告诉源主机：“我没有与那个报文段对应的套接字。请不要重发该报文段。”如果主机收到一个 UDP 分组，其目的端口号与现有的任何 UDP 套接字都不匹配，那么主机就会发送一个特殊的 ICMP 数据报，详见 [第 5 章](net-5.md)。
 
 <a id="b135"></a>
 

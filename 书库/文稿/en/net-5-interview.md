@@ -2,7 +2,7 @@
 
 原版第 568–572 页 · [中文](../zh/net-5-interview.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-5-interview)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-5-interview)
 
 <a id="b0"></a>
 
@@ -50,7 +50,7 @@ The underlying network is a crucial component in all of these innovations. Yet, 
 
 <a id="b11"></a>
 
-I’ve long been inspired by Sally Floyd who worked for many years at the International Computer Science Institute. Her research was always purposeful, focusing on the important challenges facing the Internet. She dug deeply into hard questions until she understood the problem and the space of solutions completely, and she devoted serious energy into “making things happen,” such as pushing her ideas into protocol standards and network equipment. Also, she gave back to the community, through professional service in numerous standards and research organizations and by creating tools (such as the widely used <span data-gap="571-1">[…]</span> and <span data-gap="571-2">[…]</span> simulators) that enable other researchers to succeed. She retired in 2009, and passed away in 2019, but her influence on the field will be felt for years to come.
+I’ve long been inspired by Sally Floyd who worked for many years at the International Computer Science Institute. Her research was always purposeful, focusing on the important challenges facing the Internet. She dug deeply into hard questions until she understood the problem and the space of solutions completely, and she devoted serious energy into “making things happen,” such as pushing her ideas into protocol standards and network equipment. Also, she gave back to the community, through professional service in numerous standards and research organizations and by creating tools (such as the widely used <span style="border-bottom:1px dotted currentColor" data-gap="571-1">ns-2</span> and <span style="border-bottom:1px dotted currentColor" data-gap="571-2">ns-3</span> simulators) that enable other researchers to succeed. She retired in 2009, and passed away in 2019, but her influence on the field will be felt for years to come.
 
 <a id="b12"></a>
 

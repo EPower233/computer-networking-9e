@@ -2,17 +2,17 @@
 
 原版第 484–504 页 · [English](../en/net-5-2.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-5-2)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-5-2)
 
 参校 · 中文第 8 版第 268 页 · 5.2 路由选择算法
 
 <a id="b0"></a>
 
-本节将学习路由选择算法。它的目标是在路由器组成的网络中，确定从发送方到接收方的良好路径（也称路由）。通常，“好”路径是指开销最低的路径。不过我们将看到，在实践中，策略等现实因素也会发挥作用（例如，可能有这样一条规则，“属于组织 <span data-gap="484-2">[…]</span> 的路由器 <span data-gap="484-1">[…]</span> 不应转发来自组织 <span data-gap="484-3">[…]</span> 所拥有网络的任何分组”）。注意，无论网络控制平面采用逐路由器控制方法，还是逻辑集中式控制方法，分组从发送主机前往接收主机的途中所经过的路由器都必须构成一个明确的序列。因此，计算这些路径的路由选择算法具有根本的重要性，也有资格列入我们那份包含 <span data-gap="484-4">[…]</span> 个最基本、最重要的网络概念的清单。
+本节将学习路由选择算法。它的目标是在路由器组成的网络中，确定从发送方到接收方的良好路径（也称路由）。通常，“好”路径是指开销最低的路径。不过我们将看到，在实践中，策略等现实因素也会发挥作用（例如，可能有这样一条规则，“属于组织 $Y$ 的路由器 $x$ 不应转发来自组织 $Z$ 所拥有网络的任何分组”）。注意，无论网络控制平面采用逐路由器控制方法，还是逻辑集中式控制方法，分组从发送主机前往接收主机的途中所经过的路由器都必须构成一个明确的序列。因此，计算这些路径的路由选择算法具有根本的重要性，也有资格列入我们那份包含 <span style="border-bottom:1px dotted currentColor" data-gap="484-4">10</span> 个最基本、最重要的网络概念的清单。
 
 <a id="b1"></a>
 
-我们用图来描述路由选择问题。回想一下，图 <span data-gap="484-5">[…]</span> 由结点集合 <span style="border-bottom:1px dotted currentColor" data-gap="484-6"><em>N</em></span> 和边集合 <span style="border-bottom:1px dotted currentColor" data-gap="484-7"><em>E</em></span> 组成，其中每条边都是由 <span style="border-bottom:1px dotted currentColor" data-gap="484-8"><em>N</em></span> 中的两个结点组成的结点对。在网络层路由选择的背景下，图中的结点表示路由器，即做出分组转发决策的地方，而连接这些结点的边表示路由器之间的物理链路。[图 5.3](net-5-2.md#b3) 展示了这样一个计算机网络的抽象图模型。学习 BGP 域间路由选择协议时，我们将看到结点代表网络，而连接两个这样的结点的边则代表两个网络之间的直接连接（称为对等互连）。要查看一些表示实际网络拓扑的图，可参见 \[CAIDA 2025; NetworkingChannel Diot 2021\]。关于各种基于图的模型能在多大程度上刻画因特网的讨论，参见 \[Zegura 1997, Faloutsos 1999, Li 2004\]。
+我们用图来描述路由选择问题。回想一下，图 $G=(N,E)$ 由结点集合 <span style="border-bottom:1px dotted currentColor" data-gap="484-6"><em>N</em></span> 和边集合 <span style="border-bottom:1px dotted currentColor" data-gap="484-7"><em>E</em></span> 组成，其中每条边都是由 <span style="border-bottom:1px dotted currentColor" data-gap="484-8"><em>N</em></span> 中的两个结点组成的结点对。在网络层路由选择的背景下，图中的结点表示路由器，即做出分组转发决策的地方，而连接这些结点的边表示路由器之间的物理链路。[图 5.3](net-5-2.md#b3) 展示了这样一个计算机网络的抽象图模型。学习 BGP 域间路由选择协议时，我们将看到结点代表网络，而连接两个这样的结点的边则代表两个网络之间的直接连接（称为对等互连）。要查看一些表示实际网络拓扑的图，可参见 \[CAIDA 2025; NetworkingChannel Diot 2021\]。关于各种基于图的模型能在多大程度上刻画因特网的讨论，参见 \[Zegura 1997, Faloutsos 1999, Li 2004\]。
 
 <a id="b3"></a>
 
@@ -24,19 +24,19 @@
 
 <a id="b4"></a>
 
-如 [图 5.3](net-5-2.md#b3) 所示，每条边还带有一个表示其开销的数值。通常，边的开销可以反映相应链路的物理长度（例如，跨洋链路的开销可能高于短途陆地链路）、链路速率，或使用链路所需的货币成本。这里我们只把边的开销视为已知量，不去考虑它们是如何确定的。对于 <span style="border-bottom:1px dotted currentColor" data-gap="485-2"><em>E</em></span> 中的任意一条边 <span data-gap="485-1">[…]</span>，我们用 <span data-gap="485-3">[…]</span> 表示结点 <span data-gap="485-4">[…]</span> 与 <span data-gap="485-5">[…]</span> 之间这条边的开销。如果结点对 <span data-gap="485-6">[…]</span> 不属于 <span style="border-bottom:1px dotted currentColor" data-gap="485-7"><em>E</em></span>，就令 <span data-gap="485-8">[…]</span>。此外，这里只讨论无向图（即边没有方向的图），因此边 <span data-gap="485-9">[…]</span> 与边 <span data-gap="485-10">[…]</span> 是同一条边，且 <span data-gap="485-11">[…]</span>。不过，我们将学习的算法很容易扩展到有向链路在两个方向上的开销不同的情形。另外，如果 <span data-gap="485-14">[…]</span> 属于 <span style="border-bottom:1px dotted currentColor" data-gap="485-15"><em>E</em></span>，就称结点 <span data-gap="485-12">[…]</span> 是结点 <span data-gap="485-13">[…]</span> 的邻居。
+如 [图 5.3](net-5-2.md#b3) 所示，每条边还带有一个表示其开销的数值。通常，边的开销可以反映相应链路的物理长度（例如，跨洋链路的开销可能高于短途陆地链路）、链路速率，或使用链路所需的货币成本。这里我们只把边的开销视为已知量，不去考虑它们是如何确定的。对于 <span style="border-bottom:1px dotted currentColor" data-gap="485-2"><em>E</em></span> 中的任意一条边 $(x,y)$，我们用 $c(x,y)$ 表示结点 $x$ 与 $y$ 之间这条边的开销。如果结点对 $(x,y)$ 不属于 <span style="border-bottom:1px dotted currentColor" data-gap="485-7"><em>E</em></span>，就令 $c(x,y)=\infty$。此外，这里只讨论无向图（即边没有方向的图），因此边 $(x,y)$ 与边 $(y,x)$ 是同一条边，且 $c(x,y)=c(y,x)$。不过，我们将学习的算法很容易扩展到有向链路在两个方向上的开销不同的情形。另外，如果 $(x,y)$ 属于 <span style="border-bottom:1px dotted currentColor" data-gap="485-15"><em>E</em></span>，就称结点 $y$ 是结点 $x$ 的邻居。
 
 > 中文第 8 版第 268 页　（仅供参校）第 8 版用 c(x,y) 表示边 (x,y) 的开销，若 (x,y) ∉ E，则 c(x,y) = ∞，无向图中 c(x,y) = c(y,x)。
 
 <a id="b5"></a>
 
-既然在抽象图模型中为各条边都指定了开销，那么路由选择算法的一个自然目标就是找出源与目的地之间开销最低的路径。为了更精确地表述这个问题，回想一下，图 <span data-gap="485-16">[…]</span> 中的一条路径是一个结点序列 <span data-gap="485-17">[…]</span>，其中每个结点对 <span data-gap="485-18">[…]</span>、<span data-gap="485-19">[…]</span>、…、<span data-gap="485-20">[…]</span> 都是 <span style="border-bottom:1px dotted currentColor" data-gap="485-21"><em>E</em></span> 中的边。路径 <span data-gap="485-22">[…]</span> 的开销就是沿途所有边的开销之和，即 <span data-gap="485-23">[…]</span>。给定任意两个结点 <span data-gap="485-24">[…]</span> 和 <span data-gap="485-25">[…]</span>，它们之间通常有许多条路径，每条路径都有相应的开销。其中有一条或多条路径的开销最低。因此，最低开销问题很明确，就是找出源与目的地之间一条开销最低的路径。例如，在 [图 5.3](net-5-2.md#b3) 中，源结点 <em>u</em> 与目的结点 <span data-gap="485-26">[…]</span> 之间的最低开销路径是 <span data-gap="485-27">[…]</span>，路径开销为 <span data-gap="485-28">[…]</span>。注意，如果图中所有边的开销都相同，最低开销路径也就是最短路径（即源与目的地之间所含链路数最少的路径）。
+既然在抽象图模型中为各条边都指定了开销，那么路由选择算法的一个自然目标就是找出源与目的地之间开销最低的路径。为了更精确地表述这个问题，回想一下，图 $G=(N,E)$ 中的一条路径是一个结点序列 $(x_1,x_2,\ldots,x_p)$，其中每个结点对 $(x_1,x_2)$、$(x_2,x_3)$、…、$(x_{p-1},x_p)$ 都是 <span style="border-bottom:1px dotted currentColor" data-gap="485-21"><em>E</em></span> 中的边。路径 $(x_1,x_2,\ldots,x_p)$ 的开销就是沿途所有边的开销之和，即 $c(x_1,x_2)+c(x_2,x_3)+\cdots+c(x_{p-1},x_p)$。给定任意两个结点 $x$ 和 $y$，它们之间通常有许多条路径，每条路径都有相应的开销。其中有一条或多条路径的开销最低。因此，最低开销问题很明确，就是找出源与目的地之间一条开销最低的路径。例如，在 [图 5.3](net-5-2.md#b3) 中，源结点 <em>u</em> 与目的结点 $w$ 之间的最低开销路径是 $(u,x,y,w)$，路径开销为 <span style="border-bottom:1px dotted currentColor" data-gap="485-28">3</span>。注意，如果图中所有边的开销都相同，最低开销路径也就是最短路径（即源与目的地之间所含链路数最少的路径）。
 
 > 中文第 8 版第 269 页　（仅供参校）第 8 版把图记为 G = (N,E)，路径 (x₁,…,xₚ) 的开销是各段 c(xᵢ,xᵢ₊₁) 之和，图 5-3 中 u → x → y → w 的开销为 3。
 
 <a id="b6"></a>
 
-作为一个简单的练习，试着在 [图 5.3](net-5-2.md#b3) 中找出从结点 <span data-gap="486-1">[…]</span> 到 <span data-gap="486-2">[…]</span> 的最低开销路径，再回想一下自己是怎样算出这条路径的。如果你和大多数人一样，大概是先观察 [图 5.3](net-5-2.md#b3)，沿着从 <span data-gap="486-5">[…]</span> 到 <span data-gap="486-6">[…]</span> 的几条路线走一走，再设法说服自己，选中的那条路径在所有可能的路径中开销最低，就这样找到了从 <span data-gap="486-3">[…]</span> 到 <span data-gap="486-4">[…]</span> 的路径。（你检查了 <span data-gap="486-8">[…]</span> 与 <span data-gap="486-9">[…]</span> 之间全部 <span data-gap="486-7">[…]</span> 条可能的路径吗？大概没有吧！）这种计算就是集中式路由选择算法的一个例子。路由选择算法只在一个地方，也就是你的大脑中运行，掌握着网络的全部信息。大体上说，区分集中式与分散式是对路由选择算法进行分类的一种方式。
+作为一个简单的练习，试着在 [图 5.3](net-5-2.md#b3) 中找出从结点 $u$ 到 $z$ 的最低开销路径，再回想一下自己是怎样算出这条路径的。如果你和大多数人一样，大概是先观察 [图 5.3](net-5-2.md#b3)，沿着从 $u$ 到 $z$ 的几条路线走一走，再设法说服自己，选中的那条路径在所有可能的路径中开销最低，就这样找到了从 $u$ 到 $z$ 的路径。（你检查了 $u$ 与 $z$ 之间全部 <span style="border-bottom:1px dotted currentColor" data-gap="486-7">17</span> 条可能的路径吗？大概没有吧！）这种计算就是集中式路由选择算法的一个例子。路由选择算法只在一个地方，也就是你的大脑中运行，掌握着网络的全部信息。大体上说，区分集中式与分散式是对路由选择算法进行分类的一种方式。
 
 <a id="b7"></a>
 
@@ -68,7 +68,7 @@
 
 <a id="b14"></a>
 
-下面要介绍的链路状态路由选择算法以其发明者的名字命名，称为 Dijkstra 算法。与它密切相关的另一种算法是 Prim 算法。有关图算法的一般性讨论，可参阅 \[Cormen 2001\]。Dijkstra 算法计算从一个结点（源结点，记为 <span style="border-bottom:1px dotted currentColor" data-gap="488-1"><em>u</em></span>）到网络中所有其他结点的最低开销路径。Dijkstra 算法是一种迭代算法，具有如下性质：算法经过 <span data-gap="488-2">[…]</span> 轮迭代后，到 <span data-gap="488-3">[…]</span> 个目的结点的最低开销路径就已确定，而且在通往所有目的结点的最低开销路径中，这 <span data-gap="488-4">[…]</span> 条路径的开销是最小的 <span data-gap="488-5">[…]</span> 个值。下面定义所用的记号。
+下面要介绍的链路状态路由选择算法以其发明者的名字命名，称为 Dijkstra 算法。与它密切相关的另一种算法是 Prim 算法。有关图算法的一般性讨论，可参阅 \[Cormen 2001\]。Dijkstra 算法计算从一个结点（源结点，记为 <span style="border-bottom:1px dotted currentColor" data-gap="488-1"><em>u</em></span>）到网络中所有其他结点的最低开销路径。Dijkstra 算法是一种迭代算法，具有如下性质：算法经过 $k$ 轮迭代后，到 $k$ 个目的结点的最低开销路径就已确定，而且在通往所有目的结点的最低开销路径中，这 $k$ 条路径的开销是最小的 $k$ 个值。下面定义所用的记号。
 
 > 中文第 8 版第 270 页　（仅供参校）第 8 版用 k 表示迭代次数，第 k 次迭代结束时已知通往 k 个目的结点的最低开销路径，这 k 条路径的开销是所有目的结点的最低开销中最小的 k 个。
 
@@ -118,19 +118,19 @@
 
 <a id="b22"></a>
 
-- 在初始化步骤中，从 <span style="border-bottom:1px dotted currentColor" data-gap="490-1"><em>u</em></span> 到其直接相连的邻居 <span style="border-bottom:1px dotted currentColor" data-gap="490-2"><em>v</em></span>、<span style="border-bottom:1px dotted currentColor" data-gap="490-3"><em>x</em></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="490-4"><em>w</em></span> 的当前已知最低路径开销分别初始化为 <span style="border-bottom:1px dotted currentColor" data-gap="490-5">2</span>、<span style="border-bottom:1px dotted currentColor" data-gap="490-6">1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="490-7">5</span>。特别要注意，到 <span style="border-bottom:1px dotted currentColor" data-gap="490-8"><em>w</em></span> 的开销设为 <span style="border-bottom:1px dotted currentColor" data-gap="490-9">5</span>（尽管我们很快就会看到，确实存在一条开销更低的路径），因为这是从 <span style="border-bottom:1px dotted currentColor" data-gap="490-10"><em>u</em></span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="490-11"><em>w</em></span> 的直连链路（一跳）的开销。由于 <span data-gap="490-12">[…]</span> 和 <span data-gap="490-13">[…]</span> 都不与 <span style="border-bottom:1px dotted currentColor" data-gap="490-14"><em>u</em></span> 直接相连，到这两个结点的开销都设为无穷大。
+- 在初始化步骤中，从 <span style="border-bottom:1px dotted currentColor" data-gap="490-1"><em>u</em></span> 到其直接相连的邻居 <span style="border-bottom:1px dotted currentColor" data-gap="490-2"><em>v</em></span>、<span style="border-bottom:1px dotted currentColor" data-gap="490-3"><em>x</em></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="490-4"><em>w</em></span> 的当前已知最低路径开销分别初始化为 <span style="border-bottom:1px dotted currentColor" data-gap="490-5">2</span>、<span style="border-bottom:1px dotted currentColor" data-gap="490-6">1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="490-7">5</span>。特别要注意，到 <span style="border-bottom:1px dotted currentColor" data-gap="490-8"><em>w</em></span> 的开销设为 <span style="border-bottom:1px dotted currentColor" data-gap="490-9">5</span>（尽管我们很快就会看到，确实存在一条开销更低的路径），因为这是从 <span style="border-bottom:1px dotted currentColor" data-gap="490-10"><em>u</em></span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="490-11"><em>w</em></span> 的直连链路（一跳）的开销。由于 $y$ 和 $z$ 都不与 <span style="border-bottom:1px dotted currentColor" data-gap="490-14"><em>u</em></span> 直接相连，到这两个结点的开销都设为无穷大。
 
 > 中文第 8 版第 271 页　（仅供参校）第 8 版表 5-1 从 u 出发，到 v、w、x、y、z 的初始开销依次为 2、5、1、∞、∞。
 
 <a id="b23"></a>
 
-- 在第一轮迭代中，我们在尚未加入集合 <span style="border-bottom:1px dotted currentColor" data-gap="490-15"><em>N</em>′</span> 的结点中，查找截至上一轮迭代结束时开销最低的结点。这个结点是 <span style="border-bottom:1px dotted currentColor" data-gap="490-16"><em>x</em></span>，开销为 <span style="border-bottom:1px dotted currentColor" data-gap="490-17">1</span>，于是将 <span style="border-bottom:1px dotted currentColor" data-gap="490-18"><em>x</em></span> 加入集合 <span style="border-bottom:1px dotted currentColor" data-gap="490-19"><em>N</em>′</span>。随后，执行 LS 算法第 <span data-gap="490-20">[…]</span> 行，更新所有结点 <span style="border-bottom:1px dotted currentColor" data-gap="490-22"><em>v</em></span> 的 <span style="border-bottom:1px dotted currentColor" data-gap="490-21"><em>D</em>(<em>v</em>)</span>，得到 [表 5.1](net-5-2.md#b26) 第二行（步骤 1）所示的结果。到 <span data-gap="490-23">[…]</span> 的路径开销保持不变。我们发现，经过结点 <span style="border-bottom:1px dotted currentColor" data-gap="490-26"><em>x</em></span> 到达 <span style="border-bottom:1px dotted currentColor" data-gap="490-24"><em>w</em></span> 的路径的开销为 <span data-gap="490-27">[…]</span>（初始化结束时的开销为 <span style="border-bottom:1px dotted currentColor" data-gap="490-25">5</span>）。因此，选中这条开销更低的路径，并将从 <span style="border-bottom:1px dotted currentColor" data-gap="490-29"><em>u</em></span> 出发的最短路径上 <span data-gap="490-28">[…]</span> 的前驱设为 <span style="border-bottom:1px dotted currentColor" data-gap="490-30"><em>x</em></span>。类似地，算出到 <span data-gap="490-31">[…]</span>（经过 <span style="border-bottom:1px dotted currentColor" data-gap="490-32"><em>x</em></span>）的开销为 <span data-gap="490-33">[…]</span>，并相应地更新表格。
+- 在第一轮迭代中，我们在尚未加入集合 <span style="border-bottom:1px dotted currentColor" data-gap="490-15"><em>N</em>′</span> 的结点中，查找截至上一轮迭代结束时开销最低的结点。这个结点是 <span style="border-bottom:1px dotted currentColor" data-gap="490-16"><em>x</em></span>，开销为 <span style="border-bottom:1px dotted currentColor" data-gap="490-17">1</span>，于是将 <span style="border-bottom:1px dotted currentColor" data-gap="490-18"><em>x</em></span> 加入集合 <span style="border-bottom:1px dotted currentColor" data-gap="490-19"><em>N</em>′</span>。随后，执行 LS 算法第 <span style="border-bottom:1px dotted currentColor" data-gap="490-20">12</span> 行，更新所有结点 <span style="border-bottom:1px dotted currentColor" data-gap="490-22"><em>v</em></span> 的 <span style="border-bottom:1px dotted currentColor" data-gap="490-21"><em>D</em>(<em>v</em>)</span>，得到 [表 5.1](net-5-2.md#b26) 第二行（步骤 1）所示的结果。到 $v$ 的路径开销保持不变。我们发现，经过结点 <span style="border-bottom:1px dotted currentColor" data-gap="490-26"><em>x</em></span> 到达 <span style="border-bottom:1px dotted currentColor" data-gap="490-24"><em>w</em></span> 的路径的开销为 <span style="border-bottom:1px dotted currentColor" data-gap="490-27">4</span>（初始化结束时的开销为 <span style="border-bottom:1px dotted currentColor" data-gap="490-25">5</span>）。因此，选中这条开销更低的路径，并将从 <span style="border-bottom:1px dotted currentColor" data-gap="490-29"><em>u</em></span> 出发的最短路径上 $w$ 的前驱设为 <span style="border-bottom:1px dotted currentColor" data-gap="490-30"><em>x</em></span>。类似地，算出到 $y$（经过 <span style="border-bottom:1px dotted currentColor" data-gap="490-32"><em>x</em></span>）的开销为 <span style="border-bottom:1px dotted currentColor" data-gap="490-33">2</span>，并相应地更新表格。
 
 > 中文第 8 版第 271 页　（仅供参校）第 8 版表 5-1 中，x 第一个加入 N′，到 v 的开销仍为 2，经 x 到 w 和 y 的开销分别为 4 和 2。
 
 <a id="b24"></a>
 
-- 在第二轮迭代中，发现到结点 <span data-gap="490-34">[…]</span> 和 <span data-gap="490-35">[…]</span> 的路径开销并列最低（均为 2）。我们任意选取其中一个，将 <span data-gap="490-36">[…]</span> 加入集合 <span style="border-bottom:1px dotted currentColor" data-gap="490-37"><em>N</em>′</span>，这样 <span style="border-bottom:1px dotted currentColor" data-gap="490-38"><em>N</em>′</span> 现在就包含 <span data-gap="490-39">[…]</span> 和 <span data-gap="490-40">[…]</span>。通过执行 LS 算法第 <span data-gap="490-44">[…]</span> 行，更新到其余尚未加入 <span style="border-bottom:1px dotted currentColor" data-gap="490-41"><em>N</em>′</span> 的结点（即结点 <span data-gap="490-42">[…]</span> 和 <span data-gap="490-43">[…]</span>）的开销，得到 [表 5.1](net-5-2.md#b26) 第三行所示的结果。
+- 在第二轮迭代中，发现到结点 $v$ 和 $y$ 的路径开销并列最低（均为 2）。我们任意选取其中一个，将 $y$ 加入集合 <span style="border-bottom:1px dotted currentColor" data-gap="490-37"><em>N</em>′</span>，这样 <span style="border-bottom:1px dotted currentColor" data-gap="490-38"><em>N</em>′</span> 现在就包含 $u,x$ 和 $y$。通过执行 LS 算法第 <span style="border-bottom:1px dotted currentColor" data-gap="490-44">12</span> 行，更新到其余尚未加入 <span style="border-bottom:1px dotted currentColor" data-gap="490-41"><em>N</em>′</span> 的结点（即结点 $v,w$ 和 $z$）的开销，得到 [表 5.1](net-5-2.md#b26) 第三行所示的结果。
 
 > 中文第 8 版第 271 页　（仅供参校）第 8 版表 5-1 在同为 2 的 v、y 中先选 y，之后依次加入 v、w、z，最后到 w 和 z 的开销分别为 3 和 4。
 
@@ -142,17 +142,18 @@
 
 表 5.1： 在[图 5.3](net-5-2.md#b3) 的网络上运行链路状态算法
 
-> 校注　表 5.1 跨第 490、491 页。第一页的表头只印出 step，续页补见其余可辨的列名。原页右侧截断，最右侧表头只到 D y p，部分表项也没有印出。
+> 校注　表 5.1 右侧和末行被裁。依据第 8 版表 5-1 补齐，已按本版图 5.3 的边权和本节的选点顺序复算。结点加入 N′ 后，对应栏留空。
 
 <a id="b27"></a>
 
-| 步骤 | <em>N</em> | <em>D</em> <em>v</em> <em>p</em> <em>v</em> | <em>D</em> <em>w</em> <em>p</em> <em>w</em> | <em>D</em> <em>x</em> <em>p</em> <em>x</em> | <em>D</em> <em>y</em> <em>p</em> |
-| --- | --- | --- | --- | --- | --- |
-| 0 | <span style="border-bottom:1px dotted currentColor" data-gap="490-45"><em>u</em></span> | <span style="border-bottom:1px dotted currentColor" data-gap="490-46">2</span>, <span style="border-bottom:1px dotted currentColor" data-gap="490-47"><em>u</em></span> | <span style="border-bottom:1px dotted currentColor" data-gap="490-48">5, <em>u</em></span> | <span style="border-bottom:1px dotted currentColor" data-gap="490-49">1, <em>u</em></span> | <span style="border-bottom:1px dotted currentColor" data-gap="490-50">∞</span> |
-| 1 | <span data-gap="490-51">[…]</span> | <span data-gap="490-52">[…]</span>, <span data-gap="490-53">[…]</span> | <span data-gap="490-54">[…]</span> | <span data-gap="490-55">[…]</span> | <span data-gap="490-56">[…]</span> |
-| 2 | <span data-gap="491-13">[…]</span> | <span data-gap="491-14">[…]</span>, <span data-gap="491-15">[…]</span> | <span data-gap="491-16">[…]</span> | <span data-gap="491-17">[…]</span> | <span data-gap="491-18">[…]</span> |
-| 3 | <span data-gap="491-19">[…]</span> | <span data-gap="491-20">[…]</span> | <span data-gap="491-21">[…]</span> | <span data-gap="491-22">[…]</span> | <span data-gap="491-23">[…]</span> |
-| 4 | <span data-gap="491-24">[…]</span> | <span data-gap="491-25">[…]</span> | <span data-gap="491-26">[…]</span> | <span data-gap="491-27">[…]</span> | <span data-gap="491-28">[…]</span> |
+| 步骤 | <em>N</em>′ | <em>D</em>(v), <em>p</em>(v) | <em>D</em>(w), <em>p</em>(w) | <em>D</em>(x), <em>p</em>(x) | <em>D</em>(y), <em>p</em>(y) | <em>D</em>(z), <em>p</em>(z) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | <span style="border-bottom:1px dotted currentColor" data-gap="490-45"><em>u</em></span> | <span style="border-bottom:1px dotted currentColor" data-gap="490-46">2</span>, <span style="border-bottom:1px dotted currentColor" data-gap="490-47"><em>u</em></span> | <span style="border-bottom:1px dotted currentColor" data-gap="490-48">5, <em>u</em></span> | <span style="border-bottom:1px dotted currentColor" data-gap="490-49">1, <em>u</em></span> | <span style="border-bottom:1px dotted currentColor" data-gap="490-50">∞</span> | ∞ |
+| 1 | <span style="border-bottom:1px dotted currentColor" data-gap="490-51"><em>ux</em></span> | <span style="border-bottom:1px dotted currentColor" data-gap="490-52">2</span>, <span style="border-bottom:1px dotted currentColor" data-gap="490-53"><em>u</em></span> | <span style="border-bottom:1px dotted currentColor" data-gap="490-54">4, <em>x</em></span> | <span style="border-bottom:1px dotted currentColor" data-gap="490-55"></span> | <span style="border-bottom:1px dotted currentColor" data-gap="490-56">2, <em>x</em></span> | ∞ |
+| 2 | <span style="border-bottom:1px dotted currentColor" data-gap="491-13"><em>uxy</em></span> | <span style="border-bottom:1px dotted currentColor" data-gap="491-14">2</span>, <span style="border-bottom:1px dotted currentColor" data-gap="491-15"><em>u</em></span> | <span style="border-bottom:1px dotted currentColor" data-gap="491-16">3, <em>y</em></span> | <span style="border-bottom:1px dotted currentColor" data-gap="491-17"></span> | <span style="border-bottom:1px dotted currentColor" data-gap="491-18"></span> | 4, <em>y</em> |
+| 3 | <span style="border-bottom:1px dotted currentColor" data-gap="491-19"><em>uxyv</em></span> | <span style="border-bottom:1px dotted currentColor" data-gap="491-20"></span> | <span style="border-bottom:1px dotted currentColor" data-gap="491-21">3, <em>y</em></span> | <span style="border-bottom:1px dotted currentColor" data-gap="491-22"></span> | <span style="border-bottom:1px dotted currentColor" data-gap="491-23"></span> | 4, <em>y</em> |
+| 4 | <span style="border-bottom:1px dotted currentColor" data-gap="491-24"><em>uxyvw</em></span> | <span style="border-bottom:1px dotted currentColor" data-gap="491-25"></span> | <span style="border-bottom:1px dotted currentColor" data-gap="491-26"></span> | <span style="border-bottom:1px dotted currentColor" data-gap="491-27"></span> | <span style="border-bottom:1px dotted currentColor" data-gap="491-28"></span> | 4, <em>y</em> |
+| 5 | <em>uxyvwz</em> |   |   |   |   |   |
 
 <a id="b28"></a>
 
@@ -178,13 +179,13 @@ LS 算法终止时，对于每个结点，我们都得到了它在从源结点�
 
 <a id="b32"></a>
 
-这个算法的计算复杂度是多少？也就是说，给定 <span data-gap="491-4">[…]</span> 个结点（不计源结点），在最坏情况下，要做多少计算才能找出从源到所有目的结点的最低开销路径？在第一轮迭代中，需要遍历全部 <span data-gap="491-5">[…]</span> 个结点，才能确定不在 <span style="border-bottom:1px dotted currentColor" data-gap="491-7"><em>N</em>′</span> 中且开销最小的结点 <span style="border-bottom:1px dotted currentColor" data-gap="491-6"><em>w</em></span>。第二轮迭代需要检查 <span data-gap="491-8">[…]</span> 个结点以确定最小开销，第三轮需要检查 <span data-gap="491-9">[…]</span> 个结点，依此类推。综合所有迭代，需要检查的结点总数为 <span data-gap="491-10">[…]</span>，因此我们说，上述 LS 算法实现的最坏情况复杂度为 <span data-gap="491-11">[…]</span> 的平方量级，即 <span data-gap="491-12">[…]</span>。（如果用一种称为堆的数据结构来更巧妙地实现这一算法，就可以在对数时间内找到第 <span style="border-bottom:1px dotted currentColor" data-gap="492-1">9</span> 行所需的最小值，无须耗费线性时间，从而降低复杂度。）
+这个算法的计算复杂度是多少？也就是说，给定 $n$ 个结点（不计源结点），在最坏情况下，要做多少计算才能找出从源到所有目的结点的最低开销路径？在第一轮迭代中，需要遍历全部 $n$ 个结点，才能确定不在 <span style="border-bottom:1px dotted currentColor" data-gap="491-7"><em>N</em>′</span> 中且开销最小的结点 <span style="border-bottom:1px dotted currentColor" data-gap="491-6"><em>w</em></span>。第二轮迭代需要检查 $n-1$ 个结点以确定最小开销，第三轮需要检查 $n-2$ 个结点，依此类推。综合所有迭代，需要检查的结点总数为 $n(n+1)/2$，因此我们说，上述 LS 算法实现的最坏情况复杂度为 $n$ 的平方量级，即 $O(n^2)$。（如果用一种称为堆的数据结构来更巧妙地实现这一算法，就可以在对数时间内找到第 <span style="border-bottom:1px dotted currentColor" data-gap="492-1">9</span> 行所需的最小值，无须耗费线性时间，从而降低复杂度。）
 
 > 中文第 8 版第 271 页　（仅供参校）第 8 版设除源结点外还有 n 个结点，逐轮查找的结点总数为 n + (n − 1) + … + 1 = n(n + 1)/2，因此最坏情况时间复杂度为 O(n²)。
 
 <a id="b33"></a>
 
-结束对 LS 算法的讨论之前，我们来考察一种可能出现的异常现象。[图 5.5](net-5-2.md#b35) 展示了一个简单的网络拓扑，其中链路开销等于链路承载的负载，例如可以用这种方式反映可能经历的时延。在这个例子中，链路开销是不对称的，也就是说，只有链路 <span data-gap="492-4">[…]</span> 两个方向上承载的负载相同时，<span data-gap="492-2">[…]</span> 才等于 <span data-gap="492-3">[…]</span>。在本例中，结点 <span style="border-bottom:1px dotted currentColor" data-gap="492-5"><em>z</em></span> 产生一个单位的流量，发往 <span style="border-bottom:1px dotted currentColor" data-gap="492-6"><em>w</em></span>，结点 <span style="border-bottom:1px dotted currentColor" data-gap="492-7"><em>x</em></span> 也产生一个单位的流量，发往 <span style="border-bottom:1px dotted currentColor" data-gap="492-8"><em>w</em></span>，而结点 <span style="border-bottom:1px dotted currentColor" data-gap="492-9"><em>y</em></span> 注入大小为 <span style="border-bottom:1px dotted currentColor" data-gap="492-10"><em>e</em></span> 的流量，同样发往 <span style="border-bottom:1px dotted currentColor" data-gap="492-11"><em>w</em></span>。初始路由如[图 5.5](net-5-2.md#b35)(a) 所示，各链路的开销对应于所承载的流量大小。
+结束对 LS 算法的讨论之前，我们来考察一种可能出现的异常现象。[图 5.5](net-5-2.md#b35) 展示了一个简单的网络拓扑，其中链路开销等于链路承载的负载，例如可以用这种方式反映可能经历的时延。在这个例子中，链路开销是不对称的，也就是说，只有链路 $(u,v)$ 两个方向上承载的负载相同时，$c(u,v)$ 才等于 $c(v,u)$。在本例中，结点 <span style="border-bottom:1px dotted currentColor" data-gap="492-5"><em>z</em></span> 产生一个单位的流量，发往 <span style="border-bottom:1px dotted currentColor" data-gap="492-6"><em>w</em></span>，结点 <span style="border-bottom:1px dotted currentColor" data-gap="492-7"><em>x</em></span> 也产生一个单位的流量，发往 <span style="border-bottom:1px dotted currentColor" data-gap="492-8"><em>w</em></span>，而结点 <span style="border-bottom:1px dotted currentColor" data-gap="492-9"><em>y</em></span> 注入大小为 <span style="border-bottom:1px dotted currentColor" data-gap="492-10"><em>e</em></span> 的流量，同样发往 <span style="border-bottom:1px dotted currentColor" data-gap="492-11"><em>w</em></span>。初始路由如[图 5.5](net-5-2.md#b35)(a) 所示，各链路的开销对应于所承载的流量大小。
 
 <a id="b35"></a>
 
@@ -196,7 +197,7 @@ LS 算法终止时，对于每个结点，我们都得到了它在从源结点�
 
 <a id="b36"></a>
 
-下一次运行 LS 算法时，结点 <span data-gap="492-12">[…]</span> 根据[图 5.5](net-5-2.md#b35)(a) 中的链路开销，算出沿顺时针方向到 <span style="border-bottom:1px dotted currentColor" data-gap="492-13"><em>w</em></span> 的路径开销为 <span data-gap="492-14">[…]</span>，而沿逆时针方向到 <span style="border-bottom:1px dotted currentColor" data-gap="493-1"><em>w</em></span> 的路径（它先前一直使用的路径）开销为 <span data-gap="493-2">[…]</span>。因此，<span data-gap="493-3">[…]</span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="493-4"><em>w</em></span> 的最低开销路径现在沿顺时针方向。同样，<span style="border-bottom:1px dotted currentColor" data-gap="493-5"><em>x</em></span> 确定它到 <span style="border-bottom:1px dotted currentColor" data-gap="493-6"><em>w</em></span> 的新最低开销路径也是顺时针方向的，结果各链路开销变为[图 5.5](net-5-2.md#b35)(b) 所示的值。再次运行 LS 算法时，结点 <span style="border-bottom:1px dotted currentColor" data-gap="493-7"><em>x</em></span>、<span style="border-bottom:1px dotted currentColor" data-gap="493-8"><em>y</em></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="493-9"><em>z</em></span> 都发现沿逆时针方向到 <span style="border-bottom:1px dotted currentColor" data-gap="493-10"><em>w</em></span> 有一条开销为零的路径，于是都把流量转到逆时针方向的路由上。再下一次运行 LS 算法时，<span style="border-bottom:1px dotted currentColor" data-gap="493-11"><em>x</em>、<em>y</em></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="493-12"><em>z</em></span> 又都把流量转到顺时针方向的路由上。
+下一次运行 LS 算法时，结点 $y$ 根据[图 5.5](net-5-2.md#b35)(a) 中的链路开销，算出沿顺时针方向到 <span style="border-bottom:1px dotted currentColor" data-gap="492-13"><em>w</em></span> 的路径开销为 <span style="border-bottom:1px dotted currentColor" data-gap="492-14">1</span>，而沿逆时针方向到 <span style="border-bottom:1px dotted currentColor" data-gap="493-1"><em>w</em></span> 的路径（它先前一直使用的路径）开销为 $1+e$。因此，$y$ 到 <span style="border-bottom:1px dotted currentColor" data-gap="493-4"><em>w</em></span> 的最低开销路径现在沿顺时针方向。同样，<span style="border-bottom:1px dotted currentColor" data-gap="493-5"><em>x</em></span> 确定它到 <span style="border-bottom:1px dotted currentColor" data-gap="493-6"><em>w</em></span> 的新最低开销路径也是顺时针方向的，结果各链路开销变为[图 5.5](net-5-2.md#b35)(b) 所示的值。再次运行 LS 算法时，结点 <span style="border-bottom:1px dotted currentColor" data-gap="493-7"><em>x</em></span>、<span style="border-bottom:1px dotted currentColor" data-gap="493-8"><em>y</em></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="493-9"><em>z</em></span> 都发现沿逆时针方向到 <span style="border-bottom:1px dotted currentColor" data-gap="493-10"><em>w</em></span> 有一条开销为零的路径，于是都把流量转到逆时针方向的路由上。再下一次运行 LS 算法时，<span style="border-bottom:1px dotted currentColor" data-gap="493-11"><em>x</em>、<em>y</em></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="493-12"><em>z</em></span> 又都把流量转到顺时针方向的路由上。
 
 <a id="b37"></a>
 
@@ -216,31 +217,29 @@ LS 算法使用全局信息，距离向量（DV）算法则是一种迭代的、
 
 <a id="b41"></a>
 
-在介绍 DV 算法之前，我们先来看看不同结点对之间的最低开销有何联系。设 <span data-gap="494-1">[…]</span> 为从结点 <span data-gap="494-2">[…]</span> 到结点 <span data-gap="494-3">[…]</span> 的最低开销。著名的贝尔曼–福特方程给出了这些最低开销之间的关系，即
+在介绍 DV 算法之前，我们先来看看不同结点对之间的最低开销有何联系。设 $d_x(y)$ 为从结点 $x$ 到结点 $y$ 的最低开销。著名的贝尔曼–福特方程给出了这些最低开销之间的关系，即
 
 > 中文第 8 版第 273 页　（仅供参校）第 8 版式 (5-1) 为 dₓ(y) = minᵥ {c(x,v) + dᵥ(y)}，其中 v 遍历 x 的全部邻居，dₓ(y) 表示从 x 到 y 的最低路径开销。
 
 <a id="b42"></a>
 
-<span data-gap="494-4">[…]</span><br>仅供参校 · 中文第 8 版 / Chinese 8th ed. · PDF p. 273
-
 $$
-d_x(y)=\min_{v}\{c(x,v)+d_v(y)\}
+d_x(y)=\min_v\{c(x,v)+d_v(y)\}
 $$
 
 <a id="b43"></a>
 
-其中，方程中的 <span data-gap="494-5">[…]</span> 是对 <span data-gap="494-6">[…]</span> 的所有邻居取的。贝尔曼–福特方程很直观。确实，从 <span data-gap="494-7">[…]</span> 走到 <span data-gap="494-8">[…]</span> 之后，如果再沿着从 <span data-gap="494-9">[…]</span> 到 <span data-gap="494-10">[…]</span> 的最低开销路径走，整条路径的开销就是 <span data-gap="494-11">[…]</span>。由于第一步必定要走到某个邻居 <span data-gap="494-12">[…]</span>，因此从 <span data-gap="494-13">[…]</span> 到 <span data-gap="494-14">[…]</span> 的最低开销就是在所有邻居 <span data-gap="494-16">[…]</span> 中取 <span data-gap="494-15">[…]</span> 的最小值。
+其中，方程中的 $\min_v$ 是对 $x$ 的所有邻居取的。贝尔曼–福特方程很直观。确实，从 $x$ 走到 $v$ 之后，如果再沿着从 $v$ 到 $y$ 的最低开销路径走，整条路径的开销就是 $c(x,v)+d_v(y)$。由于第一步必定要走到某个邻居 $v$，因此从 $x$ 到 $y$ 的最低开销就是在所有邻居 $v$ 中取 $c(x,v)+d_v(y)$ 的最小值。
 
 <a id="b44"></a>
 
-如果你仍对这个方程的正确性有所怀疑，我们不妨用 [图 5.3](net-5-2.md#b3) 中的源结点 <span style="border-bottom:1px dotted currentColor" data-gap="494-17"><em>u</em></span> 和目的结点 <span data-gap="494-18">[…]</span> 来验证一下。源结点 <span style="border-bottom:1px dotted currentColor" data-gap="494-19"><em>u</em></span> 有三个邻居，即结点 <span style="border-bottom:1px dotted currentColor" data-gap="494-20"><em>v</em></span>、<span style="border-bottom:1px dotted currentColor" data-gap="494-21"><em>x</em></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="494-22"><em>w</em></span>。沿图中的各条路径走一走，不难看出 <span data-gap="494-23">[…]</span>、<span data-gap="494-24">[…]</span> 且 <span data-gap="494-25">[…]</span>。把这些值连同开销 <span data-gap="494-26">[…]</span>、<span data-gap="494-27">[…]</span> 和 <span data-gap="494-28">[…]</span> 一并代入[式 5.1](net-5-2.md#b42)，得到 <span data-gap="494-29">[…]</span>。这个结果显然是正确的，而且与针对同一网络运行 Dijkstra 算法所得的结果完全一致。这个简单的验证应该有助于消除你的疑虑。
+如果你仍对这个方程的正确性有所怀疑，我们不妨用 [图 5.3](net-5-2.md#b3) 中的源结点 <span style="border-bottom:1px dotted currentColor" data-gap="494-17"><em>u</em></span> 和目的结点 $z$ 来验证一下。源结点 <span style="border-bottom:1px dotted currentColor" data-gap="494-19"><em>u</em></span> 有三个邻居，即结点 <span style="border-bottom:1px dotted currentColor" data-gap="494-20"><em>v</em></span>、<span style="border-bottom:1px dotted currentColor" data-gap="494-21"><em>x</em></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="494-22"><em>w</em></span>。沿图中的各条路径走一走，不难看出 $d_v(z)=5$、$d_x(z)=3$ 且 $d_w(z)=3$。把这些值连同开销 $c(u,v)=2$、$c(u,x)=1$ 和 $c(u,w)=5$ 一并代入[式 5.1](net-5-2.md#b42)，得到 $d_u(z)=\min\{2+5,5+3,1+3\}=4$。这个结果显然是正确的，而且与针对同一网络运行 Dijkstra 算法所得的结果完全一致。这个简单的验证应该有助于消除你的疑虑。
 
 > 中文第 8 版第 273 页　（仅供参校）第 8 版以 z 为目的结点，经 v、w、x 的总开销分别为 2 + 5、5 + 3、1 + 3，因此 dᵤ(z) = 4。
 
 <a id="b45"></a>
 
-贝尔曼–福特方程除了在理论上引人入胜，还有重大的实际意义。它的解给出了结点 <span data-gap="495-1">[…]</span> 的转发表项。要看清这一点，设 <span data-gap="495-2">[…]</span> 是使[式 5.1](net-5-2.md#b42) 取得最小值的任意一个邻居结点。那么，如果结点 <span data-gap="495-3">[…]</span> 想沿一条最低开销路径向结点 <span data-gap="495-4">[…]</span> 发送分组，第一步就应当把分组转发到结点 <span data-gap="495-5">[…]</span>。因此，结点 <span data-gap="495-6">[…]</span> 的转发表应当把结点 <span data-gap="495-7">[…]</span> 指定为通往最终目的地 <span data-gap="495-8">[…]</span> 的下一跳路由器。贝尔曼–福特方程的另一个重要实际贡献是，它提示了 DV 算法中相邻结点之间应当怎样通信。
+贝尔曼–福特方程除了在理论上引人入胜，还有重大的实际意义。它的解给出了结点 $x$ 的转发表项。要看清这一点，设 $v^*$ 是使[式 5.1](net-5-2.md#b42) 取得最小值的任意一个邻居结点。那么，如果结点 $x$ 想沿一条最低开销路径向结点 $y$ 发送分组，第一步就应当把分组转发到结点 $v^*$。因此，结点 $x$ 的转发表应当把结点 $v^*$ 指定为通往最终目的地 $y$ 的下一跳路由器。贝尔曼–福特方程的另一个重要实际贡献是，它提示了 DV 算法中相邻结点之间应当怎样通信。
 
 <a id="b46"></a>
 
@@ -248,7 +247,7 @@ $$
 
 <a id="b47"></a>
 
-- 对每个邻居 <span data-gap="495-20">[…]</span>，保存从 <span style="border-bottom:1px dotted currentColor" data-gap="495-22"><em>x</em></span> 到与其直接相连的邻居 <span data-gap="495-23">[…]</span> 的开销 <span data-gap="495-21">[…]</span>
+- 对每个邻居 $v$，保存从 <span style="border-bottom:1px dotted currentColor" data-gap="495-22"><em>x</em></span> 到与其直接相连的邻居 $v$ 的开销 $c(x,v)$
 
 <a id="b48"></a>
 
@@ -256,11 +255,11 @@ $$
 
 <a id="b49"></a>
 
-- 各邻居的距离向量，即对 <span data-gap="495-29">[…]</span> 的每个邻居 <span data-gap="495-28">[…]</span>，保存 <strong><em>D</em></strong><span data-gap="495-27">[…]</span>
+- 各邻居的距离向量，即对 $x$ 的每个邻居 $v$，保存 <strong><em>D</em></strong>${}_v=[D_v(y):y\in N]$
 
 <a id="b50"></a>
 
-在这种分布式异步算法中，每个结点不时地向它的每个邻居发送一份自己的距离向量副本。当结点 <span style="border-bottom:1px dotted currentColor" data-gap="495-30"><em>x</em></span> 从任意一个邻居 <span data-gap="495-31">[…]</span> 收到新的距离向量时，它会保存 <span data-gap="495-32">[…]</span> 的距离向量，再利用贝尔曼–福特方程，按以下方式更新自己的距离向量。
+在这种分布式异步算法中，每个结点不时地向它的每个邻居发送一份自己的距离向量副本。当结点 <span style="border-bottom:1px dotted currentColor" data-gap="495-30"><em>x</em></span> 从任意一个邻居 $w$ 收到新的距离向量时，它会保存 $w$ 的距离向量，再利用贝尔曼–福特方程，按以下方式更新自己的距离向量。
 
 > 中文第 8 版第 274 页　（仅供参校）第 8 版在距离向量更新中写作 Dₓ(y) = minᵥ {c(x,v) + Dᵥ(y)}，其中大写 D 表示当前估计值，小写 d 表示实际的最低开销。
 
@@ -270,7 +269,7 @@ $$
 
 <a id="b52"></a>
 
-如果经过这一步更新，结点 <span style="border-bottom:1px dotted currentColor" data-gap="496-1"><em>x</em></span> 的距离向量发生了变化，那么结点 <em>x</em> 就会把更新后的距离向量发送给每个邻居，这些邻居随后又可以更新各自的距离向量。奇妙的是，只要所有结点都继续以异步方式交换各自的距离向量，每个开销估计值 <span style="border-bottom:1px dotted currentColor" data-gap="496-2"><em>D</em><sub>x</sub>(<em>y</em>)</span> 都会收敛到 <span data-gap="496-3">[…]</span>，即从结点 <span style="border-bottom:1px dotted currentColor" data-gap="496-4"><em>x</em></span> 到结点 <span style="border-bottom:1px dotted currentColor" data-gap="496-5"><em>y</em></span> 的实际最低开销 \[Bertsekas 1991\]！
+如果经过这一步更新，结点 <span style="border-bottom:1px dotted currentColor" data-gap="496-1"><em>x</em></span> 的距离向量发生了变化，那么结点 <em>x</em> 就会把更新后的距离向量发送给每个邻居，这些邻居随后又可以更新各自的距离向量。奇妙的是，只要所有结点都继续以异步方式交换各自的距离向量，每个开销估计值 <span style="border-bottom:1px dotted currentColor" data-gap="496-2"><em>D</em><sub>x</sub>(<em>y</em>)</span> 都会收敛到 $d_x(y)$，即从结点 <span style="border-bottom:1px dotted currentColor" data-gap="496-4"><em>x</em></span> 到结点 <span style="border-bottom:1px dotted currentColor" data-gap="496-5"><em>y</em></span> 的实际最低开销 \[Bertsekas 1991\]！
 
 <a id="b53"></a>
 
@@ -282,7 +281,7 @@ $$
 
 <a id="b55"></a>
 
-> PDF 右侧页边截去了部分算法内容，包括第 17 行的末尾。
+> 第 11、17 行右侧被裁，依据第 8 版中文版同一算法补齐（PDF 第 274 页）。
 
 <a id="b56"></a>
 
@@ -297,20 +296,20 @@ $$
 8
 9   loop
 10      wait (until I see a link cost change to some neighbor w or
-11              until I receive a distance vector from some neighbor
+11              until I receive a distance vector from some neighbor w)
 12
 13      for each y in N:
 14          Dx(y) = minv{c(x,v) + Dv(y)}
 15
 16   if Dx(y) changed for any destination y
-17          send distance vector Dx = [Dx(y): y in N] to all neighbo
+17          send distance vector Dx = [Dx(y): y in N] to all neighbors
 18
 19  forever
 ```
 
 <a id="b57"></a>
 
-在 DV 算法中，当结点 <span style="border-bottom:1px dotted currentColor" data-gap="496-7"><em>x</em></span> 发现与它直接相连的一条链路的开销发生变化，或者从某个邻居收到距离向量更新时，就会更新自己的距离向量估计值。不过，要更新转发表中对应于给定目的地 <span style="border-bottom:1px dotted currentColor" data-gap="496-8"><em>y</em></span> 的表项，结点 <em>x</em> 真正需要知道的是通往 <span style="border-bottom:1px dotted currentColor" data-gap="496-11"><em>y</em></span> 的最短路径上充当下一跳路由器的邻居结点 <span data-gap="496-10">[…]</span>（<em>y</em>），而非到 <span style="border-bottom:1px dotted currentColor" data-gap="496-9"><em>y</em></span> 的最短路径距离。正如你所预料的，下一跳路由器 <span data-gap="496-12">[…]</span> 就是使 DV 算法第 <span style="border-bottom:1px dotted currentColor" data-gap="497-1">14</span> 行取得最小值的邻居 <em>v</em>。（如果有多个邻居 <em>v</em> 都能使这个值最小，那么 <span data-gap="497-2">[…]</span>（<span style="border-bottom:1px dotted currentColor" data-gap="497-3"><em>y</em></span>）可以是其中任意一个。）因此，在第 <span data-gap="497-4">[…]</span> 行中，对于每个目的地 <span style="border-bottom:1px dotted currentColor" data-gap="497-5"><em>y</em></span>，结点 <span style="border-bottom:1px dotted currentColor" data-gap="497-6"><em>x</em></span> 还会确定 <span data-gap="497-7">[…]</span>，并更新转发表中对应于目的地 <span style="border-bottom:1px dotted currentColor" data-gap="497-8"><em>y</em></span> 的表项。
+在 DV 算法中，当结点 <span style="border-bottom:1px dotted currentColor" data-gap="496-7"><em>x</em></span> 发现与它直接相连的一条链路的开销发生变化，或者从某个邻居收到距离向量更新时，就会更新自己的距离向量估计值。不过，要更新转发表中对应于给定目的地 <span style="border-bottom:1px dotted currentColor" data-gap="496-8"><em>y</em></span> 的表项，结点 <em>x</em> 真正需要知道的是通往 <span style="border-bottom:1px dotted currentColor" data-gap="496-11"><em>y</em></span> 的最短路径上充当下一跳路由器的邻居结点 $v^*$（<em>y</em>），而非到 <span style="border-bottom:1px dotted currentColor" data-gap="496-9"><em>y</em></span> 的最短路径距离。正如你所预料的，下一跳路由器 $v^*(y)$ 就是使 DV 算法第 <span style="border-bottom:1px dotted currentColor" data-gap="497-1">14</span> 行取得最小值的邻居 <em>v</em>。（如果有多个邻居 <em>v</em> 都能使这个值最小，那么 $v^*$（<span style="border-bottom:1px dotted currentColor" data-gap="497-3"><em>y</em></span>）可以是其中任意一个。）因此，在第 <span style="border-bottom:1px dotted currentColor" data-gap="497-4">13–14</span> 行中，对于每个目的地 <span style="border-bottom:1px dotted currentColor" data-gap="497-5"><em>y</em></span>，结点 <span style="border-bottom:1px dotted currentColor" data-gap="497-6"><em>x</em></span> 还会确定 $v^*(y)$，并更新转发表中对应于目的地 <span style="border-bottom:1px dotted currentColor" data-gap="497-8"><em>y</em></span> 的表项。
 
 <a id="b58"></a>
 
@@ -386,11 +385,13 @@ $$
 
 <a id="b64"></a>
 
-<span data-gap="499-18">[…]</span>
+$$
+\begin{aligned}D_x(x)&=0\\D_x(y)&=\min\{c(x,y)+D_y(y),c(x,z)+D_z(y)\}\\&=\min\{2+0,7+1\}=2\\D_x(z)&=\min\{c(x,y)+D_y(z),c(x,z)+D_z(z)\}\\&=\min\{2+1,7+0\}=3\end{aligned}
+$$
 
 <a id="b65"></a>
 
-因此，第二列针对每个结点，给出了该结点的新距离向量以及刚从各邻居收到的距离向量。例如，注意结点 <span style="border-bottom:1px dotted currentColor" data-gap="499-1"><em>x</em></span> 对到达结点 <span style="border-bottom:1px dotted currentColor" data-gap="499-2"><em>z</em></span> 的最低开销的估计值 <span style="border-bottom:1px dotted currentColor" data-gap="499-3"><em>D</em><sub>x</sub>(<em>z</em>)</span> 已从 <span style="border-bottom:1px dotted currentColor" data-gap="499-4">7</span> 变为 <span style="border-bottom:1px dotted currentColor" data-gap="499-5">3</span>。还要注意，对于结点 <span style="border-bottom:1px dotted currentColor" data-gap="499-6"><em>x</em></span>，邻居结点 <span style="border-bottom:1px dotted currentColor" data-gap="499-7"><em>y</em></span> 使 DV 算法的第 14 行取得最小值。因此，在算法的这个阶段，结点 <em>x</em> 处有 <span data-gap="499-8">[…]</span> 且 <span data-gap="499-9">[…]</span>。
+因此，第二列针对每个结点，给出了该结点的新距离向量以及刚从各邻居收到的距离向量。例如，注意结点 <span style="border-bottom:1px dotted currentColor" data-gap="499-1"><em>x</em></span> 对到达结点 <span style="border-bottom:1px dotted currentColor" data-gap="499-2"><em>z</em></span> 的最低开销的估计值 <span style="border-bottom:1px dotted currentColor" data-gap="499-3"><em>D</em><sub>x</sub>(<em>z</em>)</span> 已从 <span style="border-bottom:1px dotted currentColor" data-gap="499-4">7</span> 变为 <span style="border-bottom:1px dotted currentColor" data-gap="499-5">3</span>。还要注意，对于结点 <span style="border-bottom:1px dotted currentColor" data-gap="499-6"><em>x</em></span>，邻居结点 <span style="border-bottom:1px dotted currentColor" data-gap="499-7"><em>y</em></span> 使 DV 算法的第 14 行取得最小值。因此，在算法的这个阶段，结点 <em>x</em> 处有 $v^*(y)=y$ 且 $v^*(z)=y$。
 
 > 中文第 8 版第 276 页　（仅供参校）第 8 版在这一步给出 v\*(y) = y 和 v\*(z) = y，即 x 去往 y、z 的下一跳都是 y。
 
@@ -408,21 +409,21 @@ $$
 
 <a id="b69"></a>
 
-运行 DV 算法的结点检测到自己与某个邻居之间的链路开销发生变化（第 <span style="border-bottom:1px dotted currentColor" data-gap="499-15">10–11</span> 行）时，就会更新自己的距离向量（第 <span style="border-bottom:1px dotted currentColor" data-gap="499-16">13–14</span> 行）。如果最低开销发生了变化，它就把自己的新距离向量通知各邻居（第 <span style="border-bottom:1px dotted currentColor" data-gap="499-17">16–17</span> 行）。[图 5.7](net-5-2.md#b74)(a) 展示了从 <span style="border-bottom:1px dotted currentColor" data-gap="500-1"><em>y</em></span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="500-2"><em>x</em></span> 的链路开销由 <span style="border-bottom:1px dotted currentColor" data-gap="500-3">4</span> 变为 <span style="border-bottom:1px dotted currentColor" data-gap="500-4">1</span> 的情形。这里我们只关注 <span data-gap="500-5">[…]</span> 和 <span data-gap="500-6">[…]</span> 的距离表中与目的地 <span style="border-bottom:1px dotted currentColor" data-gap="500-7"><em>x</em></span> 对应的表项。DV 算法使以下事件依次发生。
+运行 DV 算法的结点检测到自己与某个邻居之间的链路开销发生变化（第 <span style="border-bottom:1px dotted currentColor" data-gap="499-15">10–11</span> 行）时，就会更新自己的距离向量（第 <span style="border-bottom:1px dotted currentColor" data-gap="499-16">13–14</span> 行）。如果最低开销发生了变化，它就把自己的新距离向量通知各邻居（第 <span style="border-bottom:1px dotted currentColor" data-gap="499-17">16–17</span> 行）。[图 5.7](net-5-2.md#b74)(a) 展示了从 <span style="border-bottom:1px dotted currentColor" data-gap="500-1"><em>y</em></span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="500-2"><em>x</em></span> 的链路开销由 <span style="border-bottom:1px dotted currentColor" data-gap="500-3">4</span> 变为 <span style="border-bottom:1px dotted currentColor" data-gap="500-4">1</span> 的情形。这里我们只关注 $y$ 和 $z$ 的距离表中与目的地 <span style="border-bottom:1px dotted currentColor" data-gap="500-7"><em>x</em></span> 对应的表项。DV 算法使以下事件依次发生。
 
 > 中文第 8 版第 276 页　（仅供参校）第 8 版图 5-7 的开销下降示例中，t₀ 时 y 发现到 x 的直连开销从 4 降为 1，t₁ 时 z 更新为 2，t₂ 时 y 不再发送更新。
 
 <a id="b70"></a>
 
-- 在时刻 <span data-gap="500-8">[…]</span>，<span style="border-bottom:1px dotted currentColor" data-gap="500-9"><em>y</em></span> 检测到链路开销发生变化（开销从 <span style="border-bottom:1px dotted currentColor" data-gap="500-10">4</span> 变为 <span style="border-bottom:1px dotted currentColor" data-gap="500-11">1</span>），于是更新自己的距离向量。由于距离向量发生了变化，它便把这一变化通知各邻居。
+- 在时刻 $t_0$，<span style="border-bottom:1px dotted currentColor" data-gap="500-9"><em>y</em></span> 检测到链路开销发生变化（开销从 <span style="border-bottom:1px dotted currentColor" data-gap="500-10">4</span> 变为 <span style="border-bottom:1px dotted currentColor" data-gap="500-11">1</span>），于是更新自己的距离向量。由于距离向量发生了变化，它便把这一变化通知各邻居。
 
 <a id="b71"></a>
 
-- 在时刻 <span data-gap="500-12">[…]</span>，<span style="border-bottom:1px dotted currentColor" data-gap="500-13"><em>z</em></span> 收到 <span style="border-bottom:1px dotted currentColor" data-gap="500-14"><em>y</em></span> 发来的更新，随即更新自己的表。它算出到 <span style="border-bottom:1px dotted currentColor" data-gap="500-15"><em>x</em></span> 的新最低开销（从 <span data-gap="500-16">[…]</span> 降至 <span data-gap="500-17">[…]</span>），并把新的距离向量发送给各邻居。
+- 在时刻 $t_1$，<span style="border-bottom:1px dotted currentColor" data-gap="500-13"><em>z</em></span> 收到 <span style="border-bottom:1px dotted currentColor" data-gap="500-14"><em>y</em></span> 发来的更新，随即更新自己的表。它算出到 <span style="border-bottom:1px dotted currentColor" data-gap="500-15"><em>x</em></span> 的新最低开销（从 <span style="border-bottom:1px dotted currentColor" data-gap="500-16">5</span> 降至 <span style="border-bottom:1px dotted currentColor" data-gap="500-17">2</span>），并把新的距离向量发送给各邻居。
 
 <a id="b72"></a>
 
-- 在时刻 <span data-gap="500-18">[…]</span>，<span style="border-bottom:1px dotted currentColor" data-gap="500-19"><em>y</em></span> 收到 <span data-gap="500-20">[…]</span> 的更新，并更新自己的距离表。<span data-gap="500-21">[…]</span> 的各项最低开销都没有变化，因此 <span style="border-bottom:1px dotted currentColor" data-gap="500-22"><em>y</em></span> 不向 <span style="border-bottom:1px dotted currentColor" data-gap="500-23"><em>z</em></span> 发送任何报文。算法进入静止状态。
+- 在时刻 $t_2$，<span style="border-bottom:1px dotted currentColor" data-gap="500-19"><em>y</em></span> 收到 $z$ 的更新，并更新自己的距离表。$y$ 的各项最低开销都没有变化，因此 <span style="border-bottom:1px dotted currentColor" data-gap="500-22"><em>y</em></span> 不向 <span style="border-bottom:1px dotted currentColor" data-gap="500-23"><em>z</em></span> 发送任何报文。算法进入静止状态。
 
 <a id="b74"></a>
 
@@ -442,37 +443,35 @@ $$
 
 <a id="b77"></a>
 
-<strong>1.</strong> 在链路开销变化之前，<span data-gap="500-30">[…]</span>、<span data-gap="500-31">[…]</span>、<span data-gap="500-32">[…]</span> 且 <span data-gap="500-33">[…]</span>。在时刻 <span data-gap="500-34">[…]</span>，<span style="border-bottom:1px dotted currentColor" data-gap="500-35"><em>y</em></span> 检测到链路开销发生了变化（开销从 <span style="border-bottom:1px dotted currentColor" data-gap="500-36">4</span> 变为 <span style="border-bottom:1px dotted currentColor" data-gap="500-37">60</span>）。<em>y</em> 算出自己到 <span style="border-bottom:1px dotted currentColor" data-gap="500-38"><em>x</em></span> 的新最低开销为
+<strong>1.</strong> 在链路开销变化之前，$D_y(x)=4$、$D_y(z)=1$、$D_z(y)=1$ 且 $D_z(x)=5$。在时刻 $t_0$，<span style="border-bottom:1px dotted currentColor" data-gap="500-35"><em>y</em></span> 检测到链路开销发生了变化（开销从 <span style="border-bottom:1px dotted currentColor" data-gap="500-36">4</span> 变为 <span style="border-bottom:1px dotted currentColor" data-gap="500-37">60</span>）。<em>y</em> 算出自己到 <span style="border-bottom:1px dotted currentColor" data-gap="500-38"><em>x</em></span> 的新最低开销为
 
 > 中文第 8 版第 276 页　（仅供参校）第 8 版中，y 和 z 到 x 的原开销分别为 4 和 5，y 与 z 之间的开销为 1，t₀ 时 y 到 x 的直连开销升至 60，y 依据旧通告算得 min{60 + 0, 1 + 5} = 6。
 
 <a id="b78"></a>
 
-<span data-gap="501-58">[…]</span><br>仅供参校 · 中文第 8 版 / Chinese 8th ed. · PDF p. 276
-
 $$
-D_y(x)=\min\{60+0,\;1+5\}=6
+D_y(x)=\min\{c(y,x)+D_x(x),c(y,z)+D_z(x)\}=\min\{60+0,1+5\}=6
 $$
 
 <a id="b79"></a>
 
-当然，凭借我们对全网的了解，可以看出这个经由 <span style="border-bottom:1px dotted currentColor" data-gap="501-1"><em>z</em></span> 的新开销是错的。但结点 <em>y</em> 掌握的信息仅限于，它直接到 <span style="border-bottom:1px dotted currentColor" data-gap="501-2"><em>x</em></span> 的开销是 <span style="border-bottom:1px dotted currentColor" data-gap="501-3">60</span>，而且 <span style="border-bottom:1px dotted currentColor" data-gap="501-4"><em>z</em></span> 上一次告诉 <span style="border-bottom:1px dotted currentColor" data-gap="501-5"><em>y</em></span>，<span style="border-bottom:1px dotted currentColor" data-gap="501-6"><em>z</em></span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="501-7"><em>x</em></span> 的开销为 <span data-gap="501-8">[…]</span>。因此，为了到达 <span style="border-bottom:1px dotted currentColor" data-gap="501-9"><em>x</em></span>，y 现在会选择经由 <em>z</em> 的路由，满以为 <span style="border-bottom:1px dotted currentColor" data-gap="501-10"><em>z</em></span> 能以 <span data-gap="501-12">[…]</span> 的开销到达 <span style="border-bottom:1px dotted currentColor" data-gap="501-11"><em>x</em></span>。从 <span data-gap="501-13">[…]</span> 起，就出现了一个路由环路。为了到达 <span style="border-bottom:1px dotted currentColor" data-gap="501-14"><em>x</em></span>，<span style="border-bottom:1px dotted currentColor" data-gap="501-15"><em>y</em></span> 选择经由 <em>z</em> 的路由，而 <em>z</em> 又选择经由 <span style="border-bottom:1px dotted currentColor" data-gap="501-16"><em>y</em></span> 的路由。路由环路就像一个黑洞，从 <span data-gap="501-20">[…]</span> 起，任何目的地为 <span style="border-bottom:1px dotted currentColor" data-gap="501-17"><em>x</em></span> 的分组一旦到达 <span data-gap="501-18">[…]</span> 或 <span data-gap="501-19">[…]</span>，就会在这两个结点之间永远来回打转（或者直到转发表发生变化为止）。
+当然，凭借我们对全网的了解，可以看出这个经由 <span style="border-bottom:1px dotted currentColor" data-gap="501-1"><em>z</em></span> 的新开销是错的。但结点 <em>y</em> 掌握的信息仅限于，它直接到 <span style="border-bottom:1px dotted currentColor" data-gap="501-2"><em>x</em></span> 的开销是 <span style="border-bottom:1px dotted currentColor" data-gap="501-3">60</span>，而且 <span style="border-bottom:1px dotted currentColor" data-gap="501-4"><em>z</em></span> 上一次告诉 <span style="border-bottom:1px dotted currentColor" data-gap="501-5"><em>y</em></span>，<span style="border-bottom:1px dotted currentColor" data-gap="501-6"><em>z</em></span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="501-7"><em>x</em></span> 的开销为 <span style="border-bottom:1px dotted currentColor" data-gap="501-8">5</span>。因此，为了到达 <span style="border-bottom:1px dotted currentColor" data-gap="501-9"><em>x</em></span>，y 现在会选择经由 <em>z</em> 的路由，满以为 <span style="border-bottom:1px dotted currentColor" data-gap="501-10"><em>z</em></span> 能以 <span style="border-bottom:1px dotted currentColor" data-gap="501-12">5</span> 的开销到达 <span style="border-bottom:1px dotted currentColor" data-gap="501-11"><em>x</em></span>。从 $t_1$ 起，就出现了一个路由环路。为了到达 <span style="border-bottom:1px dotted currentColor" data-gap="501-14"><em>x</em></span>，<span style="border-bottom:1px dotted currentColor" data-gap="501-15"><em>y</em></span> 选择经由 <em>z</em> 的路由，而 <em>z</em> 又选择经由 <span style="border-bottom:1px dotted currentColor" data-gap="501-16"><em>y</em></span> 的路由。路由环路就像一个黑洞，从 $t_1$ 起，任何目的地为 <span style="border-bottom:1px dotted currentColor" data-gap="501-17"><em>x</em></span> 的分组一旦到达 $y$ 或 $z$，就会在这两个结点之间永远来回打转（或者直到转发表发生变化为止）。
 
 <a id="b80"></a>
 
-<strong>2.</strong> 由于结点 <span style="border-bottom:1px dotted currentColor" data-gap="501-21"><em>y</em></span> 已经算出了到 <span style="border-bottom:1px dotted currentColor" data-gap="501-22"><em>x</em></span> 的新最低开销，它在时刻 <span data-gap="501-24">[…]</span> 将自己的新距离向量通知 <span style="border-bottom:1px dotted currentColor" data-gap="501-23"><em>z</em></span>。
+<strong>2.</strong> 由于结点 <span style="border-bottom:1px dotted currentColor" data-gap="501-21"><em>y</em></span> 已经算出了到 <span style="border-bottom:1px dotted currentColor" data-gap="501-22"><em>x</em></span> 的新最低开销，它在时刻 $t_1$ 将自己的新距离向量通知 <span style="border-bottom:1px dotted currentColor" data-gap="501-23"><em>z</em></span>。
 
 <a id="b81"></a>
 
-<strong>3.</strong> 在 <span data-gap="501-25">[…]</span> 之后的某个时刻，<span style="border-bottom:1px dotted currentColor" data-gap="501-26"><em>z</em></span> 收到 <span style="border-bottom:1px dotted currentColor" data-gap="501-27"><em>y</em></span> 的新距离向量，从中得知 <span style="border-bottom:1px dotted currentColor" data-gap="501-28"><em>y</em></span> 到 <em>x</em> 的最低开销为 6。<span style="border-bottom:1px dotted currentColor" data-gap="501-29"><em>z</em></span> 知道自己可以用 <span style="border-bottom:1px dotted currentColor" data-gap="501-31">1</span> 的开销到达 <span style="border-bottom:1px dotted currentColor" data-gap="501-30"><em>y</em></span>，因此算出到 <span style="border-bottom:1px dotted currentColor" data-gap="501-32"><em>x</em></span> 的新最低开销为 <span data-gap="501-33">[…]</span>。由于 <em>z</em> 到 <span style="border-bottom:1px dotted currentColor" data-gap="501-34"><em>x</em></span> 的最低开销增大了，它随后在 <span data-gap="501-36">[…]</span> 时刻将自己的新距离向量通知 <span style="border-bottom:1px dotted currentColor" data-gap="501-35"><em>y</em></span>。
+<strong>3.</strong> 在 $t_1$ 之后的某个时刻，<span style="border-bottom:1px dotted currentColor" data-gap="501-26"><em>z</em></span> 收到 <span style="border-bottom:1px dotted currentColor" data-gap="501-27"><em>y</em></span> 的新距离向量，从中得知 <span style="border-bottom:1px dotted currentColor" data-gap="501-28"><em>y</em></span> 到 <em>x</em> 的最低开销为 6。<span style="border-bottom:1px dotted currentColor" data-gap="501-29"><em>z</em></span> 知道自己可以用 <span style="border-bottom:1px dotted currentColor" data-gap="501-31">1</span> 的开销到达 <span style="border-bottom:1px dotted currentColor" data-gap="501-30"><em>y</em></span>，因此算出到 <span style="border-bottom:1px dotted currentColor" data-gap="501-32"><em>x</em></span> 的新最低开销为 $D_z(x)=\min\{50+0,1+6\}=7$。由于 <em>z</em> 到 <span style="border-bottom:1px dotted currentColor" data-gap="501-34"><em>x</em></span> 的最低开销增大了，它随后在 $t_2$ 时刻将自己的新距离向量通知 <span style="border-bottom:1px dotted currentColor" data-gap="501-35"><em>y</em></span>。
 
 <a id="b82"></a>
 
-<strong>4.</strong> 类似地，收到 <span style="border-bottom:1px dotted currentColor" data-gap="501-37"><em>z</em></span> 的新距离向量后，<em>y</em> 确定 <span data-gap="501-38">[…]</span>，并把自己的距离向量发给 <span style="border-bottom:1px dotted currentColor" data-gap="501-39"><em>z</em></span>。接下来，<span style="border-bottom:1px dotted currentColor" data-gap="501-40"><em>z</em></span> 确定 <span data-gap="501-41">[…]</span>，并把自己的距离向量发给 <span style="border-bottom:1px dotted currentColor" data-gap="501-42"><em>y</em></span>，如此继续下去。
+<strong>4.</strong> 类似地，收到 <span style="border-bottom:1px dotted currentColor" data-gap="501-37"><em>z</em></span> 的新距离向量后，<em>y</em> 确定 $D_y(x)=8$，并把自己的距离向量发给 <span style="border-bottom:1px dotted currentColor" data-gap="501-39"><em>z</em></span>。接下来，<span style="border-bottom:1px dotted currentColor" data-gap="501-40"><em>z</em></span> 确定 $D_z(x)=9$，并把自己的距离向量发给 <span style="border-bottom:1px dotted currentColor" data-gap="501-42"><em>y</em></span>，如此继续下去。
 
 <a id="b83"></a>
 
-这个过程会持续多久？请你自己验证一下，这个环路将持续 <span data-gap="501-43">[…]</span> 轮迭代（即 <span data-gap="501-44">[…]</span> 与 <span data-gap="501-45">[…]</span> 之间的报文交换），直到 <span data-gap="501-46">[…]</span> 最终算出它经由 <span data-gap="501-47">[…]</span> 的路径开销大于 <span style="border-bottom:1px dotted currentColor" data-gap="501-48">50</span>。到这个时候，<span style="border-bottom:1px dotted currentColor" data-gap="501-49"><em>z</em></span> 才会（终于！）确定它到 <span style="border-bottom:1px dotted currentColor" data-gap="501-50"><em>x</em></span> 的最低开销路径就是与 <span style="border-bottom:1px dotted currentColor" data-gap="501-51"><em>x</em></span> 直接相连的链路。随后，<span data-gap="501-52">[…]</span> 将选择经由 <span style="border-bottom:1px dotted currentColor" data-gap="501-54"><em>z</em></span> 到达 <span style="border-bottom:1px dotted currentColor" data-gap="501-53"><em>x</em></span> 的路由。看来，链路开销增大这个坏消息传播得确实很慢！如果链路开销 <span data-gap="501-55">[…]</span>(<span data-gap="501-56">[…]</span>, <span style="border-bottom:1px dotted currentColor" data-gap="501-57"><em>x</em></span>) 从 <span data-gap="502-1">[…]</span> 变为 <span data-gap="502-2">[…]</span>，而开销 <span data-gap="502-3">[…]</span>(<span data-gap="502-4">[…]</span>, <span data-gap="502-5">[…]</span>) 为 <span data-gap="502-6">[…]</span>，情况又会怎样呢？正是由于这类情形，我们看到的这个问题有时称为无穷计数问题。
+这个过程会持续多久？请你自己验证一下，这个环路将持续 <span style="border-bottom:1px dotted currentColor" data-gap="501-43">44</span> 轮迭代（即 $y$ 与 $z$ 之间的报文交换），直到 $z$ 最终算出它经由 $y$ 的路径开销大于 <span style="border-bottom:1px dotted currentColor" data-gap="501-48">50</span>。到这个时候，<span style="border-bottom:1px dotted currentColor" data-gap="501-49"><em>z</em></span> 才会（终于！）确定它到 <span style="border-bottom:1px dotted currentColor" data-gap="501-50"><em>x</em></span> 的最低开销路径就是与 <span style="border-bottom:1px dotted currentColor" data-gap="501-51"><em>x</em></span> 直接相连的链路。随后，$y$ 将选择经由 <span style="border-bottom:1px dotted currentColor" data-gap="501-54"><em>z</em></span> 到达 <span style="border-bottom:1px dotted currentColor" data-gap="501-53"><em>x</em></span> 的路由。看来，链路开销增大这个坏消息传播得确实很慢！如果链路开销 $c$($y$, <span style="border-bottom:1px dotted currentColor" data-gap="501-57"><em>x</em></span>) 从 <span style="border-bottom:1px dotted currentColor" data-gap="502-1">4</span> 变为 <span style="border-bottom:1px dotted currentColor" data-gap="502-2">10,000</span>，而开销 $c$($z$, $x$) 为 <span style="border-bottom:1px dotted currentColor" data-gap="502-6">9,999</span>，情况又会怎样呢？正是由于这类情形，我们看到的这个问题有时称为无穷计数问题。
 
 > 中文第 8 版第 277 页　（仅供参校）第 8 版图 5-7 的例子给出 y 与 z 间的 44 次迭代，直至 z 算出经 y 的开销大于直连开销 50，随后 y 改经 z 前往 x。
 
@@ -482,13 +481,15 @@ $$
 
 <a id="b85"></a>
 
-使用一种称为毒性逆转的技术，可以避免刚才描述的这种特定环路。其思路很简单，如果 <span data-gap="502-7">[…]</span> 经由 <span data-gap="502-8">[…]</span> 到达目的结点 <span data-gap="502-9">[…]</span>，那么 <span data-gap="502-10">[…]</span> 就向 <span data-gap="502-11">[…]</span> 通告自己到 <span data-gap="502-12">[…]</span> 的距离为无穷大，也就是说，<span data-gap="502-13">[…]</span> 向 <span data-gap="502-14">[…]</span> 通告 <span data-gap="502-15">[…]</span>（尽管 <span data-gap="502-16">[…]</span> 知道实际情况是 <span data-gap="502-17">[…]</span>）。只要 <span data-gap="502-18">[…]</span> 仍经由 <span data-gap="502-21">[…]</span> 前往 <span data-gap="502-20">[…]</span>，它就会继续向 <span data-gap="502-19">[…]</span> 说这个善意的小谎。由于 <span data-gap="502-22">[…]</span> 相信 <span data-gap="502-23">[…]</span> 没有到 <span data-gap="502-24">[…]</span> 的路径，因此只要 <span data-gap="502-28">[…]</span> 继续经由 <span data-gap="502-30">[…]</span> 到达 <span data-gap="502-29">[…]</span>（并隐瞒这一事实），<span data-gap="502-25">[…]</span> 就决不会尝试经由 <span data-gap="502-27">[…]</span> 到达 <span data-gap="502-26">[…]</span>。
+使用一种称为毒性逆转的技术，可以避免刚才描述的这种特定环路。其思路很简单，如果 $z$ 经由 $y$ 到达目的结点 $x$，那么 $z$ 就向 $y$ 通告自己到 $x$ 的距离为无穷大，也就是说，$z$ 向 $y$ 通告 $D_z(x)=\infty$（尽管 $z$ 知道实际情况是 $D_z(x)=5$）。只要 $z$ 仍经由 $y$ 前往 $x$，它就会继续向 $y$ 说这个善意的小谎。由于 $y$ 相信 $z$ 没有到 $x$ 的路径，因此只要 $z$ 继续经由 $y$ 到达 $x$（并隐瞒这一事实），$y$ 就决不会尝试经由 $z$ 到达 $x$。
 
 > 中文第 8 版第 277 页　（仅供参校）第 8 版以 z 经 y 去往 x 为例，z 虽然知道实际开销为 5，却向 y 通告到 x 的距离为 ∞，从而避免 y 反过来选 z 为下一跳。
 
 <a id="b86"></a>
 
-现在来看看毒性逆转如何解决我们先前在[图 5.5](net-5-2.md#b35)(b) 中遇到的那个环路问题。由于采用了毒性逆转，<span data-gap="502-31">[…]</span> 的距离表显示 <span data-gap="502-32">[…]</span>。当时刻 <span data-gap="502-37">[…]</span> 到来，链路 (<span style="border-bottom:1px dotted currentColor" data-gap="502-33"><em>x</em></span>, <span style="border-bottom:1px dotted currentColor" data-gap="502-34"><em>y</em></span>) 的开销从 <span style="border-bottom:1px dotted currentColor" data-gap="502-35">4</span> 变为 <span style="border-bottom:1px dotted currentColor" data-gap="502-36">60</span> 时，<span style="border-bottom:1px dotted currentColor" data-gap="502-38"><em>y</em></span> 更新自己的表，仍然选择直接到达 <span style="border-bottom:1px dotted currentColor" data-gap="502-39"><em>x</em></span> 的路由，尽管开销已升至 <span style="border-bottom:1px dotted currentColor" data-gap="502-40">60</span>，同时把自己到 <span style="border-bottom:1px dotted currentColor" data-gap="502-42"><em>x</em></span> 的新开销（即 <span data-gap="502-43">[…]</span>）通知 <span style="border-bottom:1px dotted currentColor" data-gap="502-41"><em>z</em></span>。在 <span data-gap="502-44">[…]</span> 时刻收到更新后，<span style="border-bottom:1px dotted currentColor" data-gap="502-45"><em>z</em></span> 立即把到 <span style="border-bottom:1px dotted currentColor" data-gap="502-46"><em>x</em></span> 的路由改为走直连链路 (<span style="border-bottom:1px dotted currentColor" data-gap="502-47"><em>z</em></span>, <span style="border-bottom:1px dotted currentColor" data-gap="502-48"><em>x</em></span>)，开销为 <span style="border-bottom:1px dotted currentColor" data-gap="502-49">50</span>。由于这是到 <span style="border-bottom:1px dotted currentColor" data-gap="502-50"><em>x</em></span> 的一条新的最低开销路径，并且该路径不再经过 <span style="border-bottom:1px dotted currentColor" data-gap="502-51"><em>y</em></span>，因此 <span style="border-bottom:1px dotted currentColor" data-gap="502-52"><em>z</em></span> 现在会在 <span data-gap="502-55">[…]</span> 时刻通知 <span style="border-bottom:1px dotted currentColor" data-gap="502-53"><em>y</em></span>，告知它 <span data-gap="502-54">[…]</span>。收到 <span data-gap="502-56">[…]</span> 的更新后，<span data-gap="502-57">[…]</span> 用 <span data-gap="502-58">[…]</span> 更新自己的距离表。此外，由于 <span data-gap="502-59">[…]</span> 现在位于 <span data-gap="502-60">[…]</span> 到 <span data-gap="502-61">[…]</span> 的最低开销路径上，<span data-gap="502-62">[…]</span> 就会对从 <span data-gap="502-63">[…]</span> 到 <span data-gap="502-64">[…]</span> 的反向路径实施毒性逆转，具体做法是在时刻 <span data-gap="502-66">[…]</span> 通知 <span data-gap="502-65">[…]</span>，告知它 <span data-gap="502-67">[…]</span>（尽管 <em>y</em> 知道实际情况是 <span data-gap="502-68">[…]</span>）。
+现在来看看毒性逆转如何解决我们先前在[图 5.7](net-5-2.md#b74)(b) 中遇到的那个环路问题。由于采用了毒性逆转，$y$ 的距离表显示 $D_z(x)=\infty$。当时刻 $t_0$ 到来，链路 (<span style="border-bottom:1px dotted currentColor" data-gap="502-33"><em>x</em></span>, <span style="border-bottom:1px dotted currentColor" data-gap="502-34"><em>y</em></span>) 的开销从 <span style="border-bottom:1px dotted currentColor" data-gap="502-35">4</span> 变为 <span style="border-bottom:1px dotted currentColor" data-gap="502-36">60</span> 时，<span style="border-bottom:1px dotted currentColor" data-gap="502-38"><em>y</em></span> 更新自己的表，仍然选择直接到达 <span style="border-bottom:1px dotted currentColor" data-gap="502-39"><em>x</em></span> 的路由，尽管开销已升至 <span style="border-bottom:1px dotted currentColor" data-gap="502-40">60</span>，同时把自己到 <span style="border-bottom:1px dotted currentColor" data-gap="502-42"><em>x</em></span> 的新开销（即 $D_y(x)=60$）通知 <span style="border-bottom:1px dotted currentColor" data-gap="502-41"><em>z</em></span>。在 $t_1$ 时刻收到更新后，<span style="border-bottom:1px dotted currentColor" data-gap="502-45"><em>z</em></span> 立即把到 <span style="border-bottom:1px dotted currentColor" data-gap="502-46"><em>x</em></span> 的路由改为走直连链路 (<span style="border-bottom:1px dotted currentColor" data-gap="502-47"><em>z</em></span>, <span style="border-bottom:1px dotted currentColor" data-gap="502-48"><em>x</em></span>)，开销为 <span style="border-bottom:1px dotted currentColor" data-gap="502-49">50</span>。由于这是到 <span style="border-bottom:1px dotted currentColor" data-gap="502-50"><em>x</em></span> 的一条新的最低开销路径，并且该路径不再经过 <span style="border-bottom:1px dotted currentColor" data-gap="502-51"><em>y</em></span>，因此 <span style="border-bottom:1px dotted currentColor" data-gap="502-52"><em>z</em></span> 现在会在 $t_2$ 时刻通知 <span style="border-bottom:1px dotted currentColor" data-gap="502-53"><em>y</em></span>，告知它 $D_z(x)=50$。收到 $z$ 的更新后，$y$ 用 $D_y(x)=51$ 更新自己的距离表。此外，由于 $z$ 现在位于 $y$ 到 $x$ 的最低开销路径上，$y$ 就会对从 $z$ 到 $x$ 的反向路径实施毒性逆转，具体做法是在时刻 $t_3$ 通知 $z$，告知它 $D_y(x)=\infty$（尽管 <em>y</em> 知道实际情况是 $D_y(x)=51$）。
+
+> 校注　底本此处作图 5.5(b)，所述环路对应图 5.7(b)，参照第 8 版中文版 PDF 第 277 页校正。
 
 > 中文第 8 版第 277 页　（仅供参校）第 8 版此处引用图 5-7(b)，例中 y 先通告 60，z 改走开销为 50 的直连链路，y 再更新为 51。本版正文写图 5.5(b)，但本版对应链路开销变化的图是图 5.7。
 
@@ -506,17 +507,17 @@ DV 和 LS 算法采用相互补充的方式计算路由。在 DV 算法中，每
 
 <a id="b90"></a>
 
-- 报文复杂度。我们已经看到，LS 要求每个结点都知道网络中每条链路的开销。这需要发送 <span data-gap="503-3">[…]</span> 条报文。此外，每当某条链路的开销发生变化时，都必须将新开销发送给所有结点。DV 算法要求直接相连的邻居在每一轮迭代中交换报文。我们已经看到，算法收敛所需的时间可能取决于许多因素。当链路开销发生变化时，只有在新开销导致该链路所连接的某个结点的最低开销路径发生变化的情况下，DV 算法才会传播链路开销变化带来的结果。
+- 报文复杂度。我们已经看到，LS 要求每个结点都知道网络中每条链路的开销。这需要发送 $O(\lvert N\rvert\,\lvert E\rvert)$ 条报文。此外，每当某条链路的开销发生变化时，都必须将新开销发送给所有结点。DV 算法要求直接相连的邻居在每一轮迭代中交换报文。我们已经看到，算法收敛所需的时间可能取决于许多因素。当链路开销发生变化时，只有在新开销导致该链路所连接的某个结点的最低开销路径发生变化的情况下，DV 算法才会传播链路开销变化带来的结果。
 
 > 中文第 8 版第 278 页　（仅供参校）第 8 版用 O(|N| |E|) 表示链路状态算法的报文数量，用 O(|N|²) 表示这里采用的实现的计算复杂度。
 
 <a id="b91"></a>
 
-- 收敛速度。我们已经看到，这里实现的 LS 算法的复杂度为 <span data-gap="503-4">[…]</span>，需要 O(|N| |E|) 条报文。DV 算法可能收敛得很慢，且在收敛过程中可能出现路由环路。DV 还存在无穷计数问题。
+- 收敛速度。我们已经看到，这里实现的 LS 算法的复杂度为 $O(\lvert N\rvert^2)$，需要 O(|N| |E|) 条报文。DV 算法可能收敛得很慢，且在收敛过程中可能出现路由环路。DV 还存在无穷计数问题。
 
 <a id="b92"></a>
 
-- 健壮性。如果某台路由器发生故障、行为异常或遭到蓄意破坏，会有什么后果？在 LS 算法中，一台路由器可能为自己直接相连的某条链路广播错误的开销（但无法为其他链路这样做）。一个结点也可能损坏或丢弃它在 LS 广播过程中收到的任何分组。不过，LS 结点只计算自己的转发表，其他结点也各自进行类似的计算。这意味着，采用 LS 时，各结点的路由计算在一定程度上彼此独立，因而具有一定的健壮性。在 DV 算法中，一个结点可以对任意一个乃至全部目的结点通告错误的最低开销路径。（事实上，1997 年，一家小型 ISP 中一台发生故障的路由器向全国骨干网路由器提供了错误的路由信息。这导致其他路由器将大量流量涌向这台故障路由器，使因特网的大部分区域断开连接，时间长达数小时 \[Neumann 1997\]。）更一般地说，我们注意到，在 DV 的每轮迭代中，一个结点的计算结果会传给邻居，继而间接传给邻居的邻居，<span data-gap="504-1">[…]</span>。
+- 健壮性。如果某台路由器发生故障、行为异常或遭到蓄意破坏，会有什么后果？在 LS 算法中，一台路由器可能为自己直接相连的某条链路广播错误的开销（但无法为其他链路这样做）。一个结点也可能损坏或丢弃它在 LS 广播过程中收到的任何分组。不过，LS 结点只计算自己的转发表，其他结点也各自进行类似的计算。这意味着，采用 LS 时，各结点的路由计算在一定程度上彼此独立，因而具有一定的健壮性。在 DV 算法中，一个结点可以对任意一个乃至全部目的结点通告错误的最低开销路径。（事实上，1997 年，一家小型 ISP 中一台发生故障的路由器向全国骨干网路由器提供了错误的路由信息。这导致其他路由器将大量流量涌向这台故障路由器，使因特网的大部分区域断开连接，时间长达数小时 \[Neumann 1997\]。）更一般地说，我们注意到，在 DV 的每轮迭代中，一个结点的计算结果会传给邻居，继而间接传给邻居的邻居，<span style="border-bottom:1px dotted currentColor" data-gap="504-1">这一间接传递发生在下一轮迭代中。这样，一个结点的计算错误就可能通过 DV 算法扩散到整个网络</span>。
 
 <a id="b93"></a>
 

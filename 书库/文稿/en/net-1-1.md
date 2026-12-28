@@ -2,7 +2,7 @@
 
 原版第 38–47 页 · [中文](../zh/net-1-1.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-1-1)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-1-1)
 
 参校 · 中文第 8 版第 20 页 · 1.1 什么是因特网
 

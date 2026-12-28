@@ -2,7 +2,7 @@
 
 原版第 645–652 页 · [中文](../zh/net-6-5.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-6-5)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-6-5)
 
 参校 · 中文第 8 版第 347 页 · 6.5 链路虚拟化
 
@@ -28,7 +28,7 @@ Multiprotocol Label Switching (MPLS) evolved from a number of industry efforts i
 
 <a id="b5"></a>
 
-Let’s begin our study of MPLS by considering the format of a link-layer frame that is handled by an MPLS-capable router. [Figure 6.28](net-6-5.md#b7) shows that a link-layer frame transmitted between MPLS-capable devices has a small MPLS header added between the layer-<span style="border-bottom:1px dotted currentColor" data-gap="647-1">2</span> (e.g., Ethernet) header and layer-<span style="border-bottom:1px dotted currentColor" data-gap="647-2">3</span> (i.e., IP) header. RFC 3032 defines the format of the MPLS header for such links; headers are defined for ATM and frame-relayed networks as well in other RFCs. Among the fields in the MPLS header are the label, <span data-gap="647-3">[…]</span> reserved for experimental use, a single <span style="border-bottom:1px dotted currentColor" data-gap="647-4">S bit</span>, which is used to indicate the end of a series of “stacked” MPLS headers (an advanced topic that we’ll not cover here), and a time-to-live field.
+Let’s begin our study of MPLS by considering the format of a link-layer frame that is handled by an MPLS-capable router. [Figure 6.28](net-6-5.md#b7) shows that a link-layer frame transmitted between MPLS-capable devices has a small MPLS header added between the layer-<span style="border-bottom:1px dotted currentColor" data-gap="647-1">2</span> (e.g., Ethernet) header and layer-<span style="border-bottom:1px dotted currentColor" data-gap="647-2">3</span> (i.e., IP) header. RFC 3032 defines the format of the MPLS header for such links; headers are defined for ATM and frame-relayed networks as well in other RFCs. Among the fields in the MPLS header are the label, <span style="border-bottom:1px dotted currentColor" data-gap="647-3">3 bits</span> reserved for experimental use, a single <span style="border-bottom:1px dotted currentColor" data-gap="647-4">S bit</span>, which is used to indicate the end of a series of “stacked” MPLS headers (an advanced topic that we’ll not cover here), and a time-to-live field.
 
 > 中文第 8 版第 348 页　（仅供参校）第 8 版图 6-28 所示的 MPLS 首部中，标签后的实验字段占 3 比特。
 
@@ -118,7 +118,7 @@ Our discussion of MPLS has been brief, and we encourage you to consult \[Davie 2
 
 <a id="b17"></a>
 
-The <span style="border-bottom:1px dotted currentColor" data-gap="650-1">802.1Q</span> VLANs that we studied in [Section 6.4.4](net-6-4.md#b113) have two important limitations—they are constrained to have no more than <span data-gap="650-2">[…]</span> VLANs (due to the <span data-gap="650-3">[…]</span> VLAN identifier field in the <span style="border-bottom:1px dotted currentColor" data-gap="650-4">802.1Q</span> VLAN tag) and must be contained within a single all-switched-Ethernet-end-to-end LAN infrastructure. Is it possible to build even larger virtual LANS, or to connect layer-<span style="border-bottom:1px dotted currentColor" data-gap="650-5">2</span> devices that are located around the globe into a virtual LAN? The answer to both of these questions is “Yes!” , using an approach known as Virtual extensible Local-Area Networks, or <strong>VXLANs</strong> \[RFC 7348\].
+The <span style="border-bottom:1px dotted currentColor" data-gap="650-1">802.1Q</span> VLANs that we studied in [Section 6.4.4](net-6-4.md#b113) have two important limitations—they are constrained to have no more than $2^{12}$ VLANs (due to the <span style="border-bottom:1px dotted currentColor" data-gap="650-3">12-bit</span> VLAN identifier field in the <span style="border-bottom:1px dotted currentColor" data-gap="650-4">802.1Q</span> VLAN tag) and must be contained within a single all-switched-Ethernet-end-to-end LAN infrastructure. Is it possible to build even larger virtual LANS, or to connect layer-<span style="border-bottom:1px dotted currentColor" data-gap="650-5">2</span> devices that are located around the globe into a virtual LAN? The answer to both of these questions is “Yes!” , using an approach known as Virtual extensible Local-Area Networks, or <strong>VXLANs</strong> \[RFC 7348\].
 
 <a id="b18"></a>
 
@@ -134,7 +134,7 @@ The <span style="border-bottom:1px dotted currentColor" data-gap="650-1">802.1Q<
 
 <a id="b21"></a>
 
-The VXLAN Tunnel Endpoints (VTEPs) play a crucial role in VXLANs. A VTEP is an ordinary physical switch or router, or a virtualized switch or router in a data center, which is configured to implement VXLANs. In [Figure 6.30](net-6-5.md#b20), Host A, which is in Sunnyvale, sends an Ethernet frame with the MAC destination address of Host B, which is in Bangalore. Being physically attached to the Sunnyvale LAN, VTEP <span style="border-bottom:1px dotted currentColor" data-gap="651-2"><em>x</em></span> receives the frame and notes that it is destined to Host B, which it knows is at the other end of the tunnel. VTEP x then places the Ethernet frame in its entirety, together with some additional VXLAN header information, in the payload a standard UDP datagram. This header information includes a <span data-gap="651-3">[…]</span> VXLAN Network Identifier (VNI), which allows <span data-gap="651-4">[…]</span> VXLANs to be identified per extended LAN. The large number of virtual LANs made possible with VXLANs is particularly valuable in data center use cases.
+The VXLAN Tunnel Endpoints (VTEPs) play a crucial role in VXLANs. A VTEP is an ordinary physical switch or router, or a virtualized switch or router in a data center, which is configured to implement VXLANs. In [Figure 6.30](net-6-5.md#b20), Host A, which is in Sunnyvale, sends an Ethernet frame with the MAC destination address of Host B, which is in Bangalore. Being physically attached to the Sunnyvale LAN, VTEP <span style="border-bottom:1px dotted currentColor" data-gap="651-2"><em>x</em></span> receives the frame and notes that it is destined to Host B, which it knows is at the other end of the tunnel. VTEP x then places the Ethernet frame in its entirety, together with some additional VXLAN header information, in the payload a standard UDP datagram. This header information includes a <span style="border-bottom:1px dotted currentColor" data-gap="651-3">24-bit</span> VXLAN Network Identifier (VNI), which allows <span style="border-bottom:1px dotted currentColor" data-gap="651-4">16 million</span> VXLANs to be identified per extended LAN. The large number of virtual LANs made possible with VXLANs is particularly valuable in data center use cases.
 
 <a id="b22"></a>
 

@@ -2,7 +2,7 @@
 
 原版第 868–879 页 · [English](../en/net-8-7.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-8-7)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-8-7)
 
 参校 · 中文第 8 版第 446 页 · 8.7 IPsec 和虚拟专用网
 
@@ -28,7 +28,7 @@ IP 安全协议通常称为 IPsec，它在网络层提供安全保障。IPsec �
 
 <a id="b5"></a>
 
-如今，许多机构选择在现有公共因特网上创建 VPN，省去了部署和维护专用网络的工作。采用 VPN 后，机构各办事处之间的流量经公共因特网传送，无须使用物理上独立的网络。不过，为了保证机密性，各办事处之间的流量在进入公共因特网之前要经过加密。[图 8.27](net-8-7.md#b7)给出了一个简单的 VPN 例子。这里的机构包括一个总部、一个分支机构和一些出差在外的销售人员，这些销售人员通常从旅馆房间接入因特网。（图中只画出了一名销售人员。）在这个 VPN 中，每当总部内两台主机相互发送 IP 数据报，或分支机构内两台主机想要通信时，它们都使用我们熟悉的普通 <span data-gap="869-1">[…]</span>（即不带 IPsec 服务）。然而，当机构内两台主机经由穿过公共因特网的路径通信时，流量就会在进入因特网之前加密。
+如今，许多机构选择在现有公共因特网上创建 VPN，省去了部署和维护专用网络的工作。采用 VPN 后，机构各办事处之间的流量经公共因特网传送，无须使用物理上独立的网络。不过，为了保证机密性，各办事处之间的流量在进入公共因特网之前要经过加密。[图 8.27](net-8-7.md#b7)给出了一个简单的 VPN 例子。这里的机构包括一个总部、一个分支机构和一些出差在外的销售人员，这些销售人员通常从旅馆房间接入因特网。（图中只画出了一名销售人员。）在这个 VPN 中，每当总部内两台主机相互发送 IP 数据报，或分支机构内两台主机想要通信时，它们都使用我们熟悉的普通 <span style="border-bottom:1px dotted currentColor" data-gap="869-1">IPv4</span>（即不带 IPsec 服务）。然而，当机构内两台主机经由穿过公共因特网的路径通信时，流量就会在进入因特网之前加密。
 
 <a id="b7"></a>
 
@@ -40,7 +40,7 @@ IP 安全协议通常称为 IPsec，它在网络层提供安全保障。IPsec �
 
 <a id="b8"></a>
 
-为了直观地了解 VPN 如何工作，我们结合[图 8.27](net-8-7.md#b7)来看一个简单的例子。当总部的一台主机向住在旅馆里的一名销售人员发送 IP 数据报时，总部的网关路由器将普通的 <span data-gap="870-1">[…]</span> 数据报转换为 IPsec 数据报，然后把这个 IPsec 数据报转发到因特网中。这个 IPsec 数据报实际上带有传统的 <span data-gap="870-2">[…]</span> 首部，因此，公共因特网中的路由器会像处理普通 <span data-gap="870-3">[…]</span> 数据报一样处理它。在这些路由器看来，它就是一个再普通不过的数据报。然而，如[图 8.27](net-8-7.md#b7)所示，IPsec 数据报的有效载荷中包含一个用于 IPsec 处理的 IPsec 首部，而且 IPsec 数据报的有效载荷经过了加密。当 IPsec 数据报到达销售人员的笔记本电脑时，笔记本电脑中的操作系统会解密有效载荷（并提供其他安全服务，如验证数据完整性），再将解密后的有效载荷交给上层协议（如 TCP 或 UDP）。
+为了直观地了解 VPN 如何工作，我们结合[图 8.27](net-8-7.md#b7)来看一个简单的例子。当总部的一台主机向住在旅馆里的一名销售人员发送 IP 数据报时，总部的网关路由器将普通的 <span style="border-bottom:1px dotted currentColor" data-gap="870-1">IPv4</span> 数据报转换为 IPsec 数据报，然后把这个 IPsec 数据报转发到因特网中。这个 IPsec 数据报实际上带有传统的 <span style="border-bottom:1px dotted currentColor" data-gap="870-2">IPv4</span> 首部，因此，公共因特网中的路由器会像处理普通 <span style="border-bottom:1px dotted currentColor" data-gap="870-3">IPv4</span> 数据报一样处理它。在这些路由器看来，它就是一个再普通不过的数据报。然而，如[图 8.27](net-8-7.md#b7)所示，IPsec 数据报的有效载荷中包含一个用于 IPsec 处理的 IPsec 首部，而且 IPsec 数据报的有效载荷经过了加密。当 IPsec 数据报到达销售人员的笔记本电脑时，笔记本电脑中的操作系统会解密有效载荷（并提供其他安全服务，如验证数据完整性），再将解密后的有效载荷交给上层协议（如 TCP 或 UDP）。
 
 <a id="b9"></a>
 
@@ -68,23 +68,23 @@ IPsec 数据报在成对的网络实体之间传送，例如两台主机之间�
 
 <a id="b15"></a>
 
-例如，再来考虑[图 8.27](net-8-7.md#b7)中的机构 VPN。这个机构包括一个总部、一个分支机构和比如说 <span data-gap="872-1">[…]</span> 名出差在外的销售人员。为便于举例，假设总部与分支机构之间有双向 IPsec 流量，总部与销售人员之间也有双向 IPsec 流量。这个 VPN 中有多少个 SA 呢？要回答这个问题，请注意，总部网关路由器和分支机构网关路由器之间有两个 SA（每个方向各一个）。对于每名销售人员的笔记本电脑，总部网关路由器与该笔记本电脑之间也有两个 SA（同样是每个方向各一个）。因此，总共有 <span data-gap="872-2">[…]</span> 个 SA。不过要记住，网关路由器或笔记本电脑发往因特网的流量并非全部受 IPsec 保护。例如，总部的一台主机可能想访问公共因特网上的一台 Web 服务器（如亚马逊或谷歌的服务器）。因此，网关路由器（以及笔记本电脑）向因特网发出的既有普通 <span data-gap="872-3">[…]</span> 数据报，也有受保护的 IPsec 数据报。
+例如，再来考虑[图 8.27](net-8-7.md#b7)中的机构 VPN。这个机构包括一个总部、一个分支机构和比如说 $n$ 名出差在外的销售人员。为便于举例，假设总部与分支机构之间有双向 IPsec 流量，总部与销售人员之间也有双向 IPsec 流量。这个 VPN 中有多少个 SA 呢？要回答这个问题，请注意，总部网关路由器和分支机构网关路由器之间有两个 SA（每个方向各一个）。对于每名销售人员的笔记本电脑，总部网关路由器与该笔记本电脑之间也有两个 SA（同样是每个方向各一个）。因此，总共有 $(2+2n)$ 个 SA。不过要记住，网关路由器或笔记本电脑发往因特网的流量并非全部受 IPsec 保护。例如，总部的一台主机可能想访问公共因特网上的一台 Web 服务器（如亚马逊或谷歌的服务器）。因此，网关路由器（以及笔记本电脑）向因特网发出的既有普通 <span style="border-bottom:1px dotted currentColor" data-gap="872-3">IPv4</span> 数据报，也有受保护的 IPsec 数据报。
 
 <a id="b16"></a>
 
-现在来看看 SA 的“内部”。为了使讨论形象而具体，我们以[图 8.28](net-8-7.md#b24)中从路由器 <span data-gap="872-4">[…]</span> 到路由器 <span data-gap="872-5">[…]</span> 的一个 SA 为例。（你可以把路由器 <span data-gap="872-6">[…]</span> 和路由器 <span data-gap="872-7">[…]</span> 分别看作[图 8.27](net-8-7.md#b7)中的总部网关路由器和分支机构网关路由器。）路由器 <span data-gap="872-8">[…]</span> 会维护关于这个 SA 的状态信息，其中包括以下内容。
+现在来看看 SA 的“内部”。为了使讨论形象而具体，我们以[图 8.28](net-8-7.md#b24)中从路由器 <span style="border-bottom:1px dotted currentColor" data-gap="872-4">R1</span> 到路由器 <span style="border-bottom:1px dotted currentColor" data-gap="872-5">R2</span> 的一个 SA 为例。（你可以把路由器 <span style="border-bottom:1px dotted currentColor" data-gap="872-6">R1</span> 和路由器 <span style="border-bottom:1px dotted currentColor" data-gap="872-7">R2</span> 分别看作[图 8.27](net-8-7.md#b7)中的总部网关路由器和分支机构网关路由器。）路由器 <span style="border-bottom:1px dotted currentColor" data-gap="872-8">R1</span> 会维护关于这个 SA 的状态信息，其中包括以下内容。
 
 <a id="b17"></a>
 
-- 该 SA 的一个 <span data-gap="872-9">[…]</span> 标识符，称为安全参数索引（SPI）
+- 该 SA 的一个 <span style="border-bottom:1px dotted currentColor" data-gap="872-9">32 比特</span> 标识符，称为安全参数索引（SPI）
 
 <a id="b18"></a>
 
-- 该 SA 的源接口（本例中为 <span data-gap="872-10">[…]</span>）和目的接口（本例中为 <span data-gap="872-11">[…]</span>）
+- 该 SA 的源接口（本例中为 <span style="border-bottom:1px dotted currentColor" data-gap="872-10">200.168.1.100</span>）和目的接口（本例中为 <span style="border-bottom:1px dotted currentColor" data-gap="872-11">193.68.2.23</span>）
 
 <a id="b19"></a>
 
-- 要使用的加密类型（例如，采用 CBC 模式的 <span data-gap="872-12">[…]</span>）
+- 要使用的加密类型（例如，采用 CBC 模式的 <span style="border-bottom:1px dotted currentColor" data-gap="872-12">3DES</span>）
 
 <a id="b20"></a>
 
@@ -92,7 +92,7 @@ IPsec 数据报在成对的网络实体之间传送，例如两台主机之间�
 
 <a id="b21"></a>
 
-- 完整性检验的类型（例如，使用 <span data-gap="872-13">[…]</span> 的 HMAC）
+- 完整性检验的类型（例如，使用 <span style="border-bottom:1px dotted currentColor" data-gap="872-13">MD5</span> 的 HMAC）
 
 <a id="b22"></a>
 
@@ -108,11 +108,11 @@ IPsec 数据报在成对的网络实体之间传送，例如两台主机之间�
 
 <a id="b25"></a>
 
-每当路由器 <span data-gap="873-1">[…]</span> 需要构造一个经此 SA 转发的 IPsec 数据报时，它就访问这些状态信息，确定应如何对该数据报进行认证和加密。类似地，路由器 <span data-gap="873-2">[…]</span> 也会为这个 SA 维护相同的状态信息，并利用这些信息对经此 SA 到达的任何 IPsec 数据报进行认证和解密。
+每当路由器 <span style="border-bottom:1px dotted currentColor" data-gap="873-1">R1</span> 需要构造一个经此 SA 转发的 IPsec 数据报时，它就访问这些状态信息，确定应如何对该数据报进行认证和加密。类似地，路由器 <span style="border-bottom:1px dotted currentColor" data-gap="873-2">R2</span> 也会为这个 SA 维护相同的状态信息，并利用这些信息对经此 SA 到达的任何 IPsec 数据报进行认证和解密。
 
 <a id="b26"></a>
 
-一个 IPsec 实体（路由器或主机）往往要为许多 SA 维护状态信息。例如，在[图 8.27](net-8-7.md#b7)所示有 <span data-gap="873-3">[…]</span> 名销售人员的 VPN 例子中，总部网关路由器为 <span data-gap="873-4">[…]</span> 个 SA 维护状态信息。IPsec 实体将其所有 SA 的状态信息存储在安全关联数据库（SAD）中，这是该实体操作系统内核中的一个数据结构。
+一个 IPsec 实体（路由器或主机）往往要为许多 SA 维护状态信息。例如，在[图 8.27](net-8-7.md#b7)所示有 $n$ 名销售人员的 VPN 例子中，总部网关路由器为 $(2+2n)$ 个 SA 维护状态信息。IPsec 实体将其所有 SA 的状态信息存储在安全关联数据库（SAD）中，这是该实体操作系统内核中的一个数据结构。
 
 <a id="b27"></a>
 
@@ -124,11 +124,11 @@ IPsec 数据报在成对的网络实体之间传送，例如两台主机之间�
 
 <a id="b29"></a>
 
-IPsec 数据报的分组格式如[图 8.29](net-8-7.md#b37)所示。你也许觉得分组格式枯燥乏味，可我们很快就会看到，IPsec 数据报无论看起来还是尝起来，竟然都像一道深受欢迎的得州墨西哥风味美食！我们结合[图 8.28](net-8-7.md#b24)来考察 IPsec 的各个字段。假设路由器 <span data-gap="874-1">[…]</span> 收到一个来自主机 <span data-gap="874-3">[…]</span>（位于总部网络）的普通 <span data-gap="874-2">[…]</span> 数据报，目的地是主机 <span data-gap="874-4">[…]</span>（位于分支机构网络）。路由器 <span data-gap="874-5">[…]</span> 按下面这份“食谱”将这个“原始 <span data-gap="874-6">[…]</span> 数据报”转换为 IPsec 数据报。
+IPsec 数据报的分组格式如[图 8.29](net-8-7.md#b37)所示。你也许觉得分组格式枯燥乏味，可我们很快就会看到，IPsec 数据报无论看起来还是尝起来，竟然都像一道深受欢迎的得州墨西哥风味美食！我们结合[图 8.28](net-8-7.md#b24)来考察 IPsec 的各个字段。假设路由器 <span style="border-bottom:1px dotted currentColor" data-gap="874-1">R1</span> 收到一个来自主机 <span style="border-bottom:1px dotted currentColor" data-gap="874-3">172.16.1.17</span>（位于总部网络）的普通 <span style="border-bottom:1px dotted currentColor" data-gap="874-2">IPv4</span> 数据报，目的地是主机 <span style="border-bottom:1px dotted currentColor" data-gap="874-4">172.16.2.48</span>（位于分支机构网络）。路由器 <span style="border-bottom:1px dotted currentColor" data-gap="874-5">R1</span> 按下面这份“食谱”将这个“原始 <span style="border-bottom:1px dotted currentColor" data-gap="874-6">IPv4</span> 数据报”转换为 IPsec 数据报。
 
 <a id="b30"></a>
 
-- 在原始 <span data-gap="874-7">[…]</span> 数据报（包括原来的首部字段！）末尾附加一个“ESP 尾部”字段。
+- 在原始 <span style="border-bottom:1px dotted currentColor" data-gap="874-7">IPv4</span> 数据报（包括原来的首部字段！）末尾附加一个“ESP 尾部”字段。
 
 <a id="b31"></a>
 
@@ -148,7 +148,7 @@ IPsec 数据报的分组格式如[图 8.29](net-8-7.md#b37)所示。你也许觉
 
 <a id="b35"></a>
 
-- 最后，创建一个全新的 IP 首部，包含所有经典的 <span data-gap="874-8">[…]</span> 首部字段（总长度通常为 <span data-gap="874-9">[…]</span>），将它加在有效载荷前面。
+- 最后，创建一个全新的 IP 首部，包含所有经典的 <span style="border-bottom:1px dotted currentColor" data-gap="874-8">IPv4</span> 首部字段（总长度通常为 <span style="border-bottom:1px dotted currentColor" data-gap="874-9">20 字节</span>），将它加在有效载荷前面。
 
 <a id="b37"></a>
 
@@ -160,11 +160,11 @@ IPsec 数据报的分组格式如[图 8.29](net-8-7.md#b37)所示。你也许觉
 
 <a id="b38"></a>
 
-注意，得到的 IPsec 数据报是一个货真价实的 <span data-gap="875-1">[…]</span> 数据报，传统的 IPv4 首部字段后面跟着有效载荷。不过，这里的有效载荷包含 ESP 首部、原始 IP 数据报、ESP 尾部和 ESP 认证字段（其中原始数据报和 ESP 尾部已加密）。原始 IP 数据报的源 IP 地址为 <span data-gap="875-2">[…]</span>，目的 IP 地址为 <span data-gap="875-3">[…]</span>。由于 IPsec 数据报包含原始 IP 数据报，这些地址也作为 IPsec 分组有效载荷的一部分包含在内（并被加密）。那么，新 IP 首部中，也就是 IPsec 数据报最左侧首部中的源 IP 地址和目的 IP 地址又是什么呢？正如你可能想到的，它们被设为隧道两端的源路由器接口地址和目的路由器接口地址，即 <span data-gap="875-4">[…]</span> 和 <span data-gap="875-5">[…]</span>。此外，这个新 <span data-gap="875-6">[…]</span> 首部中的协议号没有设为 TCP、UDP 或 SMTP 的协议号，而是设为 <span data-gap="875-7">[…]</span>，表明这是一个使用 ESP 协议的 IPsec 数据报。
+注意，得到的 IPsec 数据报是一个货真价实的 <span style="border-bottom:1px dotted currentColor" data-gap="875-1">IPv4</span> 数据报，传统的 IPv4 首部字段后面跟着有效载荷。不过，这里的有效载荷包含 ESP 首部、原始 IP 数据报、ESP 尾部和 ESP 认证字段（其中原始数据报和 ESP 尾部已加密）。原始 IP 数据报的源 IP 地址为 <span style="border-bottom:1px dotted currentColor" data-gap="875-2">172.16.1.17</span>，目的 IP 地址为 <span style="border-bottom:1px dotted currentColor" data-gap="875-3">172.16.2.48</span>。由于 IPsec 数据报包含原始 IP 数据报，这些地址也作为 IPsec 分组有效载荷的一部分包含在内（并被加密）。那么，新 IP 首部中，也就是 IPsec 数据报最左侧首部中的源 IP 地址和目的 IP 地址又是什么呢？正如你可能想到的，它们被设为隧道两端的源路由器接口地址和目的路由器接口地址，即 <span style="border-bottom:1px dotted currentColor" data-gap="875-4">200.168.1.100</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="875-5">193.68.2.23</span>。此外，这个新 <span style="border-bottom:1px dotted currentColor" data-gap="875-6">IPv4</span> 首部中的协议号没有设为 TCP、UDP 或 SMTP 的协议号，而是设为 <span style="border-bottom:1px dotted currentColor" data-gap="875-7">50</span>，表明这是一个使用 ESP 协议的 IPsec 数据报。
 
 <a id="b39"></a>
 
-<span data-gap="875-8">[…]</span> 将 IPsec 数据报发送到公共因特网之后，该数据报将经过许多路由器才能到达 <span data-gap="875-9">[…]</span>。每台路由器都会像处理普通数据报一样处理这个数据报，全然不知其中携带着经 IPsec 加密的数据。对于公共因特网上的这些路由器来说，由于外层首部中的目的 IP 地址是 <span data-gap="875-10">[…]</span>，数据报的最终目的地就是 <span data-gap="875-11">[…]</span>。
+<span style="border-bottom:1px dotted currentColor" data-gap="875-8">R1</span> 将 IPsec 数据报发送到公共因特网之后，该数据报将经过许多路由器才能到达 <span style="border-bottom:1px dotted currentColor" data-gap="875-9">R2</span>。每台路由器都会像处理普通数据报一样处理这个数据报，全然不知其中携带着经 IPsec 加密的数据。对于公共因特网上的这些路由器来说，由于外层首部中的目的 IP 地址是 <span style="border-bottom:1px dotted currentColor" data-gap="875-10">R2</span>，数据报的最终目的地就是 <span style="border-bottom:1px dotted currentColor" data-gap="875-11">R2</span>。
 
 <a id="b40"></a>
 
@@ -180,11 +180,11 @@ IPsec 数据报的分组格式如[图 8.29](net-8-7.md#b37)所示。你也许觉
 
 <a id="b43"></a>
 
-当 <span data-gap="876-1">[…]</span> 收到 IPsec 数据报时，<span data-gap="876-2">[…]</span> 发现数据报的目的 IP 地址就是 <span data-gap="876-3">[…]</span> 自己的地址。因此，<span data-gap="876-4">[…]</span> 对该数据报进行处理。由于（最左边 IP 首部中的）协议字段为 <span data-gap="876-5">[…]</span>，<span data-gap="876-6">[…]</span> 知道应对该数据报执行 IPsec ESP 处理。第一步，<span data-gap="876-7">[…]</span> 查看“卷饼”内部，利用 SPI 确定该数据报所属的 SA。第二步，计算“卷饼”的 MAC，并核实它与 ESP MAC 字段中的值是否一致。如果一致，就知道这个“卷饼”来自 <span data-gap="876-8">[…]</span> 且未经篡改。第三步，检查序号字段，确认该数据报是新发来的（没有被重放）。第四步，使用与该 SA 关联的解密算法和密钥解密加密单元。第五步，去除填充，取出原始的普通 IP 数据报。最后是第六步，将原始数据报转发到分支机构的网络中，送往其最终目的地。呼，这份食谱可真够复杂的，是吧？可从来没有人说过，包好再拆开一个墨西哥卷饼是件容易的事！
+当 <span style="border-bottom:1px dotted currentColor" data-gap="876-1">R2</span> 收到 IPsec 数据报时，<span style="border-bottom:1px dotted currentColor" data-gap="876-2">R2</span> 发现数据报的目的 IP 地址就是 <span style="border-bottom:1px dotted currentColor" data-gap="876-3">R2</span> 自己的地址。因此，<span style="border-bottom:1px dotted currentColor" data-gap="876-4">R2</span> 对该数据报进行处理。由于（最左边 IP 首部中的）协议字段为 <span style="border-bottom:1px dotted currentColor" data-gap="876-5">50</span>，<span style="border-bottom:1px dotted currentColor" data-gap="876-6">R2</span> 知道应对该数据报执行 IPsec ESP 处理。第一步，<span style="border-bottom:1px dotted currentColor" data-gap="876-7">R2</span> 查看“卷饼”内部，利用 SPI 确定该数据报所属的 SA。第二步，计算“卷饼”的 MAC，并核实它与 ESP MAC 字段中的值是否一致。如果一致，就知道这个“卷饼”来自 <span style="border-bottom:1px dotted currentColor" data-gap="876-8">R1</span> 且未经篡改。第三步，检查序号字段，确认该数据报是新发来的（没有被重放）。第四步，使用与该 SA 关联的解密算法和密钥解密加密单元。第五步，去除填充，取出原始的普通 IP 数据报。最后是第六步，将原始数据报转发到分支机构的网络中，送往其最终目的地。呼，这份食谱可真够复杂的，是吧？可从来没有人说过，包好再拆开一个墨西哥卷饼是件容易的事！
 
 <a id="b44"></a>
 
-实际上，还有一个重要的细节需要解决。问题的关键在于，当 <span data-gap="876-9">[…]</span> 从总部网络中的一台主机收到一个发往总部以外某个目的 IP 地址的（未经安全保护的）数据报时，<span data-gap="876-10">[…]</span> 怎么知道是否应当把它转换成 IPsec 数据报呢？如果需要进行 IPsec 处理，<span data-gap="876-11">[…]</span> 又怎么知道应当使用哪个 SA（其 SAD 中有许多个 SA）来构造 IPsec 数据报呢？解决方法如下。除了 SAD 之外，IPsec 实体还维护着另一种称为安全策略数据库（SPD）的数据结构。SPD 指明哪些类型的数据报（由源 IP 地址、目的 IP 地址和协议类型决定）需要进行 IPsec 处理，以及对于需要进行 IPsec 处理的数据报，应当使用哪个 SA。从某种意义上说，SPD 中的信息指明对到达的数据报要“做什么”，而 SAD 中的信息则指明“怎么做”。
+实际上，还有一个重要的细节需要解决。问题的关键在于，当 <span style="border-bottom:1px dotted currentColor" data-gap="876-9">R1</span> 从总部网络中的一台主机收到一个发往总部以外某个目的 IP 地址的（未经安全保护的）数据报时，<span style="border-bottom:1px dotted currentColor" data-gap="876-10">R1</span> 怎么知道是否应当把它转换成 IPsec 数据报呢？如果需要进行 IPsec 处理，<span style="border-bottom:1px dotted currentColor" data-gap="876-11">R1</span> 又怎么知道应当使用哪个 SA（其 SAD 中有许多个 SA）来构造 IPsec 数据报呢？解决方法如下。除了 SAD 之外，IPsec 实体还维护着另一种称为安全策略数据库（SPD）的数据结构。SPD 指明哪些类型的数据报（由源 IP 地址、目的 IP 地址和协议类型决定）需要进行 IPsec 处理，以及对于需要进行 IPsec 处理的数据报，应当使用哪个 SA。从某种意义上说，SPD 中的信息指明对到达的数据报要“做什么”，而 SAD 中的信息则指明“怎么做”。
 
 <a id="b45"></a>
 
@@ -208,11 +208,11 @@ IKE 与 TLS 中的握手（见 [第 8.6 节](net-8-6.md)）有一些相似之处
 
 <a id="b50"></a>
 
-我们以 [图 8.28](net-8-7.md#b24) 中的两台路由器 <span data-gap="878-1">[…]</span> 和 <span data-gap="878-2">[…]</span> 为例，考察这两个阶段。第一阶段包括 <span data-gap="878-3">[…]</span> 与 <span data-gap="878-4">[…]</span> 之间的两次报文交换，每次交换一对报文：
+我们以 [图 8.28](net-8-7.md#b24) 中的两台路由器 <span style="border-bottom:1px dotted currentColor" data-gap="878-1">R1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="878-2">R2</span> 为例，考察这两个阶段。第一阶段包括 <span style="border-bottom:1px dotted currentColor" data-gap="878-3">R1</span> 与 <span style="border-bottom:1px dotted currentColor" data-gap="878-4">R2</span> 之间的两次报文交换，每次交换一对报文：
 
 <a id="b51"></a>
 
-- 在第一次报文交换期间，双方使用 Diffie-Hellman（见课后习题）在两台路由器之间建立一个双向 IKE SA。生怕我们还不够糊涂似的，这个双向 IKE SA 与[第 8.7.3 节](net-8-7.md#b13)和[第 8.7.4 节](net-8-7.md#b27)讨论的 IPsec SA 完全不同。IKE SA 在两台路由器之间提供一条经过鉴别和加密的信道。在交换第一对报文期间，双方确定 IKE SA 用于加密和鉴别的密钥。同时还确定一个主秘密，稍后在第 <span data-gap="879-1">[…]</span> 阶段用它来计算 IPsec SA 的密钥。注意，在第一步中并未使用 RSA 公钥和私钥。特别是，<span data-gap="879-2">[…]</span> 和 <span data-gap="879-3">[…]</span> 都没有用自己的私钥对报文签名来表明身份。
+- 在第一次报文交换期间，双方使用 Diffie-Hellman（见课后习题）在两台路由器之间建立一个双向 IKE SA。生怕我们还不够糊涂似的，这个双向 IKE SA 与[第 8.7.3 节](net-8-7.md#b13)和[第 8.7.4 节](net-8-7.md#b27)讨论的 IPsec SA 完全不同。IKE SA 在两台路由器之间提供一条经过鉴别和加密的信道。在交换第一对报文期间，双方确定 IKE SA 用于加密和鉴别的密钥。同时还确定一个主秘密，稍后在第 <span style="border-bottom:1px dotted currentColor" data-gap="879-1">2</span> 阶段用它来计算 IPsec SA 的密钥。注意，在第一步中并未使用 RSA 公钥和私钥。特别是，<span style="border-bottom:1px dotted currentColor" data-gap="879-2">R1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="879-3">R2</span> 都没有用自己的私钥对报文签名来表明身份。
 
 <a id="b52"></a>
 
@@ -220,4 +220,4 @@ IKE 与 TLS 中的握手（见 [第 8.6 节](net-8-6.md)）有一些相似之处
 
 <a id="b53"></a>
 
-在 IKE 的第 <span data-gap="879-4">[…]</span> 阶段，双方在每个方向上各创建一个 SA。第 <span data-gap="879-5">[…]</span> 阶段结束时，双方都已确定这两个 SA 的加密和鉴别会话密钥。随后，双方就可以按照[第 8.7.3 节](net-8-7.md#b13)和[第 8.7.4 节](net-8-7.md#b27)所述，利用这两个 SA 发送受安全保护的数据报。IKE 采用两个阶段的主要考虑是计算成本。由于第二阶段不涉及任何公开密钥密码运算，IKE 可以用相对较低的计算成本在两个 IPsec 实体之间生成大量 SA。
+在 IKE 的第 <span style="border-bottom:1px dotted currentColor" data-gap="879-4">2</span> 阶段，双方在每个方向上各创建一个 SA。第 <span style="border-bottom:1px dotted currentColor" data-gap="879-5">2</span> 阶段结束时，双方都已确定这两个 SA 的加密和鉴别会话密钥。随后，双方就可以按照[第 8.7.3 节](net-8-7.md#b13)和[第 8.7.4 节](net-8-7.md#b27)所述，利用这两个 SA 发送受安全保护的数据报。IKE 采用两个阶段的主要考虑是计算成本。由于第二阶段不涉及任何公开密钥密码运算，IKE 可以用相对较低的计算成本在两个 IPsec 实体之间生成大量 SA。

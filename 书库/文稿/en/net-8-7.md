@@ -2,7 +2,7 @@
 
 原版第 868–879 页 · [中文](../zh/net-8-7.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-8-7)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-8-7)
 
 参校 · 中文第 8 版第 446 页 · 8.7 IPsec 和虚拟专用网
 
@@ -28,7 +28,7 @@ An institution that extends over multiple geographical regions often desires its
 
 <a id="b5"></a>
 
-Instead of deploying and maintaining a private network, many institutions today create VPNs over the existing public Internet. With a VPN, the institution’s inter-office traffic is sent over the public Internet rather than over a physically independent network. But to provide confidentiality, the inter-office traffic is encrypted before it enters the public Internet. A simple example of a VPN is shown in [Figure 8.27](net-8-7.md#b7). Here the institution consists of a headquarters, a branch office, and traveling salespersons that typically access the Internet from their hotel rooms. (There is only one salesperson shown in the figure.) In this VPN, whenever two hosts within headquarters send IP datagrams to each other or whenever two hosts within the branch office want to communicate, they use good-old vanilla <span data-gap="869-1">[…]</span> (that is, without IPsec services). However, when two of the institution’s hosts communicate over a path that traverses the public Internet, the traffic is encrypted before it enters the Internet.
+Instead of deploying and maintaining a private network, many institutions today create VPNs over the existing public Internet. With a VPN, the institution’s inter-office traffic is sent over the public Internet rather than over a physically independent network. But to provide confidentiality, the inter-office traffic is encrypted before it enters the public Internet. A simple example of a VPN is shown in [Figure 8.27](net-8-7.md#b7). Here the institution consists of a headquarters, a branch office, and traveling salespersons that typically access the Internet from their hotel rooms. (There is only one salesperson shown in the figure.) In this VPN, whenever two hosts within headquarters send IP datagrams to each other or whenever two hosts within the branch office want to communicate, they use good-old vanilla <span style="border-bottom:1px dotted currentColor" data-gap="869-1">IPv4</span> (that is, without IPsec services). However, when two of the institution’s hosts communicate over a path that traverses the public Internet, the traffic is encrypted before it enters the Internet.
 
 <a id="b7"></a>
 
@@ -40,7 +40,7 @@ Instead of deploying and maintaining a private network, many institutions today 
 
 <a id="b8"></a>
 
-To get a feel for how a VPN works, let’s walk through a simple example in the context of [Figure 8.27](net-8-7.md#b7). When a host in headquarters sends an IP datagram to a salesperson in a hotel, the gateway router in headquarters converts the vanilla <span data-gap="870-1">[…]</span> datagram into an IPsec datagram and then forwards this IPsec datagram into the Internet. This IPsec datagram actually has a traditional <span data-gap="870-2">[…]</span> header, so that the routers in the public Internet process the datagram as if it were an ordinary <span data-gap="870-3">[…]</span> datagram—to them, the datagram is a perfectly ordinary datagram. But, as shown [Figure 8.27](net-8-7.md#b7), the payload of the IPsec datagram includes an IPsec header, which is used for IPsec processing; furthermore, the payload of the IPsec datagram is encrypted. When the IPsec datagram arrives at the salesperson’s laptop, the OS in the laptop decrypts the payload (and provides other security services, such as verifying data integrity) and passes the unencrypted payload to the upper-layer protocol (for example, to TCP or UDP).
+To get a feel for how a VPN works, let’s walk through a simple example in the context of [Figure 8.27](net-8-7.md#b7). When a host in headquarters sends an IP datagram to a salesperson in a hotel, the gateway router in headquarters converts the vanilla <span style="border-bottom:1px dotted currentColor" data-gap="870-1">IPv4</span> datagram into an IPsec datagram and then forwards this IPsec datagram into the Internet. This IPsec datagram actually has a traditional <span style="border-bottom:1px dotted currentColor" data-gap="870-2">IPv4</span> header, so that the routers in the public Internet process the datagram as if it were an ordinary <span style="border-bottom:1px dotted currentColor" data-gap="870-3">IPv4</span> datagram—to them, the datagram is a perfectly ordinary datagram. But, as shown [Figure 8.27](net-8-7.md#b7), the payload of the IPsec datagram includes an IPsec header, which is used for IPsec processing; furthermore, the payload of the IPsec datagram is encrypted. When the IPsec datagram arrives at the salesperson’s laptop, the OS in the laptop decrypts the payload (and provides other security services, such as verifying data integrity) and passes the unencrypted payload to the upper-layer protocol (for example, to TCP or UDP).
 
 <a id="b9"></a>
 
@@ -68,23 +68,23 @@ IPsec datagrams are sent between pairs of network entities, such as between two 
 
 <a id="b15"></a>
 
-For example, consider once again the institutional VPN in [Figure 8.27](net-8-7.md#b7). This institution consists of a headquarters office, a branch office and, say, <span data-gap="872-1">[…]</span> traveling salespersons. For the sake of example, let’s suppose that there is bi-directional IPsec traffic between headquarters and the branch office and bi-directional IPsec traffic between headquarters and the salespersons. In this VPN, how many SAs are there? To answer this question, note that there are two SAs between the headquarters gateway router and the branch-office gateway router (one in each direction); for each salesperson’s laptop, there are two SAs between the headquarters gateway router and the laptop (again, one in each direction). So, in total, there are <span data-gap="872-2">[…]</span> SAs. <em>Keep in mind, however, that not all traffic sent into the Internet by the gateway routers or by the laptops will be IPsec secured</em>. For example, a host in headquarters may want to access a Web server (such as Amazon or Google) in the public Internet. Thus, the gateway router (and the laptops) will emit into the Internet both vanilla <span data-gap="872-3">[…]</span> datagrams and secured IPsec datagrams.
+For example, consider once again the institutional VPN in [Figure 8.27](net-8-7.md#b7). This institution consists of a headquarters office, a branch office and, say, $n$ traveling salespersons. For the sake of example, let’s suppose that there is bi-directional IPsec traffic between headquarters and the branch office and bi-directional IPsec traffic between headquarters and the salespersons. In this VPN, how many SAs are there? To answer this question, note that there are two SAs between the headquarters gateway router and the branch-office gateway router (one in each direction); for each salesperson’s laptop, there are two SAs between the headquarters gateway router and the laptop (again, one in each direction). So, in total, there are $(2+2n)$ SAs. <em>Keep in mind, however, that not all traffic sent into the Internet by the gateway routers or by the laptops will be IPsec secured</em>. For example, a host in headquarters may want to access a Web server (such as Amazon or Google) in the public Internet. Thus, the gateway router (and the laptops) will emit into the Internet both vanilla <span style="border-bottom:1px dotted currentColor" data-gap="872-3">IPv4</span> datagrams and secured IPsec datagrams.
 
 <a id="b16"></a>
 
-Let’s now take a look “inside” an SA. To make the discussion tangible and concrete, let’s do this in the context of an SA from router <span data-gap="872-4">[…]</span> to router <span data-gap="872-5">[…]</span> in [Figure 8.28](net-8-7.md#b24). (You can think of Router <span data-gap="872-6">[…]</span> as the headquarters gateway router and Router <span data-gap="872-7">[…]</span> as the branch office gateway router from [Figure 8.27](net-8-7.md#b7).) Router <span data-gap="872-8">[…]</span> will maintain state information about this SA, which will include:
+Let’s now take a look “inside” an SA. To make the discussion tangible and concrete, let’s do this in the context of an SA from router <span style="border-bottom:1px dotted currentColor" data-gap="872-4">R1</span> to router <span style="border-bottom:1px dotted currentColor" data-gap="872-5">R2</span> in [Figure 8.28](net-8-7.md#b24). (You can think of Router <span style="border-bottom:1px dotted currentColor" data-gap="872-6">R1</span> as the headquarters gateway router and Router <span style="border-bottom:1px dotted currentColor" data-gap="872-7">R2</span> as the branch office gateway router from [Figure 8.27](net-8-7.md#b7).) Router <span style="border-bottom:1px dotted currentColor" data-gap="872-8">R1</span> will maintain state information about this SA, which will include:
 
 <a id="b17"></a>
 
-- A <span data-gap="872-9">[…]</span> identifier for the SA, called the <strong>Security Parameter Index (SPI)</strong>
+- A <span style="border-bottom:1px dotted currentColor" data-gap="872-9">32-bit</span> identifier for the SA, called the <strong>Security Parameter Index (SPI)</strong>
 
 <a id="b18"></a>
 
-- The origin interface of the SA (in this case <span data-gap="872-10">[…]</span>) and the destination interface of the SA (in this case <span data-gap="872-11">[…]</span>)
+- The origin interface of the SA (in this case <span style="border-bottom:1px dotted currentColor" data-gap="872-10">200.168.1.100</span>) and the destination interface of the SA (in this case <span style="border-bottom:1px dotted currentColor" data-gap="872-11">193.68.2.23</span>)
 
 <a id="b19"></a>
 
-- The type of encryption to be used (for example, <span data-gap="872-12">[…]</span> with CBC)
+- The type of encryption to be used (for example, <span style="border-bottom:1px dotted currentColor" data-gap="872-12">3DES</span> with CBC)
 
 <a id="b20"></a>
 
@@ -92,7 +92,7 @@ Let’s now take a look “inside” an SA. To make the discussion tangible and 
 
 <a id="b21"></a>
 
-- The type of integrity check (for example, HMAC with <span data-gap="872-13">[…]</span>)
+- The type of integrity check (for example, HMAC with <span style="border-bottom:1px dotted currentColor" data-gap="872-13">MD5</span>)
 
 <a id="b22"></a>
 
@@ -108,11 +108,11 @@ Let’s now take a look “inside” an SA. To make the discussion tangible and 
 
 <a id="b25"></a>
 
-Whenever router <span data-gap="873-1">[…]</span> needs to construct an IPsec datagram for forwarding over this SA, it accesses this state information to determine how it should authenticate and encrypt the datagram. Similarly, router <span data-gap="873-2">[…]</span> will maintain the same state information for this SA and will use this information to authenticate and decrypt any IPsec datagram that arrives from the SA.
+Whenever router <span style="border-bottom:1px dotted currentColor" data-gap="873-1">R1</span> needs to construct an IPsec datagram for forwarding over this SA, it accesses this state information to determine how it should authenticate and encrypt the datagram. Similarly, router <span style="border-bottom:1px dotted currentColor" data-gap="873-2">R2</span> will maintain the same state information for this SA and will use this information to authenticate and decrypt any IPsec datagram that arrives from the SA.
 
 <a id="b26"></a>
 
-An IPsec entity (router or host) often maintains state information for many SAs. For example, in the VPN example in [Figure 8.27](net-8-7.md#b7) with <span data-gap="873-3">[…]</span> salespersons, the headquarters gateway router maintains state information for <span data-gap="873-4">[…]</span> SAs. An IPsec entity stores the state information for all of its SAs in its <strong>Security Association Database</strong> (<strong>SAD</strong>), which is a data structure in the entity’s OS kernel.
+An IPsec entity (router or host) often maintains state information for many SAs. For example, in the VPN example in [Figure 8.27](net-8-7.md#b7) with $n$ salespersons, the headquarters gateway router maintains state information for $(2+2n)$ SAs. An IPsec entity stores the state information for all of its SAs in its <strong>Security Association Database</strong> (<strong>SAD</strong>), which is a data structure in the entity’s OS kernel.
 
 <a id="b27"></a>
 
@@ -124,11 +124,11 @@ Having now described SAs, we can now describe the actual IPsec datagram. IPsec h
 
 <a id="b29"></a>
 
-The packet format of the IPsec datagram is shown in [Figure 8.29](net-8-7.md#b37). You might think that packet formats are boring and insipid, but we will soon see that the IPsec datagram actually looks and tastes like a popular Tex-Mex delicacy! Let’s examine the IPsec fields in the context of [Figure 8.28](net-8-7.md#b24). Suppose router <span data-gap="874-1">[…]</span> receives an ordinary <span data-gap="874-2">[…]</span> datagram from host <span data-gap="874-3">[…]</span> (in the headquarters network) which is destined to host <span data-gap="874-4">[…]</span> (in the branch-office network). Router <span data-gap="874-5">[…]</span> uses the following recipe to convert this “original <span data-gap="874-6">[…]</span> datagram” into an IPsec datagram:
+The packet format of the IPsec datagram is shown in [Figure 8.29](net-8-7.md#b37). You might think that packet formats are boring and insipid, but we will soon see that the IPsec datagram actually looks and tastes like a popular Tex-Mex delicacy! Let’s examine the IPsec fields in the context of [Figure 8.28](net-8-7.md#b24). Suppose router <span style="border-bottom:1px dotted currentColor" data-gap="874-1">R1</span> receives an ordinary <span style="border-bottom:1px dotted currentColor" data-gap="874-2">IPv4</span> datagram from host <span style="border-bottom:1px dotted currentColor" data-gap="874-3">172.16.1.17</span> (in the headquarters network) which is destined to host <span style="border-bottom:1px dotted currentColor" data-gap="874-4">172.16.2.48</span> (in the branch-office network). Router <span style="border-bottom:1px dotted currentColor" data-gap="874-5">R1</span> uses the following recipe to convert this “original <span style="border-bottom:1px dotted currentColor" data-gap="874-6">IPv4</span> datagram” into an IPsec datagram:
 
 <a id="b30"></a>
 
-- Appends to the back of the original <span data-gap="874-7">[…]</span> datagram (which includes the original header fields!) an “ESP trailer” field
+- Appends to the back of the original <span style="border-bottom:1px dotted currentColor" data-gap="874-7">IPv4</span> datagram (which includes the original header fields!) an “ESP trailer” field
 
 <a id="b31"></a>
 
@@ -148,7 +148,7 @@ The packet format of the IPsec datagram is shown in [Figure 8.29](net-8-7.md#b37
 
 <a id="b35"></a>
 
-- Finally, creates a brand new IP header with all the classic <span data-gap="874-8">[…]</span> header fields (together normally <span data-gap="874-9">[…]</span> long), which it appends before the payload
+- Finally, creates a brand new IP header with all the classic <span style="border-bottom:1px dotted currentColor" data-gap="874-8">IPv4</span> header fields (together normally <span style="border-bottom:1px dotted currentColor" data-gap="874-9">20 bytes</span> long), which it appends before the payload
 
 <a id="b37"></a>
 
@@ -160,11 +160,11 @@ The packet format of the IPsec datagram is shown in [Figure 8.29](net-8-7.md#b37
 
 <a id="b38"></a>
 
-Note that the resulting IPsec datagram is a bona fide <span data-gap="875-1">[…]</span> datagram, with the traditional IPv4 header fields followed by a payload. But in this case, the payload contains an ESP header, the original IP datagram, an ESP trailer, and an ESP authentication field (with the original datagram and ESP trailer encrypted). The original IP datagram has <span data-gap="875-2">[…]</span> for the source IP address and <span data-gap="875-3">[…]</span> for the destination IP address. Because the IPsec datagram includes the original IP datagram, these addresses are included (and encrypted) as part of the payload of the IPsec packet. But what about the source and destination IP addresses that are in the new IP header, that is, in the left-most header of the IPsec datagram? As you might expect, they are set to the source and destination router interfaces at the two ends of the tunnels, namely, <span data-gap="875-4">[…]</span> and <span data-gap="875-5">[…]</span>. Also, the protocol number in this new <span data-gap="875-6">[…]</span> header field is not set to that of TCP, UDP, or SMTP, but instead to <span data-gap="875-7">[…]</span>, designating that this is an IPsec datagram using the ESP protocol.
+Note that the resulting IPsec datagram is a bona fide <span style="border-bottom:1px dotted currentColor" data-gap="875-1">IPv4</span> datagram, with the traditional IPv4 header fields followed by a payload. But in this case, the payload contains an ESP header, the original IP datagram, an ESP trailer, and an ESP authentication field (with the original datagram and ESP trailer encrypted). The original IP datagram has <span style="border-bottom:1px dotted currentColor" data-gap="875-2">172.16.1.17</span> for the source IP address and <span style="border-bottom:1px dotted currentColor" data-gap="875-3">172.16.2.48</span> for the destination IP address. Because the IPsec datagram includes the original IP datagram, these addresses are included (and encrypted) as part of the payload of the IPsec packet. But what about the source and destination IP addresses that are in the new IP header, that is, in the left-most header of the IPsec datagram? As you might expect, they are set to the source and destination router interfaces at the two ends of the tunnels, namely, <span style="border-bottom:1px dotted currentColor" data-gap="875-4">200.168.1.100</span> and <span style="border-bottom:1px dotted currentColor" data-gap="875-5">193.68.2.23</span>. Also, the protocol number in this new <span style="border-bottom:1px dotted currentColor" data-gap="875-6">IPv4</span> header field is not set to that of TCP, UDP, or SMTP, but instead to <span style="border-bottom:1px dotted currentColor" data-gap="875-7">50</span>, designating that this is an IPsec datagram using the ESP protocol.
 
 <a id="b39"></a>
 
-After <span data-gap="875-8">[…]</span> sends the IPsec datagram into the public Internet, it will pass through many routers before reaching <span data-gap="875-9">[…]</span>. Each of these routers will process the datagram as if it were an ordinary datagram—they are completely oblivious to the fact that the datagram is carrying IPsec-encrypted data. For these public Internet routers, because the destination IP address in the outer header is <span data-gap="875-10">[…]</span>, the ultimate destination of the datagram is <span data-gap="875-11">[…]</span>.
+After <span style="border-bottom:1px dotted currentColor" data-gap="875-8">R1</span> sends the IPsec datagram into the public Internet, it will pass through many routers before reaching <span style="border-bottom:1px dotted currentColor" data-gap="875-9">R2</span>. Each of these routers will process the datagram as if it were an ordinary datagram—they are completely oblivious to the fact that the datagram is carrying IPsec-encrypted data. For these public Internet routers, because the destination IP address in the outer header is <span style="border-bottom:1px dotted currentColor" data-gap="875-10">R2</span>, the ultimate destination of the datagram is <span style="border-bottom:1px dotted currentColor" data-gap="875-11">R2</span>.
 
 <a id="b40"></a>
 
@@ -180,11 +180,11 @@ The sending entity also appends an authentication MAC. As stated earlier, the se
 
 <a id="b43"></a>
 
-When <span data-gap="876-1">[…]</span> receives the IPsec datagram, <span data-gap="876-2">[…]</span> observes that the destination IP address of the datagram is <span data-gap="876-3">[…]</span> itself. <span data-gap="876-4">[…]</span> therefore processes the datagram. Because the protocol field (in the left-most IP header) is <span data-gap="876-5">[…]</span>, <span data-gap="876-6">[…]</span> sees that it should apply IPsec ESP processing to the datagram. First, peering into the enchilada, <span data-gap="876-7">[…]</span> uses the SPI to determine to which SA the datagram belongs. Second, it calculates the MAC of the enchilada and verifies that the MAC is consistent with the value in the ESP MAC field. If it is, it knows that the enchilada comes from <span data-gap="876-8">[…]</span> and has not been tampered with. Third, it checks the sequence-number field to verify that the datagram is fresh (and not a replayed datagram). Fourth, it decrypts the encrypted unit using the decryption algorithm and key associated with the SA. Fifth, it removes padding and extracts the original, vanilla IP datagram. And finally, sixth, it forwards the original datagram into the branch office network toward its ultimate destination. Whew, what a complicated recipe, huh? Well no one ever said that preparing and unraveling an enchilada was easy!
+When <span style="border-bottom:1px dotted currentColor" data-gap="876-1">R2</span> receives the IPsec datagram, <span style="border-bottom:1px dotted currentColor" data-gap="876-2">R2</span> observes that the destination IP address of the datagram is <span style="border-bottom:1px dotted currentColor" data-gap="876-3">R2</span> itself. <span style="border-bottom:1px dotted currentColor" data-gap="876-4">R2</span> therefore processes the datagram. Because the protocol field (in the left-most IP header) is <span style="border-bottom:1px dotted currentColor" data-gap="876-5">50</span>, <span style="border-bottom:1px dotted currentColor" data-gap="876-6">R2</span> sees that it should apply IPsec ESP processing to the datagram. First, peering into the enchilada, <span style="border-bottom:1px dotted currentColor" data-gap="876-7">R2</span> uses the SPI to determine to which SA the datagram belongs. Second, it calculates the MAC of the enchilada and verifies that the MAC is consistent with the value in the ESP MAC field. If it is, it knows that the enchilada comes from <span style="border-bottom:1px dotted currentColor" data-gap="876-8">R1</span> and has not been tampered with. Third, it checks the sequence-number field to verify that the datagram is fresh (and not a replayed datagram). Fourth, it decrypts the encrypted unit using the decryption algorithm and key associated with the SA. Fifth, it removes padding and extracts the original, vanilla IP datagram. And finally, sixth, it forwards the original datagram into the branch office network toward its ultimate destination. Whew, what a complicated recipe, huh? Well no one ever said that preparing and unraveling an enchilada was easy!
 
 <a id="b44"></a>
 
-There is actually another important subtlety that needs to be addressed. It centers on the following question: When <span data-gap="876-9">[…]</span> receives an (unsecured) datagram from a host in the headquarters network, and that datagram is destined to some destination IP address outside of headquarters, how does <span data-gap="876-10">[…]</span> know whether it should be converted to an IPsec datagram? And if it is to be processed by IPsec, how does <span data-gap="876-11">[…]</span> know which SA (of many SAs in its SAD) should be used to construct the IPsec datagram? The problem is solved as follows. Along with a SAD, the IPsec entity also maintains another data structure called the <strong>Security Policy Database (SPD)</strong>. The SPD indicates what types of datagrams (as a function of source IP address, destination IP address, and protocol type) are to be IPsec processed; and for those that are to be IPsec processed, which SA should be used. In a sense, the information in a SPD indicates “what” to do with an arriving datagram; the information in the SAD indicates “how” to do it.
+There is actually another important subtlety that needs to be addressed. It centers on the following question: When <span style="border-bottom:1px dotted currentColor" data-gap="876-9">R1</span> receives an (unsecured) datagram from a host in the headquarters network, and that datagram is destined to some destination IP address outside of headquarters, how does <span style="border-bottom:1px dotted currentColor" data-gap="876-10">R1</span> know whether it should be converted to an IPsec datagram? And if it is to be processed by IPsec, how does <span style="border-bottom:1px dotted currentColor" data-gap="876-11">R1</span> know which SA (of many SAs in its SAD) should be used to construct the IPsec datagram? The problem is solved as follows. Along with a SAD, the IPsec entity also maintains another data structure called the <strong>Security Policy Database (SPD)</strong>. The SPD indicates what types of datagrams (as a function of source IP address, destination IP address, and protocol type) are to be IPsec processed; and for those that are to be IPsec processed, which SA should be used. In a sense, the information in a SPD indicates “what” to do with an arriving datagram; the information in the SAD indicates “how” to do it.
 
 <a id="b45"></a>
 
@@ -208,11 +208,11 @@ IKE has some similarities with the handshake in TLS (see [Section 8.6](net-8-6.m
 
 <a id="b50"></a>
 
-Let’s investigate these two phases in the context of two routers, <span data-gap="878-1">[…]</span> and <span data-gap="878-2">[…]</span>, in [Figure 8.28](net-8-7.md#b24). The first phase consists of two exchanges of message pairs between <span data-gap="878-3">[…]</span> and <span data-gap="878-4">[…]</span>:
+Let’s investigate these two phases in the context of two routers, <span style="border-bottom:1px dotted currentColor" data-gap="878-1">R1</span> and <span style="border-bottom:1px dotted currentColor" data-gap="878-2">R2</span>, in [Figure 8.28](net-8-7.md#b24). The first phase consists of two exchanges of message pairs between <span style="border-bottom:1px dotted currentColor" data-gap="878-3">R1</span> and <span style="border-bottom:1px dotted currentColor" data-gap="878-4">R2</span>:
 
 <a id="b51"></a>
 
-- During the first exchange of messages, the two sides use Diffie-Hellman (see Homework Problems) to create a bi-directional <strong>IKE SA</strong> between the routers. To keep us all confused, this bi-directional IKE SA is entirely different from the IPsec SAs discussed in [Sections 8.7.3](net-8-7.md#b13) and 8.7.4. The IKE SA provides an authenticated and encrypted channel between the two routers. During this first message-pair exchange, keys are established for encryption and authentication for the IKE SA. Also established is a master secret that will be used to compute IPSec SA keys later in phase <span data-gap="879-1">[…]</span>. Observe that during this first step, RSA public and private keys are not used. In particular, neither <span data-gap="879-2">[…]</span> nor <span data-gap="879-3">[…]</span> reveals its identity by signing a message with its private key.
+- During the first exchange of messages, the two sides use Diffie-Hellman (see Homework Problems) to create a bi-directional <strong>IKE SA</strong> between the routers. To keep us all confused, this bi-directional IKE SA is entirely different from the IPsec SAs discussed in [Sections 8.7.3](net-8-7.md#b13) and 8.7.4. The IKE SA provides an authenticated and encrypted channel between the two routers. During this first message-pair exchange, keys are established for encryption and authentication for the IKE SA. Also established is a master secret that will be used to compute IPSec SA keys later in phase <span style="border-bottom:1px dotted currentColor" data-gap="879-1">2</span>. Observe that during this first step, RSA public and private keys are not used. In particular, neither <span style="border-bottom:1px dotted currentColor" data-gap="879-2">R1</span> nor <span style="border-bottom:1px dotted currentColor" data-gap="879-3">R2</span> reveals its identity by signing a message with its private key.
 
 <a id="b52"></a>
 
@@ -220,4 +220,4 @@ Let’s investigate these two phases in the context of two routers, <span data-g
 
 <a id="b53"></a>
 
-In phase <span data-gap="879-4">[…]</span> of IKE, the two sides create an SA in each direction. At the end of phase <span data-gap="879-5">[…]</span>, the encryption and authentication session keys are established on both sides for the two SAs. The two sides can then use the SAs to send secured datagrams, as described in [Sections 8.7.3](net-8-7.md#b13) and 8.7.4. The primary motivation for having two phases in IKE is computational cost—since the second phase doesn’t involve any public-key cryptography, IKE can generate a large number of SAs between the two IPsec entities with relatively little computational cost.
+In phase <span style="border-bottom:1px dotted currentColor" data-gap="879-4">2</span> of IKE, the two sides create an SA in each direction. At the end of phase <span style="border-bottom:1px dotted currentColor" data-gap="879-5">2</span>, the encryption and authentication session keys are established on both sides for the two SAs. The two sides can then use the SAs to send secured datagrams, as described in [Sections 8.7.3](net-8-7.md#b13) and 8.7.4. The primary motivation for having two phases in IKE is computational cost—since the second phase doesn’t involve any public-key cryptography, IKE can generate a large number of SAs between the two IPsec entities with relatively little computational cost.

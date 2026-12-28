@@ -2,7 +2,7 @@
 
 原版第 340–352 页 · [English](../en/net-3-6.md) · [目录](../目录.md)
 
-> 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-3-6)
+> 〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。 [在阅读版中核对依据](../../../双语书架.html#read/net-3-6)
 
 参校 · 中文第 8 版第 186 页 · 3.6 拥塞控制原理
 
@@ -40,7 +40,7 @@
 
 <a id="b8"></a>
 
-假设主机 A 中的应用以平均速率 <span data-gap="341-1">[…]</span> 向连接发送数据（例如，通过套接字将数据交给传输层协议）。这些都是原始数据，也就是说，每个数据单元都只送入套接字一次。底层的传输层协议十分简单，只封装并发送数据，不执行差错恢复（如重传）、流量控制或拥塞控制。如果忽略添加传输层和更低各层首部信息带来的额外开销，那么在第一种情形中，主机 A 向路由器注入流量的速率就是 <span data-gap="341-2">[…]</span>。主机 B 的工作方式类似，为简单起见，假设它也以速率 <span data-gap="341-3">[…]</span> 发送数据。来自主机 A 和 B 的分组经由一台路由器，通过一条容量为 <span style="border-bottom:1px dotted currentColor" data-gap="342-1"><em>R</em></span> 的共享出链路。路由器配有缓冲区，能在分组到达速率超过出链路容量时存储到达的分组。在第一种情形中，我们假设路由器的缓冲区空间无限大。
+假设主机 A 中的应用以平均速率 $\lambda_{\mathrm{in}}\,\text{字节/秒}$ 向连接发送数据（例如，通过套接字将数据交给传输层协议）。这些都是原始数据，也就是说，每个数据单元都只送入套接字一次。底层的传输层协议十分简单，只封装并发送数据，不执行差错恢复（如重传）、流量控制或拥塞控制。如果忽略添加传输层和更低各层首部信息带来的额外开销，那么在第一种情形中，主机 A 向路由器注入流量的速率就是 $\lambda_{\mathrm{in}}\,\text{字节/秒}$。主机 B 的工作方式类似，为简单起见，假设它也以速率 $\lambda_{\mathrm{in}}\,\text{字节/秒}$ 发送数据。来自主机 A 和 B 的分组经由一台路由器，通过一条容量为 <span style="border-bottom:1px dotted currentColor" data-gap="342-1"><em>R</em></span> 的共享出链路。路由器配有缓冲区，能在分组到达速率超过出链路容量时存储到达的分组。在第一种情形中，我们假设路由器的缓冲区空间无限大。
 
 > 中文第 8 版第 187 页　旧版用 λ\_in 表示每个应用平均每秒送出的字节数。在忽略首部开销、没有重传的第一种情形下，每台主机向路由器输入流量的速率也是 λ\_in。
 
@@ -66,7 +66,7 @@
 
 <a id="b14"></a>
 
-现在，我们从以下两个方面稍微修改一下情形 <span style="border-bottom:1px dotted currentColor" data-gap="343-2">1</span>（见 [图 3.43](net-3-6.md#b16)）。首先，假设路由器的缓冲区容量有限。这一符合实际情况的假设带来的一个后果是，分组到达时如果缓冲区已满，分组就会被丢弃。其次，假设每条连接都是可靠的。如果包含传输层报文段的分组在路由器处被丢弃，发送方最终会重传它。由于分组可能重传，我们现在使用“发送速率”一词时必须更加谨慎。具体来说，仍用 <span style="border-bottom:1px dotted currentColor" data-gap="343-3"><em>λ</em><sub>in</sub></span> 表示应用向套接字发送原始数据的速率。传输层向网络发送报文段（包含原始数据和重传数据）的速率用 <span data-gap="343-4">[…]</span> 表示。<span data-gap="343-5">[…]</span> 有时称为提供给网络的负载。
+现在，我们从以下两个方面稍微修改一下情形 <span style="border-bottom:1px dotted currentColor" data-gap="343-2">1</span>（见 [图 3.43](net-3-6.md#b16)）。首先，假设路由器的缓冲区容量有限。这一符合实际情况的假设带来的一个后果是，分组到达时如果缓冲区已满，分组就会被丢弃。其次，假设每条连接都是可靠的。如果包含传输层报文段的分组在路由器处被丢弃，发送方最终会重传它。由于分组可能重传，我们现在使用“发送速率”一词时必须更加谨慎。具体来说，仍用 <span style="border-bottom:1px dotted currentColor" data-gap="343-3"><em>λ</em><sub>in</sub></span> 表示应用向套接字发送原始数据的速率。传输层向网络发送报文段（包含原始数据和重传数据）的速率用 $\lambda'_{\mathrm{in}}\,\text{字节/秒}$ 表示。$\lambda'_{\mathrm{in}}$ 有时称为提供给网络的负载。
 
 > 中文第 8 版第 188 页　旧版用 λ\_in 表示原始数据的发送速率，λ′\_in 表示计入重传后的总发送速率。后者才是网络实际承担的负载。
 
@@ -80,7 +80,7 @@
 
 <a id="b17"></a>
 
-情形 <span style="border-bottom:1px dotted currentColor" data-gap="344-1">2</span> 下的性能现在将很大程度上取决于如何执行重传。先考虑一种不切实际的情况，假设主机 A 有某种办法（像变魔术一样！）判断路由器中是否有空闲缓冲区，从而只在有空闲缓冲区时才发送分组。这样就不会发生丢包，<span data-gap="344-2">[…]</span> 将等于 <span data-gap="344-3">[…]</span>，连接的吞吐量将等于 <span data-gap="344-4">[…]</span>。[图 3.44](net-3-6.md#b19)(a) 展示了这种情况。从吞吐量的角度看，性能十分理想，发出去的数据全都收到了。注意，在这种情形下，主机的平均发送速率不可能超过 <span style="border-bottom:1px dotted currentColor" data-gap="344-5"><em>R</em>/2</span>，因为我们假定绝不会发生丢包。
+情形 <span style="border-bottom:1px dotted currentColor" data-gap="344-1">2</span> 下的性能现在将很大程度上取决于如何执行重传。先考虑一种不切实际的情况，假设主机 A 有某种办法（像变魔术一样！）判断路由器中是否有空闲缓冲区，从而只在有空闲缓冲区时才发送分组。这样就不会发生丢包，$\lambda_{\mathrm{in}}$ 将等于 $\lambda'_{\mathrm{in}}$，连接的吞吐量将等于 $\lambda_{\mathrm{in}}$。[图 3.44](net-3-6.md#b19)(a) 展示了这种情况。从吞吐量的角度看，性能十分理想，发出去的数据全都收到了。注意，在这种情形下，主机的平均发送速率不可能超过 <span style="border-bottom:1px dotted currentColor" data-gap="344-5"><em>R</em>/2</span>，因为我们假定绝不会发生丢包。
 
 > 中文第 8 版第 189 页　旧版在无丢包的理想情形下给出 λ′\_in = λ\_in，接收端的吞吐量也等于 λ\_in。
 
@@ -94,7 +94,7 @@
 
 <a id="b20"></a>
 
-接着考虑一种稍微现实些的情况，假设发送方只有在确知分组丢失时才重传。（这个假设还是有些牵强。不过，发送主机有可能把超时间隔设得足够长，以至于几乎可以断定没有得到确认的分组已经丢失。）这种情况下的性能可能与[图 3.44](net-3-6.md#b19)(b) 所示的相似。为了理解这里发生了什么，考虑提供的负载 <span style="border-bottom:1px dotted currentColor" data-gap="344-6"><em>λ</em>′<sub>in</sub></span>（原始数据的发送速率加上重传速率）等于 <span style="border-bottom:1px dotted currentColor" data-gap="344-7"><em>R</em>/2</span> 的情况。由[图 3.44](net-3-6.md#b19)(b) 可知，在这一负载下，数据交付到接收方应用的速率为 <span style="border-bottom:1px dotted currentColor" data-gap="344-8"><em>R</em>/3</span>。因此，每传输 <span data-gap="344-9">[…]</span> 个单位的数据，平均有 <span data-gap="344-10">[…]</span> 个单位是原始数据，<span data-gap="344-11">[…]</span> 个单位是重传数据。这里我们又看到网络拥塞的一项代价，即发送方必须进行重传，以弥补因缓冲区溢出而被丢弃（丢失）的分组。
+接着考虑一种稍微现实些的情况，假设发送方只有在确知分组丢失时才重传。（这个假设还是有些牵强。不过，发送主机有可能把超时间隔设得足够长，以至于几乎可以断定没有得到确认的分组已经丢失。）这种情况下的性能可能与[图 3.44](net-3-6.md#b19)(b) 所示的相似。为了理解这里发生了什么，考虑提供的负载 <span style="border-bottom:1px dotted currentColor" data-gap="344-6"><em>λ</em>′<sub>in</sub></span>（原始数据的发送速率加上重传速率）等于 <span style="border-bottom:1px dotted currentColor" data-gap="344-7"><em>R</em>/2</span> 的情况。由[图 3.44](net-3-6.md#b19)(b) 可知，在这一负载下，数据交付到接收方应用的速率为 <span style="border-bottom:1px dotted currentColor" data-gap="344-8"><em>R</em>/3</span>。因此，每传输 $0.5R$ 个单位的数据，平均有 $0.333R$ 个单位是原始数据，$0.166R$ 个单位是重传数据。这里我们又看到网络拥塞的一项代价，即发送方必须进行重传，以弥补因缓冲区溢出而被丢弃（丢失）的分组。
 
 > 中文第 8 版第 189 页　旧版的示例曲线在总发送速率为 R/2 时给出 R/3 的有效吞吐量，两者相差的约 0.166R 用于重传。
 
@@ -108,7 +108,7 @@
 
 <a id="b23"></a>
 
-在最后一种拥塞情形中，四台主机分别沿各自的两跳路径传输分组，这些路径彼此有重叠，如 [图 3.45](net-3-6.md#b25) 所示。我们仍然假设每台主机都使用超时重传机制来实现可靠数据传输服务，所有主机的 <span data-gap="345-3">[…]</span> 值都相同，所有路由器链路的容量均为 <span data-gap="345-4">[…]</span>。
+在最后一种拥塞情形中，四台主机分别沿各自的两跳路径传输分组，这些路径彼此有重叠，如 [图 3.45](net-3-6.md#b25) 所示。我们仍然假设每台主机都使用超时重传机制来实现可靠数据传输服务，所有主机的 $\lambda_{\mathrm{in}}$ 值都相同，所有路由器链路的容量均为 $R\,\text{字节/秒}$。
 
 > 中文第 8 版第 189 页　旧版假设四台主机发送原始数据的速率同为 λ\_in，各路由器链路的容量同为每秒 R 字节。
 
@@ -122,11 +122,11 @@
 
 <a id="b26"></a>
 
-我们来考虑从主机 A 到主机 C、经过路由器 <span style="border-bottom:1px dotted currentColor" data-gap="346-1">R1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="346-2">R2</span> 的连接。A–C 连接与 D–B 连接共享路由器 <span style="border-bottom:1px dotted currentColor" data-gap="346-3">R1</span>，与 B–D 连接共享路由器 <span style="border-bottom:1px dotted currentColor" data-gap="346-4">R2</span>。当 <span data-gap="346-5">[…]</span> 的值极小时，缓冲区很少溢出（与拥塞情形 <span style="border-bottom:1px dotted currentColor" data-gap="346-6">1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="346-7">2</span> 一样），吞吐量近似等于所提供的负载。<span data-gap="346-8">[…]</span> 的值稍微大一些时，相应的吞吐量也会大一些，因为有更多原始数据被送入网络并交付到目的地，而缓冲区仍很少溢出。因此，当 <span data-gap="346-9">[…]</span> 较小时，增大 <span data-gap="346-10">[…]</span> 会使 <span style="border-bottom:1px dotted currentColor" data-gap="346-11"><em>λ</em><sub>out</sub></span> 增大。
+我们来考虑从主机 A 到主机 C、经过路由器 <span style="border-bottom:1px dotted currentColor" data-gap="346-1">R1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="346-2">R2</span> 的连接。A–C 连接与 D–B 连接共享路由器 <span style="border-bottom:1px dotted currentColor" data-gap="346-3">R1</span>，与 B–D 连接共享路由器 <span style="border-bottom:1px dotted currentColor" data-gap="346-4">R2</span>。当 $\lambda_{\mathrm{in}}$ 的值极小时，缓冲区很少溢出（与拥塞情形 <span style="border-bottom:1px dotted currentColor" data-gap="346-6">1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="346-7">2</span> 一样），吞吐量近似等于所提供的负载。$\lambda_{\mathrm{in}}$ 的值稍微大一些时，相应的吞吐量也会大一些，因为有更多原始数据被送入网络并交付到目的地，而缓冲区仍很少溢出。因此，当 $\lambda_{\mathrm{in}}$ 较小时，增大 $\lambda_{\mathrm{in}}$ 会使 <span style="border-bottom:1px dotted currentColor" data-gap="346-11"><em>λ</em><sub>out</sub></span> 增大。
 
 <a id="b27"></a>
 
-考虑了流量极小的情况后，我们接着来考察 <span data-gap="346-12">[…]</span>（因而 <span data-gap="346-13">[…]</span> 也一样）极大的情况。考虑路由器 <span style="border-bottom:1px dotted currentColor" data-gap="346-14">R2</span>。到达路由器 <span style="border-bottom:1px dotted currentColor" data-gap="346-15">R2</span> 的 A–C 流量（由 <span style="border-bottom:1px dotted currentColor" data-gap="346-17">R1</span> 转发后到达 <span style="border-bottom:1px dotted currentColor" data-gap="346-16">R2</span>），无论 <span data-gap="346-22">[…]</span> 的值多大，在 <span style="border-bottom:1px dotted currentColor" data-gap="346-18">R2</span> 处的到达速率都不会超过 <span data-gap="346-19">[…]</span>，即从 <span style="border-bottom:1px dotted currentColor" data-gap="346-20">R1</span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="346-21">R2</span> 的链路容量。如果所有连接（包括 B–D 连接）的 <span data-gap="346-23">[…]</span> 都极大，那么 B–D 流量在 <span style="border-bottom:1px dotted currentColor" data-gap="346-24">R2</span> 处的到达速率就可能远大于 A–C 流量的到达速率。由于 A–C 流量和 B–D 流量必须在路由器 <span style="border-bottom:1px dotted currentColor" data-gap="346-25">R2</span> 处争用有限的缓冲空间，随着 B–D 提供的负载越来越大，成功通过 <span style="border-bottom:1px dotted currentColor" data-gap="346-26">R2</span> 的 A–C 流量（即没有因缓冲区溢出而丢失的流量）就越来越小。极端情况下，当所提供的负载趋于无穷大时，<span style="border-bottom:1px dotted currentColor" data-gap="346-27">R2</span> 的一个缓冲区刚一空出来就会立即被一个 B–D 分组占用，A–C 连接在 <span style="border-bottom:1px dotted currentColor" data-gap="346-28">R2</span> 处的吞吐量趋于零。这又意味着 A–C 的端到端吞吐量趋于 <span data-gap="346-29">[…]</span>。
+考虑了流量极小的情况后，我们接着来考察 $\lambda_{\mathrm{in}}$（因而 $\lambda'_{\mathrm{in}}$ 也一样）极大的情况。考虑路由器 <span style="border-bottom:1px dotted currentColor" data-gap="346-14">R2</span>。到达路由器 <span style="border-bottom:1px dotted currentColor" data-gap="346-15">R2</span> 的 A–C 流量（由 <span style="border-bottom:1px dotted currentColor" data-gap="346-17">R1</span> 转发后到达 <span style="border-bottom:1px dotted currentColor" data-gap="346-16">R2</span>），无论 $\lambda_{\mathrm{in}}$ 的值多大，在 <span style="border-bottom:1px dotted currentColor" data-gap="346-18">R2</span> 处的到达速率都不会超过 $R$，即从 <span style="border-bottom:1px dotted currentColor" data-gap="346-20">R1</span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="346-21">R2</span> 的链路容量。如果所有连接（包括 B–D 连接）的 $\lambda'_{\mathrm{in}}$ 都极大，那么 B–D 流量在 <span style="border-bottom:1px dotted currentColor" data-gap="346-24">R2</span> 处的到达速率就可能远大于 A–C 流量的到达速率。由于 A–C 流量和 B–D 流量必须在路由器 <span style="border-bottom:1px dotted currentColor" data-gap="346-25">R2</span> 处争用有限的缓冲空间，随着 B–D 提供的负载越来越大，成功通过 <span style="border-bottom:1px dotted currentColor" data-gap="346-26">R2</span> 的 A–C 流量（即没有因缓冲区溢出而丢失的流量）就越来越小。极端情况下，当所提供的负载趋于无穷大时，<span style="border-bottom:1px dotted currentColor" data-gap="346-27">R2</span> 的一个缓冲区刚一空出来就会立即被一个 B–D 分组占用，A–C 连接在 <span style="border-bottom:1px dotted currentColor" data-gap="346-28">R2</span> 处的吞吐量趋于零。这又意味着 A–C 的端到端吞吐量趋于 <span style="border-bottom:1px dotted currentColor" data-gap="346-29">零</span>。
 
 > 中文第 8 版第 190 页　旧版指出，即使源主机不断提高发送速率，A 到 C 的流量抵达 R2 的速率也不会超过 R1 到 R2 这条链路的容量 R。
 
@@ -148,7 +148,7 @@
 
 <a id="b32"></a>
 
-在考察解决拥塞控制问题的方法之前，我们先退一步，看看这些协议试图解决的根本问题。[图 3.47](net-3-6.md#b34)中有 <span style="border-bottom:1px dotted currentColor" data-gap="348-1"><em>N</em></span> 条传输层连接经过一条共享的瓶颈链路，该链路的最大传输速率为 <span data-gap="348-2">[…]</span>。一条连接的瓶颈链路是其端到端路径上满足如下条件的链路。如果流量经过这条链路的各个发送方缓慢提高发送速率，那么在每条相关连接的端到端路径上，这条链路都会最先因拥塞而丢包。通常，只有当一条链路处于拥塞状态时，我们才称它为瓶颈链路。一个常见的假设是，一条连接至多有一条瓶颈链路 \[Cardwell 2017; Kleinrock 2018\]。这一假设在理论和实践中通常都很合理 \[Hu 2024\]。从源到目的地的路径不同，连接的瓶颈链路也可能不同。
+在考察解决拥塞控制问题的方法之前，我们先退一步，看看这些协议试图解决的根本问题。[图 3.47](net-3-6.md#b34)中有 <span style="border-bottom:1px dotted currentColor" data-gap="348-1"><em>N</em></span> 条传输层连接经过一条共享的瓶颈链路，该链路的最大传输速率为 $R\,\mathrm{bps}$。一条连接的瓶颈链路是其端到端路径上满足如下条件的链路。如果流量经过这条链路的各个发送方缓慢提高发送速率，那么在每条相关连接的端到端路径上，这条链路都会最先因拥塞而丢包。通常，只有当一条链路处于拥塞状态时，我们才称它为瓶颈链路。一个常见的假设是，一条连接至多有一条瓶颈链路 \[Cardwell 2017; Kleinrock 2018\]。这一假设在理论和实践中通常都很合理 \[Hu 2024\]。从源到目的地的路径不同，连接的瓶颈链路也可能不同。
 
 <a id="b34"></a>
 
@@ -160,7 +160,7 @@
 
 <a id="b35"></a>
 
-路径上的瓶颈链路在拥塞控制中起着重要作用。假设一条瓶颈链路处于拥塞状态，即到达瓶颈链路的流量速率已接近该链路的容量 <span style="border-bottom:1px dotted currentColor" data-gap="348-3"><em>R</em></span>。即使这 <span style="border-bottom:1px dotted currentColor" data-gap="348-4"><em>N</em></span> 条连接提高发送速率，瓶颈链路也无法再为它们提供额外的吞吐量，因为链路已经拥塞，在这种状态下它始终忙于传输流量。因此，经过这条瓶颈链路的 <span style="border-bottom:1px dotted currentColor" data-gap="348-5"><em>N</em></span> 条连接所能获得的端到端总吞吐量，将由瓶颈链路的传输速率 <span style="border-bottom:1px dotted currentColor" data-gap="348-6"><em>R</em></span> 决定。如果这 <span style="border-bottom:1px dotted currentColor" data-gap="348-7"><em>N</em></span> 条连接公平地共享链路容量（见 [第 7.3.4 节](net-7-3.md#b159)），每条连接的吞吐量就为 <span style="border-bottom:1px dotted currentColor" data-gap="349-1"><em>R</em>/<em>N</em></span>。打个比方也许能让这一点更直观。把 [图 3.47](net-3-6.md#b34) 中的 <span style="border-bottom:1px dotted currentColor" data-gap="349-2"><em>N</em></span> 条连接想象成多根水管，它们都接到一根共用水管上，这根共用水管的最大出水流量为 <span style="border-bottom:1px dotted currentColor" data-gap="349-3"><em>R</em></span> 升/秒。共用水管流出的水随后平均分给从它分出的 <span style="border-bottom:1px dotted currentColor" data-gap="349-4"><em>N</em></span> 根水管，分别流向 <span style="border-bottom:1px dotted currentColor" data-gap="349-5"><em>N</em></span> 个目的地。 根据经验我们知道，即使 <span style="border-bottom:1px dotted currentColor" data-gap="349-6"><em>N</em></span> 条连接的总进水流量超过 <span style="border-bottom:1px dotted currentColor" data-gap="349-7"><em>R</em></span> 升/秒，共用水管每秒的出水量仍无法超过其最大流量 <span style="border-bottom:1px dotted currentColor" data-gap="349-8"><em>R</em></span> 升，因此任何一条端到端水管路径的流量都不可能超过 <span data-gap="349-9">[…]</span> 升/秒。
+路径上的瓶颈链路在拥塞控制中起着重要作用。假设一条瓶颈链路处于拥塞状态，即到达瓶颈链路的流量速率已接近该链路的容量 <span style="border-bottom:1px dotted currentColor" data-gap="348-3"><em>R</em></span>。即使这 <span style="border-bottom:1px dotted currentColor" data-gap="348-4"><em>N</em></span> 条连接提高发送速率，瓶颈链路也无法再为它们提供额外的吞吐量，因为链路已经拥塞，在这种状态下它始终忙于传输流量。因此，经过这条瓶颈链路的 <span style="border-bottom:1px dotted currentColor" data-gap="348-5"><em>N</em></span> 条连接所能获得的端到端总吞吐量，将由瓶颈链路的传输速率 <span style="border-bottom:1px dotted currentColor" data-gap="348-6"><em>R</em></span> 决定。如果这 <span style="border-bottom:1px dotted currentColor" data-gap="348-7"><em>N</em></span> 条连接公平地共享链路容量（见 [第 7.3.4 节](net-7-3.md#b159)），每条连接的吞吐量就为 <span style="border-bottom:1px dotted currentColor" data-gap="349-1"><em>R</em>/<em>N</em></span>。打个比方也许能让这一点更直观。把 [图 3.47](net-3-6.md#b34) 中的 <span style="border-bottom:1px dotted currentColor" data-gap="349-2"><em>N</em></span> 条连接想象成多根水管，它们都接到一根共用水管上，这根共用水管的最大出水流量为 <span style="border-bottom:1px dotted currentColor" data-gap="349-3"><em>R</em></span> 升/秒。共用水管流出的水随后平均分给从它分出的 <span style="border-bottom:1px dotted currentColor" data-gap="349-4"><em>N</em></span> 根水管，分别流向 <span style="border-bottom:1px dotted currentColor" data-gap="349-5"><em>N</em></span> 个目的地。 根据经验我们知道，即使 <span style="border-bottom:1px dotted currentColor" data-gap="349-6"><em>N</em></span> 条连接的总进水流量超过 <span style="border-bottom:1px dotted currentColor" data-gap="349-7"><em>R</em></span> 升/秒，共用水管每秒的出水量仍无法超过其最大流量 <span style="border-bottom:1px dotted currentColor" data-gap="349-8"><em>R</em></span> 升，因此任何一条端到端水管路径的流量都不可能超过 $R/N$ 升/秒。
 
 > 校注　原页引作第 7.3.4 节。讨论瓶颈链路公平共享的是第 3.7.4 节“公平性”（第 371 页）。
 

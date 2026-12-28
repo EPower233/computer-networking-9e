@@ -2,7 +2,7 @@
 
 原版第 850–856 页 · [中文](../zh/net-8-5.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-8-5)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-8-5)
 
 参校 · 中文第 8 版第 438 页 · 8.5 安全电子邮件
 
@@ -40,7 +40,7 @@ So let’s begin by addressing the foremost concern, confidentiality. The most s
 
 <a id="b8"></a>
 
-To overcome the efficiency problem, let’s make use of a session key (discussed in [Section 8.2.2](net-8-2.md#b43)). In particular, Alice (1) selects a random symmetric session key, <span data-gap="852-1">[…]</span>, (2) encrypts her message, <span data-gap="852-2">[…]</span>, with the symmetric key, (3) encrypts the symmetric key with Bob’s public key, <span data-gap="852-3">[…]</span>, (4) concatenates the encrypted message and the encrypted symmetric key to form a “package,” and (5) sends the package to Bob’s e-mail address. The steps are illustrated in [Figure 8.19](net-8-5.md#b10). (In this and the subsequent figures, the circled “<span data-gap="852-4">[…]</span>” represents concatenation and the circled “<span data-gap="852-5">[…]</span>” represents deconcatenation.) When Bob receives the package, he (1) uses his private key, <span data-gap="852-6">[…]</span>, to obtain the symmetric key, <span data-gap="852-7">[…]</span>, and (2) uses the symmetric key <span data-gap="852-8">[…]</span> to decrypt the message <span data-gap="852-9">[…]</span>.
+To overcome the efficiency problem, let’s make use of a session key (discussed in [Section 8.2.2](net-8-2.md#b43)). In particular, Alice (1) selects a random symmetric session key, $K_S$, (2) encrypts her message, $m$, with the symmetric key, (3) encrypts the symmetric key with Bob’s public key, $K_B^+$, (4) concatenates the encrypted message and the encrypted symmetric key to form a “package,” and (5) sends the package to Bob’s e-mail address. The steps are illustrated in [Figure 8.19](net-8-5.md#b10). (In this and the subsequent figures, the circled “$+$” represents concatenation and the circled “$-$” represents deconcatenation.) When Bob receives the package, he (1) uses his private key, $K_B^-$, to obtain the symmetric key, $K_S$, and (2) uses the symmetric key $K_S$ to decrypt the message $m$.
 
 <a id="b10"></a>
 
@@ -52,7 +52,7 @@ To overcome the efficiency problem, let’s make use of a session key (discussed
 
 <a id="b11"></a>
 
-Having designed a secure e-mail system that provides confidentiality, let’s now design another system that provides both sender authentication and message integrity. We’ll suppose, for the moment, that Alice and Bob are no longer concerned with confidentiality (they want to share their feelings with everyone!), and are concerned only about sender authentication and message integrity. To accomplish this task, we use digital signatures and message digests, as described in [Section 8.3](net-8-3.md). Specifically, Alice (1) applies a hash function, <span data-gap="853-1">[…]</span> (e.g., MD5), to her message, <span data-gap="853-2">[…]</span>, to obtain a message digest, (2) signs the result of the hash function with her private key, <span data-gap="853-3">[…]</span>, to create a digital signature, (3) concatenates the original (unencrypted) message with the signature to create a package, and (4) sends the package to Bob’s e-mail address. When Bob receives the package, he (1) applies Alice’s public key, <span data-gap="853-4">[…]</span>, to the signed message digest and (2) compares the result of this operation with his own hash, <span data-gap="853-5">[…]</span>, of the message. The steps are illustrated in [Figure 8.20](net-8-5.md#b13). As discussed in [Section 8.3](net-8-3.md), if the two results are the same, Bob can be pretty confident that the message came from Alice and is unaltered.
+Having designed a secure e-mail system that provides confidentiality, let’s now design another system that provides both sender authentication and message integrity. We’ll suppose, for the moment, that Alice and Bob are no longer concerned with confidentiality (they want to share their feelings with everyone!), and are concerned only about sender authentication and message integrity. To accomplish this task, we use digital signatures and message digests, as described in [Section 8.3](net-8-3.md). Specifically, Alice (1) applies a hash function, $H$ (e.g., MD5), to her message, $m$, to obtain a message digest, (2) signs the result of the hash function with her private key, $K_A^-$, to create a digital signature, (3) concatenates the original (unencrypted) message with the signature to create a package, and (4) sends the package to Bob’s e-mail address. When Bob receives the package, he (1) applies Alice’s public key, $K_A^+$, to the signed message digest and (2) compares the result of this operation with his own hash, $H$, of the message. The steps are illustrated in [Figure 8.20](net-8-5.md#b13). As discussed in [Section 8.3](net-8-3.md), if the two results are the same, Bob can be pretty confident that the message came from Alice and is unaltered.
 
 <a id="b13"></a>
 
@@ -88,7 +88,7 @@ Written by Phil Zimmermann in 1991, <strong>Pretty Good Privacy (PGP)</strong> i
 
 <a id="b20"></a>
 
-When PGP is installed, the software creates a public key pair for the user. The public key can be posted on the user’s Web site or placed in a public key server. The private key is protected by the use of a password. The password has to be entered every time the user accesses the private key. PGP gives the user the option of digitally signing the message, encrypting the message, or both digitally signing and encrypting. [Figure 8.22](net-8-5.md#b22) shows a PGP signed message. This message appears after the MIME header. The encoded data in the message is <span data-gap="855-1">[…]</span>, that is, the digitally signed message digest. As we discussed above, in order for Bob to verify the integrity of the message, he needs to have access to Alice’s public key.
+When PGP is installed, the software creates a public key pair for the user. The public key can be posted on the user’s Web site or placed in a public key server. The private key is protected by the use of a password. The password has to be entered every time the user accesses the private key. PGP gives the user the option of digitally signing the message, encrypting the message, or both digitally signing and encrypting. [Figure 8.22](net-8-5.md#b22) shows a PGP signed message. This message appears after the MIME header. The encoded data in the message is $K_A^-(H(m))$, that is, the digitally signed message digest. As we discussed above, in order for Bob to verify the integrity of the message, he needs to have access to Alice’s public key.
 
 <a id="b21"></a>
 

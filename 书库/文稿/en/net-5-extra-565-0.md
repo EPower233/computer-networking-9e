@@ -2,7 +2,7 @@
 
 原版第 565–566 页 · [中文](../zh/net-5-extra-565-0.md) · [目录](../目录.md)
 
-> […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-5-extra-565-0)
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](../../../双语书架.html#read/net-5-extra-565-0)
 
 <a id="b0"></a>
 
@@ -22,7 +22,7 @@ You are to write the following routines that will “execute” asynchronously w
 
 <a id="b4"></a>
 
-- <em>rtupdate0(struct rtpkt \*rcvdpkt)</em>. This routine will be called when node <span style="border-bottom:1px dotted currentColor" data-gap="566-1">0</span> receives a routing packet that was sent to it by one of its directly connected neighbors. The parameter <em>\*rcvdpkt</em> is a pointer to the packet that was received. <em>rtupdate0()</em> is the “heart” of the distance-vector algorithm. The values it receives in a routing update packet from some other node <span data-gap="566-2">[…]</span> contain <em>i’</em>s current shortest-path costs to all other network nodes. <em>rtupdate0()</em> uses these received values to update its own distance table (as specified by the distance-vector algorithm). If its own minimum cost to another node changes as a result of the update, node <span style="border-bottom:1px dotted currentColor" data-gap="566-3">0</span> informs its directly connected neighbors of this change in minimum cost by sending them a routing <span data-gap="566-6">[…]</span>
+- <em>rtupdate0(struct rtpkt \*rcvdpkt)</em>. This routine will be called when node <span style="border-bottom:1px dotted currentColor" data-gap="566-1">0</span> receives a routing packet that was sent to it by one of its directly connected neighbors. The parameter <em>\*rcvdpkt</em> is a pointer to the packet that was received. <em>rtupdate0()</em> is the “heart” of the distance-vector algorithm. The values it receives in a routing update packet from some other node <span style="border-bottom:1px dotted currentColor" data-gap="566-2">i</span> contain <em>i’</em>s current shortest-path costs to all other network nodes. <em>rtupdate0()</em> uses these received values to update its own distance table (as specified by the distance-vector algorithm). If its own minimum cost to another node changes as a result of the update, node <span style="border-bottom:1px dotted currentColor" data-gap="566-3">0</span> informs its directly connected neighbors of this change in minimum cost by sending them a routing <span style="border-bottom:1px dotted currentColor" data-gap="566-6">packet.</span>
 
 <a id="b5"></a>
 

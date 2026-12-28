@@ -1,0 +1,27 @@
+#reader-beam {
+  position: fixed;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: 5px;
+  transition: none;
+}
+#reader-beam[hidden] { display: none }
+#reader-beam[data-reader-spotlight="aside"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--vp-c-brand-1, #3451b2);
+}
+#reader-beam[data-reader-spotlight="under"] {
+  background: var(--vp-c-brand-soft, rgb(52 81 178 / 12%));
+}
+@media (prefers-reduced-motion: no-preference) {
+  #reader-beam[data-glide] {
+    transition: top 200ms ease, left 200ms ease, width 200ms ease, height 200ms ease;
+  }
+}
+@media print {
+  #reader-beam { display: none }
+}
