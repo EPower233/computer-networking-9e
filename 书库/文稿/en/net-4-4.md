@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-4-4)
 
-[参校 · 中文第 8 版 · 4.4 泛化转发和 SDN](../../references/net.pdf#page=251)
+参校 · 中文第 8 版第 251 页 · 4.4 泛化转发和 SDN
 
 <a id="b0"></a>
 
@@ -24,7 +24,7 @@ In generalized forwarding, a match-plus-action table generalizes the notion of t
 
 <a id="b4"></a>
 
-[Figure 4.28](net-4-4.md#b3) shows a match-plus-action table in each packet switch, with the table being computed, installed, and updated by a remote controller. We note that while it is possible for the control components at the individual packet switches to interact with each other (e.g., in a manner similar to that in [Figure 4.2](net-4-1.md#b10)), in practice, generalized match-plus-action capabilities are implemented via a remote controller that computes, installs, and updates these tables. You might take a minute to compare [Figures 4.2](net-4-1.md#b10), 4.3, and 4.28—what similarities and differences do you notice between destination-based forwarding shown in [Figures 4.2](net-4-1.md#b10) and 4.3, and generalized forwarding shown in [Figure 4.28](net-4-4.md#b3)?
+[Figure 4.28](net-4-4.md#b3) shows a match-plus-action table in each packet switch, with the table being computed, installed, and updated by a remote controller. We note that while it is possible for the control components at the individual packet switches to interact with each other (e.g., in a manner similar to that in [Figure 4.2](net-4-1.md#b10)), in practice, generalized match-plus-action capabilities are implemented via a remote controller that computes, installs, and updates these tables. You might take a minute to compare [Figures 4.2](net-4-1.md#b10), [4.3](net-4-1.md#b18), and [4.28](net-4-4.md#b3)—what similarities and differences do you notice between destination-based forwarding shown in [Figures 4.2](net-4-1.md#b10) and [4.3](net-4-1.md#b18), and generalized forwarding shown in [Figure 4.28](net-4-4.md#b3)?
 
 <a id="b5"></a>
 
@@ -48,7 +48,7 @@ Each entry in the match-plus-action forwarding table, known as a <strong>flow ta
 
 <a id="b10"></a>
 
-We’ll explore matching and actions in more detail in [Sections 4.4.1](net-4-4.md#b11) and 4.4.2, respectively. We’ll then study how the network-wide collection of per-packet switch matching rules can be used to implement a wide range of functions including routing, layer-2 switching, firewalling, load-balancing, virtual networks, and more in [Section 4.4.3](net-4-4.md#b26). In closing, we note that the flow table is essentially an API, the abstraction through which an individual packet switch’s behavior can be programmed; we’ll see in [Section 4.4.3](net-4-4.md#b26) that network-wide behaviors can similarly be programmed by appropriately programming/configuring these tables in a <em>collection</em> of network packet switches \[Casado 2014\].
+We’ll explore matching and actions in more detail in [Sections 4.4.1](net-4-4.md#b11) and [4.4.2](net-4-4.md#b20), respectively. We’ll then study how the network-wide collection of per-packet switch matching rules can be used to implement a wide range of functions including routing, layer-2 switching, firewalling, load-balancing, virtual networks, and more in [Section 4.4.3](net-4-4.md#b26). In closing, we note that the flow table is essentially an API, the abstraction through which an individual packet switch’s behavior can be programmed; we’ll see in [Section 4.4.3](net-4-4.md#b26) that network-wide behaviors can similarly be programmed by appropriately programming/configuring these tables in a <em>collection</em> of network packet switches \[Casado 2014\].
 
 <a id="b11"></a>
 
@@ -58,7 +58,7 @@ We’ll explore matching and actions in more detail in [Sections 4.4.1](net-4-4.
 
 [Figure 4.29](net-4-4.md#b14) shows the <span style="border-bottom:1px dotted currentColor" data-gap="462-1">11</span> packet-header fields and the incoming port ID that can be matched in an OpenFlow <span style="border-bottom:1px dotted currentColor" data-gap="462-2">1.0</span> match-plus-action rule. Recall from [Section 1.5.2](net-1-5.md#b30) that a link-layer (layer <span style="border-bottom:1px dotted currentColor" data-gap="462-3">2</span>) frame arriving to a packet switch will contain a network-layer (layer <span style="border-bottom:1px dotted currentColor" data-gap="462-4">3</span>) datagram as its payload, which in turn will typically contain a transport-layer (layer <span data-gap="462-5">[…]</span>) segment. The first observation we make is that OpenFlow’s match abstraction allows for a match to be made on selected fields from <em>three</em> layers of protocol headers (thus rather brazenly defying the layering principle we studied in [Section 1.5](net-1-5.md)). Since we’ve not yet covered the link layer, suffice it to say that the source and destination MAC addresses shown in [Figure 4.29](net-4-4.md#b14) are the link-layer addresses associated with the frame’s sending and receiving interfaces; by forwarding on the basis of Ethernet addresses rather than IP addresses, we can see that an OpenFlow-enabled device can equally perform as a router (layer-<span style="border-bottom:1px dotted currentColor" data-gap="462-6">3</span> device) forwarding datagrams as well as a switch (layer-<span style="border-bottom:1px dotted currentColor" data-gap="462-7">2</span> device) forwarding frames. The Ethernet type field corresponds to the upper layer protocol (e.g., IP) to which the frame’s payload will be de-multiplexed, and the VLAN fields are concerned with so-called virtual local area networks that we’ll study in [Chapter 6](net-6.md). The set of <span data-gap="462-8">[…]</span> values that can be matched in the OpenFlow <span data-gap="462-9">[…]</span> specification has grown to <span data-gap="462-10">[…]</span> values in more recent OpenFlow specifications \[Bosshart 2014\].
 
-> [中文第 8 版第 253 页](../../references/net.pdf#page=253)　（仅供参校）第 8 版图 4-29 及正文将 OpenFlow 1.0 的 11 个首部字段和入端口合计为 12 项，文中引用的后续规范增加到 41 项。
+> 中文第 8 版第 253 页　（仅供参校）第 8 版图 4-29 及正文将 OpenFlow 1.0 的 11 个首部字段和入端口合计为 12 项，文中引用的后续规范增加到 41 项。
 
 <a id="b13"></a>
 
@@ -81,7 +81,7 @@ The ingress port refers to the input port at the packet switch on which a packet
 
 Flow table entries may also have wildcards. For example, an IP address of `128.119.*.*` in a flow table will match the corresponding address field of any datagram that has <span data-gap="463-1">[…]</span> as the first <span data-gap="463-2">[…]</span> bits of its address. Each flow table entry also has an associated priority. If a packet matches multiple flow table entries, the selected match and corresponding action will be that of the highest priority entry with which the packet matches.
 
-> [中文第 8 版第 253 页](../../references/net.pdf#page=253)　（仅供参校）第 8 版用 128.119.\*.\* 匹配前 16 比特对应 128.119 的地址。
+> 中文第 8 版第 253 页　（仅供参校）第 8 版用 128.119.\*.\* 匹配前 16 比特对应 128.119 的地址。
 
 <a id="b17"></a>
 
@@ -143,7 +143,7 @@ Having now considered both the match and action components of generalized forwar
 
 As a very simple example, suppose that the desired forwarding behavior is that packets from <span data-gap="465-1">[…]</span> or <span data-gap="465-2">[…]</span> destined to <span data-gap="465-3">[…]</span> or <span data-gap="465-4">[…]</span> are to be forwarded from <span style="border-bottom:1px dotted currentColor" data-gap="465-5">s3</span> to <span style="border-bottom:1px dotted currentColor" data-gap="465-6">s1</span>, and then from <span style="border-bottom:1px dotted currentColor" data-gap="465-7">s1</span> to <span style="border-bottom:1px dotted currentColor" data-gap="465-8">s2</span> (thus completely avoiding the use of the link between <span data-gap="465-9">[…]</span> and <span data-gap="465-10">[…]</span>). The flow table entry in <span style="border-bottom:1px dotted currentColor" data-gap="465-11">s1</span> would be:
 
-> [中文第 8 版第 254 页](../../references/net.pdf#page=254)　（仅供参校）第 8 版例 1 的源主机是 h5 或 h6，目的主机是 h3 或 h4，路径为 s3 → s1 → s2，绕开 s3 与 s2 的直连链路。
+> 中文第 8 版第 254 页　（仅供参校）第 8 版例 1 的源主机是 h5 或 h6，目的主机是 h3 或 h4，路径为 s3 → s1 → s2，绕开 s3 与 s2 的直连链路。
 
 <a id="b32"></a>
 
@@ -203,7 +203,7 @@ As a second example, let’s consider a load-balancing scenario, where datagrams
 
 Flow table entries are also needed at <span data-gap="467-1">[…]</span> to forward the datagrams received from <span data-gap="467-2">[…]</span> to either <span data-gap="467-3">[…]</span> or <span data-gap="467-4">[…]</span>; and flow table entries are needed at <span data-gap="467-5">[…]</span> to forward datagrams received on interface <span data-gap="467-6">[…]</span> from <span data-gap="467-7">[…]</span> over interface <span data-gap="467-8">[…]</span> toward <span data-gap="467-9">[…]</span>. See if you can figure out these flow table entries at <span data-gap="467-10">[…]</span> and <span data-gap="467-11">[…]</span>.
 
-> [中文第 8 版第 255 页](../../references/net.pdf#page=255)　（仅供参校）第 8 版例 2 中，s1 将来自 s2 的数据报送往 h1 或 h2，s3 将从接口 4 收到的 s2 数据报经接口 3 发给 s1。
+> 中文第 8 版第 255 页　（仅供参校）第 8 版例 2 中，s1 将来自 s2 的数据报送往 h1 或 h2，s3 将从接口 4 收到的 s2 数据报经接口 3 发给 s1。
 
 <a id="b41"></a>
 
@@ -241,7 +241,7 @@ The match-plus-action flow tables that we’ve seen in this section are actually
 
 <a id="b48"></a>
 
-Routers are the workhorses of the network layer, and in this chapter, we’ve learned how they accomplish their “bread and butter” job of forwarding IP datagrams toward their destination. But in this chapter, and in earlier chapters, we’ve also encountered other network equipment (“boxes”) within the network that sit on the data path and perform functions other than forwarding. We encountered Web caches in [Section 2.2.5](net-2-2.md#b76); TCP connection splitters in section 3.7; and network address translation (NAT), firewalls, and intrusion detection systems in [Section 4.3.4](net-4-3.md#b83). We learned in [Section 4.4](net-4-4.md) that generalized forwarding allows a modern router to easily and naturally perform firewalling and load balancing with generalized “match plus action” operations.
+Routers are the workhorses of the network layer, and in this chapter, we’ve learned how they accomplish their “bread and butter” job of forwarding IP datagrams toward their destination. But in this chapter, and in earlier chapters, we’ve also encountered other network equipment (“boxes”) within the network that sit on the data path and perform functions other than forwarding. We encountered Web caches in [Section 2.2.5](net-2-2.md#b76); TCP connection splitters in [section 3.7](net-3-7.md); and network address translation (NAT), firewalls, and intrusion detection systems in [Section 4.3.4](net-4-3.md#b83). We learned in [Section 4.4](net-4-4.md) that generalized forwarding allows a modern router to easily and naturally perform firewalling and load balancing with generalized “match plus action” operations.
 
 <a id="b49"></a>
 

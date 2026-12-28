@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-3-2)
 
-[参校 · 中文第 8 版 · 3.2 多路复用与多路分解](../../references/net.pdf#page=141)
+参校 · 中文第 8 版第 141 页 · 3.2 多路复用与多路分解
 
 <a id="b0"></a>
 
@@ -38,7 +38,7 @@ To illustrate the demultiplexing job, recall the household analogy in the previo
 
 Now that we understand the roles of transport-layer multiplexing and demultiplexing, let us examine how it is actually done in a host. From the discussion above, we know that transport-layer multiplexing requires (1) that sockets have unique identifiers, and (2) that each segment have special fields that indicate the socket to which the segment is to be delivered. These special fields, illustrated in [Figure 3.3](net-3-2.md#b9), are the <strong>source port number field</strong> and the <strong>destination port number field</strong>. (The UDP and TCP segments have other fields as well, as discussed in the subsequent sections of this chapter.) Each port number is a <span style="border-bottom:1px dotted currentColor" data-gap="258-1">16-bit</span> number, ranging from <span style="border-bottom:1px dotted currentColor" data-gap="258-2">0</span> to <span style="border-bottom:1px dotted currentColor" data-gap="258-3">65535</span>. The port numbers ranging from <span data-gap="258-4">[…]</span> to <span data-gap="258-5">[…]</span> are called <strong>well-known port numbers</strong> and are restricted, which means that they are reserved for use by well-known application protocols such as HTTP (which uses port number <span style="border-bottom:1px dotted currentColor" data-gap="258-6">80</span>) and FTP (which uses port number <span data-gap="258-7">[…]</span>). The list of well-known port numbers is given in RFC <span data-gap="258-8">[…]</span> and is updated at http://www.iana.org \[RFC 3232\]. When we develop a new application (such as the simple application developed in [Section 2.6](net-2-6.md)), we must assign the application a port number.
 
-> [中文第 8 版第 142 页](../../references/net.pdf#page=142)　旧版把端口号写作 16 比特整数，范围为 0 至 65535。其中 0 至 1023 为周知端口号，举例包括 HTTP 的 80 和 FTP 的 21。
+> 中文第 8 版第 142 页　旧版把端口号写作 16 比特整数，范围为 0 至 65535。其中 0 至 1023 为周知端口号，举例包括 HTTP 的 80 和 FTP 的 21。
 
 <a id="b8"></a>
 
@@ -70,7 +70,7 @@ clientSocket = socket(AF_INET, SOCK_DGRAM)
 
 When a UDP socket is created in this manner, the transport layer automatically assigns a port number to the socket. In particular, the transport layer assigns a port number in the range <span data-gap="259-1">[…]</span> to <span data-gap="259-2">[…]</span> that is currently not being used by any other UDP port in the host. Alternatively, we can add a line into our Python program after we create the socket to associate a specific port number (say, <span style="border-bottom:1px dotted currentColor" data-gap="259-3">19157</span>) to this UDP socket via the socket <strong>bind()</strong> method:
 
-> [中文第 8 版第 142 页](../../references/net.pdf#page=142)　旧版示例从 1024 至 65535 中选取本机尚未使用的 UDP 端口号。这个示例不表示所有系统都采用相同的自动分配范围。
+> 中文第 8 版第 142 页　旧版示例从 1024 至 65535 中选取本机尚未使用的 UDP 端口号。这个示例不表示所有系统都采用相同的自动分配范围。
 
 <a id="b15"></a>
 

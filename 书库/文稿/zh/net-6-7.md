@@ -4,7 +4,7 @@
 
 > 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-6-7)
 
-[参校 · 中文第 8 版 · 6.7 Web 页面请求的历程](../../references/net.pdf#page=355)
+参校 · 中文第 8 版第 355 页 · 6.7 Web 页面请求的历程
 
 <a id="b0"></a>
 
@@ -40,7 +40,7 @@ Bob 刚把笔记本电脑接入网络时，如果没有 IP 地址，他就什么
 
 <strong>2.</strong> 接着，把包含 DHCP 请求报文的 IP 数据报放入一个以太网帧（[第 6.4.2 节](net-6-4.md#b40)）。该以太网帧的目的 MAC 地址为 <span data-gap="666-1">[…]</span>，以便将帧广播到连接在交换机上的所有设备（希望其中就有一台 DHCP 服务器）。帧的源 MAC 地址为 Bob 的笔记本电脑的 MAC 地址 <span style="border-bottom:1px dotted currentColor" data-gap="666-2">00:16:D3:23:68:8A</span>。
 
-> [中文第 8 版第 356 页](../../references/net.pdf#page=356)　（仅供参校）第 8 版此处封装 DHCP 请求的以太网帧采用广播目的地址 FF:FF:FF:FF:FF:FF。
+> 中文第 8 版第 356 页　（仅供参校）第 8 版此处封装 DHCP 请求的以太网帧采用广播目的地址 FF:FF:FF:FF:FF:FF。
 
 <a id="b8"></a>
 
@@ -54,7 +54,7 @@ Bob 刚把笔记本电脑接入网络时，如果没有 IP 地址，他就什么
 
 <strong>5.</strong> 假设运行在路由器中的 DHCP 服务器可以从 CIDR（[第 4.3.3 节](net-4-3.md#b66)）地址块 <span data-gap="666-4">[…]</span> 中分配 IP 地址。在这个例子中，学校内部使用的所有 IP 地址因而都位于 Comcast 的地址块内。假设 DHCP 服务器给 Bob 的笔记本电脑分配地址 <span style="border-bottom:1px dotted currentColor" data-gap="666-5">68.85.2.101</span>。DHCP 服务器创建一份 DHCP ACK 报文（[第 4.3.3 节](net-4-3.md#b66)），其中包含这个 IP 地址，以及 DNS 服务器的 IP 地址 <span style="border-bottom:1px dotted currentColor" data-gap="666-6">（68.87.71.226）</span>、默认网关路由器的 IP 地址 <span style="border-bottom:1px dotted currentColor" data-gap="666-7">（68.85.2.1）</span> 和子网地址块 <span data-gap="666-8">[…]</span>（等价于“网络掩码”）。DHCP 报文被放入一个 UDP 报文段，UDP 报文段被放入一个 IP 数据报，IP 数据报又被放入一个以太网帧。该以太网帧的源 MAC 地址是路由器连接家庭网络的接口的 MAC 地址 <span style="border-bottom:1px dotted currentColor" data-gap="666-9">（00:22:6B:45:1F:1B）</span>，目的 MAC 地址是 Bob 的笔记本电脑的 MAC 地址 <span style="border-bottom:1px dotted currentColor" data-gap="666-10">（00:16:D3:23:68:8A）</span>。
 
-> [中文第 8 版第 356 页](../../references/net.pdf#page=356)　（仅供参校）第 8 版中 DHCP 服务器的地址池和 DHCP ACK 给出的子网地址块均为 68.85.2.0/24，分给 Bob 的地址为 68.85.2.101。
+> 中文第 8 版第 356 页　（仅供参校）第 8 版中 DHCP 服务器的地址池和 DHCP ACK 给出的子网地址块均为 68.85.2.0/24，分给 Bob 的地址为 68.85.2.101。
 
 <a id="b11"></a>
 
@@ -76,7 +76,7 @@ Bob 刚把笔记本电脑接入网络时，如果没有 IP 地址，他就什么
 
 <strong>8.</strong> 于是，Bob 笔记本电脑上的操作系统创建一份 DNS 查询报文（[第 2.5.3 节](net-2-5.md#b11)），把字符串“www.google.com” 放入 DNS 报文的问题部分。接着，这份 DNS 报文被放入一个目的端口为 <span data-gap="668-1">[…]</span>（DNS 服务器）的 UDP 报文段。然后，UDP 报文段被放入一个 IP 数据报，其目的 IP 地址为 <span style="border-bottom:1px dotted currentColor" data-gap="668-2">68.87.71.226</span>（第 5 步中通过 DHCP ACK 返回的 DNS 服务器地址），源 IP 地址为 <span style="border-bottom:1px dotted currentColor" data-gap="668-3">68.85.2.101</span>。
 
-> [中文第 8 版第 357 页](../../references/net.pdf#page=357)　（仅供参校）第 8 版中，承载 DNS 查询的 UDP 报文段的目的端口为 53。
+> 中文第 8 版第 357 页　（仅供参校）第 8 版中，承载 DNS 查询的 UDP 报文段的目的端口为 53。
 
 <a id="b16"></a>
 
@@ -86,7 +86,7 @@ Bob 刚把笔记本电脑接入网络时，如果没有 IP 地址，他就什么
 
 <strong>10.</strong> Bob 的笔记本电脑创建一份目标 IP 地址为 <span style="border-bottom:1px dotted currentColor" data-gap="668-5">68.85.2.1</span>（默认网关）的 ARP 查询报文，将它放入一个目的地址为广播地址 <span data-gap="668-6">[…]</span> 的以太网帧，再把该帧发送给交换机。交换机将该帧交付给所有与它相连的设备，包括网关路由器。
 
-> [中文第 8 版第 357 页](../../references/net.pdf#page=357)　（仅供参校）第 8 版对默认网关 68.85.2.1 发出 ARP 查询时，目的 MAC 地址为 FF:FF:FF:FF:FF:FF，应答中的网关 MAC 地址为 00:22:6B:45:1F:1B。
+> 中文第 8 版第 357 页　（仅供参校）第 8 版对默认网关 68.85.2.1 发出 ARP 查询时，目的 MAC 地址为 FF:FF:FF:FF:FF:FF，应答中的网关 MAC 地址为 00:22:6B:45:1F:1B。
 
 <a id="b18"></a>
 

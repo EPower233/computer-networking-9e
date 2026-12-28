@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-1-2)
 
-[参校 · 中文第 8 版 · 1.2 网络边缘](../../references/net.pdf#page=25)
+参校 · 中文第 8 版第 25 页 · 1.2 网络边缘
 
 <a id="b0"></a>
 
@@ -26,7 +26,7 @@ Recall from the previous section that in computer networking jargon, the compute
 
 End systems are also referred to as <em>hosts</em> because they host (that is, run) application programs such as a Web browser program, a Web server program, an e-mail client program, or an e-mail server program. Throughout this book we will use the terms hosts and end systems interchangeably; that is, <span data-gap="49-1">[…]</span>. Hosts are sometimes further divided into two categories: <strong>clients</strong> and <strong>servers</strong>. Informally, clients tend to be desktops, laptops, smartphones, and so on, whereas servers tend to be more powerful machines that store and distribute Web pages, stream video, relay e-mail, and so on. Today, most of the servers from which we receive search results, e-mail, Web pages, videos and mobile app content reside in large <strong>data centers</strong>. For example, as of late 2024, Google has <span data-gap="49-2">[…]</span> data centers on four continents, \[Google data centers 2024\] collectively containing several million servers. [Figure 1.3](net-1-2.md#b3) includes two such data centers, and the Case History sidebar describes data centers in more detail.
 
-> [中文第 8 版第 26 页](../../references/net.pdf#page=26)　旧版在这里以“主机 = 端系统”概括两个术语在本书中的关系。
+> 中文第 8 版第 26 页　旧版在这里以“主机 = 端系统”概括两个术语在本书中的关系。
 
 <a id="b5"></a>
 
@@ -48,7 +48,7 @@ Broadly speaking, data centers serve three purposes, which we describe here in t
 
 The worker bees in a data center are the hosts. They serve content (e.g., Web pages and videos), store e-mails and documents, and collectively perform massively distributed computations. The hosts in data centers, called blades and resembling pizza boxes, are generally commodity hosts that include CPU, memory, and disk storage. The hosts are stacked in racks, with each rack typically having <span data-gap="50-1">[…]</span> to <span data-gap="50-2">[…]</span> blades. The racks are then interconnected using sophisticated and evolving data center network designs. Data center networks are discussed in greater detail in [Chapter 6](net-6.md).
 
-> [中文第 8 版第 27 页](../../references/net.pdf#page=27)　旧版数据中心示例中，每个机架通常容纳 20 至 40 台刀片服务器。
+> 中文第 8 版第 27 页　旧版数据中心示例中，每个机架通常容纳 20 至 40 台刀片服务器。
 
 <a id="b10"></a>
 
@@ -90,7 +90,7 @@ Today, the three most prevalent types of broadband residential access are <stron
 
 The residential telephone line carries both data and traditional telephone signals simultaneously, which are encoded at different frequencies:
 
-> [中文第 8 版第 27 页](../../references/net.pdf#page=27)　旧版的 DSL 例子将下行数据安排在 50 kHz 至 1 MHz，上行数据在 4 至 50 kHz，双向电话在 0 至 4 kHz。
+> 中文第 8 版第 27 页　旧版的 DSL 例子将下行数据安排在 50 kHz 至 1 MHz，上行数据在 4 至 50 kHz，双向电话在 0 至 4 kHz。
 
 <a id="b20"></a>
 
@@ -228,7 +228,7 @@ The least expensive and most commonly used guided transmission medium is twisted
 
 When fiber-optic technology emerged in the 1980s, many people disparaged twisted pair because of its relatively low bit rates. Some people even felt that fiber-optic technology would completely replace twisted pair. But twisted pair did not give up so easily. Modern twisted-pair technology, such as category <span data-gap="60-5">[…]</span> cable, can achieve data rates of <span data-gap="60-6">[…]</span> for distances up to a hundred meters. In the end, twisted pair has emerged as the dominant solution for high-speed LAN networking.
 
-> [中文第 8 版第 33 页](../../references/net.pdf#page=33)　旧版以 6a 类双绞线电缆为例，在长达 100 米的距离上可达到 10 Gbps。
+> 中文第 8 版第 33 页　旧版以 6a 类双绞线电缆为例，在长达 100 米的距离上可达到 10 Gbps。
 
 <a id="b54"></a>
 
@@ -250,7 +250,7 @@ Like twisted pair, coaxial cable consists of two copper conductors, but the two 
 
 An optical fiber is a thin, flexible medium that conducts pulses of light, with each pulse representing a bit. A single optical fiber can support tremendous bit rates, up to tens or even hundreds of gigabits per second. They are immune to electromagnetic interference, have very low signal attenuation up to <span data-gap="61-1">[…]</span> kilometers, and are very hard to tap. These characteristics have made fiber optics the preferred long-haul guided transmission media, particularly for overseas links. Many of the long-distance telephone networks in the United States and elsewhere now use fiber optics exclusively. Fiber optics is also prevalent in the backbone of the Internet. However, the high cost of optical devices—such as transmitters, receivers, and switches—has hindered their deployment for short-haul transport, such as in a LAN or into the home in a residential access network. The Optical Carrier (OC) standard link speeds range from <span data-gap="61-2">[…]</span> to <span data-gap="61-3">[…]</span> these specifications are often referred to as <span data-gap="61-4">[…]</span>, where the link speed equals <span data-gap="61-13">[…]</span>. Standards in use today include <span data-gap="61-5">[…]</span>, <span data-gap="61-6">[…]</span>, <span data-gap="61-7">[…]</span>, <span data-gap="61-8">[…]</span>, <span data-gap="61-9">[…]</span>, <span data-gap="61-10">[…]</span>, <span data-gap="61-11">[…]</span>, <span data-gap="61-12">[…]</span>.
 
-> [中文第 8 版第 33 页](../../references/net.pdf#page=33)　旧版以约 51.8 Mbps 为基准，把 OC-n 的链路速率近似写作 n × 51.8 Mbps。所列等级为 OC-1、OC-3、OC-12、OC-24、OC-48、OC-96、OC-192 和 OC-768。
+> 中文第 8 版第 33 页　旧版以约 51.8 Mbps 为基准，把 OC-n 的链路速率近似写作 n × 51.8 Mbps。所列等级为 OC-1、OC-3、OC-12、OC-24、OC-48、OC-96、OC-192 和 OC-768。
 
 <a id="b59"></a>
 
@@ -276,7 +276,7 @@ A communication satellite links two or more Earth-based microwave transmitter/re
 
 Geostationary satellites permanently remain above the same spot on Earth. This stationary presence is achieved by placing the satellite in orbit at <span data-gap="62-1">[…]</span> kilometers above Earth’s surface. This huge distance from ground station through satellite back to ground station introduces a substantial signal propagation delay of <span data-gap="63-1">[…]</span>. Nevertheless, satellite links, which can operate at speeds of hundreds of Mbps, are often used in areas without access to DSL or cable-based Internet access. Geostationary satellites are also the central component of the global positioning system (GPS), on which many location-based Internet applications rely.
 
-> [中文第 8 版第 34 页](../../references/net.pdf#page=34)　旧版给出的地球静止卫星轨道高度约为 36,000 千米，信号从地面站经卫星再到地面站的传播时延举例为 280 毫秒。
+> 中文第 8 版第 34 页　旧版给出的地球静止卫星轨道高度约为 36,000 千米，信号从地面站经卫星再到地面站的传播时延举例为 280 毫秒。
 
 <a id="b65"></a>
 

@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-2-5)
 
-[参校 · 中文第 8 版 · 2.6 视频流和内容分发网](../../references/net.pdf#page=114)
+参校 · 中文第 8 版第 114 页 · 2.6 视频流和内容分发网
 
 <a id="b0"></a>
 
@@ -26,13 +26,13 @@ But before launching into a discussion of video streaming, we should first get a
 
 From a networking perspective, perhaps the most salient characteristic of video is its high bit rate. Compressed Internet video typically ranges from <span data-gap="211-1">[…]</span> for low-quality video to <span data-gap="211-2">[…]</span> for ultra high definition video. This can translate to huge amount of traffic and storage, particularly for high-end video. For example, a single <span data-gap="211-3">[…]</span> video with a duration of one hour will consume <span data-gap="211-4">[…]</span> gigabytes of storage and traffic. By far, the most important performance measure for streaming video is average end-to-end throughput. In order to provide continuous playout, the network must provide an average throughput to the streaming application that is at least as large as the bit rate of the compressed video.
 
-> [中文第 8 版第 114 页](../../references/net.pdf#page=114)　旧版例子以 2 Mbps 的视频持续 67 分钟为条件，数据量约为 1 GB。第 9 版明确改为一小时，不能直接沿用旧版结果。
+> 中文第 8 版第 114 页　旧版例子以 2 Mbps 的视频持续 67 分钟为条件，数据量约为 1 GB。第 9 版明确改为一小时，不能直接沿用旧版结果。
 
 <a id="b5"></a>
 
 We can also use compression to create multiple versions of the same video, each at a different quality level. For example, we can use compression to create, say, three versions of the same video, at rates of <span data-gap="211-5">[…]</span>, <span data-gap="211-6">[…]</span>, and <span data-gap="211-7">[…]</span>. Users can then decide which version they want to watch as a function of their current available bandwidth. Users with high-speed Internet connections might choose the <span data-gap="211-8">[…]</span> version; users watching the video over <span data-gap="211-9">[…]</span> with a smartphone might choose the <span data-gap="211-10">[…]</span> version.
 
-> [中文第 8 版第 115 页](../../references/net.pdf#page=115)　旧版用 300 kbps、1 Mbps 和 3 Mbps 三档说明同一视频如何适应不同带宽，举例时分别让高速接入和 3G 手机用户选择最高档和最低档。
+> 中文第 8 版第 115 页　旧版用 300 kbps、1 Mbps 和 3 Mbps 三档说明同一视频如何适应不同带宽，举例时分别让高速接入和 3G 手机用户选择最高档和最低档。
 
 <a id="b6"></a>
 

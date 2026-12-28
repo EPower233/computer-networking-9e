@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-7-1)
 
-[参校 · 中文第 8 版 · 7.1 概述](../../references/net.pdf#page=367)
+参校 · 中文第 8 版第 367 页 · 7.1 概述
 
 <a id="b0"></a>
 
@@ -30,7 +30,7 @@ We can identify the following key common elements in a wireless network:
 
 - <em>Wireless core network</em>. The <strong>wireless core network</strong> consists of servers, storage, routers, and (typically wired) links that lie between the devices in a provider’s access network and the external network. The core network may be geographically distributed, e.g., with some parts collocated with infrastructure in the access network and other parts located in distant data centers. The core network implements higher-level control-plane and management-plane services (e.g., for user and device identity, mobility, and access-security management) as well as data-plane services that forward datagrams from devices in the access network to the larger Internet, and <em>vice versa</em>. In cellular networks, there is a well-defined core network operated by the cellular network provider; we’ll study the <span data-gap="681-1">[…]</span> core network in [Section 7.4](net-7-4.md). Unlike <span data-gap="681-2">[…]</span>, there is no corresponding wireless core network for WiFi. Instead, an enterprise uses the same infrastructure for WLANs that it uses for its wired LANs. In this sense, an enterprise views WiFi as just another link-layer technology in its enterprise network.
 
-> [中文第 8 版第 399 页](../../references/net.pdf#page=399)　（仅供参校）第 8 版在蜂窝网络部分简述 5G 核心网，本版第 7.4 节专述 5G 核心网，WiFi 的接入与企业有线网共用基础设施。
+> 中文第 8 版第 399 页　（仅供参校）第 8 版在蜂窝网络部分简述 5G 核心网，本版第 7.4 节专述 5G 核心网，WiFi 的接入与企业有线网共用基础设施。
 
 <a id="b6"></a>
 

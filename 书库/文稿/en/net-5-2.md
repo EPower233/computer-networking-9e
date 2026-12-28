@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-5-2)
 
-[参校 · 中文第 8 版 · 5.2 路由选择算法](../../references/net.pdf#page=268)
+参校 · 中文第 8 版第 268 页 · 5.2 路由选择算法
 
 <a id="b0"></a>
 
@@ -26,13 +26,13 @@ A graph is used to formulate routing problems. Recall that a <strong>graph</stro
 
 As shown in [Figure 5.3](net-5-2.md#b3), an edge also has a value representing its cost. Typically, an edge’s cost may reflect the physical length of the corresponding link (for example, a transoceanic link might have a higher cost than a short-haul terrestrial link), the link speed, or the monetary cost associated with a link. For our purposes, we’ll simply take the edge costs as a given and won’t worry about how they are determined. For any edge <span data-gap="485-1">[…]</span> in <span style="border-bottom:1px dotted currentColor" data-gap="485-2"><em>E</em></span>, we denote <span data-gap="485-3">[…]</span> as the cost of the edge between nodes <span data-gap="485-4">[…]</span> and <span data-gap="485-5">[…]</span>. If the pair <span data-gap="485-6">[…]</span> does not belong to <span style="border-bottom:1px dotted currentColor" data-gap="485-7"><em>E</em></span>, we set <span data-gap="485-8">[…]</span>. Also, we’ll only consider undirected graphs (i.e., graphs whose edges do not have a direction) in our discussion here, so that edge <span data-gap="485-9">[…]</span> is the same as edge <span data-gap="485-10">[…]</span> and that <span data-gap="485-11">[…]</span>; however, the algorithms we’ll study can be easily extended to the case of directed links with a different cost in each direction. Also, a node <span data-gap="485-12">[…]</span> is said to be a <strong>neighbor</strong> of node <span data-gap="485-13">[…]</span> if <span data-gap="485-14">[…]</span> belongs to <span style="border-bottom:1px dotted currentColor" data-gap="485-15"><em>E</em></span>.
 
-> [中文第 8 版第 268 页](../../references/net.pdf#page=268)　（仅供参校）第 8 版用 c(x,y) 表示边 (x,y) 的开销，若 (x,y) ∉ E，则 c(x,y) = ∞，无向图中 c(x,y) = c(y,x)。
+> 中文第 8 版第 268 页　（仅供参校）第 8 版用 c(x,y) 表示边 (x,y) 的开销，若 (x,y) ∉ E，则 c(x,y) = ∞，无向图中 c(x,y) = c(y,x)。
 
 <a id="b5"></a>
 
 Given that costs are assigned to the various edges in the graph abstraction, a natural goal of a routing algorithm is to identify the least costly paths between sources and destinations. To make this problem more precise, recall that a <strong>path</strong> in a graph <span data-gap="485-16">[…]</span> is a sequence of nodes <span data-gap="485-17">[…]</span> such that each of the pairs <span data-gap="485-18">[…]</span>, <span data-gap="485-19">[…]</span>, …, <span data-gap="485-20">[…]</span> are edges in <span style="border-bottom:1px dotted currentColor" data-gap="485-21"><em>E</em></span>. The cost of a path <span data-gap="485-22">[…]</span> is simply the sum of all the edge costs along the path, that is, <span data-gap="485-23">[…]</span>. Given any two nodes <span data-gap="485-24">[…]</span> and <span data-gap="485-25">[…]</span>, there are typically many paths between the two nodes, with each path having a cost. One or more of these paths is a <strong>least-cost path</strong>. The least-cost problem is therefore clear: Find a path between the source and destination that has least cost. In [Figure 5.3](net-5-2.md#b3), for example, the least-cost path between source node <em>u</em> and destination node <span data-gap="485-26">[…]</span> is <span data-gap="485-27">[…]</span> with a path cost of <span data-gap="485-28">[…]</span>. Note that if all edges in the graph have the same cost, the least-cost path is also the <strong>shortest path</strong> (that is, the path with the smallest number of links between the source and the destination).
 
-> [中文第 8 版第 269 页](../../references/net.pdf#page=269)　（仅供参校）第 8 版把图记为 G = (N,E)，路径 (x₁,…,xₚ) 的开销是各段 c(xᵢ,xᵢ₊₁) 之和，图 5-3 中 u → x → y → w 的开销为 3。
+> 中文第 8 版第 269 页　（仅供参校）第 8 版把图记为 G = (N,E)，路径 (x₁,…,xₚ) 的开销是各段 c(xᵢ,xᵢ₊₁) 之和，图 5-3 中 u → x → y → w 的开销为 3。
 
 <a id="b6"></a>
 
@@ -70,7 +70,7 @@ Recall that in a link-state algorithm, the network topology and all link costs a
 
 The link-state routing algorithm we present below is known as <em>Dijkstra’s algorithm</em>, named after its inventor. A closely related algorithm is Prim’s algorithm; see \[Cormen 2001\] for a general discussion of graph algorithms. Dijkstra’s algorithm computes the least-cost path from one node (the source, which we will refer to as <span style="border-bottom:1px dotted currentColor" data-gap="488-1"><em>u</em></span>) to all other nodes in the network. Dijkstra’s algorithm is iterative and has the property that after the <span data-gap="488-2">[…]</span> iteration of the algorithm, the least-cost paths are known to <span data-gap="488-3">[…]</span> destination nodes, and among the least-cost paths to all destination nodes, these <span data-gap="488-4">[…]</span> paths will have the <span data-gap="488-5">[…]</span> smallest costs. Let us define the following notation:
 
-> [中文第 8 版第 270 页](../../references/net.pdf#page=270)　（仅供参校）第 8 版用 k 表示迭代次数，第 k 次迭代结束时已知通往 k 个目的结点的最低开销路径，这 k 条路径的开销是所有目的结点的最低开销中最小的 k 个。
+> 中文第 8 版第 270 页　（仅供参校）第 8 版用 k 表示迭代次数，第 k 次迭代结束时已知通往 k 个目的结点的最低开销路径，这 k 条路径的开销是所有目的结点的最低开销中最小的 k 个。
 
 <a id="b15"></a>
 
@@ -120,19 +120,19 @@ As an example, let’s consider the network in [Figure 5.3](net-5-2.md#b3) and c
 
 - In the initialization step, the currently known least-cost paths from <span style="border-bottom:1px dotted currentColor" data-gap="490-1"><em>u</em></span> to its directly attached neighbors, <span style="border-bottom:1px dotted currentColor" data-gap="490-2"><em>v</em></span><em>,</em> <span style="border-bottom:1px dotted currentColor" data-gap="490-3"><em>x</em></span>, and <span style="border-bottom:1px dotted currentColor" data-gap="490-4"><em>w</em></span>, are initialized to <span style="border-bottom:1px dotted currentColor" data-gap="490-5">2</span>, <span style="border-bottom:1px dotted currentColor" data-gap="490-6">1</span>, and <span style="border-bottom:1px dotted currentColor" data-gap="490-7">5</span>, respectively. Note in particular that the cost to <span style="border-bottom:1px dotted currentColor" data-gap="490-8"><em>w</em></span> is set to <span style="border-bottom:1px dotted currentColor" data-gap="490-9">5</span> (even though we will soon see that a lesser-cost path does indeed exist) since this is the cost of the direct (one hop) link from <span style="border-bottom:1px dotted currentColor" data-gap="490-10"><em>u</em></span> to <span style="border-bottom:1px dotted currentColor" data-gap="490-11"><em>w</em></span><em>.</em> The costs to <span data-gap="490-12">[…]</span> and <span data-gap="490-13">[…]</span> are set to infinity because they are not directly connected to <span style="border-bottom:1px dotted currentColor" data-gap="490-14"><em>u</em></span><em>.</em>
 
-> [中文第 8 版第 271 页](../../references/net.pdf#page=271)　（仅供参校）第 8 版表 5-1 从 u 出发，到 v、w、x、y、z 的初始开销依次为 2、5、1、∞、∞。
+> 中文第 8 版第 271 页　（仅供参校）第 8 版表 5-1 从 u 出发，到 v、w、x、y、z 的初始开销依次为 2、5、1、∞、∞。
 
 <a id="b23"></a>
 
 - In the first iteration, we look among those nodes not yet added to the set <span style="border-bottom:1px dotted currentColor" data-gap="490-15"><em>N</em>′</span> and find that node with the least cost as of the end of the previous iteration. That node is <span style="border-bottom:1px dotted currentColor" data-gap="490-16"><em>x</em></span>, with a cost of <span style="border-bottom:1px dotted currentColor" data-gap="490-17">1</span>, and thus <span style="border-bottom:1px dotted currentColor" data-gap="490-18"><em>x</em></span> is added to the set <span style="border-bottom:1px dotted currentColor" data-gap="490-19"><em>N</em>′</span>. Line <span data-gap="490-20">[…]</span> of the LS algorithm is then performed to update <span style="border-bottom:1px dotted currentColor" data-gap="490-21"><em>D</em>(<em>v</em>)</span> for all nodes <span style="border-bottom:1px dotted currentColor" data-gap="490-22"><em>v</em></span>, yielding the results shown in the second line (Step 1) in [Table 5.1](net-5-2.md#b26). The cost of the path to <span data-gap="490-23">[…]</span> is unchanged. The cost of the path to <span style="border-bottom:1px dotted currentColor" data-gap="490-24"><em>w</em></span> (which was <span style="border-bottom:1px dotted currentColor" data-gap="490-25">5</span> at the end of the initialization) through node <span style="border-bottom:1px dotted currentColor" data-gap="490-26"><em>x</em></span> is found to have a cost of <span data-gap="490-27">[…]</span>. Hence this lower-cost path is selected and <span data-gap="490-28">[…]</span> predecessor along the shortest path from <span style="border-bottom:1px dotted currentColor" data-gap="490-29"><em>u</em></span> is set to <span style="border-bottom:1px dotted currentColor" data-gap="490-30"><em>x</em></span>. Similarly, the cost to <span data-gap="490-31">[…]</span> (through <span style="border-bottom:1px dotted currentColor" data-gap="490-32"><em>x</em></span>) is computed to be <span data-gap="490-33">[…]</span>, and the table is updated accordingly.
 
-> [中文第 8 版第 271 页](../../references/net.pdf#page=271)　（仅供参校）第 8 版表 5-1 中，x 第一个加入 N′，到 v 的开销仍为 2，经 x 到 w 和 y 的开销分别为 4 和 2。
+> 中文第 8 版第 271 页　（仅供参校）第 8 版表 5-1 中，x 第一个加入 N′，到 v 的开销仍为 2，经 x 到 w 和 y 的开销分别为 4 和 2。
 
 <a id="b24"></a>
 
 - In the second iteration, nodes <span data-gap="490-34">[…]</span> and <span data-gap="490-35">[…]</span> are found to have the least-cost paths (2), and we break the tie arbitrarily and add <span data-gap="490-36">[…]</span> to the set <span style="border-bottom:1px dotted currentColor" data-gap="490-37"><em>N</em>′</span> so that <span style="border-bottom:1px dotted currentColor" data-gap="490-38"><em>N</em>′</span> now contains <span data-gap="490-39">[…]</span> and <span data-gap="490-40">[…]</span><em>.</em> The cost to the remaining nodes not yet in <span style="border-bottom:1px dotted currentColor" data-gap="490-41"><em>N</em>′</span>, that is, nodes <span data-gap="490-42">[…]</span> and <span data-gap="490-43">[…]</span>, are updated via line <span data-gap="490-44">[…]</span> of the LS algorithm, yielding the results shown in the third row in [Table 5.1](net-5-2.md#b26).
 
-> [中文第 8 版第 271 页](../../references/net.pdf#page=271)　（仅供参校）第 8 版表 5-1 在同为 2 的 v、y 中先选 y，之后依次加入 v、w、z，最后到 w 和 z 的开销分别为 3 和 4。
+> 中文第 8 版第 271 页　（仅供参校）第 8 版表 5-1 在同为 2 的 v、y 中先选 y，之后依次加入 v、w、z，最后到 w 和 z 的开销分别为 3 和 4。
 
 <a id="b25"></a>
 
@@ -180,7 +180,7 @@ When the LS algorithm terminates, we have, for each node, its predecessor along 
 
 What is the computational complexity of this algorithm? That is, given <span data-gap="491-4">[…]</span> nodes (not counting the source), how much computation must be done in the worst case to find the least-cost paths from the source to all destinations? In the first iteration, we need to search through all <span data-gap="491-5">[…]</span> nodes to determine the node, <span style="border-bottom:1px dotted currentColor" data-gap="491-6"><em>w</em></span>, not in <span style="border-bottom:1px dotted currentColor" data-gap="491-7"><em>N</em>′</span> that has the minimum cost. In the second iteration, we need to check <span data-gap="491-8">[…]</span> nodes to determine the minimum cost; in the third iteration <span data-gap="491-9">[…]</span> nodes, and so on. Overall, the total number of nodes we need to search through over all the iterations is <span data-gap="491-10">[…]</span>, and thus we say that the preceding implementation of the LS algorithm has worst-case complexity of order <span data-gap="491-11">[…]</span> squared: <span data-gap="491-12">[…]</span>. (A more sophisticated implementation of this algorithm, using a data structure known as a heap, can find the minimum in line <span style="border-bottom:1px dotted currentColor" data-gap="492-1">9</span> in logarithmic rather than linear time, thus reducing the complexity )
 
-> [中文第 8 版第 271 页](../../references/net.pdf#page=271)　（仅供参校）第 8 版设除源结点外还有 n 个结点，逐轮查找的结点总数为 n + (n − 1) + … + 1 = n(n + 1)/2，因此最坏情况时间复杂度为 O(n²)。
+> 中文第 8 版第 271 页　（仅供参校）第 8 版设除源结点外还有 n 个结点，逐轮查找的结点总数为 n + (n − 1) + … + 1 = n(n + 1)/2，因此最坏情况时间复杂度为 O(n²)。
 
 <a id="b33"></a>
 
@@ -218,11 +218,15 @@ Whereas the LS algorithm is an algorithm using global information, the <strong>d
 
 Before we present the DV algorithm, it will prove beneficial to discuss an important relationship that exists among the costs of the least-cost paths. Let <span data-gap="494-1">[…]</span> be the cost of the least-cost path from node <span data-gap="494-2">[…]</span> to node <span data-gap="494-3">[…]</span>. Then the least costs are related by the celebrated Bellman-Ford equation, namely,
 
-> [中文第 8 版第 273 页](../../references/net.pdf#page=273)　（仅供参校）第 8 版式 (5-1) 为 dₓ(y) = minᵥ {c(x,v) + dᵥ(y)}，其中 v 遍历 x 的全部邻居，dₓ(y) 表示从 x 到 y 的最低路径开销。
+> 中文第 8 版第 273 页　（仅供参校）第 8 版式 (5-1) 为 dₓ(y) = minᵥ {c(x,v) + dᵥ(y)}，其中 v 遍历 x 的全部邻居，dₓ(y) 表示从 x 到 y 的最低路径开销。
 
 <a id="b42"></a>
 
-<span data-gap="494-4">[…]</span>
+<span data-gap="494-4">[…]</span><br>仅供参校 · 中文第 8 版 / Chinese 8th ed. · PDF p. 273
+
+$$
+d_x(y)=\min_{v}\{c(x,v)+d_v(y)\}
+$$
 
 <a id="b43"></a>
 
@@ -232,7 +236,7 @@ where the <span data-gap="494-5">[…]</span> in the equation is taken over all 
 
 But for those who might be skeptical about the validity of the equation, let’s check it for source node <span style="border-bottom:1px dotted currentColor" data-gap="494-17"><em>u</em></span> and destination node <span data-gap="494-18">[…]</span> in [Figure 5.3](net-5-2.md#b3). The source node <span style="border-bottom:1px dotted currentColor" data-gap="494-19"><em>u</em></span> has three neighbors: nodes <span style="border-bottom:1px dotted currentColor" data-gap="494-20"><em>v</em></span>, <span style="border-bottom:1px dotted currentColor" data-gap="494-21"><em>x</em></span>, and <span style="border-bottom:1px dotted currentColor" data-gap="494-22"><em>w</em></span>. By walking along various paths in the graph, it is easy to see that <span data-gap="494-23">[…]</span>, <span data-gap="494-24">[…]</span>, and <span data-gap="494-25">[…]</span>. Plugging these values into [Equation 5.1](net-5-2.md#b42), along with the costs <span data-gap="494-26">[…]</span>, <span data-gap="494-27">[…]</span>, and <span data-gap="494-28">[…]</span>, gives <span data-gap="494-29">[…]</span>, which is obviously true and which is exactly what the Dijskstra algorithm gave us for the same network. This quick verification should help relieve any skepticism you may have.
 
-> [中文第 8 版第 273 页](../../references/net.pdf#page=273)　（仅供参校）第 8 版以 z 为目的结点，经 v、w、x 的总开销分别为 2 + 5、5 + 3、1 + 3，因此 dᵤ(z) = 4。
+> 中文第 8 版第 273 页　（仅供参校）第 8 版以 z 为目的结点，经 v、w、x 的总开销分别为 2 + 5、5 + 3、1 + 3，因此 dᵤ(z) = 4。
 
 <a id="b45"></a>
 
@@ -258,7 +262,7 @@ The basic idea is as follows. Each node <span style="border-bottom:1px dotted cu
 
 In the distributed, asynchronous algorithm, from time to time, each node sends a copy of its distance vector to each of its neighbors. When a node <span style="border-bottom:1px dotted currentColor" data-gap="495-30"><em>x</em></span> receives a new distance vector from any of its neighbors <span data-gap="495-31">[…]</span>, it saves <span data-gap="495-32">[…]</span> distance vector, and then uses the Bellman-Ford equation to update its own distance vector as follows:
 
-> [中文第 8 版第 274 页](../../references/net.pdf#page=274)　（仅供参校）第 8 版在距离向量更新中写作 Dₓ(y) = minᵥ {c(x,v) + Dᵥ(y)}，其中大写 D 表示当前估计值，小写 d 表示实际的最低开销。
+> 中文第 8 版第 274 页　（仅供参校）第 8 版在距离向量更新中写作 Dₓ(y) = minᵥ {c(x,v) + Dᵥ(y)}，其中大写 D 表示当前估计值，小写 d 表示实际的最低开销。
 
 <a id="b51"></a>
 
@@ -388,7 +392,7 @@ After initialization, each node sends its distance vector to each of its two nei
 
 The second column therefore displays, for each node, the node’s new distance vector along with distance vectors just received from its neighbors. Note, for example, that node <span style="border-bottom:1px dotted currentColor" data-gap="499-1"><em>x</em>’s</span> estimate for the least cost to node <span style="border-bottom:1px dotted currentColor" data-gap="499-2"><em>z</em></span>, <span style="border-bottom:1px dotted currentColor" data-gap="499-3"><em>D</em><sub>x</sub>(<em>z</em>)</span>, has changed from <span style="border-bottom:1px dotted currentColor" data-gap="499-4">7</span> to <span style="border-bottom:1px dotted currentColor" data-gap="499-5">3</span>. Also note that for node <span style="border-bottom:1px dotted currentColor" data-gap="499-6"><em>x</em></span>, neighboring node <span style="border-bottom:1px dotted currentColor" data-gap="499-7"><em>y</em></span> achieves the minimum in line 14 of the DV algorithm; thus, at this stage of the algorithm, we have at node <em>x</em> that <span data-gap="499-8">[…]</span> and <span data-gap="499-9">[…]</span>.
 
-> [中文第 8 版第 276 页](../../references/net.pdf#page=276)　（仅供参校）第 8 版在这一步给出 v\*(y) = y 和 v\*(z) = y，即 x 去往 y、z 的下一跳都是 y。
+> 中文第 8 版第 276 页　（仅供参校）第 8 版在这一步给出 v\*(y) = y 和 v\*(z) = y，即 x 去往 y、z 的下一跳都是 y。
 
 <a id="b66"></a>
 
@@ -406,7 +410,7 @@ The process of receiving updated distance vectors from neighbors, recomputing ro
 
 When a node running the DV algorithm detects a change in the link cost from itself to a neighbor (Lines <span style="border-bottom:1px dotted currentColor" data-gap="499-15">10–11</span>), it updates its distance vector (Lines <span style="border-bottom:1px dotted currentColor" data-gap="499-16">13–14</span>) and, if there’s a change in the cost of the least-cost path, informs its neighbors (Lines <span style="border-bottom:1px dotted currentColor" data-gap="499-17">16–17</span>) of its new distance vector. [Figure 5.7(a)](net-5-2.md#b74) illustrates a scenario where the link cost from <span style="border-bottom:1px dotted currentColor" data-gap="500-1"><em>y</em></span> to <span style="border-bottom:1px dotted currentColor" data-gap="500-2"><em>x</em></span> changes from <span style="border-bottom:1px dotted currentColor" data-gap="500-3">4</span> to <span style="border-bottom:1px dotted currentColor" data-gap="500-4">1</span>. We focus here only on <span data-gap="500-5">[…]</span>’ and <span data-gap="500-6">[…]</span> distance table entries to destination <span style="border-bottom:1px dotted currentColor" data-gap="500-7"><em>x</em></span>. The DV algorithm causes the following sequence of events to occur:
 
-> [中文第 8 版第 276 页](../../references/net.pdf#page=276)　（仅供参校）第 8 版图 5-7 的开销下降示例中，t₀ 时 y 发现到 x 的直连开销从 4 降为 1，t₁ 时 z 更新为 2，t₂ 时 y 不再发送更新。
+> 中文第 8 版第 276 页　（仅供参校）第 8 版图 5-7 的开销下降示例中，t₀ 时 y 发现到 x 的直连开销从 4 降为 1，t₁ 时 z 更新为 2，t₂ 时 y 不再发送更新。
 
 <a id="b70"></a>
 
@@ -440,11 +444,15 @@ Let’s now consider what can happen when a link cost <em>increases.</em> Suppos
 
 <strong>1.</strong> Before the link cost changes, <span data-gap="500-30">[…]</span>, <span data-gap="500-31">[…]</span>, <span data-gap="500-32">[…]</span>, and <span data-gap="500-33">[…]</span>. At time <span data-gap="500-34">[…]</span>, <span style="border-bottom:1px dotted currentColor" data-gap="500-35"><em>y</em></span> detects the link-cost change (the cost has changed from <span style="border-bottom:1px dotted currentColor" data-gap="500-36">4</span> to <span style="border-bottom:1px dotted currentColor" data-gap="500-37">60</span>). <em>y</em> computes its new minimum-cost path to <span style="border-bottom:1px dotted currentColor" data-gap="500-38"><em>x</em></span> to have a cost of
 
-> [中文第 8 版第 276 页](../../references/net.pdf#page=276)　（仅供参校）第 8 版中，y 和 z 到 x 的原开销分别为 4 和 5，y 与 z 之间的开销为 1，t₀ 时 y 到 x 的直连开销升至 60，y 依据旧通告算得 min{60 + 0, 1 + 5} = 6。
+> 中文第 8 版第 276 页　（仅供参校）第 8 版中，y 和 z 到 x 的原开销分别为 4 和 5，y 与 z 之间的开销为 1，t₀ 时 y 到 x 的直连开销升至 60，y 依据旧通告算得 min{60 + 0, 1 + 5} = 6。
 
 <a id="b78"></a>
 
-<span data-gap="501-58">[…]</span>
+<span data-gap="501-58">[…]</span><br>仅供参校 · 中文第 8 版 / Chinese 8th ed. · PDF p. 276
+
+$$
+D_y(x)=\min\{60+0,\;1+5\}=6
+$$
 
 <a id="b79"></a>
 
@@ -466,7 +474,7 @@ Of course, with our global view of the network, we can see that this new cost vi
 
 How long will the process continue? You should convince yourself that the loop will persist for <span data-gap="501-43">[…]</span> iterations (message exchanges between <span data-gap="501-44">[…]</span> and <span data-gap="501-45">[…]</span>)—until <span data-gap="501-46">[…]</span> eventually computes the cost of its path via <span data-gap="501-47">[…]</span> to be greater than <span style="border-bottom:1px dotted currentColor" data-gap="501-48">50</span>. At this point, <span style="border-bottom:1px dotted currentColor" data-gap="501-49"><em>z</em></span> will (finally!) determine that its least-cost path to <span style="border-bottom:1px dotted currentColor" data-gap="501-50"><em>x</em></span> is via its direct connection to <span style="border-bottom:1px dotted currentColor" data-gap="501-51"><em>x</em></span>. <span data-gap="501-52">[…]</span> will then route to <span style="border-bottom:1px dotted currentColor" data-gap="501-53"><em>x</em></span> via <span style="border-bottom:1px dotted currentColor" data-gap="501-54"><em>z</em></span>. The result of the bad news about the increase in link cost has indeed traveled slowly! What would have happened if the link cost <span data-gap="501-55">[…]</span>(<span data-gap="501-56">[…]</span><em>,</em> <span style="border-bottom:1px dotted currentColor" data-gap="501-57"><em>x</em></span>) had changed from <span data-gap="502-1">[…]</span> to <span data-gap="502-2">[…]</span> and the cost <span data-gap="502-3">[…]</span>(<span data-gap="502-4">[…]</span><em>,</em> <span data-gap="502-5">[…]</span>) had been <span data-gap="502-6">[…]</span>? Because of such scenarios, the problem we have seen is sometimes referred to as the count-to-infinity problem.
 
-> [中文第 8 版第 277 页](../../references/net.pdf#page=277)　（仅供参校）第 8 版图 5-7 的例子给出 y 与 z 间的 44 次迭代，直至 z 算出经 y 的开销大于直连开销 50，随后 y 改经 z 前往 x。
+> 中文第 8 版第 277 页　（仅供参校）第 8 版图 5-7 的例子给出 y 与 z 间的 44 次迭代，直至 z 算出经 y 的开销大于直连开销 50，随后 y 改经 z 前往 x。
 
 <a id="b84"></a>
 
@@ -476,13 +484,13 @@ How long will the process continue? You should convince yourself that the loop w
 
 The specific looping scenario just described can be avoided using a technique known as <em>poisoned reverse.</em> The idea is simple—if <span data-gap="502-7">[…]</span> routes through <span data-gap="502-8">[…]</span> to get to destination <span data-gap="502-9">[…]</span>, then <span data-gap="502-10">[…]</span> will advertise to <span data-gap="502-11">[…]</span> that its distance to <span data-gap="502-12">[…]</span> is infinity, that is, <span data-gap="502-13">[…]</span> will advertise to <span data-gap="502-14">[…]</span> that <span data-gap="502-15">[…]</span> (even though <span data-gap="502-16">[…]</span> knows <span data-gap="502-17">[…]</span> in truth). <span data-gap="502-18">[…]</span> will continue telling this little white lie to <span data-gap="502-19">[…]</span> as long as it routes to <span data-gap="502-20">[…]</span> via <span data-gap="502-21">[…]</span>. Since <span data-gap="502-22">[…]</span> believes that <span data-gap="502-23">[…]</span> has no path to <span data-gap="502-24">[…]</span><em>,</em> <span data-gap="502-25">[…]</span> will never attempt to route to <span data-gap="502-26">[…]</span> via <span data-gap="502-27">[…]</span>, as long as <span data-gap="502-28">[…]</span> continues to route to <span data-gap="502-29">[…]</span> via <span data-gap="502-30">[…]</span> (and lies about doing so).
 
-> [中文第 8 版第 277 页](../../references/net.pdf#page=277)　（仅供参校）第 8 版以 z 经 y 去往 x 为例，z 虽然知道实际开销为 5，却向 y 通告到 x 的距离为 ∞，从而避免 y 反过来选 z 为下一跳。
+> 中文第 8 版第 277 页　（仅供参校）第 8 版以 z 经 y 去往 x 为例，z 虽然知道实际开销为 5，却向 y 通告到 x 的距离为 ∞，从而避免 y 反过来选 z 为下一跳。
 
 <a id="b86"></a>
 
 Let’s now see how poisoned reverse solves the particular looping problem we encountered before in [Figure 5.5(b)](net-5-2.md#b35). As a result of the poisoned reverse, <span data-gap="502-31">[…]</span> distance table indicates <span data-gap="502-32">[…]</span>. When the cost of the (<span style="border-bottom:1px dotted currentColor" data-gap="502-33"><em>x</em></span>, <span style="border-bottom:1px dotted currentColor" data-gap="502-34"><em>y</em></span>) link changes from <span style="border-bottom:1px dotted currentColor" data-gap="502-35">4</span> to <span style="border-bottom:1px dotted currentColor" data-gap="502-36">60</span> at time <span data-gap="502-37">[…]</span>, <span style="border-bottom:1px dotted currentColor" data-gap="502-38"><em>y</em></span> updates its table and continues to route directly to <span style="border-bottom:1px dotted currentColor" data-gap="502-39"><em>x</em></span>, albeit at a higher cost of <span style="border-bottom:1px dotted currentColor" data-gap="502-40">60</span>, and informs <span style="border-bottom:1px dotted currentColor" data-gap="502-41"><em>z</em></span> of its new cost to <span style="border-bottom:1px dotted currentColor" data-gap="502-42"><em>x</em></span>, that is, <span data-gap="502-43">[…]</span>. After receiving the update at <span data-gap="502-44">[…]</span>, <span style="border-bottom:1px dotted currentColor" data-gap="502-45"><em>z</em></span> immediately shifts its route to <span style="border-bottom:1px dotted currentColor" data-gap="502-46"><em>x</em></span> to be via the direct (<span style="border-bottom:1px dotted currentColor" data-gap="502-47"><em>z</em></span><em>,</em> <span style="border-bottom:1px dotted currentColor" data-gap="502-48"><em>x</em></span>) link at a cost of <span style="border-bottom:1px dotted currentColor" data-gap="502-49">50</span>. Since this is a new least-cost path to <span style="border-bottom:1px dotted currentColor" data-gap="502-50"><em>x</em></span>, and since the path no longer passes through <span style="border-bottom:1px dotted currentColor" data-gap="502-51"><em>y</em></span><em>,</em> <span style="border-bottom:1px dotted currentColor" data-gap="502-52"><em>z</em></span> now informs <span style="border-bottom:1px dotted currentColor" data-gap="502-53"><em>y</em></span> that <span data-gap="502-54">[…]</span> at <span data-gap="502-55">[…]</span>. After receiving the update from <span data-gap="502-56">[…]</span><em>,</em> <span data-gap="502-57">[…]</span> updates its distance table with <span data-gap="502-58">[…]</span>. Also, since <span data-gap="502-59">[…]</span> is now on <span data-gap="502-60">[…]</span> least-cost path to <span data-gap="502-61">[…]</span>, <span data-gap="502-62">[…]</span> poisons the reverse path from <span data-gap="502-63">[…]</span> to <span data-gap="502-64">[…]</span> by informing <span data-gap="502-65">[…]</span> at time <span data-gap="502-66">[…]</span> that <span data-gap="502-67">[…]</span> (even though <em>y</em> knows that <span data-gap="502-68">[…]</span> in truth).
 
-> [中文第 8 版第 277 页](../../references/net.pdf#page=277)　（仅供参校）第 8 版此处引用图 5-7(b)，例中 y 先通告 60，z 改走开销为 50 的直连链路，y 再更新为 51。本版正文写图 5.5(b)，但本版对应链路开销变化的图是图 5.7。
+> 中文第 8 版第 277 页　（仅供参校）第 8 版此处引用图 5-7(b)，例中 y 先通告 60，z 改走开销为 50 的直连链路，y 再更新为 51。本版正文写图 5.5(b)，但本版对应链路开销变化的图是图 5.7。
 
 <a id="b87"></a>
 
@@ -494,13 +502,13 @@ Does poisoned reverse solve the general count-to-infinity problem? It does not. 
 
 <a id="b89"></a>
 
-The DV and LS algorithms take complementary approaches toward computing routing. In the DV algorithm, each node talks to <em>only</em> its directly connected neighbors, but it provides its neighbors with least-cost estimates from itself to <em>all</em> the nodes (that it knows about) in the network. The LS algorithm requires global information. Consequently, when implemented in each and every router, for example, as in [Figures 4.2](net-4-1.md#b10) and 5.1, each node would need to communicate with <em>all</em> other nodes (via broadcast), but it tells them <em>only</em> the costs of its directly connected links. Let’s conclude our study of LS and DV algorithms with a quick comparison of some of their attributes. Recall that <span style="border-bottom:1px dotted currentColor" data-gap="503-1"><em>N</em></span> is the set of nodes (routers) and <span style="border-bottom:1px dotted currentColor" data-gap="503-2"><em>E</em></span> is the set of edges (links).
+The DV and LS algorithms take complementary approaches toward computing routing. In the DV algorithm, each node talks to <em>only</em> its directly connected neighbors, but it provides its neighbors with least-cost estimates from itself to <em>all</em> the nodes (that it knows about) in the network. The LS algorithm requires global information. Consequently, when implemented in each and every router, for example, as in [Figures 4.2](net-4-1.md#b10) and [5.1](net-5-1.md#b6), each node would need to communicate with <em>all</em> other nodes (via broadcast), but it tells them <em>only</em> the costs of its directly connected links. Let’s conclude our study of LS and DV algorithms with a quick comparison of some of their attributes. Recall that <span style="border-bottom:1px dotted currentColor" data-gap="503-1"><em>N</em></span> is the set of nodes (routers) and <span style="border-bottom:1px dotted currentColor" data-gap="503-2"><em>E</em></span> is the set of edges (links).
 
 <a id="b90"></a>
 
 - <em>Message complexity.</em> We have seen that LS requires each node to know the cost of each link in the network. This requires <span data-gap="503-3">[…]</span> messages to be sent. Also, whenever a link cost changes, the new link cost must be sent to all nodes. The DV algorithm requires message exchanges between directly connected neighbors at each iteration. We have seen that the time needed for the algorithm to converge can depend on many factors. When link costs change, the DV algorithm will propagate the results of the changed link cost only if the new link cost results in a changed least-cost path for one of the nodes attached to that link.
 
-> [中文第 8 版第 278 页](../../references/net.pdf#page=278)　（仅供参校）第 8 版用 O(|N| |E|) 表示链路状态算法的报文数量，用 O(|N|²) 表示这里采用的实现的计算复杂度。
+> 中文第 8 版第 278 页　（仅供参校）第 8 版用 O(|N| |E|) 表示链路状态算法的报文数量，用 O(|N|²) 表示这里采用的实现的计算复杂度。
 
 <a id="b91"></a>
 

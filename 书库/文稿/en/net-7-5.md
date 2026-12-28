@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-7-5)
 
-[参校 · 中文第 8 版 · 7.5 移动性管理原理](../../references/net.pdf#page=399)
+参校 · 中文第 8 版第 399 页 · 7.5 移动性管理原理
 
 <a id="b0"></a>
 
@@ -24,7 +24,7 @@ Let’s begin our discussion of device mobility by carefully considering what we
 
 <a id="b4"></a>
 
-- <em>Mobility only within a single access network</em>. At one end of the spectrum, scenario (a) in [Figure 7.43](net-7-5.md#b8), a mobile device maintains its communication connectivity only while attached to a given access network. In this scenario, a device must disconnect from the base station in one access network, and then connect to a new base station in another access network, as it moves between access networks. For example, a student might disconnect from a wireless classroom network and power down their laptop or smartphone, head to the dining commons and connect to the wireless access network there while eating, and then disconnect and power down from the dining commons network, walk to the library, and connect to the library’s wireless network while studying. In this case, the device serially associates with (joins), and later disassociates from (leaves), each wireless access network encountered. This case of limited device mobility can be completely handled using the networking mechanisms we’ve already studied in [Sections 7.3](net-7-3.md) and 7.4.
+- <em>Mobility only within a single access network</em>. At one end of the spectrum, scenario (a) in [Figure 7.43](net-7-5.md#b8), a mobile device maintains its communication connectivity only while attached to a given access network. In this scenario, a device must disconnect from the base station in one access network, and then connect to a new base station in another access network, as it moves between access networks. For example, a student might disconnect from a wireless classroom network and power down their laptop or smartphone, head to the dining commons and connect to the wireless access network there while eating, and then disconnect and power down from the dining commons network, walk to the library, and connect to the library’s wireless network while studying. In this case, the device serially associates with (joins), and later disassociates from (leaves), each wireless access network encountered. This case of limited device mobility can be completely handled using the networking mechanisms we’ve already studied in [Sections 7.3](net-7-3.md) and [7.4](net-7-4.md).
 
 <a id="b5"></a>
 
@@ -98,7 +98,7 @@ The <span style="border-bottom:1px dotted currentColor" data-gap="777-1">IEEE 80
 
 We learned in [Section 7.3.2](net-7-3.md#b46) ([Figure 7.22](net-7-3.md#b59)) that the traditional WiFi network, known as the Basic Service Set (BSS), contains a single AP and one or more attached wireless devices. [Figure 7.44](net-7-5.md#b22) shows the concept of an Extended Service Set (ESS), which consists of multiple BSSs (e.g., <span style="border-bottom:1px dotted currentColor" data-gap="777-3">BSS<sub>2</sub></span> and <span style="border-bottom:1px dotted currentColor" data-gap="777-4">BSS<sub>3</sub></span>) and their set of access points (e.g., <span style="border-bottom:1px dotted currentColor" data-gap="777-5">AP<sub>2</sub></span> and <span style="border-bottom:1px dotted currentColor" data-gap="777-6">AP<sub>3</sub></span> in [Figure 7.44](net-7-5.md#b22)). Assuming that each AP in the ESS uses the same SSID, an <em>ESS appears logically to be just a single WLAN</em> from both the device point of view and from the network-layer point of view, since the devices and APs in the ESS are in the same layer-<span data-gap="777-7">[…]</span> subnet. Indeed, a device that moves between <span style="border-bottom:1px dotted currentColor" data-gap="777-8">BSS<sub>2</sub></span> and <span style="border-bottom:1px dotted currentColor" data-gap="777-9">BSS<sub>3</sub></span> in [Figure 7.44](net-7-5.md#b22) is not even mobile from a network-layer point of view, since it never leaves its subnet! The IEEE 802.11 standard introduced Fast Basic Service Set Transition (FT) to accelerate the <span data-gap="777-10">[…]</span> authentication when a device moves between APs in an ESS, and to allow APs to suggest alternative APs to which a device may wish to attach within the ESS.
 
-> [中文第 8 版第 385 页](../../references/net.pdf#page=385)　（仅供参校）第 8 版用 H1 从 BSS1 移到 BSS2 说明跨接入点切换时保持 IP 地址的条件，即设备仍在同一 IP 子网内。本版采用图 7.44 的扩展服务集示例，应按本版图中的编号阅读。
+> 中文第 8 版第 385 页　（仅供参校）第 8 版用 H1 从 BSS1 移到 BSS2 说明跨接入点切换时保持 IP 地址的条件，即设备仍在同一 IP 子网内。本版采用图 7.44 的扩展服务集示例，应按本版图中的编号阅读。
 
 <a id="b22"></a>
 
@@ -172,7 +172,7 @@ Today’s traditional (non-cellular) Internet does not have any widely deployed 
 
 Given Mobile IP’s technical solutions, it has perhaps been the lack of motivating business and use cases \[Arkko 2012\] and the timely, first-mover development and deployment of alternative mobility solutions in cellular networks that blunted the deployment of Mobile IP. Recall that 25 years ago, <span data-gap="782-2">[…]</span> cellular networks had already provided a solution for mobile voice services (the “killer app” for mobile users) as well as the beginnings of global mobile data services. Behind these services was a paid subscription model with a home network provider, and inter-provider business agreements and payments that allowed users to roam from their home networks to visited networks. The traditional Internet lacks such a business infrastructure in support of roaming.
 
-> [中文第 8 版第 409 页](../../references/net.pdf#page=409)　（仅供参校）第 8 版第 7.6.2 节单列移动 IP，写作时称相关协议已标准化 20 多年。本版将其并入移动性讨论，时间表述已更新，不应沿用旧版年数。
+> 中文第 8 版第 409 页　（仅供参校）第 8 版第 7.6.2 节单列移动 IP，写作时称相关协议已标准化 20 多年。本版将其并入移动性讨论，时间表述已更新，不应沿用旧版年数。
 
 <a id="b39"></a>
 

@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-8-8)
 
-[参校 · 中文第 8 版 · 8.8 无线局域网和蜂窝网络的安全](../../references/net.pdf#page=452)
+参校 · 中文第 8 版第 452 页 · 8.8 无线局域网和蜂窝网络的安全
 
 <a id="b0"></a>
 

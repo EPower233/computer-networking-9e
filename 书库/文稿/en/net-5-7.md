@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-5-7)
 
-[参校 · 中文第 8 版 · 5.7 网络管理、SNMP 和 NETCONF/YANG](../../references/net.pdf#page=298)
+参校 · 中文第 8 版第 298 页 · 5.7 网络管理、SNMP 和 NETCONF/YANG
 
 <a id="b0"></a>
 
@@ -133,7 +133,7 @@ Given the request-response nature of SNMP, it is worth noting here that although
 
 SNMP has evolved through three versions. The designers of <span data-gap="556-1">[…]</span> have said that “<span data-gap="556-2">[…]</span> can be thought of as <span data-gap="556-3">[…]</span> with additional security and administration capabilities” \[RFC 3410\]. Certainly, there are changes in <span data-gap="556-4">[…]</span> over <span data-gap="556-5">[…]</span>, but nowhere are those changes more evident than in the area of administration and security. The central role of security in <span data-gap="556-6">[…]</span> was particularly important, since the lack of adequate security resulted in SNMP being used primarily for monitoring rather than control (for example, `SetRequest` is rarely used in <span data-gap="556-7">[…]</span>). Once again, we see that security—a topic we’ll cover in detail in [Chapter 8](net-8.md) — is of critical concern, but once again a concern whose importance had been realized perhaps a bit late and only then “added on.”
 
-> [中文第 8 版第 302 页](../../references/net.pdf#page=302)　（仅供参校）第 8 版在此比较 SNMPv3 与 SNMPv2，强调前者增加了安全和管理功能，末尾用来说明 SetRequest 很少使用的版本是 SNMPv1。
+> 中文第 8 版第 302 页　（仅供参校）第 8 版在此比较 SNMPv3 与 SNMPv2，强调前者增加了安全和管理功能，末尾用来说明 SetRequest 很少使用的版本是 SNMPv1。
 
 <a id="b30"></a>
 

@@ -4,7 +4,7 @@
 
 > 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-2-6)
 
-[参校 · 中文第 8 版 · 2.7 套接字编程](../../references/net.pdf#page=121)
+参校 · 中文第 8 版第 121 页 · 2.7 套接字编程
 
 <a id="b0"></a>
 
@@ -147,7 +147,7 @@ clientSocket = socket(AF_INET, SOCK_DGRAM)
 
 这一行创建了客户端套接字，名为 `clientSocket`。第一个参数指明地址族，具体来说，`AF_INET` 表示底层网络使用 <span data-gap="231-3">[…]</span>。（现在不必为此费心，我们将在 [第 4 章](net-4.md) 中讨论 <span data-gap="231-4">[…]</span>。）第二个参数指明套接字的类型为 `SOCK_DGRAM`，表示这是一个 UDP 套接字（而非 TCP 套接字）。注意，创建客户端套接字时，我们没有指定它的端口号，而是让操作系统代劳。现在已经为客户进程开好了门，接下来就要创建一条通过这扇门发送的报文。
 
-> [中文第 8 版第 124 页](../../references/net.pdf#page=124)　旧版 UDP 示例把 AF\_INET 解释为使用 IPv4 地址族，用 SOCK\_DGRAM 指定数据报套接字。
+> 中文第 8 版第 124 页　旧版 UDP 示例把 AF\_INET 解释为使用 IPv4 地址族，用 SOCK\_DGRAM 指定数据报套接字。
 
 <a id="b31"></a>
 
@@ -209,7 +209,7 @@ clientSocket.close()
 
 <a id="b43"></a>
 
-> 原 PDF 本页的一处 `bind` 调用中有一个未配对的引号。这里的代码采用了第 240 页完整 TCP 服务器示例中给出的空主机名字符串 `''`。
+> 原 PDF 本页的一处 `bind` 调用中有一个未配对的引号。这里的代码采用了[第 240 页](net-2-6.md#b85)完整 TCP 服务器示例中给出的空主机名字符串 `''`。
 
 <a id="b44"></a>
 
@@ -360,7 +360,7 @@ clientSocket = socket(AF_INET, SOCK_STREAM)
 
 这一行创建了客户的套接字，名为 `clientSocket`。第一个参数仍表示底层网络使用 <span data-gap="238-1">[…]</span>。第二个参数表明套接字的类型为 `SOCK_STREAM`，这说明它是 TCP 套接字（而非 UDP 套接字）。注意，这里创建客户套接字时，我们仍然没有指定端口号，依旧让操作系统代为选择。接下来的这行代码与我们在 UDPClient 中看到的很不相同。
 
-> [中文第 8 版第 127 页](../../references/net.pdf#page=127)　旧版 TCP 示例仍用 AF\_INET 指定 IPv4 地址族，第二个参数改用 SOCK\_STREAM 指定流式套接字。
+> 中文第 8 版第 127 页　旧版 TCP 示例仍用 AF\_INET 指定 IPv4 地址族，第二个参数改用 SOCK\_STREAM 指定流式套接字。
 
 <a id="b73"></a>
 
@@ -453,7 +453,7 @@ serverSocket=socket(AF_INET,SOCK_STREAM)
 
 <a id="b89"></a>
 
-> 原 PDF 本页的一处 `bind` 调用中有一个未配对的引号。这里的代码采用了第 240 页完整 TCP 服务器示例中给出的空主机名字符串 `''`。
+> 原 PDF 本页的一处 `bind` 调用中有一个未配对的引号。这里的代码采用了[第 240 页](net-2-6.md#b85)完整 TCP 服务器示例中给出的空主机名字符串 `''`。
 
 <a id="b90"></a>
 

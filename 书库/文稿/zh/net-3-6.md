@@ -4,7 +4,7 @@
 
 > 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-3-6)
 
-[参校 · 中文第 8 版 · 3.6 拥塞控制原理](../../references/net.pdf#page=186)
+参校 · 中文第 8 版第 186 页 · 3.6 拥塞控制原理
 
 <a id="b0"></a>
 
@@ -42,7 +42,7 @@
 
 假设主机 A 中的应用以平均速率 <span data-gap="341-1">[…]</span> 向连接发送数据（例如，通过套接字将数据交给传输层协议）。这些都是原始数据，也就是说，每个数据单元都只送入套接字一次。底层的传输层协议十分简单，只封装并发送数据，不执行差错恢复（如重传）、流量控制或拥塞控制。如果忽略添加传输层和更低各层首部信息带来的额外开销，那么在第一种情形中，主机 A 向路由器注入流量的速率就是 <span data-gap="341-2">[…]</span>。主机 B 的工作方式类似，为简单起见，假设它也以速率 <span data-gap="341-3">[…]</span> 发送数据。来自主机 A 和 B 的分组经由一台路由器，通过一条容量为 <span style="border-bottom:1px dotted currentColor" data-gap="342-1"><em>R</em></span> 的共享出链路。路由器配有缓冲区，能在分组到达速率超过出链路容量时存储到达的分组。在第一种情形中，我们假设路由器的缓冲区空间无限大。
 
-> [中文第 8 版第 187 页](../../references/net.pdf#page=187)　旧版用 λ\_in 表示每个应用平均每秒送出的字节数。在忽略首部开销、没有重传的第一种情形下，每台主机向路由器输入流量的速率也是 λ\_in。
+> 中文第 8 版第 187 页　旧版用 λ\_in 表示每个应用平均每秒送出的字节数。在忽略首部开销、没有重传的第一种情形下，每台主机向路由器输入流量的速率也是 λ\_in。
 
 <a id="b9"></a>
 
@@ -68,7 +68,7 @@
 
 现在，我们从以下两个方面稍微修改一下情形 <span style="border-bottom:1px dotted currentColor" data-gap="343-2">1</span>（见 [图 3.43](net-3-6.md#b16)）。首先，假设路由器的缓冲区容量有限。这一符合实际情况的假设带来的一个后果是，分组到达时如果缓冲区已满，分组就会被丢弃。其次，假设每条连接都是可靠的。如果包含传输层报文段的分组在路由器处被丢弃，发送方最终会重传它。由于分组可能重传，我们现在使用“发送速率”一词时必须更加谨慎。具体来说，仍用 <span style="border-bottom:1px dotted currentColor" data-gap="343-3"><em>λ</em><sub>in</sub></span> 表示应用向套接字发送原始数据的速率。传输层向网络发送报文段（包含原始数据和重传数据）的速率用 <span data-gap="343-4">[…]</span> 表示。<span data-gap="343-5">[…]</span> 有时称为提供给网络的负载。
 
-> [中文第 8 版第 188 页](../../references/net.pdf#page=188)　旧版用 λ\_in 表示原始数据的发送速率，λ′\_in 表示计入重传后的总发送速率。后者才是网络实际承担的负载。
+> 中文第 8 版第 188 页　旧版用 λ\_in 表示原始数据的发送速率，λ′\_in 表示计入重传后的总发送速率。后者才是网络实际承担的负载。
 
 <a id="b16"></a>
 
@@ -82,7 +82,7 @@
 
 情形 <span style="border-bottom:1px dotted currentColor" data-gap="344-1">2</span> 下的性能现在将很大程度上取决于如何执行重传。先考虑一种不切实际的情况，假设主机 A 有某种办法（像变魔术一样！）判断路由器中是否有空闲缓冲区，从而只在有空闲缓冲区时才发送分组。这样就不会发生丢包，<span data-gap="344-2">[…]</span> 将等于 <span data-gap="344-3">[…]</span>，连接的吞吐量将等于 <span data-gap="344-4">[…]</span>。[图 3.44](net-3-6.md#b19)(a) 展示了这种情况。从吞吐量的角度看，性能十分理想，发出去的数据全都收到了。注意，在这种情形下，主机的平均发送速率不可能超过 <span style="border-bottom:1px dotted currentColor" data-gap="344-5"><em>R</em>/2</span>，因为我们假定绝不会发生丢包。
 
-> [中文第 8 版第 189 页](../../references/net.pdf#page=189)　旧版在无丢包的理想情形下给出 λ′\_in = λ\_in，接收端的吞吐量也等于 λ\_in。
+> 中文第 8 版第 189 页　旧版在无丢包的理想情形下给出 λ′\_in = λ\_in，接收端的吞吐量也等于 λ\_in。
 
 <a id="b19"></a>
 
@@ -96,7 +96,7 @@
 
 接着考虑一种稍微现实些的情况，假设发送方只有在确知分组丢失时才重传。（这个假设还是有些牵强。不过，发送主机有可能把超时间隔设得足够长，以至于几乎可以断定没有得到确认的分组已经丢失。）这种情况下的性能可能与[图 3.44](net-3-6.md#b19)(b) 所示的相似。为了理解这里发生了什么，考虑提供的负载 <span style="border-bottom:1px dotted currentColor" data-gap="344-6"><em>λ</em>′<sub>in</sub></span>（原始数据的发送速率加上重传速率）等于 <span style="border-bottom:1px dotted currentColor" data-gap="344-7"><em>R</em>/2</span> 的情况。由[图 3.44](net-3-6.md#b19)(b) 可知，在这一负载下，数据交付到接收方应用的速率为 <span style="border-bottom:1px dotted currentColor" data-gap="344-8"><em>R</em>/3</span>。因此，每传输 <span data-gap="344-9">[…]</span> 个单位的数据，平均有 <span data-gap="344-10">[…]</span> 个单位是原始数据，<span data-gap="344-11">[…]</span> 个单位是重传数据。这里我们又看到网络拥塞的一项代价，即发送方必须进行重传，以弥补因缓冲区溢出而被丢弃（丢失）的分组。
 
-> [中文第 8 版第 189 页](../../references/net.pdf#page=189)　旧版的示例曲线在总发送速率为 R/2 时给出 R/3 的有效吞吐量，两者相差的约 0.166R 用于重传。
+> 中文第 8 版第 189 页　旧版的示例曲线在总发送速率为 R/2 时给出 R/3 的有效吞吐量，两者相差的约 0.166R 用于重传。
 
 <a id="b21"></a>
 
@@ -110,7 +110,7 @@
 
 在最后一种拥塞情形中，四台主机分别沿各自的两跳路径传输分组，这些路径彼此有重叠，如 [图 3.45](net-3-6.md#b25) 所示。我们仍然假设每台主机都使用超时重传机制来实现可靠数据传输服务，所有主机的 <span data-gap="345-3">[…]</span> 值都相同，所有路由器链路的容量均为 <span data-gap="345-4">[…]</span>。
 
-> [中文第 8 版第 189 页](../../references/net.pdf#page=189)　旧版假设四台主机发送原始数据的速率同为 λ\_in，各路由器链路的容量同为每秒 R 字节。
+> 中文第 8 版第 189 页　旧版假设四台主机发送原始数据的速率同为 λ\_in，各路由器链路的容量同为每秒 R 字节。
 
 <a id="b25"></a>
 
@@ -128,7 +128,7 @@
 
 考虑了流量极小的情况后，我们接着来考察 <span data-gap="346-12">[…]</span>（因而 <span data-gap="346-13">[…]</span> 也一样）极大的情况。考虑路由器 <span style="border-bottom:1px dotted currentColor" data-gap="346-14">R2</span>。到达路由器 <span style="border-bottom:1px dotted currentColor" data-gap="346-15">R2</span> 的 A–C 流量（由 <span style="border-bottom:1px dotted currentColor" data-gap="346-17">R1</span> 转发后到达 <span style="border-bottom:1px dotted currentColor" data-gap="346-16">R2</span>），无论 <span data-gap="346-22">[…]</span> 的值多大，在 <span style="border-bottom:1px dotted currentColor" data-gap="346-18">R2</span> 处的到达速率都不会超过 <span data-gap="346-19">[…]</span>，即从 <span style="border-bottom:1px dotted currentColor" data-gap="346-20">R1</span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="346-21">R2</span> 的链路容量。如果所有连接（包括 B–D 连接）的 <span data-gap="346-23">[…]</span> 都极大，那么 B–D 流量在 <span style="border-bottom:1px dotted currentColor" data-gap="346-24">R2</span> 处的到达速率就可能远大于 A–C 流量的到达速率。由于 A–C 流量和 B–D 流量必须在路由器 <span style="border-bottom:1px dotted currentColor" data-gap="346-25">R2</span> 处争用有限的缓冲空间，随着 B–D 提供的负载越来越大，成功通过 <span style="border-bottom:1px dotted currentColor" data-gap="346-26">R2</span> 的 A–C 流量（即没有因缓冲区溢出而丢失的流量）就越来越小。极端情况下，当所提供的负载趋于无穷大时，<span style="border-bottom:1px dotted currentColor" data-gap="346-27">R2</span> 的一个缓冲区刚一空出来就会立即被一个 B–D 分组占用，A–C 连接在 <span style="border-bottom:1px dotted currentColor" data-gap="346-28">R2</span> 处的吞吐量趋于零。这又意味着 A–C 的端到端吞吐量趋于 <span data-gap="346-29">[…]</span>。
 
-> [中文第 8 版第 190 页](../../references/net.pdf#page=190)　旧版指出，即使源主机不断提高发送速率，A 到 C 的流量抵达 R2 的速率也不会超过 R1 到 R2 这条链路的容量 R。
+> 中文第 8 版第 190 页　旧版指出，即使源主机不断提高发送速率，A 到 C 的流量抵达 R2 的速率也不会超过 R1 到 R2 这条链路的容量 R。
 
 <a id="b29"></a>
 

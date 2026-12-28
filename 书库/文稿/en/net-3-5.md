@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-3-5)
 
-[参校 · 中文第 8 版 · 3.5 面向连接的运输 TCP](../../references/net.pdf#page=168)
+参校 · 中文第 8 版第 168 页 · 3.5 面向连接的运输 TCP
 
 <a id="b0"></a>
 
@@ -64,7 +64,7 @@ where `serverName` is the name of the server and `serverPort` identifies the pro
 
 Once a TCP connection is established, the two application processes can send data to each other. Let’s consider the sending of data from the client process to the server process. The client process passes a stream of data through the socket (the door of the process), as described in [Section 2.6](net-2-6.md). Once the data passes through the door, the data is in the hands of TCP running in the client. As shown in [Figure 3.27](net-3-5.md#b15), TCP directs this data to the connection’s <strong>send buffer</strong>, which is one of the buffers that is set aside during the initial three-way handshake. From time to time, TCP will grab chunks of data from the send buffer and pass the data to the network layer. Interestingly, the original TCP specification \[RFC 793\] is very laid back about specifying when TCP should actually send buffered data, stating that TCP should “send that data in segments at its own convenience.” The maximum amount of data that can be grabbed and placed in a segment is limited by the <strong>maximum segment size (MSS)</strong>. The MSS is typically set by first determining the length of the largest link-layer frame that can be sent by the local sending host (the so-called <strong>maximum transmission unit, MTU</strong>), and then setting the MSS to ensure that a TCP segment (when encapsulated in an IP datagram) plus the TCP/IP header length (typically <span data-gap="308-1">[…]</span>) will fit into a single link-layer frame. Both Ethernet and PPP link-layer protocols have an MTU of <span data-gap="308-2">[…]</span>. Thus, a typical value of MSS is <span data-gap="308-3">[…]</span> Approaches have also been proposed for discovering the path MTU—the largest link-layer frame that can be sent on all links from source to destination \[RFC 1191\] —and setting the MSS based on the path MTU value. Note that the MSS is the maximum amount of application-layer data in the segment, not the maximum size of the TCP segment including headers. (This terminology is confusing but we have to live with it as it is well entrenched )
 
-> [中文第 8 版第 169 页](../../references/net.pdf#page=169)　旧版的普通示例取 MTU 为 1,500 字节，IP 与 TCP 首部合计 40 字节，因而 MSS 为 1,460 字节。
+> 中文第 8 版第 169 页　旧版的普通示例取 MTU 为 1,500 字节，IP 与 TCP 首部合计 40 字节，因而 MSS 为 1,460 字节。
 
 <a id="b15"></a>
 
@@ -90,7 +90,7 @@ We see from this discussion that a TCP connection consists of buffers, variables
 
 Having taken a brief look at the TCP connection, let’s examine the TCP segment structure. The TCP segment consists of header fields and a data field. The data field contains a chunk of application data. As mentioned above, the MSS limits the maximum size of a segment’s data field. When TCP sends a large file, such as an image as part of a Web page, it typically breaks the file into chunks of size MSS (except for the last chunk, which will often be less than the MSS). Interactive applications, however, often transmit data chunks that are smaller than the MSS; for example, with remote login applications such as Telnet and ssh, the data field in the TCP segment is often only one byte. Because the TCP header is typically <span data-gap="309-1">[…]</span> (<span data-gap="309-2">[…]</span> more than the UDP header), segments sent by Telnet and ssh may be only <span data-gap="309-3">[…]</span> in length.
 
-> [中文第 8 版第 170 页](../../references/net.pdf#page=170)　旧版取 TCP 首部为 20 字节，比 UDP 首部多 12 字节。只承载 1 字节数据时，整个 TCP 报文段为 21 字节。
+> 中文第 8 版第 170 页　旧版取 TCP 首部为 20 字节，比 UDP 首部多 12 字节。只承载 1 字节数据时，整个 TCP 报文段为 21 字节。
 
 <a id="b20"></a>
 
@@ -104,13 +104,13 @@ Having taken a brief look at the TCP connection, let’s examine the TCP segment
 
 - The <span data-gap="310-3">[…]</span> <strong>receive window</strong> field is used for flow control. We will see shortly that it is used to indicate the number of bytes that a receiver is willing to accept.
 
-> [中文第 8 版第 170 页](../../references/net.pdf#page=170)　旧版中，接收窗口字段本身占 16 比特，所通告的接收量以字节计。
+> 中文第 8 版第 170 页　旧版中，接收窗口字段本身占 16 比特，所通告的接收量以字节计。
 
 <a id="b23"></a>
 
 - The <span data-gap="310-4">[…]</span> <strong>header length field</strong> specifies the length of the TCP header in <span data-gap="310-5">[…]</span> words. The TCP header can be of variable length due to the TCP options field. (Typically, the options field is empty, so that the length of the typical TCP header is <span data-gap="310-6">[…]</span>.)
 
-> [中文第 8 版第 170 页](../../references/net.pdf#page=170)　旧版用 4 比特表示 TCP 首部长度，以 32 比特的字为单位计数。无选项时首部通常为 20 字节。
+> 中文第 8 版第 170 页　旧版用 4 比特表示 TCP 首部长度，以 32 比特的字为单位计数。无选项时首部通常为 20 字节。
 
 <a id="b24"></a>
 
@@ -144,7 +144,7 @@ Two of the most important fields in the TCP segment header are the sequence numb
 
 TCP views data as an unstructured, but ordered, stream of bytes. TCP’s use of sequence numbers reflects this view in that sequence numbers are over the stream of transmitted bytes and <em>not</em> over the series of transmitted segments. The <strong>sequence number for a segment</strong> is therefore the byte-stream number of the first byte in the segment. Let’s look at an example. Suppose that a process in Host A wants to send a stream of data to a process in Host B over a TCP connection. The TCP in Host A will implicitly number each byte in the data stream. Suppose that the data stream consists of a file consisting of <span style="border-bottom:1px dotted currentColor" data-gap="312-1">500,000 bytes</span> that the MSS is <span style="border-bottom:1px dotted currentColor" data-gap="312-2">1,000 bytes</span>, and that the first byte of the data stream is numbered 0. As shown in [Figure 3.29](net-3-5.md#b33), TCP constructs <span style="border-bottom:1px dotted currentColor" data-gap="312-3">500</span> segments out of the data stream. The first segment gets assigned sequence number <span style="border-bottom:1px dotted currentColor" data-gap="312-4">0</span>, the second segment gets assigned sequence number <span style="border-bottom:1px dotted currentColor" data-gap="312-5">1,000</span>, the third segment gets assigned sequence number <span style="border-bottom:1px dotted currentColor" data-gap="312-6">2,000</span>, and so on. Each sequence number is inserted in the sequence number field in the header of the appropriate TCP segment.
 
-> [中文第 8 版第 171 页](../../references/net.pdf#page=171)　旧版取文件长度为 500,000 字节，MSS 为 1,000 字节，共分成 500 个报文段。若起始字节编号为 0，前三段的序号依次为 0、1,000、2,000。
+> 中文第 8 版第 171 页　旧版取文件长度为 500,000 字节，MSS 为 1,000 字节，共分成 500 个报文段。若起始字节编号为 0，前三段的序号依次为 0、1,000、2,000。
 
 <a id="b33"></a>
 
@@ -158,13 +158,13 @@ TCP views data as an unstructured, but ordered, stream of bytes. TCP’s use of 
 
 Now let’s consider acknowledgment numbers. These are a little trickier than sequence numbers. Recall that TCP is full-duplex, so that Host A may be receiving data from Host B while it sends data to Host B (as part of the same TCP connection). Each of the segments that arrive from Host B has a sequence number for the data flowing from B to A. <em>The acknowledgment number that Host A puts in its segment is the sequence number of the next byte Host A is expecting from Host B.</em> It is good to look at a few examples to understand what is going on here. Suppose that Host A has received all bytes numbered <span data-gap="312-7">[…]</span> through <span data-gap="312-8">[…]</span> from B and suppose that it is about to send a segment to Host B. Host A is waiting for byte <span data-gap="312-9">[…]</span> and all the subsequent bytes in Host B’s data stream So Host A puts <span data-gap="313-1">[…]</span> in the <span data-gap="313-2">[…]</span>
 
-> [中文第 8 版第 171 页](../../references/net.pdf#page=171)　旧版例中，A 已连续收到编号 0 至 535 的字节，因此给 B 的确认号填 536，表示下一个期望收到的字节编号。
+> 中文第 8 版第 171 页　旧版例中，A 已连续收到编号 0 至 535 的字节，因此给 B 的确认号填 536，表示下一个期望收到的字节编号。
 
 <a id="b35"></a>
 
 As another example, suppose that Host A has received one segment from Host B containing bytes <span data-gap="313-3">[…]</span> through <span data-gap="313-4">[…]</span> and another segment containing bytes <span data-gap="313-5">[…]</span> through <span data-gap="313-6">[…]</span>. For some reason Host A has not yet received bytes <span data-gap="313-7">[…]</span> through <span data-gap="313-8">[…]</span>. In this example, Host A is still waiting for byte <span data-gap="313-9">[…]</span> (and beyond) in order to re-create B’s data stream. Thus, A’s next segment to B will contain <span data-gap="313-10">[…]</span> in the acknowledgment number field. Because TCP only acknowledges bytes up to the first missing byte in the stream, TCP is said to provide <strong>cumulative acknowledgments.</strong>
 
-> [中文第 8 版第 172 页](../../references/net.pdf#page=172)　旧版例中，A 已收到 0 至 535 和 900 至 1,000 两段字节，缺少 536 至 899。累积确认号仍为 536。
+> 中文第 8 版第 172 页　旧版例中，A 已收到 0 至 535 和 900 至 1,000 两段字节，缺少 536 至 899。累积确认号仍为 536。
 
 <a id="b36"></a>
 
@@ -238,7 +238,7 @@ EstimatedRTT = (1 - α) · EstimatedRTT + α · SampleRTT
 
 The formula above is written in the form of a programming-language statement—the new value of <strong>EstimatedRTT</strong> is a weighted combination of the previous value of <strong>EstimatedRTT</strong> and the new value for <strong>SampleRTT</strong>. The recommended value of <span style="border-bottom:1px dotted currentColor" data-gap="317-1">α</span> is <span style="border-bottom:1px dotted currentColor" data-gap="317-2"><em>α</em> = 0.125</span> (that is, <span style="border-bottom:1px dotted currentColor" data-gap="317-3">1/8</span>) \[RFC 6298\], in which case the formula above becomes:
 
-> [中文第 8 版第 174 页](../../references/net.pdf#page=174)　旧版取 α = 0.125，即 1/8。更新 EstimatedRTT 时，旧估计值占 7/8，新样本占 1/8。
+> 中文第 8 版第 174 页　旧版取 α = 0.125，即 1/8。更新 EstimatedRTT 时，旧估计值占 7/8，新样本占 1/8。
 
 <a id="b54"></a>
 
@@ -272,7 +272,7 @@ DevRTT = (1 - β) · DevRTT + β · | SampleRTT - EstimatedRTT |
 
 Note that `DevRTT` is an EWMA of the difference between `SampleRTT` and `EstimatedRTT`. If the `SampleRTT` values have little fluctuation, then `DevRTT` will be small; on the other hand, if there is a lot of fluctuation, `DevRTT` will be large. The recommended value of <span style="border-bottom:1px dotted currentColor" data-gap="318-2">β</span> is <span data-gap="318-3">[…]</span>.
 
-> [中文第 8 版第 174 页](../../references/net.pdf#page=174)　旧版取 β = 0.25，用于更新往返时间偏差的估计值 DevRTT。这个系数与更新 EstimatedRTT 所用的 α 不同。
+> 中文第 8 版第 174 页　旧版取 β = 0.25，用于更新往返时间偏差的估计值 DevRTT。这个系数与更新 EstimatedRTT 所用的 α 不同。
 
 <a id="b62"></a>
 
@@ -302,7 +302,7 @@ TCP also uses pipelining, allowing the sender to have multiple transmitted but y
 
 An initial `TimeoutInterval` value of <span data-gap="320-1">[…]</span> second is recommended \[RFC 6298\]. Also, when a timeout occurs, the value of `TimeoutInterval` is doubled to avoid a premature timeout occurring for a subsequent segment that will soon be acknowledged. However, as soon as a segment is received and `EstimatedRTT` is updated, the `TimeoutInterval` is again computed using the formula above.
 
-> [中文第 8 版第 175 页](../../references/net.pdf#page=175)　旧版所举初始超时间隔为 1 秒。取得往返时间估计后，计算式为 TimeoutInterval = EstimatedRTT + 4 × DevRTT。
+> 中文第 8 版第 175 页　旧版所举初始超时间隔为 1 秒。取得往返时间估计后，计算式为 TimeoutInterval = EstimatedRTT + 4 × DevRTT。
 
 <a id="b69"></a>
 
@@ -409,7 +409,7 @@ In a second scenario, shown in [Figure 3.34](net-3-5.md#b85), Host A sends two s
 
 In a third and final scenario, suppose Host A sends the two segments, exactly as in the second example. The acknowledgment of the first segment is lost in the network, but just before the timeout event, Host A receives an acknowledgment with acknowledgment number <span style="border-bottom:1px dotted currentColor" data-gap="324-8">120</span>. Host A therefore knows that Host B has received <em>everything</em> up through byte <span data-gap="325-1">[…]</span>; so Host A does not resend either of the two segments. This scenario is illustrated in [Figure 3.35](net-3-5.md#b88).
 
-> [中文第 8 版第 178 页](../../references/net.pdf#page=178)　旧版例中，确认号 120 表示序号截至 119 的字节已全部收到，因而覆盖了先前丢失的那次确认。
+> 中文第 8 版第 178 页　旧版例中，确认号 120 表示序号截至 119 的字节已全部收到，因而覆盖了先前丢失的那次确认。
 
 <a id="b88"></a>
 
@@ -453,7 +453,7 @@ Recall that the hosts on each side of a TCP connection set aside a receive buffe
 
 <a id="b97"></a>
 
-TCP provides a <strong>flow-control service</strong> to its applications to eliminate the possibility of the sender overflowing the receiver’s buffer. Flow control is thus a speed-matching service—matching the rate at which the sender is sending against the rate at which the receiving application is reading. As noted earlier, a TCP sender can also be throttled due to congestion within the IP network; this form of sender control is referred to as <strong>congestion control</strong>, a topic we will explore in detail in [Sections 3.6](net-3-6.md) and 3.7. Even though the actions taken by flow and congestion control are similar (the throttling of the sender), they are obviously taken for very different reasons. Unfortunately, many authors use the terms interchangeably, and the savvy reader would be wise to distinguish between them. Let’s now discuss how TCP provides its flow-control service. In order to see the forest for the trees, we suppose throughout this section that the TCP implementation is such that the TCP receiver discards out-of-order segments.
+TCP provides a <strong>flow-control service</strong> to its applications to eliminate the possibility of the sender overflowing the receiver’s buffer. Flow control is thus a speed-matching service—matching the rate at which the sender is sending against the rate at which the receiving application is reading. As noted earlier, a TCP sender can also be throttled due to congestion within the IP network; this form of sender control is referred to as <strong>congestion control</strong>, a topic we will explore in detail in [Sections 3.6](net-3-6.md) and [3.7](net-3-7.md). Even though the actions taken by flow and congestion control are similar (the throttling of the sender), they are obviously taken for very different reasons. Unfortunately, many authors use the terms interchangeably, and the savvy reader would be wise to distinguish between them. Let’s now discuss how TCP provides its flow-control service. In order to see the forest for the trees, we suppose throughout this section that the TCP implementation is such that the TCP receiver discards out-of-order segments.
 
 <a id="b98"></a>
 
@@ -535,7 +535,7 @@ In this subsection, we take a closer look at how a TCP connection is established
 
 - <em>Step 2.</em> Once the IP datagram containing the TCP SYN segment arrives at the server host (assuming it does arrive!), the server extracts the TCP SYN segment from the datagram, allocates the TCP buffers and variables to the connection, and sends a connection-granted segment to the client TCP. (We’ll see in [Chapter 8](net-8.md) that the allocation of these buffers and variables before completing the third step of the three-way handshake makes TCP vulnerable to a denial-of-service attack known as SYN flooding.) This connection-granted segment also contains no application-layer data. However, it does contain three important pieces of information in the segment header. First, the SYN bit is set to 1. Second, the acknowledgment field of the TCP segment header is set to `client_isn+1`. Finally, the server chooses its own initial sequence number (`server`<span style="border-bottom:1px dotted currentColor" data-gap="332-1">\_</span>`isn`) and puts <span data-gap="332-2">[…]</span>
 
-> [中文第 8 版第 182 页](../../references/net.pdf#page=182)　旧版在第二步将 server\_isn 填入服务器的序号字段，随后还列出第三步。客户端回送确认号 server\_isn + 1，SYN 位置 0，这一报文段可以携带数据。
+> 中文第 8 版第 182 页　旧版在第二步将 server\_isn 填入服务器的序号字段，随后还列出第三步。客户端回送确认号 server\_isn + 1，SYN 位置 0，这一报文段可以携带数据。
 
 <a id="b118"></a>
 
@@ -589,7 +589,7 @@ During the life of a TCP connection, the TCP protocol running in each host makes
 
 Suppose that the client application decides it wants to close the connection. (Note that the server could also choose to close the connection.) This causes the client TCP to send a TCP segment with the FIN bit set to <span data-gap="336-1">[…]</span> and to enter the FIN\_WAIT\_1 state. While in the FIN\_WAIT\_1 state, the client TCP waits for a TCP segment from the server with an acknowledgment. When it receives this segment, the client TCP enters the FIN\_WAIT\_2 state. While in the FIN\_WAIT\_2 state, the client waits for another segment from the server with the FIN bit set to <span data-gap="336-2">[…]</span>; after receiving this segment, the client TCP acknowledges the server’s segment and enters the TIME\_WAIT state. The TIME\_WAIT state lets the TCP client resend the final acknowledgment in case the ACK is lost. The time spent in the TIME\_WAIT state is implementation-dependent, but typical values are <span data-gap="336-3">[…]</span> seconds, <span data-gap="336-4">[…]</span> minute, and <span data-gap="336-5">[…]</span> minutes. After the wait, the connection formally closes and all resources on the client side (including port numbers) are released.
 
-> [中文第 8 版第 184 页](../../references/net.pdf#page=184)　旧版中，双方各自发起关闭时均将 FIN 位置 1。TIME\_WAIT 的持续时间随实现而异，旧版列举了 30 秒、1 分钟和 2 分钟。
+> 中文第 8 版第 184 页　旧版中，双方各自发起关闭时均将 FIN 位置 1。TIME\_WAIT 的持续时间随实现而异，旧版列举了 30 秒、1 分钟和 2 分钟。
 
 <a id="b131"></a>
 

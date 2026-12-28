@@ -4,7 +4,7 @@
 
 > 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-5-6)
 
-[参校 · 中文第 8 版 · 5.6 ICMP](../../references/net.pdf#page=296)
+参校 · 中文第 8 版第 296 页 · 5.6 ICMP
 
 <a id="b0"></a>
 
@@ -14,7 +14,7 @@
 
 ICMP 常被视为 IP 的一部分，但从体系结构上看，它位于紧邻 IP 的上方，因为 ICMP 报文承载在 IP 数据报中。也就是说，ICMP 报文和 TCP 或 UDP 报文段一样，都是作为 IP 的有效载荷传送的。同样，主机收到一个指明上层协议为 ICMP（上层协议号为 <span data-gap="545-1">[…]</span>）的 IP 数据报时，就会将数据报的内容分解给 ICMP，正如它会将相应数据报的内容分解给 TCP 或 UDP 一样。
 
-> [中文第 8 版第 297 页](../../references/net.pdf#page=297)　（仅供参校）第 8 版在这里列出的 ICMP 协议号为 1，随后说明差错报文带回原 IP 数据报的首部和其后的前 8 字节。
+> 中文第 8 版第 297 页　（仅供参校）第 8 版在这里列出的 ICMP 协议号为 1，随后说明差错报文带回原 IP 数据报的首部和其后的前 8 字节。
 
 <a id="b2"></a>
 
@@ -62,4 +62,4 @@ Traceroute 的源主机怎么知道何时停止发送 UDP 报文段呢？回想�
 
 RFC 4443 为 <span style="border-bottom:1px dotted currentColor" data-gap="547-3">IPv6</span> 定义了新版 ICMP。除了重新组织已有的 ICMP 类型和代码定义，<span data-gap="547-4">[…]</span> 还加入了 <span style="border-bottom:1px dotted currentColor" data-gap="547-5">IPv6</span> 新功能所需的新类型和新代码。其中包括“分组过大”类型和“无法识别的 <span style="border-bottom:1px dotted currentColor" data-gap="547-6">IPv6</span> 选项”差错代码。
 
-> [中文第 8 版第 298 页](../../references/net.pdf#page=298)　（仅供参校）第 8 版将 RFC 4443 针对 IPv6 定义的协议记为 ICMPv6。
+> 中文第 8 版第 298 页　（仅供参校）第 8 版将 RFC 4443 针对 IPv6 定义的协议记为 ICMPv6。

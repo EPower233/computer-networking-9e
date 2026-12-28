@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-7-6)
 
-[参校 · 中文第 8 版 · 7.3.6 蓝牙](../../references/net.pdf#page=387)
+参校 · 中文第 8 版第 387 页 · 7.3.6 蓝牙
 
 <a id="b0"></a>
 
@@ -26,7 +26,7 @@ Although Bluetooth networks are small and relatively simple by design, they’re
 
 Bluetooth networks operate in the unlicensed <span data-gap="785-1">[…]</span> Industrial, Scientific, and Medical (ISM) radio band along with other home appliances such as microwaves, garage door openers, and cordless phones. As a result, Bluetooth networks are designed explicitly with noise and interference in mind. The Bluetooth wireless channel is operated in a combined TDM and FDM manner, with <span style="border-bottom:1px dotted currentColor" data-gap="785-2">79</span> frequency channels and <span style="border-bottom:1px dotted currentColor" data-gap="785-3">625</span> microsecond time slots on each channel. During each time slot, a sender transmits on one of the <span style="border-bottom:1px dotted currentColor" data-gap="785-4">79</span> channels. The sender then changes the channel (frequency) used in a pre-determined manner from one slot to the next, as shown in [Figure 7.46](net-7-6.md#b6).
 
-> [中文第 8 版第 387 页](../../references/net.pdf#page=387)　（仅供参校）第 8 版第 7.3.6 节将蓝牙所用的免许可 ISM 频段写为 2.4 GHz，例中有 79 条信道，每个时隙为 625 μs。
+> 中文第 8 版第 387 页　（仅供参校）第 8 版第 7.3.6 节将蓝牙所用的免许可 ISM 频段写为 2.4 GHz，例中有 79 条信道，每个时隙为 625 μs。
 
 <a id="b6"></a>
 
@@ -40,13 +40,13 @@ Bluetooth networks operate in the unlicensed <span data-gap="785-1">[…]</span>
 
 This form of channel hopping, known as <strong>frequency-hopping spread spectrum (FHSS)</strong>, is used so that interference from another device operating at a given frequency in the ISM band will only interfere with Bluetooth communications in a small number of slots. Additionally, slots with significant interference, as manifested in a low signal-to-noise ratio, can be adaptively removed from the hopping pattern. Multiple Bluetooth networks can co-exist in the same physical space as long as they use different frequency hopping patterns. Bluetooth data rates can reach up to <span data-gap="785-5">[…]</span> to <span data-gap="785-6">[…]</span>.
 
-> [中文第 8 版第 387 页](../../references/net.pdf#page=387)　（仅供参校）第 8 版此处仅给出最高 3 Mbps，本版列出两个速率值，不能据旧版单一数值确定本版范围。
+> 中文第 8 版第 387 页　（仅供参校）第 8 版此处仅给出最高 3 Mbps，本版列出两个速率值，不能据旧版单一数值确定本版范围。
 
 <a id="b8"></a>
 
 Bluetooth networks are <strong>ad hoc networks</strong>, as no network infrastructure (i.e., base station) is needed. In most usage cases, Bluetooth communication is between only two devices, e.g., between wireless earphones and a smartphone. But the Bluetooth standard also allows for devices to organize themselves into networks, and so a multiple access protocol is required. Bluetooth devices organize themselves into a piconet of up to eight active devices, as shown in [Figure 7.47](net-7-6.md#b10). One of these devices is designated as the centralized controller, with the remaining devices acting as clients in a “peripheral” role. The centralized controller node truly rules the piconet—its clock determines time in the piconet (e.g., determines TDM slot boundaries), it determines the slot-to-slot frequency hopping sequence, it controls entry of client devices into the piconet, it controls the power (<span data-gap="786-1">[…]</span> <span data-gap="786-2">[…]</span>, or <span data-gap="786-3">[…]</span>) at which peripheral devices transmit, and (using polling) it grants transmission privileges to a peripheral device once it has been admitted to the network. In Bluetooth, communication occurs only between the central and peripheral nodes; there is no direct peripheral-to-peripheral communication.
 
-> [中文第 8 版第 388 页](../../references/net.pdf#page=388)　（仅供参校）第 8 版在微微网示例中列出 100 mW、2.5 mW 和 1 mW 三种发射功率，原称「主控设备」的角色在本版称为集中式控制器。
+> 中文第 8 版第 388 页　（仅供参校）第 8 版在微微网示例中列出 100 mW、2.5 mW 和 1 mW 三种发射功率，原称「主控设备」的角色在本版称为集中式控制器。
 
 <a id="b10"></a>
 
@@ -60,13 +60,13 @@ Bluetooth networks are <strong>ad hoc networks</strong>, as no network infrastru
 
 Because Bluetooth ad hoc networks must be self-organizing, it’s worth looking into how they bootstrap their network structure. When a centralized controller node wants to form a Bluetooth network, it must first determine which other Bluetooth devices are within range; this is the <strong>neighbor-discovery</strong> problem. The centralized controller does this by broadcasting a series of <span data-gap="786-4">[…]</span> inquiry messages, each on a different frequency channel, and repeats the transmission sequence up to <span data-gap="786-5">[…]</span> times. A client device listens on its chosen frequency, hoping to hear one of the centralized controller’s inquiry messages on this frequency. When it hears an inquiry message, it backs off a random amount of time between <span data-gap="787-1">[…]</span> and <span data-gap="787-2">[…]</span> seconds (to avoid collisions with other responding nodes, reminiscent of WiFi’s and Ethernet’s binary backoff) and then responds to the centralized controller with a message containing its device ID.
 
-> [中文第 8 版第 388 页](../../references/net.pdf#page=388)　（仅供参校）第 8 版的蓝牙邻居发现示例采用 32 条查询报文，发送序列最多重复 128 次，客户响应前随机退避 0 至 0.3 秒。
+> 中文第 8 版第 388 页　（仅供参校）第 8 版的蓝牙邻居发现示例采用 32 条查询报文，发送序列最多重复 128 次，客户响应前随机退避 0 至 0.3 秒。
 
 <a id="b12"></a>
 
 As the Bluetooth centralized controller discovers potential clients within range, it can then invite those clients that it wishes to join its piconet. This second phase is known as Bluetooth paging (not to be confused with paging in <span style="border-bottom:1px dotted currentColor" data-gap="787-3">5G</span> networks) and is reminiscent of <span style="border-bottom:1px dotted currentColor" data-gap="787-4">802.11</span> clients associating with a base station. The centralized controller begins the paging process by again sending <span data-gap="787-5">[…]</span> identical paging invitation messages, each now addressed to a specific client, but again using different frequencies, since a client doesn’t yet know the frequency-hopping pattern. Once the client replies with an ACK message to the paging invitation message, the centralized controller sends frequency-hopping information, clock synchronization information, and an active member address to the client. It then finally polls the client, now using the frequency-hopping pattern, to ensure that the client is connected into the network.
 
-> [中文第 8 版第 388 页](../../references/net.pdf#page=388)　（仅供参校）第 8 版所述的蓝牙寻呼阶段发送 32 条内容相同、频率不同的邀请报文，目标是特定客户设备。
+> 中文第 8 版第 388 页　（仅供参校）第 8 版所述的蓝牙寻呼阶段发送 32 条内容相同、频率不同的邀请报文，目标是特定客户设备。
 
 <a id="b13"></a>
 

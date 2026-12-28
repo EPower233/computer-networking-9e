@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-3-4)
 
-[参校 · 中文第 8 版 · 3.4 可靠数据传输原理](../../references/net.pdf#page=150)
+参校 · 中文第 8 版第 150 页 · 3.4 可靠数据传输原理
 
 <a id="b0"></a>
 
@@ -150,11 +150,11 @@ Consider three possibilities for handling corrupted ACKs or NAKs:
 
 A simple solution to this new problem (and one adopted in almost all existing data transfer protocols, including TCP) is to add a new field to the data packet and have the sender number its data packets by putting a <strong>sequence number</strong> into this field. The receiver then need only check this sequence number to determine whether or not the received packet is a retransmission. For this simple case of a stop-and-wait protocol, a <span data-gap="284-1">[…]</span> sequence number will suffice, since it will allow the receiver to know whether the sender is resending the previously transmitted packet (the sequence number of the received packet has the same sequence number as the most recently received packet) or a new packet (the sequence number changes, moving “forward” in <span data-gap="284-2">[…]</span> arithmetic). Since we are currently assuming a channel that does not lose packets, ACK and NAK packets do not themselves need to indicate the sequence number of the packet they are acknowledging. The sender knows that a received ACK or NAK packet (whether garbled or not) was generated in response to its most recently transmitted data packet.
 
-> [中文第 8 版第 154 页](../../references/net.pdf#page=154)　旧版在这种停等情形下使用 1 比特序号，新分组的序号按模 2 运算，在 0 和 1 之间交替。
+> 中文第 8 版第 154 页　旧版在这种停等情形下使用 1 比特序号，新分组的序号按模 2 运算，在 0 和 1 之间交替。
 
 <a id="b36"></a>
 
-[Figures 3.11](net-3-4.md#b38) and 3.12 show the FSM description for `rdt2.1`, our fixed version of `rdt2.0`. The `rdt2.1` sender and receiver FSMs each now have twice as many states as before. This is because the protocol state must now reflect whether the packet currently being sent (by the sender) or expected (at the receiver) should have a sequence number of <span style="border-bottom:1px dotted currentColor" data-gap="285-1">0</span> or <span style="border-bottom:1px dotted currentColor" data-gap="285-2">1</span>. Note that the actions in those states where a <span style="border-bottom:1px dotted currentColor" data-gap="285-3">0</span>-numbered packet is being sent or expected are mirror images of those where a <span style="border-bottom:1px dotted currentColor" data-gap="285-4">1</span>-numbered packet is being sent or expected; the only differences have to do with the handling of the sequence number.
+[Figures 3.11](net-3-4.md#b38) and [3.12](net-3-4.md#b40) show the FSM description for `rdt2.1`, our fixed version of `rdt2.0`. The `rdt2.1` sender and receiver FSMs each now have twice as many states as before. This is because the protocol state must now reflect whether the packet currently being sent (by the sender) or expected (at the receiver) should have a sequence number of <span style="border-bottom:1px dotted currentColor" data-gap="285-1">0</span> or <span style="border-bottom:1px dotted currentColor" data-gap="285-2">1</span>. Note that the actions in those states where a <span style="border-bottom:1px dotted currentColor" data-gap="285-3">0</span>-numbered packet is being sent or expected are mirror images of those where a <span style="border-bottom:1px dotted currentColor" data-gap="285-4">1</span>-numbered packet is being sent or expected; the only differences have to do with the handling of the sequence number.
 
 <a id="b38"></a>
 
@@ -174,7 +174,7 @@ A simple solution to this new problem (and one adopted in almost all existing da
 
 <a id="b41"></a>
 
-Protocol `rdt2.1` uses both positive and negative acknowledgments from the receiver to the sender. When an out-of-order packet is received, the receiver sends a positive acknowledgment for the packet it has received. When a corrupted packet is received, the receiver sends a negative acknowledgment. We can accomplish the same effect as a NAK if, instead of sending a NAK, we send an ACK for the last correctly received packet. A sender that receives two ACKs for the same packet (that is, receives <strong>duplicate ACKs</strong>) knows that the receiver did not correctly receive the packet following the packet that is being ACKed twice. Our NAK-free reliable data transfer protocol for a channel with bit errors is `rdt2.2`, shown in [Figures 3.13](net-3-4.md#b43) and 3.14. One subtle change between `rtdt2.1` and `rdt2.2` is that the receiver must now include the sequence number of the packet being acknowledged by an ACK message (this is done by including the `ACK`, `0` or `ACK`, `1` argument in `make_pkt()` in the receiver FSM), and the sender must now check the sequence number of the packet being acknowledged by a received ACK message (this is done by including the `0` or `1` argument in `isACK()` in the sender FSM).
+Protocol `rdt2.1` uses both positive and negative acknowledgments from the receiver to the sender. When an out-of-order packet is received, the receiver sends a positive acknowledgment for the packet it has received. When a corrupted packet is received, the receiver sends a negative acknowledgment. We can accomplish the same effect as a NAK if, instead of sending a NAK, we send an ACK for the last correctly received packet. A sender that receives two ACKs for the same packet (that is, receives <strong>duplicate ACKs</strong>) knows that the receiver did not correctly receive the packet following the packet that is being ACKed twice. Our NAK-free reliable data transfer protocol for a channel with bit errors is `rdt2.2`, shown in [Figures 3.13](net-3-4.md#b43) and [3.14](net-3-4.md#b45). One subtle change between `rtdt2.1` and `rdt2.2` is that the receiver must now include the sequence number of the packet being acknowledged by an ACK message (this is done by including the `ACK`, `0` or `ACK`, `1` argument in `make_pkt()` in the receiver FSM), and the sender must now check the sequence number of the packet being acknowledged by a received ACK message (this is done by including the `0` or `1` argument in `isACK()` in the sender FSM).
 
 > 校注　原页在比较两个版本时误写为 rtdt2.1。同段开头的协议名为 rdt2.1。
 
@@ -250,11 +250,15 @@ Protocol `rdt3.0` is a functionally correct protocol, but it is unlikely that an
 
 To appreciate the performance impact of this stop-and-wait behavior, consider an idealized case of two hosts, one located on the West Coast of the United States and the other located on the East Coast, as shown in [Figure 3.17](net-3-4.md#b62). The speed-of-light round-trip propagation delay between these two end systems, RTT, is approximately <span data-gap="291-1">[…]</span>. Suppose that they are connected by a channel with a transmission rate, <span style="border-bottom:1px dotted currentColor" data-gap="291-2"><em>R</em></span>, of <span data-gap="291-3">[…]</span> (<span data-gap="291-4">[…]</span> per second). With a packet size, <span style="border-bottom:1px dotted currentColor" data-gap="291-5"><em>L</em></span>, of <span data-gap="291-6">[…]</span> <span data-gap="291-7">[…]</span> per packet, including both header fields and data, the time needed to actually transmit the packet into the <span data-gap="291-8">[…]</span> link is
 
-> [中文第 8 版第 159 页](../../references/net.pdf#page=159)　旧版例中，RTT 约为 30 毫秒，链路速率为 1 Gbps。每个分组长 1,000 字节，即 8,000 比特，发送耗时 L/R = 8 微秒。
+> 中文第 8 版第 159 页　旧版例中，RTT 约为 30 毫秒，链路速率为 1 Gbps。每个分组长 1,000 字节，即 8,000 比特，发送耗时 L/R = 8 微秒。
 
 <a id="b60"></a>
 
-<span data-gap="291-17">[…]</span>
+<span data-gap="291-17">[…]</span><br>仅供参校 · 中文第 8 版 / Chinese 8th ed. · PDF p. 159
+
+$$
+t_{\mathrm{trans}}=\frac{L}{R}=\frac{8000\,\mathrm{bit}}{10^9\,\mathrm{bit/s}}=8\,\mu\mathrm{s}
+$$
 
 <a id="b62"></a>
 
@@ -268,11 +272,15 @@ To appreciate the performance impact of this stop-and-wait behavior, consider an
 
 [Figure 3.18(a)](net-3-4.md#b66) shows that with our stop-and-wait protocol, if the sender begins sending the packet at <span style="border-bottom:1px dotted currentColor" data-gap="291-9"><em>t</em> = 0</span>, then at <span data-gap="291-10">[…]</span> microseconds, the last bit enters the channel at the sender side. The packet then makes its <span data-gap="291-11">[…]</span> cross-country journey, with the last bit of the packet emerging at the receiver at <span data-gap="291-12">[…]</span>. Assuming for simplicity that ACK packets are extremely small (so that we can ignore their transmission time) and that the receiver can send an ACK as soon as the last bit of a data packet is received, the ACK emerges back at the sender at <span data-gap="291-13">[…]</span> msec. At this point, the sender can now transmit the next message. Thus, in <span data-gap="291-14">[…]</span> the sender was sending for only <span data-gap="291-15">[…]</span>. If we define the <strong>utilization</strong> of the sender (or the channel) as the fraction of time the sender is actually busy sending bits into the channel, the analysis in [Figure 3.18(a)](net-3-4.md#b66) shows that the stop-and-wait protocol has a rather dismal sender utilization, <span data-gap="291-16">[…]</span>, of
 
-> [中文第 8 版第 159 页](../../references/net.pdf#page=159)　按旧版例中的时间轴，接收方在 15.008 毫秒时收齐分组，发送方在 30.008 毫秒时收到确认。发送方利用率为 (L/R)/(RTT + L/R) = 0.008/30.008，约为 0.00027。
+> 中文第 8 版第 159 页　按旧版例中的时间轴，接收方在 15.008 毫秒时收齐分组，发送方在 30.008 毫秒时收到确认。发送方利用率为 (L/R)/(RTT + L/R) = 0.008/30.008，约为 0.00027。
 
 <a id="b64"></a>
 
-<span data-gap="292-3">[…]</span>
+<span data-gap="292-3">[…]</span><br>仅供参校 · 中文第 8 版 / Chinese 8th ed. · PDF p. 159
+
+$$
+U_{\mathrm{sender}}=\frac{L/R}{\mathrm{RTT}+L/R}=\frac{0.008}{30.008}\approx0.00027
+$$
 
 <a id="b66"></a>
 
@@ -286,7 +294,7 @@ To appreciate the performance impact of this stop-and-wait behavior, consider an
 
 That is, the sender was busy only <span data-gap="292-1">[…]</span> hundredths of one percent of the time! Viewed another way, the sender was able to send only <span data-gap="292-2">[…]</span> in <span data-gap="293-1">[…]</span>, an effective throughput of only <span data-gap="293-2">[…]</span>—even though a <span data-gap="293-3">[…]</span> link was available! Imagine the unhappy network manager who just paid a fortune for a gigabit capacity link but manages to get a throughput of only <span data-gap="293-4">[…]</span> per second! This is a graphic example of how network protocols can limit the capabilities provided by the underlying network hardware. Also, we have neglected lower-layer protocol-processing times at the sender and receiver, as well as the processing and queuing delays that would occur at any intermediate routers between the sender and receiver. Including these effects would serve only to further increase the delay and further accentuate the poor performance.
 
-> [中文第 8 版第 159 页](../../references/net.pdf#page=159)　旧版以每 30.008 毫秒发送 1,000 字节计算，有效吞吐量约为 267 kbps，尽管链路速率为 1 Gbps。
+> 中文第 8 版第 159 页　旧版以每 30.008 毫秒发送 1,000 字节计算，有效吞吐量约为 267 kbps，尽管链路速率为 1 Gbps。
 
 <a id="b68"></a>
 
@@ -332,11 +340,11 @@ As suggested by [Figure 3.19](net-3-4.md#b76), the range of permissible sequence
 
 In practice, a packet’s sequence number is carried in a fixed-length field in the packet header. If <span data-gap="295-3">[…]</span> is the number of bits in the packet sequence number field, the range of sequence numbers is thus <span data-gap="295-4">[…]</span>. With a finite range of sequence numbers, all arithmetic involving sequence numbers must then be done using modulo <span data-gap="295-5">[…]</span> arithmetic. (That is, the sequence number space can be thought of as a ring of size <span data-gap="295-6">[…]</span>, where sequence number <span data-gap="295-7">[…]</span> is immediately followed by sequence number <span data-gap="295-8">[…]</span>.) Recall that `rdt3.0` had a <span data-gap="295-9">[…]</span> sequence number and a range of sequence numbers of <span data-gap="295-10">[…]</span>. Several of the problems at the end of this chapter explore the consequences of a finite range of sequence numbers. We will see in [Section 3.5](net-3-5.md) that TCP has a <span style="border-bottom:1px dotted currentColor" data-gap="295-11">32-bit</span> sequence number field, where TCP sequence numbers count bytes in the byte stream rather than packets.
 
-> [中文第 8 版第 161 页](../../references/net.pdf#page=161)　旧版用 k 表示序号字段的比特数，序号范围为 0 至 2ᵏ−1，按模 2ᵏ 运算。最大序号之后回到 0。
+> 中文第 8 版第 161 页　旧版用 k 表示序号字段的比特数，序号范围为 0 至 2ᵏ−1，按模 2ᵏ 运算。最大序号之后回到 0。
 
 <a id="b79"></a>
 
-[Figures 3.20](net-3-4.md#b81) and 3.21 give an extended FSM description of the sender and receiver sides of an ACK-based, NAK-free, GBN protocol. We refer to this FSM description as an <em>extended FSM</em> because we have added variables (similar to programming-language variables) for `base` and `nextseqnum`, and added operations on these variables and conditional actions involving these variables. Note that the extended FSM specification is now beginning to look somewhat like a programming-language specification. \[Bochman 1984\] provides an excellent survey of additional extensions to FSM techniques as well as other programming-language-based techniques for specifying protocols.
+[Figures 3.20](net-3-4.md#b81) and [3.21](net-3-4.md#b83) give an extended FSM description of the sender and receiver sides of an ACK-based, NAK-free, GBN protocol. We refer to this FSM description as an <em>extended FSM</em> because we have added variables (similar to programming-language variables) for `base` and `nextseqnum`, and added operations on these variables and conditional actions involving these variables. Note that the extended FSM specification is now beginning to look somewhat like a programming-language specification. \[Bochman 1984\] provides an excellent survey of additional extensions to FSM techniques as well as other programming-language-based techniques for specifying protocols.
 
 <a id="b81"></a>
 
@@ -374,13 +382,13 @@ The GBN sender must respond to three types of events:
 
 The receiver’s actions in GBN are also simple. If a packet with sequence number <span data-gap="297-3">[…]</span> is received correctly and is in order (that is, the data last delivered to the upper layer came from a packet with sequence number <span data-gap="297-4">[…]</span>), the receiver sends an ACK for packet <span data-gap="297-5">[…]</span> and delivers the data portion of the packet to the upper layer. In all other cases, the receiver discards the packet and resends an ACK for the most recently received in-order packet. Note that since packets are delivered one at a time to the upper layer, if packet <span data-gap="298-1">[…]</span> has been received and delivered, then all packets with a sequence number lower than <span data-gap="298-2">[…]</span> have also been delivered. Thus, the use of cumulative acknowledgments is a natural choice for GBN.
 
-> [中文第 8 版第 163 页](../../references/net.pdf#page=163)　旧版以 n 表示正确且按序到达的分组序号。上次交付的是 n−1 号分组，本次对 n 号分组的确认也涵盖此前所有按序收到的分组。
+> 中文第 8 版第 163 页　旧版以 n 表示正确且按序到达的分组序号。上次交付的是 n−1 号分组，本次对 n 号分组的确认也涵盖此前所有按序收到的分组。
 
 <a id="b89"></a>
 
 In our GBN protocol, the receiver discards a packet that has been received correctly but has a sequence number that is larger than `expectedseqnum`. For example, if the GBN receiver is waiting for a packet with sequence number <span data-gap="298-3">[…]</span>, and a packet with sequence number <span data-gap="298-4">[…]</span> arrives, that packet is discarded by the GBN receiver in [Figure 3.21](net-3-4.md#b83), even though the data in the arriving packet will eventually need to be delivered to the upper layer at the receiver. Why not buffer (but not ACK) the received data in packet <span data-gap="298-5">[…]</span>, and then ACK and deliver this packet later, following the eventual correct receipt of a packet with sequence number <span data-gap="298-6">[…]</span>? While the need for receiver buffering introduces additional complexity into the GBN receiver and requires more receiver memory, this buffering of correctly-received data with larger-than-expected sequence numbers is indeed often performed in practice.
 
-> [中文第 8 版第 163 页](../../references/net.pdf#page=163)　旧版举例时，接收方正等候 n 号分组，此时到达的 n+1 号分组即使无误，也会被这个 GBN 接收方丢弃。
+> 中文第 8 版第 163 页　旧版举例时，接收方正等候 n 号分组，此时到达的 n+1 号分组即使无误，也会被这个 GBN 接收方丢弃。
 
 <a id="b90"></a>
 

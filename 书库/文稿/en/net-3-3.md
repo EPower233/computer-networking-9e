@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-3-3)
 
-[参校 · 中文第 8 版 · 3.3 无连接运输 UDP](../../references/net.pdf#page=146)
+参校 · 中文第 8 版第 146 页 · 3.3 无连接运输 UDP
 
 <a id="b0"></a>
 
@@ -135,7 +135,7 @@ Note that this last addition had overflow, which was wrapped around. The <span d
 
 > 校注　原页在 complement 前留有空缺。对照本页列出的两串比特，第二串是第一串逐位取反的结果。本书讨论因特网检验和时据此译作“反码”。
 
-> [中文第 8 版第 149 页](../../references/net.pdf#page=149)　旧版称这里的逐位取反为“反码”。将回卷进位后的和 0100101011000010 逐位取反，得到检验和 1011010100111101。
+> 中文第 8 版第 149 页　旧版称这里的逐位取反为“反码”。将回卷进位后的和 0100101011000010 逐位取反，得到检验和 1011010100111101。
 
 <a id="b26"></a>
 

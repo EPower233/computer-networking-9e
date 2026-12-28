@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-6-6)
 
-[参校 · 中文第 8 版 · 6.6 数据中心网络](../../references/net.pdf#page=350)
+参校 · 中文第 8 版第 350 页 · 6.6 数据中心网络
 
 <a id="b0"></a>
 
@@ -22,7 +22,7 @@ Broadly speaking, data centers serve three purposes. First, they provide content
 
 Data center designs are carefully kept company secrets, as they often provide critical competitive advantages to leading cloud computing companies. In 2024, the cost to build a large-scale data center can range from many <span data-gap="653-1">[…]</span> of millions of dollars to more than a billion dollars. About <span data-gap="653-2">[…]</span> of costs can be attributed to the hosts themselves (which need to be replaced every 3–4 years); <span data-gap="653-3">[…]</span> percent to infrastructure, including transformers, uninterruptable power supplies (UPS) systems, generators for long-term outages, and cooling systems; <span data-gap="653-4">[…]</span> percent for electric utility costs for the power draw; and <span data-gap="653-5">[…]</span> percent for networking, including network gear (switches, routers, and load balancers), external links, and transit traffic costs. (In these percentages, costs for equipment are amortized so that a common cost metric is applied for one-time purchases and ongoing expenses such as power.) While networking is not the largest cost, networking innovation is the key to reducing overall cost and maximizing performance \[Greenberg 2009a\]
 
-> [中文第 8 版第 350 页](../../references/net.pdf#page=350)　（仅供参校）第 8 版以 10 万台主机的数据中心月度开支为例，本版改述 2024 年大型数据中心的建设成本，旧版金额和占比不宜直接移用。
+> 中文第 8 版第 350 页　（仅供参校）第 8 版以 10 万台主机的数据中心月度开支为例，本版改述 2024 年大型数据中心的建设成本，旧版金额和占比不宜直接移用。
 
 <a id="b4"></a>
 
@@ -64,7 +64,7 @@ Because it is critical for a cloud application provider to continually provide a
 
 Although the conventional hierarchical architecture just described solves the problem of scale, it suffers from limited host-to-host capacity \[Greenberg 2009b\]. To understand this limitation, consider again [Figure 6.31](net-6-6.md#b7), and suppose each host connects to its TOR switch with a <span data-gap="656-4">[…]</span> link, whereas the links between switches are <span data-gap="656-5">[…]</span> Ethernet links. Two hosts in the same rack can always communicate at a full <span data-gap="656-6">[…]</span>, limited only by the rate of the hosts’ network interface controllers. However, if there are many simultaneous flows in the data center network, the maximum rate between two hosts in different racks can be much less. To gain insight into this issue, consider a traffic pattern consisting of <span data-gap="656-7">[…]</span> simultaneous flows between <span data-gap="657-1">[…]</span> pairs of hosts in different racks. Specifically, suppose each of <span data-gap="657-2">[…]</span> hosts in rack <span data-gap="657-3">[…]</span> in [Figure 6.31](net-6-6.md#b7) sends a flow to a corresponding host in rack <span data-gap="657-4">[…]</span>. Similarly, there are ten simultaneous flows between pairs of hosts in racks <span data-gap="657-5">[…]</span> and <span data-gap="657-6">[…]</span> ten simultaneous flows between racks <span data-gap="657-7">[…]</span> and <span data-gap="657-8">[…]</span>, and ten simultaneous flows between racks <span data-gap="657-9">[…]</span> and <span data-gap="657-10">[…]</span>. If each flow evenly shares a link’s capacity with other flows traversing that link, then the <span data-gap="657-11">[…]</span> flows crossing the <span data-gap="657-12">[…]</span> A-to-B link (as well as the <span data-gap="657-13">[…]</span> B-to-C link) will each only receive <span data-gap="657-14">[…]</span>, which is significantly less than the <span data-gap="657-15">[…]</span> network interface rate. The problem becomes even more acute for flows between hosts that need to travel higher up the hierarchy.
 
-> [中文第 8 版第 352 页](../../references/net.pdf#page=352)　（仅供参校）第 8 版图 6-30 对应本版图 6.31 的分层网络示例，主机接入速率为 10 Gbps，机架 1 至 4 分别向机架 5 至 8 发送 10 条流，共 40 条流均分 100 Gbps 链路，每条为 2.5 Gbps。
+> 中文第 8 版第 352 页　（仅供参校）第 8 版图 6-30 对应本版图 6.31 的分层网络示例，主机接入速率为 10 Gbps，机架 1 至 4 分别向机架 5 至 8 发送 10 条流，共 40 条流均分 100 Gbps 链路，每条为 2.5 Gbps。
 
 <a id="b14"></a>
 
@@ -82,7 +82,7 @@ There are several possible solutions to this problem:
 
 - A final piece of the solution is to provide increased connectivity between the TOR switches (often referred to as access switches) and tier-<span style="border-bottom:1px dotted currentColor" data-gap="658-1">2</span> switches (often referred to as aggregation switches), and between tier-<span style="border-bottom:1px dotted currentColor" data-gap="658-2">2</span> switches and tier-<span style="border-bottom:1px dotted currentColor" data-gap="658-3">1</span> switches (often referred to as core switches). For example, as shown in [Figure 6.32](net-6-6.md#b19), each TOR switch could be connected to two tier-<span style="border-bottom:1px dotted currentColor" data-gap="658-4">2</span> switches, which then provide for multiple link- and switch-disjoint paths between racks. In [Figure 6.32](net-6-6.md#b19), there are four distinct paths between the first tier-switch and the second tier-<span data-gap="658-5">[…]</span> switch, together providing an aggregate capacity of <span data-gap="658-6">[…]</span> between the first two tier-<span data-gap="658-7">[…]</span> switches. Increasing the degree of connectivity between tiers has two significant benefits: there is both increased capacity and increased reliability (because of path diversity) between switches. In Facebook’s data center \[FB 2019\], each TOR is <span data-gap="658-8">[…]</span>
 
-> [中文第 8 版第 353 页](../../references/net.pdf#page=353)　（仅供参校）第 8 版图 6-31 对应本版图 6.32，4 条路径提供的聚合容量为 400 Gbps，后文所举 Facebook 数据中心的每台 TOR 交换机连接 4 台不同的第二层交换机。
+> 中文第 8 版第 353 页　（仅供参校）第 8 版图 6-31 对应本版图 6.32，4 条路径提供的聚合容量为 400 Gbps，后文所举 Facebook 数据中心的每台 TOR 交换机连接 4 台不同的第二层交换机。
 
 <a id="b19"></a>
 
@@ -98,7 +98,7 @@ A direct consequence of the increased connectivity between tiers in data center 
 
 <a id="b21"></a>
 
-The three-layer hierarchy shown in [Figures 6.31](net-6-6.md#b7) and 6.32, have evolved into a two-layer data-center interconnection fabric known as a <strong>leaf-spine</strong> topology \[Alizadeh 2013\], as shown in [Figure 6.33](net-6-6.md#b23). In the leaf-spine topology, the access switch (known as a leaf switch) is connected to each and every core switch (known as a spine switch). The interconnection capacity of the leaf-spine topology can scale by either upgrading link speeds between the leaf and spine nodes, or by adding more spine nodes horizontally. In a leaf-spine topology, all communication within the data center beyond the access switch requires exactly two switch hops, as opposed to the variable and potentially larger number of hops in the topologies in [Figures 6.31](net-6-6.md#b7) and 6.32.
+The three-layer hierarchy shown in [Figures 6.31](net-6-6.md#b7) and [6.32](net-6-6.md#b19), have evolved into a two-layer data-center interconnection fabric known as a <strong>leaf-spine</strong> topology \[Alizadeh 2013\], as shown in [Figure 6.33](net-6-6.md#b23). In the leaf-spine topology, the access switch (known as a leaf switch) is connected to each and every core switch (known as a spine switch). The interconnection capacity of the leaf-spine topology can scale by either upgrading link speeds between the leaf and spine nodes, or by adding more spine nodes horizontally. In a leaf-spine topology, all communication within the data center beyond the access switch requires exactly two switch hops, as opposed to the variable and potentially larger number of hops in the topologies in [Figures 6.31](net-6-6.md#b7) and [6.32](net-6-6.md#b19).
 
 <a id="b23"></a>
 
@@ -114,7 +114,7 @@ The evolution toward leaf-spine topologies reflects the increase of communicatio
 
 <a id="b25"></a>
 
-Multi-switch layered (tiered, multistage) interconnection network such as those illustrated in [Figures 6.32](net-6-6.md#b19) and 6.33 are known as Clos networks, named after Charles Clos, who studied such network \[Clos 1953\] in the context of telephony switching. Since then, a rich theory of Clos networks has been developed, finding additional use in data center networking and in multiprocessor interconnection networks. For some of the largest data center operators, switches in the interconnection network are being built in-house from commodity, off-the-shelf, merchant silicon \[Greenberg 2009b; Roy 2015; Singh 2015; Poutievski 2022\] rather than being purchased from switch vendors.
+Multi-switch layered (tiered, multistage) interconnection network such as those illustrated in [Figures 6.32](net-6-6.md#b19) and [6.33](net-6-6.md#b23) are known as Clos networks, named after Charles Clos, who studied such network \[Clos 1953\] in the context of telephony switching. Since then, a rich theory of Clos networks has been developed, finding additional use in data center networking and in multiprocessor interconnection networks. For some of the largest data center operators, switches in the interconnection network are being built in-house from commodity, off-the-shelf, merchant silicon \[Greenberg 2009b; Roy 2015; Singh 2015; Poutievski 2022\] rather than being purchased from switch vendors.
 
 <a id="b26"></a>
 

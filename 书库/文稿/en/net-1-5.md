@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-1-5)
 
-[参校 · 中文第 8 版 · 1.5 协议层次及其服务模型](../../references/net.pdf#page=51)
+参校 · 中文第 8 版第 51 页 · 1.5 协议层次及其服务模型
 
 <a id="b0"></a>
 
@@ -54,7 +54,7 @@ A layered architecture allows us to discuss a well-defined, specific part of a l
 
 But enough about airlines. Let’s now turn our attention to network protocols. To provide structure to the design of network protocols, network designers organize protocols—and the network hardware and software that implement the protocols—in <strong>layers</strong>. Each protocol belongs to one of the layers, just as each function in the airline architecture in [Figure 1.23](net-1-5.md#b7) belonged to a layer. We are again interested in the <strong>services</strong> that a layer offers to the layer above—the so-called <strong>service model</strong> of a layer. Just as in the case of our airline example, each layer provides its service by (1) performing certain actions within that layer and by (2) using the services of the layer directly below it. For example, the services provided by layer <span data-gap="102-1">[…]</span> may include reliable delivery of messages from one edge of the network to the other. This might be implemented by using an unreliable edge-to-edge message delivery service of layer <span data-gap="102-2">[…]</span> and adding layer <span data-gap="102-3">[…]</span> functionality to detect and retransmit lost messages
 
-> [中文第 8 版第 52 页](../../references/net.pdf#page=52)　旧版以第 n 层和第 n−1 层说明相邻两层的分工。下一层提供不可靠的传送，第 n 层负责检测丢失并重传，以实现可靠交付。
+> 中文第 8 版第 52 页　旧版以第 n 层和第 n−1 层说明相邻两层的分工。下一层提供不可靠的传送，第 n 层负责检测丢失并重传，以实现可靠交付。
 
 <a id="b12"></a>
 
@@ -142,7 +142,7 @@ While the job of the link layer is to move entire frames from one network elemen
 
 [Figure 1.25](net-1-5.md#b33) shows the physical path that data takes down a sending end system’s protocol stack, up and down the protocol stacks of an intervening link-layer switch and router, and then up the protocol stack at the receiving end system. As we discuss later in this book, routers and link-layer switches are both packet switches. Similar to end systems, routers and link-layer switches organize their networking hardware and software into layers. But routers and link-layer switches do not implement <em>all</em> of the layers in the protocol stack; they typically implement only the bottom layers. As shown in [Figure 1.25](net-1-5.md#b33), link-layer switches implement layers <span style="border-bottom:1px dotted currentColor" data-gap="106-1">1</span> and <span style="border-bottom:1px dotted currentColor" data-gap="106-2">2</span>; routers implement layers <span style="border-bottom:1px dotted currentColor" data-gap="106-3">1</span> through <span style="border-bottom:1px dotted currentColor" data-gap="106-4">3</span>. This means, for example, that Internet routers are capable of implementing the IP protocol (a layer <span style="border-bottom:1px dotted currentColor" data-gap="106-5">3</span> protocol), while link-layer switches are not. We’ll see later that while link-layer switches do not recognize IP addresses, they are capable of recognizing layer <span style="border-bottom:1px dotted currentColor" data-gap="106-6">2</span> addresses, such as Ethernet addresses. Note that hosts implement all five layers; this is consistent with the view that the Internet architecture puts much of its complexity at the edges of the network.
 
-> [中文第 8 版第 54 页](../../references/net.pdf#page=54)　旧版图 1-24 对应这里的图 1.25。链路层交换机实现第 1、2 层，路由器实现第 1 至 3 层。
+> 中文第 8 版第 54 页　旧版图 1-24 对应这里的图 1.25。链路层交换机实现第 1、2 层，路由器实现第 1 至 3 层。
 
 <a id="b33"></a>
 

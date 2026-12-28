@@ -4,7 +4,7 @@
 
 > 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-5-5)
 
-[参校 · 中文第 8 版 · 5.5 SDN 控制平面](../../references/net.pdf#page=289)
+参校 · 中文第 8 版第 289 页 · 5.5 SDN 控制平面
 
 <a id="b0"></a>
 
@@ -94,7 +94,7 @@ SDN 体系结构有 4 个关键特征 \[Kreutz 2015\]。
 
 OpenFlow 协议 \[OpenFlow 2025\] 在 SDN 控制器与受 SDN 控制的交换机或其他设备之间运行，后者实现了我们先前在 [第 4.4 节](net-4-4.md) 中研究过的 OpenFlow API。OpenFlow 协议运行在 TCP 之上，默认端口号为 <span data-gap="534-1">[…]</span>。
 
-> [中文第 8 版第 292 页](../../references/net.pdf#page=292)　（仅供参校）第 8 版在介绍 OpenFlow 通信时列出的默认 TCP 端口为 6653。
+> 中文第 8 版第 292 页　（仅供参校）第 8 版在介绍 OpenFlow 通信时列出的默认 TCP 端口为 6653。
 
 <a id="b22"></a>
 
@@ -160,7 +160,7 @@ OpenFlow 协议 \[OpenFlow 2025\] 在 SDN 控制器与受 SDN 控制的交换机
 
 在这个例子中，假设交换机 <span data-gap="536-1">[…]</span> 和 <span data-gap="536-2">[…]</span> 之间的链路发生故障。由于采用最短路径路由选择，<span data-gap="537-1">[…]</span>、<span data-gap="537-2">[…]</span> 和 <span data-gap="537-3">[…]</span> 上的入流和出流转发规则受到影响，但 <span style="border-bottom:1px dotted currentColor" data-gap="537-4">s3</span> 的运行方式保持不变。再假设通信层协议使用 OpenFlow，控制平面只执行链路状态路由选择这一项功能。
 
-> [中文第 8 版第 293 页](../../references/net.pdf#page=293)　（仅供参校）第 8 版此段将运行不变的交换机写成 s2，却又在下一页第 6 步把 s2 列为更新对象，前后不一致，应以本版拓扑和处理步骤为准。
+> 中文第 8 版第 293 页　（仅供参校）第 8 版此段将运行不变的交换机写成 s2，却又在下一页第 6 步把 s2 列为更新对象，前后不一致，应以本版拓扑和处理步骤为准。
 
 <a id="b38"></a>
 
@@ -186,7 +186,7 @@ OpenFlow 协议 \[OpenFlow 2025\] 在 SDN 控制器与受 SDN 控制的交换机
 
 <strong>6.</strong> 随后，流表管理器利用 OpenFlow 协议更新受影响的交换机上的流表项。这些交换机包括 <span data-gap="537-7">[…]</span>（现在要经由 <span data-gap="537-9">[…]</span> 路由发往 <span data-gap="537-8">[…]</span> 的分组）、<span data-gap="537-10">[…]</span>（现在将开始经由中间交换机 <span data-gap="537-12">[…]</span> 接收来自 <span data-gap="537-11">[…]</span> 的分组）和 <span data-gap="537-13">[…]</span>（现在必须转发从 <span data-gap="537-14">[…]</span> 发往 <span data-gap="537-15">[…]</span> 的分组）。
 
-> [中文第 8 版第 294 页](../../references/net.pdf#page=294)　（仅供参校）第 8 版第 6 步中，s1 与 s2 的直连链路断开后，更新 s1、s2、s4 的流表，使分组按 s1 → s4 → s2 的路径转发。
+> 中文第 8 版第 294 页　（仅供参校）第 8 版第 6 步中，s1 与 s2 的直连链路断开后，更新 s1、s2、s4 的流表，使分组按 s1 → s4 → s2 的路径转发。
 
 <a id="b44"></a>
 

@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-7-4)
 
-[参校 · 中文第 8 版 · 7.4 蜂窝网络](../../references/net.pdf#page=388)
+参校 · 中文第 8 版第 388 页 · 7.4 蜂窝网络
 
 <a id="b0"></a>
 
@@ -30,7 +30,7 @@ In this section, we’ll provide an overview of the <span style="border-bottom:1
 
 [Figure 7.40](net-7-4.md#b7), adapted from \[3GPP 23.501 2024\], shows a number of the key <span style="border-bottom:1px dotted currentColor" data-gap="761-2">5G</span> <strong>Core</strong> components. The <span style="border-bottom:1px dotted currentColor" data-gap="761-3">5G</span> Core adopts a <strong>Service-Based Architecture</strong> (SBA), with architectural elements in the Core defined in terms of <strong>Network Functions (NFs)</strong> and the services they provide. Although the <span style="border-bottom:1px dotted currentColor" data-gap="761-4">5G</span> specifications do not specify <em>how</em> these functions are to be implemented, a service-based description would naturally map (as suggested by various figures in this chapter) onto microservices implemented in a logically centralized data center. This approach differs significantly from <span data-gap="761-5">[…]</span> and earlier cellular network architectures that defined traditional network “entities” that interacted via protocols and were typically implemented by standalone single-function equipment (“boxes”). Perhaps reflecting this break from <span data-gap="761-6">[…]</span>, <span style="border-bottom:1px dotted currentColor" data-gap="761-7">5G</span> service elements have completely new names and abbreviations than their <span data-gap="761-8">[…]</span> counterparts, causing occasional headaches for students learning about cellular networks who can be overwhelmed by names and acronyms in the cellular network world.
 
-> [中文第 8 版第 399 页](../../references/net.pdf#page=399)　（仅供参校）第 8 版以 4G 核心网对照 5G 的网络功能划分，举例说明 4G 的移动性管理实体 MME 在 5G 中由 AMF 和 SMF 分担相关职责。
+> 中文第 8 版第 399 页　（仅供参校）第 8 版以 4G 核心网对照 5G 的网络功能划分，举例说明 4G 的移动性管理实体 MME 在 5G 中由 AMF 和 SMF 分担相关职责。
 
 <a id="b7"></a>
 
@@ -105,11 +105,11 @@ As we will see, a network function will typically interact with other network fu
 
 <a id="b19"></a>
 
-We learned above that the User Plane Function is responsible for controlling the data-plane forwarding of traffic between the RAN and the larger Internet. Since the <span style="border-bottom:1px dotted currentColor" data-gap="765-1">5G</span> data plane is an all-IP network, in many ways it functions <em>exactly</em> as we’ve already seen in [Chapters 4](net-4.md) and 5. However, the <span style="border-bottom:1px dotted currentColor" data-gap="765-2">5G</span> control plane configures the data plane to support two key services not always found in traditional IP networks: quality of service (QoS) support and tunneling. <span style="border-bottom:1px dotted currentColor" data-gap="765-3">5G</span> QoS support is an advanced topic beyond the scope of this book; see \[Sauter 2021\] for a discussion. In this subsection, we’ll consider tunneling together with the protocol stacks in the <span style="border-bottom:1px dotted currentColor" data-gap="765-4">5G</span> data plane that implement tunneling.
+We learned above that the User Plane Function is responsible for controlling the data-plane forwarding of traffic between the RAN and the larger Internet. Since the <span style="border-bottom:1px dotted currentColor" data-gap="765-1">5G</span> data plane is an all-IP network, in many ways it functions <em>exactly</em> as we’ve already seen in [Chapters 4](net-4.md) and [5](net-5.md). However, the <span style="border-bottom:1px dotted currentColor" data-gap="765-2">5G</span> control plane configures the data plane to support two key services not always found in traditional IP networks: quality of service (QoS) support and tunneling. <span style="border-bottom:1px dotted currentColor" data-gap="765-3">5G</span> QoS support is an advanced topic beyond the scope of this book; see \[Sauter 2021\] for a discussion. In this subsection, we’ll consider tunneling together with the protocol stacks in the <span style="border-bottom:1px dotted currentColor" data-gap="765-4">5G</span> data plane that implement tunneling.
 
 <a id="b20"></a>
 
-Recall from [Chapters 4](net-4.md) and 6 that tunneling provides the abstraction of a virtual link between two IP devices. In a <span style="border-bottom:1px dotted currentColor" data-gap="765-5">5G</span> setting, a tunnel is established for <em>each</em> device between its base station and its instance of the User Plane Function, as shown in [Figure 7.41](net-7-4.md#b22). With tunneling, the entire sea of routers and links in the <strong>backhaul network</strong> between the base station and the User Plane Function is abstracted as a single virtual link for that device.
+Recall from [Chapters 4](net-4.md) and [6](net-6.md) that tunneling provides the abstraction of a virtual link between two IP devices. In a <span style="border-bottom:1px dotted currentColor" data-gap="765-5">5G</span> setting, a tunnel is established for <em>each</em> device between its base station and its instance of the User Plane Function, as shown in [Figure 7.41](net-7-4.md#b22). With tunneling, the entire sea of routers and links in the <strong>backhaul network</strong> between the base station and the User Plane Function is abstracted as a single virtual link for that device.
 
 <a id="b22"></a>
 
@@ -157,7 +157,7 @@ The information included in a SIM can differ from one provider to another, but w
 
 - <strong>IMSI: International Mobile Subscriber Identity.</strong> An IMSI has three parts: a <span data-gap="768-1">[…]</span> (base <span data-gap="768-2">[…]</span>) <strong>mobile country code (MCC)</strong>, a <span data-gap="768-3">[…]</span> or <span data-gap="768-4">[…]</span> <strong>mobile network code (MNC)</strong> and a <strong>mobile subscription identification number (MSIN)</strong>. The MCC and MNC together define the SIM’s <strong>home network</strong>, i.e., the cellular provider that provided the SIM card to you and with whom you have a subscription plan. The MSIN uniquely identifies the SIM within the home network. Your SIM also has your cellular phone number and an associated set of cellular services that you’re able to access when attached to your home network. When you’re in an area not served by your home network, you may attach to another provider’s network, in which case you are said to be <strong>roaming</strong> on a <strong>visited network</strong>. You may have a different set of services available to you on visited networks, depending on your subscription plan with your home network and the charging/settlement mechanisms between your home network and the visited network. There may be networks that, with great frustration, you simply cannot join.
 
-> [中文第 8 版第 390 页](../../references/net.pdf#page=390)　（仅供参校）第 8 版在介绍 SIM 卡时只概述了 IMSI 的作用，本版转而分述 MCC、MNC、MSIN 三部分，不能据旧版的总长度说明推定各字段位数。
+> 中文第 8 版第 390 页　（仅供参校）第 8 版在介绍 SIM 卡时只概述了 IMSI 的作用，本版转而分述 MCC、MNC、MSIN 三部分，不能据旧版的总长度说明推定各字段位数。
 
 <a id="b32"></a>
 

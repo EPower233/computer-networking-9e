@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-3-6)
 
-[参校 · 中文第 8 版 · 3.6 拥塞控制原理](../../references/net.pdf#page=186)
+参校 · 中文第 8 版第 186 页 · 3.6 拥塞控制原理
 
 <a id="b0"></a>
 
@@ -42,7 +42,7 @@ We begin by considering perhaps the simplest congestion scenario possible: Two h
 
 Let’s assume that the application in Host A is sending data into the connection (for example, passing data to the transport-level protocol via a socket) at an average rate of <span data-gap="341-1">[…]</span>. These data are original in the sense that each unit of data is sent into the socket only once. The underlying transport-level protocol is a simple one. Data is encapsulated and sent; no error recovery (e.g., retransmission), flow control, or congestion control is performed. Ignoring the additional overhead due to adding transport- and lower-layer header information, the rate at which Host A offers traffic to the router in this first scenario is thus <span data-gap="341-2">[…]</span>. Host B operates in a similar manner, and we assume for simplicity that it too is sending at a rate of <span data-gap="341-3">[…]</span>. Packets from Hosts A and B pass through a router and over a shared outgoing link of capacity <span style="border-bottom:1px dotted currentColor" data-gap="342-1"><em>R</em></span>. The router has buffers that allow it to store incoming packets when the packet-arrival rate exceeds the outgoing link’s capacity. In this first scenario, we assume that the router has an infinite amount of buffer space.
 
-> [中文第 8 版第 187 页](../../references/net.pdf#page=187)　旧版用 λ\_in 表示每个应用平均每秒送出的字节数。在忽略首部开销、没有重传的第一种情形下，每台主机向路由器输入流量的速率也是 λ\_in。
+> 中文第 8 版第 187 页　旧版用 λ\_in 表示每个应用平均每秒送出的字节数。在忽略首部开销、没有重传的第一种情形下，每台主机向路由器输入流量的速率也是 λ\_in。
 
 <a id="b9"></a>
 
@@ -68,7 +68,7 @@ Achieving a per-connection throughput of <span style="border-bottom:1px dotted c
 
 Let’s now slightly modify scenario <span style="border-bottom:1px dotted currentColor" data-gap="343-2">1</span> in the following two ways (see [Figure 3.43](net-3-6.md#b16)). First, the amount of router buffering is assumed to be finite. A consequence of this real-world assumption is that packets will be dropped when arriving to an already-full buffer. Second, we assume that each connection is reliable. If a packet containing a transport-level segment is dropped at the router, the sender will eventually retransmit it. Because packets can be retransmitted, we must now be more careful with our use of the term <em>sending rate</em>. Specifically, let us again denote the rate at which the application sends original data into the socket by <span style="border-bottom:1px dotted currentColor" data-gap="343-3"><em>λ</em><sub>in</sub></span>. The rate at which the transport layer sends segments (containing original data <em>and</em> retransmitted data) into the network will be denoted <span data-gap="343-4">[…]</span>. <span data-gap="343-5">[…]</span> is sometimes referred to as the <strong>offered load</strong> to the network.
 
-> [中文第 8 版第 188 页](../../references/net.pdf#page=188)　旧版用 λ\_in 表示原始数据的发送速率，λ′\_in 表示计入重传后的总发送速率。后者才是网络实际承担的负载。
+> 中文第 8 版第 188 页　旧版用 λ\_in 表示原始数据的发送速率，λ′\_in 表示计入重传后的总发送速率。后者才是网络实际承担的负载。
 
 <a id="b16"></a>
 
@@ -82,7 +82,7 @@ Let’s now slightly modify scenario <span style="border-bottom:1px dotted curre
 
 The performance realized under scenario <span style="border-bottom:1px dotted currentColor" data-gap="344-1">2</span> will now depend strongly on how retransmission is performed. First, consider the unrealistic case that Host A is able to somehow (magically!) determine whether or not a buffer is free in the router and thus sends a packet only when a buffer is free. In this case, no loss would occur, <span data-gap="344-2">[…]</span> would be equal to <span data-gap="344-3">[…]</span>, and the throughput of the connection would be equal to <span data-gap="344-4">[…]</span>. This case is shown in [Figure 3.44(a)](net-3-6.md#b19). From a throughput standpoint, performance is ideal—everything that is sent is received. Note that the average host sending rate cannot exceed <span style="border-bottom:1px dotted currentColor" data-gap="344-5"><em>R</em>/2</span> under this scenario, since packet loss is assumed never to occur.
 
-> [中文第 8 版第 189 页](../../references/net.pdf#page=189)　旧版在无丢包的理想情形下给出 λ′\_in = λ\_in，接收端的吞吐量也等于 λ\_in。
+> 中文第 8 版第 189 页　旧版在无丢包的理想情形下给出 λ′\_in = λ\_in，接收端的吞吐量也等于 λ\_in。
 
 <a id="b19"></a>
 
@@ -96,7 +96,7 @@ The performance realized under scenario <span style="border-bottom:1px dotted cu
 
 Consider next the slightly more realistic case that the sender retransmits only when a packet is known for certain to be lost. (Again, this assumption is a bit of a stretch. However, it is possible that the sending host might set its timeout large enough to be virtually assured that a packet that has not been acknowledged has been lost.) In this case, the performance might look something like that shown in [Figure 3.44(b)](net-3-6.md#b19). To appreciate what is happening here, consider the case that the offered load, <span style="border-bottom:1px dotted currentColor" data-gap="344-6"><em>λ</em>′<sub>in</sub></span> (the rate of original data transmission plus retransmissions), equals <span style="border-bottom:1px dotted currentColor" data-gap="344-7"><em>R</em>/2</span>. According to [Figure 3.44(b)](net-3-6.md#b19), at this value of the offered load, the rate at which data are delivered to the receiver application is <span style="border-bottom:1px dotted currentColor" data-gap="344-8"><em>R</em>/3</span>. Thus, out of the <span data-gap="344-9">[…]</span> units of data transmitted, <span data-gap="344-10">[…]</span> (on average) are original data and <span data-gap="344-11">[…]</span> (on average) are retransmitted data. <em>We see here another cost of a congested network—the sender must perform retransmissions in order to compensate for dropped (lost) packets due to buffer overflow.</em>
 
-> [中文第 8 版第 189 页](../../references/net.pdf#page=189)　旧版的示例曲线在总发送速率为 R/2 时给出 R/3 的有效吞吐量，两者相差的约 0.166R 用于重传。
+> 中文第 8 版第 189 页　旧版的示例曲线在总发送速率为 R/2 时给出 R/3 的有效吞吐量，两者相差的约 0.166R 用于重传。
 
 <a id="b21"></a>
 
@@ -110,7 +110,7 @@ Finally, let us consider the case that the sender may time out prematurely and r
 
 In our final congestion scenario, four hosts transmit packets, each over overlapping two-hop paths, as shown in [Figure 3.45](net-3-6.md#b25). We again assume that each host uses a timeout/retransmission mechanism to implement a reliable data transfer service, that all hosts have the same value of <span data-gap="345-3">[…]</span>, and that all router links have capacity <span data-gap="345-4">[…]</span>.
 
-> [中文第 8 版第 189 页](../../references/net.pdf#page=189)　旧版假设四台主机发送原始数据的速率同为 λ\_in，各路由器链路的容量同为每秒 R 字节。
+> 中文第 8 版第 189 页　旧版假设四台主机发送原始数据的速率同为 λ\_in，各路由器链路的容量同为每秒 R 字节。
 
 <a id="b25"></a>
 
@@ -128,7 +128,7 @@ Let’s consider the connection from Host A to Host C, passing through routers <
 
 Having considered the case of extremely low traffic, let’s next examine the case that <span data-gap="346-12">[…]</span> (and hence <span data-gap="346-13">[…]</span>) is extremely large. Consider router <span style="border-bottom:1px dotted currentColor" data-gap="346-14">R2</span>. The A–C traffic arriving to router <span style="border-bottom:1px dotted currentColor" data-gap="346-15">R2</span> (which arrives at <span style="border-bottom:1px dotted currentColor" data-gap="346-16">R2</span> after being forwarded from <span style="border-bottom:1px dotted currentColor" data-gap="346-17">R1</span>) can have an arrival rate at <span style="border-bottom:1px dotted currentColor" data-gap="346-18">R2</span> that is at most <span data-gap="346-19">[…]</span>, the capacity of the link from <span style="border-bottom:1px dotted currentColor" data-gap="346-20">R1</span> to <span style="border-bottom:1px dotted currentColor" data-gap="346-21">R2</span>, regardless of the value of <span data-gap="346-22">[…]</span>. If <span data-gap="346-23">[…]</span> is extremely large for all connections (including the B–D connection), then the arrival rate of B–D traffic at <span style="border-bottom:1px dotted currentColor" data-gap="346-24">R2</span> can be much larger than that of the A–C traffic. Because the A–C and B–D traffic must compete at router <span style="border-bottom:1px dotted currentColor" data-gap="346-25">R2</span> for the limited amount of buffer space, the amount of A–C traffic that successfully gets through <span style="border-bottom:1px dotted currentColor" data-gap="346-26">R2</span> (that is, is not lost due to buffer overflow) becomes smaller and smaller as the offered load from B–D gets larger and larger. In the limit, as the offered load approaches infinity, an empty buffer at <span style="border-bottom:1px dotted currentColor" data-gap="346-27">R2</span> is immediately filled by a B–D packet, and the throughput of the A–C connection at <span style="border-bottom:1px dotted currentColor" data-gap="346-28">R2</span> goes to zero. This, in turn, <em>implies that the A–C end-to-end throughput goes to</em> <span data-gap="346-29">[…]</span>
 
-> [中文第 8 版第 190 页](../../references/net.pdf#page=190)　旧版指出，即使源主机不断提高发送速率，A 到 C 的流量抵达 R2 的速率也不会超过 R1 到 R2 这条链路的容量 R。
+> 中文第 8 版第 190 页　旧版指出，即使源主机不断提高发送速率，A 到 C 的流量抵达 R2 的速率也不会超过 R1 到 R2 这条链路的容量 R。
 
 <a id="b29"></a>
 
@@ -198,7 +198,7 @@ At the highest level, we can distinguish among congestion-control approaches by 
 
 <a id="b43"></a>
 
-<em>End-to-end congestion control.</em> In an end-to-end approach to congestion control, the network layer provides no explicit support to the transport layer for congestion-control purposes. Even the presence of network congestion must be inferred by the end systems based only on observed network behavior (for example, packet loss and delay). We’ll see shortly in [Sections 3.7.1](net-3-7.md#b1) and 3.7.2 that TCP takes this end-to-end approach toward congestion control, since the IP layer is not required to provide feedback to hosts regarding network congestion. We’ll look at several different “flavors” of TCP. In some flavors, segment loss (as indicated by a timeout or the receipt of three duplicate acknowledgments) is taken as an indication of network congestion, and TCP decreases its window size accordingly. We’ll see that other flavors of TCP use the connection’s measured round-trip delay and/or throughput to determine the sending rate.
+<em>End-to-end congestion control.</em> In an end-to-end approach to congestion control, the network layer provides no explicit support to the transport layer for congestion-control purposes. Even the presence of network congestion must be inferred by the end systems based only on observed network behavior (for example, packet loss and delay). We’ll see shortly in [Sections 3.7.1](net-3-7.md#b1) and [3.7.2](net-3-7.md#b37) that TCP takes this end-to-end approach toward congestion control, since the IP layer is not required to provide feedback to hosts regarding network congestion. We’ll look at several different “flavors” of TCP. In some flavors, segment loss (as indicated by a timeout or the receipt of three duplicate acknowledgments) is taken as an indication of network congestion, and TCP decreases its window size accordingly. We’ll see that other flavors of TCP use the connection’s measured round-trip delay and/or throughput to determine the sending rate.
 
 <a id="b44"></a>
 

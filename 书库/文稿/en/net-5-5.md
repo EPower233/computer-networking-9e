@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-5-5)
 
-[参校 · 中文第 8 版 · 5.5 SDN 控制平面](../../references/net.pdf#page=289)
+参校 · 中文第 8 版第 289 页 · 5.5 SDN 控制平面
 
 <a id="b0"></a>
 
@@ -16,11 +16,11 @@ Four key characteristics of an SDN architecture can be identified \[Kreutz 2015\
 
 <a id="b2"></a>
 
-- <em>Flow-based forwarding.</em> Packet forwarding by SDN-controlled switches can be based on any number of header field values in the transport-layer, network-layer, or link-layer header. We saw in [Section 4.4](net-4-4.md) that the OpenFlow <span style="border-bottom:1px dotted currentColor" data-gap="528-2">1.0</span> abstraction allows forwarding based on eleven different header field values. This contrasts sharply with the traditional approach to router-based forwarding that we studied in [Sections 5.2](net-5-2.md)–5.4, where forwarding of IP datagrams was based solely on a datagram’s destination IP address. Recall from [Figure 5.2](net-5-1.md#b8) that packet forwarding rules are specified in a switch’s flow table; it is the job of the SDN control plane to compute, manage and install flow table entries in all of the network’s switches.
+- <em>Flow-based forwarding.</em> Packet forwarding by SDN-controlled switches can be based on any number of header field values in the transport-layer, network-layer, or link-layer header. We saw in [Section 4.4](net-4-4.md) that the OpenFlow <span style="border-bottom:1px dotted currentColor" data-gap="528-2">1.0</span> abstraction allows forwarding based on eleven different header field values. This contrasts sharply with the traditional approach to router-based forwarding that we studied in [Sections 5.2](net-5-2.md)–[5.4](net-5-4.md), where forwarding of IP datagrams was based solely on a datagram’s destination IP address. Recall from [Figure 5.2](net-5-1.md#b8) that packet forwarding rules are specified in a switch’s flow table; it is the job of the SDN control plane to compute, manage and install flow table entries in all of the network’s switches.
 
 <a id="b3"></a>
 
-- <em>Separation of data plane and control plane.</em> This separation is shown clearly in [Figures 5.2](net-5-1.md#b8) and 5.14. The data plane consists of the network’s switches—relatively simple (but fast) devices that execute the “match plus action” rules in their flow tables. The control plane consists of servers and software that determine and manage the switches’ flow tables.
+- <em>Separation of data plane and control plane.</em> This separation is shown clearly in [Figures 5.2](net-5-1.md#b8) and [5.14](net-5-5.md#b7). The data plane consists of the network’s switches—relatively simple (but fast) devices that execute the “match plus action” rules in their flow tables. The control plane consists of servers and software that determine and manage the switches’ flow tables.
 
 <a id="b4"></a>
 
@@ -94,7 +94,7 @@ The architecture depicted in [Figure 5.15](net-5-5.md#b17) closely resembles the
 
 The OpenFlow protocol \[OpenFlow 2025\] operates between an SDN controller and an SDN-controlled switch or other device implementing the OpenFlow API that we studied earlier in [Section 4.4](net-4-4.md). The OpenFlow protocol operates over TCP, with a default port number of <span data-gap="534-1">[…]</span>.
 
-> [中文第 8 版第 292 页](../../references/net.pdf#page=292)　（仅供参校）第 8 版在介绍 OpenFlow 通信时列出的默认 TCP 端口为 6653。
+> 中文第 8 版第 292 页　（仅供参校）第 8 版在介绍 OpenFlow 通信时列出的默认 TCP 端口为 6653。
 
 <a id="b22"></a>
 
@@ -138,7 +138,7 @@ Among the messages flowing from the SDN-controlled switch to the controller are 
 
 <a id="b32"></a>
 
-In order to solidify our understanding of the interaction between SDN-controlled switches and the SDN controller, let’s consider the example shown in [Figure 5.16](net-5-5.md#b36), in which Dijkstra’s algorithm (which we studied in [Section 5.2](net-5-2.md)) is used to determine shortest path routes. The SDN scenario in [Figure 5.16](net-5-5.md#b36) has two important differences from the earlier per-router-control scenario of [Sections 5.2.1](net-5-2.md#b11) and 5.3, where Dijkstra’s algorithm was implemented in each and every router and link-state updates were flooded among all network routers:
+In order to solidify our understanding of the interaction between SDN-controlled switches and the SDN controller, let’s consider the example shown in [Figure 5.16](net-5-5.md#b36), in which Dijkstra’s algorithm (which we studied in [Section 5.2](net-5-2.md)) is used to determine shortest path routes. The SDN scenario in [Figure 5.16](net-5-5.md#b36) has two important differences from the earlier per-router-control scenario of [Sections 5.2.1](net-5-2.md#b11) and [5.3](net-5-3.md), where Dijkstra’s algorithm was implemented in each and every router and link-state updates were flooded among all network routers:
 
 <a id="b33"></a>
 
@@ -160,7 +160,7 @@ In order to solidify our understanding of the interaction between SDN-controlled
 
 In this example, let’s assume that the link between switch <span data-gap="536-1">[…]</span> and <span data-gap="536-2">[…]</span> goes down; that shortest path routing is implemented, and consequently and that incoming and outgoing flow forwarding rules at <span data-gap="537-1">[…]</span>, <span data-gap="537-2">[…]</span>, and <span data-gap="537-3">[…]</span> are affected, but that <span style="border-bottom:1px dotted currentColor" data-gap="537-4">s3’s</span> operation is unchanged. Let’s also assume that OpenFlow is used as the communication layer protocol, and that the control plane performs no other function other than link-state routing.
 
-> [中文第 8 版第 293 页](../../references/net.pdf#page=293)　（仅供参校）第 8 版此段将运行不变的交换机写成 s2，却又在下一页第 6 步把 s2 列为更新对象，前后不一致，应以本版拓扑和处理步骤为准。
+> 中文第 8 版第 293 页　（仅供参校）第 8 版此段将运行不变的交换机写成 s2，却又在下一页第 6 步把 s2 列为更新对象，前后不一致，应以本版拓扑和处理步骤为准。
 
 <a id="b38"></a>
 
@@ -186,7 +186,7 @@ In this example, let’s assume that the link between switch <span data-gap="536
 
 <strong>6.</strong> The flow table manager then uses the OpenFlow protocol to update flow table entries at affected switches—<span data-gap="537-7">[…]</span> (which will now route packets destined to <span data-gap="537-8">[…]</span> via <span data-gap="537-9">[…]</span>), <span data-gap="537-10">[…]</span> (which will now begin receiving packets from <span data-gap="537-11">[…]</span> via intermediate switch <span data-gap="537-12">[…]</span>), and <span data-gap="537-13">[…]</span> (which must now forward packets from <span data-gap="537-14">[…]</span> destined to <span data-gap="537-15">[…]</span>).
 
-> [中文第 8 版第 294 页](../../references/net.pdf#page=294)　（仅供参校）第 8 版第 6 步中，s1 与 s2 的直连链路断开后，更新 s1、s2、s4 的流表，使分组按 s1 → s4 → s2 的路径转发。
+> 中文第 8 版第 294 页　（仅供参校）第 8 版第 6 步中，s1 与 s2 的直连链路断开后，更新 s1、s2、s4 的流表，使分组按 s1 → s4 → s2 的路径转发。
 
 <a id="b44"></a>
 

@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-5-6)
 
-[参校 · 中文第 8 版 · 5.6 ICMP](../../references/net.pdf#page=296)
+参校 · 中文第 8 版第 296 页 · 5.6 ICMP
 
 <a id="b0"></a>
 
@@ -14,7 +14,7 @@ The Internet Control Message Protocol (ICMP), specified in \[RFC 792\], is used 
 
 ICMP is often considered part of IP, but architecturally it lies just above IP, as ICMP messages are carried inside IP datagrams. That is, ICMP messages are carried as IP payload, just as TCP or UDP segments are carried as IP payload. Similarly, when a host receives an IP datagram with ICMP specified as the upper-layer protocol (an upper-layer protocol number of <span data-gap="545-1">[…]</span>), it demultiplexes the datagram’s contents to ICMP, just as it would demultiplex a datagram’s content to TCP or UDP.
 
-> [中文第 8 版第 297 页](../../references/net.pdf#page=297)　（仅供参校）第 8 版在这里列出的 ICMP 协议号为 1，随后说明差错报文带回原 IP 数据报的首部和其后的前 8 字节。
+> 中文第 8 版第 297 页　（仅供参校）第 8 版在这里列出的 ICMP 协议号为 1，随后说明差错报文带回原 IP 数据报的首部和其后的前 8 字节。
 
 <a id="b2"></a>
 
@@ -62,4 +62,4 @@ In this manner, the source host learns the number and the identities of routers 
 
 A new version of ICMP has been defined for <span style="border-bottom:1px dotted currentColor" data-gap="547-3">IPv6</span> in RFC 4443. In addition to reorganizing the existing ICMP type and code definitions, <span data-gap="547-4">[…]</span> also added new types and codes required by the new <span style="border-bottom:1px dotted currentColor" data-gap="547-5">IPv6</span> functionality. These include the “Packet Too Big” type and an “unrecognized <span style="border-bottom:1px dotted currentColor" data-gap="547-6">IPv6</span> options” error code.
 
-> [中文第 8 版第 298 页](../../references/net.pdf#page=298)　（仅供参校）第 8 版将 RFC 4443 针对 IPv6 定义的协议记为 ICMPv6。
+> 中文第 8 版第 298 页　（仅供参校）第 8 版将 RFC 4443 针对 IPv6 定义的协议记为 ICMPv6。

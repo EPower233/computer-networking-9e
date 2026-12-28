@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-6-3)
 
-[参校 · 中文第 8 版 · 6.3 多路访问链路和协议](../../references/net.pdf#page=320)
+参校 · 中文第 8 版第 320 页 · 6.3 多路访问链路和协议
 
 <a id="b0"></a>
 
@@ -74,7 +74,7 @@ Let’s conclude this overview by noting that, ideally, a multiple access protoc
 
 <strong>2.</strong> When <span data-gap="594-2">[…]</span> nodes have data to send, each of these nodes has a throughput of <span data-gap="594-3">[…]</span> bps. This need not necessarily imply that each of the <span data-gap="594-4">[…]</span> nodes always has an instantaneous rate of <span data-gap="594-5">[…]</span> but rather that each node should have an average transmission rate of <span data-gap="594-6">[…]</span> over some suitably defined interval of time.
 
-> [中文第 8 版第 322 页](../../references/net.pdf#page=322)　（仅供参校）第 8 版把广播信道的速率记为 R，若 M 个结点都有数据待发，各结点的理想平均吞吐量为 R/M 比特每秒。
+> 中文第 8 版第 322 页　（仅供参校）第 8 版把广播信道的速率记为 R，若 M 个结点都有数据待发，各结点的理想平均吞吐量为 R/M 比特每秒。
 
 <a id="b17"></a>
 
@@ -92,7 +92,7 @@ Let’s conclude this overview by noting that, ideally, a multiple access protoc
 
 Recall from our early discussion back in [Section 1.3](net-1-3.md) that time-division multiplexing (TDM) and frequency-division multiplexing (FDM) are two techniques that can be used to partition a broadcast channel’s bandwidth among all nodes sharing that channel. As an example, suppose the channel supports <span data-gap="594-7">[…]</span> nodes and that the transmission rate of the channel is <span data-gap="594-8">[…]</span>. TDM divides time into <strong>time frames</strong> and further divides each time frame into <span data-gap="594-9">[…]</span> <strong>time slots</strong>. (The TDM time frame should not be confused with the link-layer unit of data exchanged between sending and receiving adapters, which is also called a frame. In order to reduce confusion, in this subsection we’ll refer to the link-layer unit of data exchanged as a packet.) Each time slot is then assigned to one of the <span data-gap="594-10">[…]</span> nodes. Whenever a node has a packet to send, it transmits the packet’s bits during its assigned time slot in the revolving TDM frame. Typically, slot sizes are chosen so that a single packet can be transmitted during a slot time. [Figure 6.9](net-6-3.md#b22) shows a simple four-node TDM example. Returning to our cocktail party analogy, a TDM-regulated cocktail party would allow one partygoer to speak for a fixed period of time, then allow another partygoer to speak for the same amount of time, and so on. Once everyone had had a chance to talk, the pattern would repeat.
 
-> [中文第 8 版第 322 页](../../references/net.pdf#page=322)　（仅供参校）第 8 版用 N 表示共享信道的结点数，R 表示信道速率，每个时间帧划分成 N 个时隙，每个结点分得一个时隙。
+> 中文第 8 版第 322 页　（仅供参校）第 8 版用 N 表示共享信道的结点数，R 表示信道速率，每个时间帧划分成 N 个时隙，每个结点分得一个时隙。
 
 <a id="b22"></a>
 
@@ -194,13 +194,13 @@ Slotted ALOHA works well when there is only one active node, but how efficient i
 
 We now proceed to outline the derivation of the maximum efficiency of slotted ALOHA. To keep this derivation simple, let’s modify the protocol a little and assume that each node attempts to transmit a frame in each slot with probability <span data-gap="599-1">[…]</span>. (That is, we assume that each node always has a frame to send and that the node transmits with probability <span data-gap="599-2">[…]</span> for a fresh frame as well as for a frame that has already suffered a collision.) Suppose there are <span style="border-bottom:1px dotted currentColor" data-gap="599-3"><em>N</em></span> nodes. Then the probability that a given slot is a successful slot is the probability that one of the nodes transmits and that the remaining <span style="border-bottom:1px dotted currentColor" data-gap="599-4"><em>N</em> − 1</span> nodes do not transmit. The probability that a given node transmits is <span data-gap="599-5">[…]</span><em>;</em> the probability that the remaining nodes do not transmit is <span data-gap="599-6">[…]</span>. Therefore, the probability a given node has a success is <span data-gap="599-7">[…]</span>. Because there are <em>N</em> nodes, the probability that any one of the <span style="border-bottom:1px dotted currentColor" data-gap="599-8"><em>N</em></span> nodes has a success is <span data-gap="599-9">[…]</span>.
 
-> [中文第 8 版第 324 页](../../references/net.pdf#page=324)　（仅供参校）第 8 版设每个结点独立地以概率 p 发送，指定结点成功的概率为 p(1 − p)^(N−1)，恰有一个结点成功的概率为 Np(1 − p)^(N−1)。
+> 中文第 8 版第 324 页　（仅供参校）第 8 版设每个结点独立地以概率 p 发送，指定结点成功的概率为 p(1 − p)^(N−1)，恰有一个结点成功的概率为 Np(1 − p)^(N−1)。
 
 <a id="b46"></a>
 
 Thus, when there are <span style="border-bottom:1px dotted currentColor" data-gap="599-10"><em>N</em></span> active nodes, the efficiency of slotted ALOHA is <span data-gap="599-11">[…]</span>. To obtain the <em>maximum</em> efficiency for <span style="border-bottom:1px dotted currentColor" data-gap="599-12"><em>N</em></span> active nodes, we have to find the <span data-gap="599-13">[…]</span> that maximizes this expression. (See the homework problems for a general outline of this derivation.) And to obtain the maximum efficiency for a large number of active nodes, we take the limit of <span data-gap="599-14">[…]</span> as <em>N</em> approaches infinity. (Again, see the homework problems.) After performing these calculations, we’ll find that the maximum efficiency of the protocol is given by <span data-gap="600-1">[…]</span>. That is, when a large number of nodes have many frames to transmit, then (at best) only <span data-gap="600-2">[…]</span> percent of the slots do useful work. Thus, the effective transmission rate of the channel is not <span data-gap="600-3">[…]</span> but only <span data-gap="600-4">[…]</span> <span data-gap="600-5">[…]</span> A similar analysis also shows that <span data-gap="600-6">[…]</span> percent of the slots go empty and <span data-gap="600-7">[…]</span> percent of slots have collisions. Imagine the poor network administrator who has purchased a <span data-gap="600-8">[…]</span> slotted ALOHA system, expecting to be able to use the network to transmit data among a large number of users at an aggregate rate of, say, <span data-gap="600-9">[…]</span> Although the channel is capable of transmitting a given frame at the full channel rate of <span data-gap="600-10">[…]</span>, in the long run, the successful throughput of this channel will be less than <span data-gap="600-11">[…]</span>.
 
-> [中文第 8 版第 325 页](../../references/net.pdf#page=325)　（仅供参校）第 8 版给出的时隙 ALOHA 最大效率极限为 1/e ≈ 0.37，成功、空闲、碰撞的时隙各约占 37%、37%、26%，有效传输速率约为 0.37R。
+> 中文第 8 版第 325 页　（仅供参校）第 8 版给出的时隙 ALOHA 最大效率极限为 1/e ≈ 0.37，成功、空闲、碰撞的时隙各约占 37%、37%、26%，有效传输速率约为 0.37R。
 
 <a id="b47"></a>
 
@@ -214,7 +214,7 @@ The slotted ALOHA protocol required that all nodes synchronize their transmissio
 
 To determine the maximum efficiency of pure ALOHA, we focus on an individual node. We’ll make the same assumptions as in our slotted ALOHA analysis and take the frame transmission time to be the unit of time. At any given time, the probability that a node is transmitting a frame is <span data-gap="600-15">[…]</span>. Suppose this frame begins transmission at time <span style="border-bottom:1px dotted currentColor" data-gap="600-16"><em>t</em><sub>0</sub></span>. As shown in [Figure 6.11](net-6-3.md#b51), in order for this frame to be successfully transmitted, no other nodes can begin their transmission in the interval of time <span data-gap="600-17">[…]</span>. Such a transmission would overlap with the beginning of the transmission of node <em>i</em>’s frame. The probability that all other nodes do not begin a transmission in this interval is <span data-gap="601-1">[…]</span>. Similarly, no other node can begin a transmission while node <span style="border-bottom:1px dotted currentColor" data-gap="601-2"><em>i</em></span> is transmitting, as such a transmission would overlap with the latter part of node <span style="border-bottom:1px dotted currentColor" data-gap="601-3"><em>i</em>’s</span> transmission. The probability that all other nodes do not begin a transmission in this interval is also <span data-gap="601-4">[…]</span>. Thus, the probability that a given node has a successful transmission is <span data-gap="601-5">[…]</span>. By taking limits as in the slotted ALOHA case, we find that the maximum efficiency of the pure ALOHA protocol is only <span data-gap="601-6">[…]</span>—exactly half that of slotted ALOHA. This then is the price to be paid for a fully decentralized ALOHA protocol.
 
-> [中文第 8 版第 325 页](../../references/net.pdf#page=325)　（仅供参校）第 8 版以一帧的发送时间为单位，除本帧发送期间外还要求其他结点在 \[t₀ − 1, t₀\] 内不开始发送，指定结点成功的概率为 p(1 − p)^\[2(N−1)\]，最大效率极限为 1/(2e)。
+> 中文第 8 版第 325 页　（仅供参校）第 8 版以一帧的发送时间为单位，除本帧发送期间外还要求其他结点在 \[t₀ − 1, t₀\] 内不开始发送，指定结点成功的概率为 p(1 − p)^\[2(N−1)\]，最大效率极限为 1/(2e)。
 
 <a id="b51"></a>
 
@@ -324,13 +324,13 @@ The need to wait a random (rather than fixed) amount of time is hopefully clear�
 
 The <strong>binary exponential backoff</strong> algorithm, used in Ethernet as well as in DOCSIS cable network multiple access protocols \[DOCSIS 3.1 2014\], elegantly solves this problem. Specifically, when transmitting a frame that has already experienced <span data-gap="606-1">[…]</span> collisions, a node chooses the value of <span data-gap="606-2">[…]</span> at random from <span data-gap="606-3">[…]</span>. Thus, the more collisions experienced by a frame, the larger the interval from which <em>K</em> is chosen. For Ethernet, the actual amount of time a node waits is <span data-gap="606-4">[…]</span> bit times (i.e., <span data-gap="606-5">[…]</span> times the amount of time needed to send <span data-gap="606-6">[…]</span> into the Ethernet) and the maximum value that <span data-gap="606-7">[…]</span> can take is capped at <span data-gap="606-8">[…]</span>.
 
-> [中文第 8 版第 328 页](../../references/net.pdf#page=328)　（仅供参校）第 8 版在以太网示例中将碰撞次数 n 截至 10，从 0 至 2ⁿ − 1 等概率选取整数 K，等待 K × 512 个比特时间。
+> 中文第 8 版第 328 页　（仅供参校）第 8 版在以太网示例中将碰撞次数 n 截至 10，从 0 至 2ⁿ − 1 等概率选取整数 K，等待 K × 512 个比特时间。
 
 <a id="b77"></a>
 
 Let’s look at an example. Suppose that a node attempts to transmit a frame for the first time and while transmitting it detects a collision. The node then chooses <span data-gap="606-9">[…]</span> with probability <span data-gap="606-10">[…]</span> or chooses <span data-gap="606-11">[…]</span> with probability <span data-gap="606-12">[…]</span>. If the node chooses <span data-gap="607-1">[…]</span>, then it immediately begins sensing the channel. If the node chooses <span data-gap="607-2">[…]</span>, it waits <span data-gap="607-3">[…]</span> times (e.g., <span data-gap="607-4">[…]</span> microseconds for a <span data-gap="607-5">[…]</span> Ethernet) before beginning the sense-and-transmit-when-idle cycle. After a second collision, <span data-gap="607-6">[…]</span> is chosen with equal probability from <span data-gap="607-7">[…]</span>. After three collisions, <span data-gap="607-8">[…]</span> is chosen with equal probability from <span data-gap="607-9">[…]</span>. After <span data-gap="607-10">[…]</span> or more collisions, <span data-gap="607-11">[…]</span> is chosen with equal probability from <span data-gap="607-12">[…]</span>. Thus, the size of the sets from which <span data-gap="607-13">[…]</span> is chosen grows exponentially with the number of collisions; for this reason this algorithm is referred to as binary exponential backoff
 
-> [中文第 8 版第 328 页](../../references/net.pdf#page=328)　（仅供参校）第 8 版中首次碰撞后 K 取 0 和 1 的概率各为 0.5，100 Mbps 时 512 个比特时间为 5.12 μs，第 10 次及以后碰撞的 K 值范围为 0 至 1 023。
+> 中文第 8 版第 328 页　（仅供参校）第 8 版中首次碰撞后 K 取 0 和 1 的概率各为 0.5，100 Mbps 时 512 个比特时间为 5.12 μs，第 10 次及以后碰撞的 K 值范围为 0 至 1 023。
 
 <a id="b78"></a>
 
@@ -344,11 +344,15 @@ We also note here that each time a node prepares a new frame for transmission, i
 
 When only one node has a frame to send, the node can transmit at the full channel rate (e.g., for Ethernet typical rates are <span data-gap="607-14">[…]</span>, <span data-gap="607-15">[…]</span>, or <span data-gap="607-16">[…]</span>). However, if many nodes have frames to transmit, the effective transmission rate of the channel can be much less. We define the <strong>efficiency of CSMA/CD</strong> to be the long-run fraction of time during which frames are being transmitted on the channel without collisions when there is a large number of active nodes, with each node having a large number of frames to send. In order to present a closed-form approximation of the efficiency of Ethernet, let <span data-gap="607-17">[…]</span> denote the maximum time it takes signal energy to propagate between any two adapters. Let <span data-gap="607-18">[…]</span> be the time to transmit a maximum-size frame (approximately <span data-gap="607-19">[…]</span> msecs for a <span data-gap="607-20">[…]</span> Ethernet). A derivation of the efficiency of CSMA/CD is beyond the scope of this book (see \[Lam 1980\] and \[Bertsekas 1991\]). Here we simply state the following approximation:
 
-> [中文第 8 版第 328 页](../../references/net.pdf#page=328)　（仅供参校）第 8 版给出的效率近似式为 1/(1 + 5d\_prop/d\_trans)，d\_prop 为最大传播时延，d\_trans 为最大帧的传输时延，后者在 10 Mbps 以太网示例中约为 1.2 ms。
+> 中文第 8 版第 328 页　（仅供参校）第 8 版给出的效率近似式为 1/(1 + 5d\_prop/d\_trans)，d\_prop 为最大传播时延，d\_trans 为最大帧的传输时延，后者在 10 Mbps 以太网示例中约为 1.2 ms。
 
 <a id="b81"></a>
 
-<span data-gap="607-21">[…]</span>
+<span data-gap="607-21">[…]</span><br>仅供参校 · 中文第 8 版 / Chinese 8th ed. · PDF p. 328
+
+$$
+\text{Efficiency}=\frac{1}{1+5\,d_{\mathrm{prop}}/d_{\mathrm{trans}}}
+$$
 
 <a id="b82"></a>
 
@@ -372,7 +376,7 @@ The polling protocol eliminates the collisions and empty slots that plague rando
 
 The second taking-turns protocol is the <strong>token-passing protocol</strong>. In this protocol there is no controller node. A small, special-purpose frame known as a <strong>token</strong> is exchanged among the nodes in some fixed order. For example, node <span data-gap="609-2">[…]</span> might always send the token to node <span data-gap="609-3">[…]</span>, node <span data-gap="609-4">[…]</span> might always send the token to node <span data-gap="609-5">[…]</span>, and node <span data-gap="609-6">[…]</span> might always send the token to node <span data-gap="609-7">[…]</span>. When a node receives a token, it holds onto the token only if it has some frames to transmit; otherwise, it immediately forwards the token to the next node. If a node does have frames to transmit when it receives the token, it sends up to a maximum number of frames and then forwards the token to the next node. Token passing is decentralized and highly efficient. But it has its problems as well. For example, the failure of one node can crash the entire channel. Or if a node accidentally neglects to release the token, then some recovery procedure must be invoked to get the token back in circulation. Over the years many token-passing protocols have been developed, including the fiber distributed data interface (FDDI) protocol \[Jain 1994\] and the IEEE 802.5 token ring protocol \[IEEE 802.5 2012\], and each one had to address these as well as other sticky issues.
 
-> [中文第 8 版第 329 页](../../references/net.pdf#page=329)　（仅供参校）第 8 版用 1 → 2、2 → 3、…、N → 1 示意令牌的循环传递次序。
+> 中文第 8 版第 329 页　（仅供参校）第 8 版用 1 → 2、2 → 3、…、N → 1 示意令牌的循环传递次序。
 
 <a id="b87"></a>
 
@@ -386,7 +390,7 @@ In the previous three subsections, we’ve learned about three broad classes of 
 
 Recall from [Section 1.2.1](net-1-2.md#b10) that a cable access network typically connects several thousand residential cable modems to a cable modem termination system (CMTS) at the cable network headend. The Data-Over-Cable Service Interface Specifications (DOCSIS) \[DOCSIS 3.1 2014; Hamzeh 2015\] specifies the cable data network architecture and its protocols. DOCSIS uses FDM to divide the downstream (CMTS to modem) and upstream (modem to CMTS) network segments into multiple frequency channels. Each downstream channel is between <span data-gap="610-1">[…]</span> and <span data-gap="610-2">[…]</span> wide, with a maximum throughput of approximately <span data-gap="610-3">[…]</span> per channel; each upstream channel has channel widths ranging from <span data-gap="610-4">[…]</span> to <span data-gap="610-5">[…]</span>, with a maximum upstream throughput of approximately <span data-gap="610-6">[…]</span>. Each upstream and downstream channel is a broadcast channel. Frames transmitted on the downstream channel by the CMTS are received by all cable modems receiving that channel; since there is just a single CMTS transmitting into the downstream channel, however, there is no multiple access problem. The upstream direction, however, is more interesting and technically challenging, since multiple cable modems share the same upstream channel (frequency) to the CMTS, and thus collisions can potentially occur.
 
-> [中文第 8 版第 330 页](../../references/net.pdf#page=330)　（仅供参校）第 8 版的 DOCSIS 示例给出的下行信道宽度为 24 至 192 MHz，单信道最大吞吐量约 1.6 Gbps，上行信道宽度为 6.4 至 96 MHz，最大吞吐量约 1 Gbps。
+> 中文第 8 版第 330 页　（仅供参校）第 8 版的 DOCSIS 示例给出的下行信道宽度为 24 至 192 MHz，单信道最大吞吐量约 1.6 Gbps，上行信道宽度为 6.4 至 96 MHz，最大吞吐量约 1 Gbps。
 
 <a id="b90"></a>
 

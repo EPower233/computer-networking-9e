@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-3-7)
 
-[参校 · 中文第 8 版 · 3.7 TCP 拥塞控制](../../references/net.pdf#page=192)
+参校 · 中文第 8 版第 192 页 · 3.7 TCP 拥塞控制
 
 <a id="b0"></a>
 
@@ -74,7 +74,7 @@ Given this overview of TCP congestion control, we’re now in a position to cons
 
 When a TCP connection begins, the value of `cwnd` is typically initialized to a small value of <span style="border-bottom:1px dotted currentColor" data-gap="357-1">1</span> MSS \[RFC 3390\], resulting in an initial sending rate of roughly MSS/RTT. For example, if <span data-gap="357-2">[…]</span> bytes and <span data-gap="357-3">[…]</span>, the resulting initial sending rate is only about <span data-gap="357-4">[…]</span>. Since the available bandwidth to the TCP sender may be much larger than MSS/RTT, the TCP sender would like to find the amount of available bandwidth quickly. Thus, in the <strong>slow-start</strong> state, the value of cwnd begins at <span style="border-bottom:1px dotted currentColor" data-gap="358-1">1</span> MSS and increases by <span style="border-bottom:1px dotted currentColor" data-gap="358-2">1</span> MSS every time a transmitted segment is first acknowledged. In the example of [Figure 3.49](net-3-7.md#b18), TCP sends the first segment into the network and waits for an acknowledgment. When this acknowledgment arrives, the TCP sender increases the congestion window by one MSS and sends out two maximum-sized segments. These segments are then acknowledged, with the sender increasing the congestion window by <span style="border-bottom:1px dotted currentColor" data-gap="358-3">1</span> MSS for each of the acknowledged segments, giving a congestion window of <span style="border-bottom:1px dotted currentColor" data-gap="358-4">4</span> MSS, and so on. This process results in a doubling of the sending rate every RTT. Thus, the TCP send rate starts slow but grows <em>exponentially fast</em> during the slow-start phase
 
-> [中文第 8 版第 194 页](../../references/net.pdf#page=194)　旧版在初始窗口为 1 MSS 的例子中，取 MSS 为 500 字节，RTT 为 200 毫秒，初始发送速率约为 20 kbps。
+> 中文第 8 版第 194 页　旧版在初始窗口为 1 MSS 的例子中，取 MSS 为 500 字节，RTT 为 200 毫秒，初始发送速率约为 20 kbps。
 
 <a id="b18"></a>
 
@@ -96,7 +96,7 @@ But when should this exponential growth end? Slow start provides several answers
 
 On entry to the congestion-avoidance state, the value of `cwnd` is approximately half its value when congestion was last encountered—congestion could be just around the corner! Thus, rather than doubling the value of `cwnd` every RTT, TCP adopts a more conservative approach and increases the value of `cwnd` by just a single MSS every RTT \[RFC 5681\]. This can be accomplished in several ways. A common approach is for the TCP sender to increase cwnd by MSS/cwnd bytes whenever a new acknowledgment arrives. For example, if MSS is <span data-gap="359-1">[…]</span> and `cwnd` is <span data-gap="359-2">[…]</span> then <span data-gap="359-3">[…]</span> segments are being sent within an RTT. Each arriving ACK (assuming one ACK per segment) increases the congestion window size by <span data-gap="359-4">[…]</span> MSS, and thus, the value of the congestion window will have increased by one MSS when all <span data-gap="359-5">[…]</span> ACKs segments have been received.
 
-> [中文第 8 版第 196 页](../../references/net.pdf#page=196)　旧版把每个新确认对应的窗口增量写成 MSS × (MSS/cwnd) 字节，例中 MSS 为 1,460 字节，cwnd 为 14,600 字节，每次约增加 1/10 MSS。第 9 版此处写作 MSS/cwnd 字节，两版的单位换算有差异。
+> 中文第 8 版第 196 页　旧版把每个新确认对应的窗口增量写成 MSS × (MSS/cwnd) 字节，例中 MSS 为 1,460 字节，cwnd 为 14,600 字节，每次约增加 1/10 MSS。第 9 版此处写作 MSS/cwnd 字节，两版的单位换算有差异。
 
 <a id="b22"></a>
 
@@ -116,7 +116,7 @@ One of the earliest versions of TCP, known as <strong>TCP Tahoe</strong>, always
 
 [Figure 3.50](net-3-7.md#b27) illustrates the evolution of TCP’s congestion window for both Reno and Tahoe. In this figure, the threshold is initially equal to <span style="border-bottom:1px dotted currentColor" data-gap="360-3">8</span> MSS. For the first eight transmission rounds, Tahoe and Reno take identical actions. The congestion window climbs exponentially fast during slow start and hits the threshold at the fourth round of transmission. The congestion window then climbs linearly until a triple duplicate-ACK event occurs, just after transmission round <span style="border-bottom:1px dotted currentColor" data-gap="360-4">8</span>. Note that the congestion window is <span style="border-bottom:1px dotted currentColor" data-gap="360-5">12</span> <em>MSS</em> when this loss event occurs. The value of `ssthresh` is then set to <span data-gap="360-6">[…]</span> <span data-gap="360-7">[…]</span> <span data-gap="360-8">[…]</span> Under TCP Reno, the congestion window is set to <span data-gap="360-9">[…]</span> <span data-gap="360-10">[…]</span> and then grows linearly. Under TCP Tahoe, the congestion window is set to <span style="border-bottom:1px dotted currentColor" data-gap="360-11">1</span> MSS and grows exponentially until it reaches the value of `ssthresh`, at which point it grows linearly.
 
-> [中文第 8 版第 197 页](../../references/net.pdf#page=197)　旧版例中，出现三个重复 ACK 时窗口为 12 MSS，门限降至 6 MSS。Reno 在快速恢复时将窗口设为 9 MSS，Tahoe 则从 1 MSS 重新开始。
+> 中文第 8 版第 197 页　旧版例中，出现三个重复 ACK 时窗口为 12 MSS，门限降至 6 MSS。Reno 在快速恢复时将窗口设为 9 MSS，Tahoe 则从 1 MSS 重新开始。
 
 <a id="b27"></a>
 
@@ -150,17 +150,21 @@ Having delved into the details of slow start, congestion avoidance, and fast rec
 
 Given the saw-toothed behavior of TCP Reno, it’s natural to consider what the average throughput (that is, the average rate) of a long-lived TCP Reno connection might be. In this analysis, we’ll ignore the slow-start phases that occur after timeout events. (These phases are typically very short, since the sender grows out of the phase exponentially fast.) During a particular round-trip interval, the rate at which TCP sends data is a function of the congestion window and the current <em>RTT</em>. When the window size is <span data-gap="362-1">[…]</span> bytes and the current round-trip time is <em>RTT</em> seconds, then TCP’s transmission rate is roughly <span data-gap="362-2">[…]</span> then probes for additional bandwidth by increasing <span data-gap="362-3">[…]</span> by <span data-gap="362-4">[…]</span> MSS each <em>RTT</em> until a loss event occurs. Denote by <span data-gap="362-5">[…]</span> the value of <span data-gap="362-6">[…]</span> when a loss event occurs. Assuming that <em>RTT</em> and <span data-gap="362-7">[…]</span> are approximately constant over the duration of the connection, the TCP transmission rate ranges from <span data-gap="362-8">[…]</span> to <span data-gap="362-9">[…]</span>.
 
-> [中文第 8 版第 199 页](../../references/net.pdf#page=199)　旧版用 w 表示当前窗口的字节数，用 W 表示检测到丢包时的窗口大小。假定 W 和 RTT 基本不变，发送速率在 W/(2 × RTT) 与 W/RTT 之间变化。
+> 中文第 8 版第 199 页　旧版用 w 表示当前窗口的字节数，用 W 表示检测到丢包时的窗口大小。假定 W 和 RTT 基本不变，发送速率在 W/(2 × RTT) 与 W/RTT 之间变化。
 
 <a id="b34"></a>
 
 These assumptions lead to a highly simplified macroscopic model for the steady-state behavior of TCP. The network drops a packet from the connection when the rate increases to <span data-gap="362-10">[…]</span><em>;</em> the rate is then cut in half and then increases by <span data-gap="362-11">[…]</span> every <em>RTT</em> until it again reaches <span data-gap="362-12">[…]</span>. This process repeats itself over and over again. Because TCP’s throughput (that is, rate) increases linearly between the two extreme values, we have
 
-> [中文第 8 版第 199 页](../../references/net.pdf#page=199)　在旧版的简化稳态模型中，发送速率减半后，每经过一个 RTT 就增加 MSS/RTT。由两个端点速率取平均，得到平均吞吐量约为 0.75 × W/RTT。
+> 中文第 8 版第 199 页　在旧版的简化稳态模型中，发送速率减半后，每经过一个 RTT 就增加 MSS/RTT。由两个端点速率取平均，得到平均吞吐量约为 0.75 × W/RTT。
 
 <a id="b35"></a>
 
-<span data-gap="363-2">[…]</span>
+<span data-gap="363-2">[…]</span><br>仅供参校 · 中文第 8 版 / Chinese 8th ed. · PDF p. 199
+
+$$
+\text{Average throughput}=\frac{0.75\times W}{\mathrm{RTT}}
+$$
 
 <a id="b36"></a>
 
@@ -190,7 +194,7 @@ TCP CUBIC differs only slightly from TCP Reno. Once again, the congestion window
 
 - Let <span style="border-bottom:1px dotted currentColor" data-gap="364-1"><em>W</em><sub>max</sub></span> be the size of TCP’s congestion control window when loss was last detected, and let <span data-gap="364-2">[…]</span> be the future point in time when TCP CUBIC’s window size will again reach <span style="border-bottom:1px dotted currentColor" data-gap="364-3"><em>W</em><sub>max</sub></span>, assuming no losses. Several tunable CUBIC parameters determine the value of <span data-gap="364-4">[…]</span>, that is, how quickly the protocol’s congestion window size would reach <span style="border-bottom:1px dotted currentColor" data-gap="364-5"><em>W</em><sub>max</sub></span>.
 
-> [中文第 8 版第 198 页](../../references/net.pdf#page=198)　旧版把当前时刻记为 t，把不再丢包时窗口重新达到 W\_max 的时刻记为 K。t 越接近 K，窗口增长越慢，越过 K 并逐渐远离后增长又加快。
+> 中文第 8 版第 198 页　旧版把当前时刻记为 t，把不再丢包时窗口重新达到 W\_max 的时刻记为 K。t 越接近 K，窗口增长越慢，越过 K 并逐渐远离后增长又加快。
 
 <a id="b43"></a>
 
@@ -228,7 +232,7 @@ Classic TCP, CUBIC, and many other flavors of TCP are based on using segment los
 
 In TCP Vegas the sender measures the RTT of the source-to-destination path for all acknowledged packets. Let <span data-gap="365-5">[…]</span> be the minimum of these measurements at a sender; this occurs when the path is uncongested and packets experience minimal queueing delay. If TCP Vegas’ congestion window size is `cwnd`, then the uncongested throughput rate would be cwnd/<span data-gap="366-1">[…]</span>. The intuition behind TCP Vegas is that if the actual sender-measured throughput is close to this value, the TCP sending rate can be increased since (by definition and by measurement) the path is not yet congested. However, if the actual sender-measured throughput is significantly less than the uncongested throughput rate, the path is congested and the Vegas TCP sender will decrease its sending rate. Details can be found in \[Brakmo 1995\].
 
-> [中文第 8 版第 200 页](../../references/net.pdf#page=200)　旧版用 RTT\_min 表示已测得的最小往返时间。窗口为 cwnd 时，Vegas 用 cwnd/RTT\_min 估计无拥塞时的吞吐量。
+> 中文第 8 版第 200 页　旧版用 RTT\_min 表示已测得的最小往返时间。窗口为 cwnd 时，Vegas 用 cwnd/RTT\_min 估计无拥塞时的吞吐量。
 
 <a id="b52"></a>
 
@@ -244,7 +248,7 @@ TCP Vegas operates under the intuition that TCP senders should “Keep the pipe 
 
 <a id="b55"></a>
 
-To gain insight into BBR, let’s recall our discussion of a bottleneck link from [Section 3.6.1](net-3-6.md#b2) and [Figure 3.48](net-3-6.md#b47), and again consider <span style="border-bottom:1px dotted currentColor" data-gap="366-2"><em>N</em></span> connections passing through a bottleneck link. Now consider what happens as each of these connections allows progressively more and more unacknowledged packets to be in-flight from sender to receiver. The number of in-flight packets, <span style="border-bottom:1px dotted currentColor" data-gap="366-3"><em>n</em><sub>inflight</sub></span>, is subtly different from the <span data-gap="366-4">[…]</span> in value plotted on the <span data-gap="366-5">[…]</span> in [Figures 3.42](net-3-6.md#b11), 3.44, and 3.46:
+To gain insight into BBR, let’s recall our discussion of a bottleneck link from [Section 3.6.1](net-3-6.md#b2) and [Figure 3.48](net-3-6.md#b47), and again consider <span style="border-bottom:1px dotted currentColor" data-gap="366-2"><em>N</em></span> connections passing through a bottleneck link. Now consider what happens as each of these connections allows progressively more and more unacknowledged packets to be in-flight from sender to receiver. The number of in-flight packets, <span style="border-bottom:1px dotted currentColor" data-gap="366-3"><em>n</em><sub>inflight</sub></span>, is subtly different from the <span data-gap="366-4">[…]</span> in value plotted on the <span data-gap="366-5">[…]</span> in [Figures 3.42](net-3-6.md#b11), [3.44](net-3-6.md#b19), and [3.46](net-3-6.md#b29):
 
 <a id="b56"></a>
 
@@ -340,7 +344,7 @@ Other transport-layer protocols besides TCP may also make use of network-layer-s
 
 Consider <span data-gap="371-2">[…]</span> TCP connections, each with a different end-to-end path, each taking a loss-based AIMD approach toward congestion control. Each of these connection pass through a bottlneck link (see [Section 7.6.2](net-7-6.md#b17)) with transmission rate <span data-gap="371-3">[…]</span>. (By <em>bottleneck link</em>, we mean that for each connection, all the other links along the connection’s path are not congested and have abundant transmission capacity as compared with the transmission capacity of the bottleneck link.) Suppose each connection is transferring a large file and there is no UDP traffic passing through the bottleneck link. A congestion-control mechanism is said to be <em>fair</em> if the average transmission rate of each connection is approximately <span data-gap="371-4">[…]</span><em>;</em> that is, each connection gets an equal share of the link capacity.
 
-> [中文第 8 版第 201 页](../../references/net.pdf#page=201)　旧版把连接数记为 K，瓶颈链路速率记为 R。若每条连接的平均速率都接近 R/K，就达到了例中所说的公平。
+> 中文第 8 版第 201 页　旧版把连接数记为 K，瓶颈链路速率记为 R。若每条连接的平均速率都接近 R/K，就达到了例中所说的公平。
 
 <a id="b79"></a>
 
@@ -374,7 +378,7 @@ Let’s consider the simple case of two TCP connections sharing a single link wi
 
 Suppose that the TCP window sizes are such that at a given point in time, connections <span style="border-bottom:1px dotted currentColor" data-gap="373-1">1</span> and <span style="border-bottom:1px dotted currentColor" data-gap="373-2">2</span> realize throughputs indicated by point <em>A</em> in [Figure 3.56](net-3-7.md#b85). Because the amount of link capacity jointly consumed by the two connections is less than <span style="border-bottom:1px dotted currentColor" data-gap="373-3"><em>R</em></span>, no loss will occur, and both connections will increase their window by <span data-gap="373-4">[…]</span> per RTT as a result of TCP’s congestion-avoidance algorithm. Thus, the joint throughput of the two connections proceeds along a <span data-gap="373-5">[…]</span> line (equal increase for both connections) starting from point <em>A</em>. Eventually, the link capacity jointly consumed by the two connections will be greater than <span style="border-bottom:1px dotted currentColor" data-gap="373-6"><em>R</em></span>, and eventually packet loss will occur. Suppose that connections <span style="border-bottom:1px dotted currentColor" data-gap="373-7">1</span> and <span style="border-bottom:1px dotted currentColor" data-gap="373-8">2</span> experience packet loss when they realize throughputs indicated by point <em>B</em>. Connections <span style="border-bottom:1px dotted currentColor" data-gap="373-9">1</span> and <span style="border-bottom:1px dotted currentColor" data-gap="373-10">2</span> then decrease their windows by a factor of two. The resulting throughputs realized are thus at point <em>C</em>, halfway along a vector starting at <em>B</em> and ending at the origin. Because the joint capacity use is less than <span style="border-bottom:1px dotted currentColor" data-gap="373-11"><em>R</em></span> at point <em>C</em>, the two connections again increase their throughputs along a <span data-gap="373-12">[…]</span> line starting from <em>C</em>. Eventually, loss will again occur, for example, at point <em>D</em>, and the two connections again decrease their window sizes by a factor of two, and so on. You should convince yourself that the capacity realized by the two connections eventually fluctuates along the equal capacity share line. You should also convince yourself that the two connections will converge to this behavior regardless of where they are in the two-dimensional space! Although a number of idealized assumptions lie behind this scenario, it still provides an intuitive feel for why TCP results in an equal sharing of capacity among connections.
 
-> [中文第 8 版第 202 页](../../references/net.pdf#page=202)　旧版假设两条连接在每个 RTT 内各将窗口增大 1 MSS。在两条坐标轴采用相同比例的吞吐量图中，两个分量等量增长对应沿 45° 直线移动。
+> 中文第 8 版第 202 页　旧版假设两条连接在每个 RTT 内各将窗口增大 1 MSS。在两条坐标轴采用相同比例的吞吐量图中，两个分量等量增长对应沿 45° 直线移动。
 
 <a id="b87"></a>
 
@@ -396,7 +400,7 @@ We have just seen how TCP congestion control regulates an application’s transm
 
 But even if we could force UDP traffic to behave fairly, the fairness problem would still not be completely solved. This is because there is nothing to stop a TCP-based application from using multiple parallel connections. For example, Web browsers often use multiple parallel TCP connections to transfer the multiple objects within a Web page. (The exact number of multiple connections is configurable in most browsers.) When an application uses multiple parallel connections, it gets a larger fraction of the bandwidth in a congested link. As an example, consider a link of rate <span data-gap="375-1">[…]</span> supporting nine ongoing client-server applications, with each of the applications using one TCP connection. If a new application comes along and also uses one TCP connection, then each application gets approximately the same transmission rate of <span data-gap="375-2">[…]</span>. But if this new application instead uses <span data-gap="375-3">[…]</span> parallel TCP connections, then the new application gets an unfair allocation of more than <span data-gap="375-4">[…]</span>. Because Web traffic is so pervasive in the Internet, multiple parallel connections are not uncommon.
 
-> [中文第 8 版第 203 页](../../references/net.pdf#page=203)　旧版设链路速率为 R，原有九个应用各占一条连接。新应用若开一条连接，约分得 R/10，若开 11 条并行连接，便能独占超过一半的带宽。
+> 中文第 8 版第 203 页　旧版设链路速率为 R，原有九个应用各占一条连接。新应用若开一条连接，约分得 R/10，若开 11 条并行连接，便能独占超过一半的带宽。
 
 <a id="b92"></a>
 

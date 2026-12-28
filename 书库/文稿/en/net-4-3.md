@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-4-3)
 
-[参校 · 中文第 8 版 · 4.3 网际协议](../../references/net.pdf#page=235)
+参校 · 中文第 8 版第 235 页 · 4.3 网际协议
 
 <a id="b0"></a>
 
@@ -30,7 +30,7 @@ Recall that the Internet’s network-layer packet is referred to as a <em>datagr
 
 - <em>Header length.</em> Because an <span style="border-bottom:1px dotted currentColor" data-gap="429-5">IPv4</span> datagram can contain a variable number of options (which are included in the <span style="border-bottom:1px dotted currentColor" data-gap="429-6">IPv4</span> datagram header), these <span data-gap="429-7">[…]</span> are needed to determine where in the IP datagram the payload (for example, the transport-layer segment being encapsulated in this datagram) actually begins. Most IP datagrams do not contain options, so the typical IP datagram has a <span data-gap="429-8">[…]</span> header.
 
-> [中文第 8 版第 236 页](../../references/net.pdf#page=236)　（仅供参校）第 8 版的 IPv4 首部长度字段占 4 比特，不含选项时首部通常为 20 字节。
+> 中文第 8 版第 236 页　（仅供参校）第 8 版的 IPv4 首部长度字段占 4 比特，不含选项时首部通常为 20 字节。
 
 <a id="b6"></a>
 
@@ -40,7 +40,7 @@ Recall that the Internet’s network-layer packet is referred to as a <em>datagr
 
 - <em>Datagram length.</em> This is the total length of the IP datagram (header plus data), measured in bytes. Since this field is <span data-gap="429-13">[…]</span> long, the theoretical maximum size of the IP datagram is <span data-gap="429-14">[…]</span> However, datagrams are rarely larger than <span data-gap="429-15">[…]</span> which allows an IP datagram to fit in the payload field of a maximally sized Ethernet frame.
 
-> [中文第 8 版第 236 页](../../references/net.pdf#page=236)　（仅供参校）第 8 版中总长度字段占 16 比特，数据报的理论上限为 65 535 字节，而以太网示例中的常见上限为 1 500 字节。
+> 中文第 8 版第 236 页　（仅供参校）第 8 版中总长度字段占 16 比特，数据报的理论上限为 65 535 字节，而以太网示例中的常见上限为 1 500 字节。
 
 <a id="b8"></a>
 
@@ -50,19 +50,19 @@ Recall that the Internet’s network-layer packet is referred to as a <em>datagr
 
 - <em>Time-to-live.</em> The time-to-live (TTL) field is included to ensure that datagrams do not circulate forever (due to, for example, a long-lived routing loop) in the network. This field is decremented by one each time the datagram is processed by a router. If the TTL field reaches <span data-gap="430-2">[…]</span> a router must drop that datagram.
 
-> [中文第 8 版第 236 页](../../references/net.pdf#page=236)　（仅供参校）第 8 版中，TTL 字段递减至 0 时，路由器必须丢弃该数据报。
+> 中文第 8 版第 236 页　（仅供参校）第 8 版中，TTL 字段递减至 0 时，路由器必须丢弃该数据报。
 
 <a id="b10"></a>
 
 - <em>Protocol.</em> This field is typically used only when an IP datagram reaches its final destination. The value of this field indicates the specific transport-layer protocol to which the data portion of this IP datagram should be passed. For example, a value of <span data-gap="430-3">[…]</span> indicates that the data portion is passed to TCP, while a value of <span data-gap="430-4">[…]</span> indicates that the data is passed to UDP. For a list of all possible values, see \[IANA Protocol Numbers 2025\]. Note that the protocol number in the IP datagram has a role that is analogous to the role of the port number field in the transport-layer segment. The protocol number is the glue that binds the network and transport layers together, whereas the port number is the glue that binds the transport and application layers together. We’ll see in [Chapter 6](net-6.md) that the link-layer frame also has a special field that binds the link layer to the network layer.
 
-> [中文第 8 版第 236 页](../../references/net.pdf#page=236)　（仅供参校）第 8 版举出的两个 IP 协议号为 6 和 17，分别对应 TCP 和 UDP。
+> 中文第 8 版第 236 页　（仅供参校）第 8 版举出的两个 IP 协议号为 6 和 17，分别对应 TCP 和 UDP。
 
 <a id="b11"></a>
 
 - <em>Header checksum.</em> The header checksum aids a router in detecting bit errors in a received IP datagram. The header checksum is computed by treating each <span data-gap="431-1">[…]</span> in the header as a number and summing these numbers using <span data-gap="431-2">[…]</span> complement arithmetic. As discussed in [Section 3.3](net-3-3.md), the <span data-gap="431-3">[…]</span> complement of this sum, known as the Internet checksum, is stored in the checksum field. A router computes the header checksum for each received IP datagram and detects an error condition if the checksum carried in the datagram header does not equal the computed checksum. Routers typically discard datagrams for which an error has been detected. Note that the checksum must be recomputed and stored again at each router, since the TTL field, and possibly the options field as well, will change. An interesting discussion of fast algorithms for computing the Internet checksum is \[RFC 1071\]. A question often asked at this point is, why does TCP/IP perform error checking at both the transport and network layers? There are several reasons for this repetition. First, note that only the IP header is checksummed at the IP layer, while the TCP/UDP checksum is computed over the entire TCP/UDP segment. Second, TCP/UDP and IP do not necessarily both have to belong to the same protocol stack. TCP can, in principle, run over a different network-layer protocol (for example, ATM) \[Black 1995\]) and IP can carry data that will not be passed to TCP/UDP.
 
-> [中文第 8 版第 237 页](../../references/net.pdf#page=237)　（仅供参校）第 8 版按每 2 字节一个数对 IP 首部做反码加法，再取和的反码作为首部检验和。
+> 中文第 8 版第 237 页　（仅供参校）第 8 版按每 2 字节一个数对 IP 首部做反码加法，再取和的反码作为首部检验和。
 
 <a id="b12"></a>
 
@@ -84,7 +84,7 @@ Recall that the Internet’s network-layer packet is referred to as a <em>datagr
 
 Note that an IP datagram has a total of <span data-gap="432-1">[…]</span> of header (assuming no options). If the datagram carries a TCP segment, then each datagram carries a total of <span data-gap="432-2">[…]</span> of header <span data-gap="432-3">[…]</span> of IP header plus <span data-gap="432-4">[…]</span> of TCP header) along with the application-layer message.
 
-> [中文第 8 版第 237 页](../../references/net.pdf#page=237)　（仅供参校）第 8 版以无选项、无分片为例，IP 首部与 TCP 首部各占 20 字节，合计 40 字节。
+> 中文第 8 版第 237 页　（仅供参校）第 8 版以无选项、无分片为例，IP 首部与 TCP 首部各占 20 字节，合计 40 字节。
 
 <a id="b17"></a>
 
@@ -102,7 +102,7 @@ Before discussing IP addressing, however, we’ll need to say a few words about 
 
 Each IP address is <span style="border-bottom:1px dotted currentColor" data-gap="433-1">32 bits</span> long (equivalently, <span style="border-bottom:1px dotted currentColor" data-gap="433-2">4</span> bytes), and there are thus a total of <span data-gap="433-3">[…]</span> (or approximately <span data-gap="433-4">[…]</span> billion) possible IP addresses. These addresses are typically written in so-called <strong>dotted-decimal notation</strong>, in which each byte of the address is written in its decimal form and is separated by a period (dot) from other bytes in the address. For example, consider the IP address <span style="border-bottom:1px dotted currentColor" data-gap="433-5">193.32.216.9.</span> The <span style="border-bottom:1px dotted currentColor" data-gap="433-6">193</span> is the decimal equivalent of the first <span style="border-bottom:1px dotted currentColor" data-gap="433-7">8 bits</span> of the address; the <span style="border-bottom:1px dotted currentColor" data-gap="433-8">32</span> is the decimal equivalent of the second <span style="border-bottom:1px dotted currentColor" data-gap="433-9">8 bits</span> of the address, and so on. Thus, the address <span style="border-bottom:1px dotted currentColor" data-gap="433-10">193.32.216.9</span> in binary notation is
 
-> [中文第 8 版第 238 页](../../references/net.pdf#page=238)　（仅供参校）第 8 版给出的 IPv4 地址总数为 2³²，约 40 亿。
+> 中文第 8 版第 238 页　（仅供参校）第 8 版给出的 IPv4 地址总数为 2³²，约 40 亿。
 
 <a id="b21"></a>
 
@@ -120,7 +120,7 @@ Each interface on every host and router in the global Internet must have an IP a
 
 <a id="b24"></a>
 
-These four interfaces are also interconnected to each other by a network <em>that contains no routers</em>. This network could be interconnected by an Ethernet LAN, in which case the interfaces would be interconnected by an Ethernet switch (as we’ll discuss in [Chapter 6](net-6.md)), or by a wireless access point (as we’ll discuss in [Chapter 7](net-7.md)). We’ll represent this routerless network connecting these hosts as a cloud for now, and dive into the internals of such networks in [Chapters 6](net-6.md) and 7.
+These four interfaces are also interconnected to each other by a network <em>that contains no routers</em>. This network could be interconnected by an Ethernet LAN, in which case the interfaces would be interconnected by an Ethernet switch (as we’ll discuss in [Chapter 6](net-6.md)), or by a wireless access point (as we’ll discuss in [Chapter 7](net-7.md)). We’ll represent this routerless network connecting these hosts as a cloud for now, and dive into the internals of such networks in [Chapters 6](net-6.md) and [7](net-7.md).
 
 <a id="b26"></a>
 
@@ -134,7 +134,7 @@ These four interfaces are also interconnected to each other by a network <em>tha
 
 In IP terms, this network interconnecting three host interfaces and one router interface forms a <strong>subnet</strong> \[RFC 950\]. (A subnet is also called an <em>IP network</em> or simply a <em>network</em> in the Internet literature.) IP addressing assigns an address to this subnet: <span style="border-bottom:1px dotted currentColor" data-gap="434-1">223.1.1.0/24,</span> where the <span data-gap="434-2">[…]</span> <span data-gap="434-3">[…]</span> notation, sometimes known as a <strong>subnet mask</strong>, indicates that the leftmost <span style="border-bottom:1px dotted currentColor" data-gap="434-4">24 bits</span> of the <span style="border-bottom:1px dotted currentColor" data-gap="434-5">32-bit</span> quantity define the subnet address. The <span style="border-bottom:1px dotted currentColor" data-gap="434-6">223.1.1.0/24</span> subnet thus consists of the three host interfaces <span style="border-bottom:1px dotted currentColor" data-gap="434-7">(223.1.1.1, 223.1.1.2,</span> and <span style="border-bottom:1px dotted currentColor" data-gap="434-8">223.1.1.3)</span> and one router interface <span style="border-bottom:1px dotted currentColor" data-gap="434-9">(223.1.1.4).</span> Any additional hosts attached to the <span style="border-bottom:1px dotted currentColor" data-gap="434-10">223.1.1.0/24</span> subnet would be <em>required</em> to have an address of the form <span data-gap="434-11">[…]</span> There are two additional subnets shown in [Figure 4.18](net-4-3.md#b26): the <span style="border-bottom:1px dotted currentColor" data-gap="434-12">223.1.2.0/24</span> network and the <span style="border-bottom:1px dotted currentColor" data-gap="434-13">223.1.3.0/24</span> subnet. [Figure 4.19](net-4-3.md#b29) illustrates the three IP subnets present in [Figure 4.18](net-4-3.md#b26).
 
-> [中文第 8 版第 238 页](../../references/net.pdf#page=238)　（仅供参校）第 8 版使用 /24（读作 slash-24）表示由地址最左侧的 24 比特确定子网。
+> 中文第 8 版第 238 页　（仅供参校）第 8 版使用 /24（读作 slash-24）表示由地址最左侧的 24 比特确定子网。
 
 <a id="b29"></a>
 
@@ -148,7 +148,7 @@ In IP terms, this network interconnecting three host interfaces and one router i
 
 The IP definition of a subnet is not restricted to Ethernet segments that connect multiple hosts to a router interface. To get some insight here, consider [Figure 4.20](net-4-3.md#b33), which shows three routers that are interconnected with each other by point-to-point links. Each router has three interfaces, one for each point-to-point link and one for the broadcast link that directly connects the router to a pair of hosts. What subnets are present here? Three subnets, <span data-gap="435-1">[…]</span> <span data-gap="435-2">[…]</span> and <span data-gap="435-3">[…]</span> are similar to the subnets we encountered in [Figure 4.18](net-4-3.md#b26). But note that there are three additional subnets in this example as well: one subnet, <span data-gap="435-4">[…]</span> for the interfaces that connect routers <span data-gap="435-5">[…]</span> and <span data-gap="435-6">[…]</span>; another subnet, <span data-gap="435-7">[…]</span> for the interfaces that connect routers <span data-gap="435-8">[…]</span> and <span data-gap="435-9">[…]</span>; and a third subnet, <span data-gap="435-10">[…]</span> for the interfaces that connect routers <span data-gap="435-11">[…]</span> and <span data-gap="435-12">[…]</span>. For a general interconnected system of routers and hosts, we can use the following recipe to define the subnets in the system:
 
-> [中文第 8 版第 239 页](../../references/net.pdf#page=239)　（仅供参校）第 8 版图 4-20 的三个主机子网为 223.1.1.0/24、223.1.2.0/24、223.1.3.0/24，R1–R2、R2–R3、R3–R1 的点对点子网依次为 223.1.9.0/24、223.1.8.0/24、223.1.7.0/24。
+> 中文第 8 版第 239 页　（仅供参校）第 8 版图 4-20 的三个主机子网为 223.1.1.0/24、223.1.2.0/24、223.1.3.0/24，R1–R2、R2–R3、R3–R1 的点对点子网依次为 223.1.9.0/24、223.1.8.0/24、223.1.7.0/24。
 
 <a id="b31"></a>
 
@@ -174,7 +174,7 @@ From the discussion above, it’s clear that an organization (such as a company 
 
 The Internet’s address assignment strategy is known as <strong>Classless Interdomain Routing</strong> (<strong>CIDR</strong>—pronounced <em>cider</em>) \[RFC 4632\]. CIDR generalizes the notion of subnet addressing. As with subnet addressing, the <span style="border-bottom:1px dotted currentColor" data-gap="436-1">32-bit</span> IP address is divided into two parts and again has the dotted-decimal form <span data-gap="436-2">[…]</span> where <span style="border-bottom:1px dotted currentColor" data-gap="436-3"><em>x</em></span> indicates the number of bits in the first part of the address.
 
-> [中文第 8 版第 240 页](../../references/net.pdf#page=240)　（仅供参校）第 8 版用 a.b.c.d/x 表示地址，x 指示网络前缀的比特数。
+> 中文第 8 版第 240 页　（仅供参校）第 8 版用 a.b.c.d/x 表示地址，x 指示网络前缀的比特数。
 
 <a id="b37"></a>
 
@@ -184,13 +184,13 @@ The <em>x</em> most significant bits of an address of the form <span data-gap="4
 
 The remaining <span data-gap="437-4">[…]</span> of an address can be thought of as distinguishing among the devices <em>within</em> the organization, all of which have the same network prefix. These are the bits that will be considered when forwarding packets at routers <em>within</em> the organization. These lower-order bits may (or may not) have an additional subnetting structure, such as that discussed above. For example, suppose the first <span data-gap="437-5">[…]</span> of the CIDRized address <span data-gap="437-6">[…]</span> specify the organization’s network prefix and are common to the IP addresses of all devices in that organization. The remaining <span data-gap="437-7">[…]</span> then identify the specific hosts in the organization. The organization’s internal structure might be such that these <span data-gap="437-8">[…]</span> rightmost bits are used for subnetting within the organization, as discussed above. For example, <span data-gap="437-9">[…]</span> might refer to a specific subnet within the organization.
 
-> [中文第 8 版第 241 页](../../references/net.pdf#page=241)　（仅供参校）第 8 版以 a.b.c.d/21 为例，网络前缀占 21 比特，其余 11 比特可用来区分主机或继续划分子网，例如划出一个 /24 子网。
+> 中文第 8 版第 241 页　（仅供参校）第 8 版以 a.b.c.d/21 为例，网络前缀占 21 比特，其余 11 比特可用来区分主机或继续划分子网，例如划出一个 /24 子网。
 
 <a id="b39"></a>
 
 Before CIDR was adopted, the network portions of an IP address were constrained to be <span data-gap="437-10">[…]</span> or <span data-gap="437-11">[…]</span> in length, an addressing scheme known as <strong>classful addressing</strong>, since subnets with <span data-gap="437-12">[…]</span>, <span data-gap="437-13">[…]</span>, and <span data-gap="437-14">[…]</span> subnet addresses were known as class A, B, and C networks, respectively. The requirement that the subnet portion of an IP address be exactly <span data-gap="437-15">[…]</span> or <span data-gap="437-16">[…]</span> long turned out to be problematic for supporting the rapidly growing number of organizations with small and medium-sized subnets. A class C <span data-gap="437-17">[…]</span> subnet could accommodate only up to <span data-gap="437-18">[…]</span> hosts (two of the <span data-gap="437-19">[…]</span> addresses are reserved for special use)—too small for many organizations. However, a class B <span data-gap="437-20">[…]</span> subnet, which supports up to <span data-gap="437-21">[…]</span> hosts, was too large. Under classful addressing, an organization with, say, <span data-gap="437-22">[…]</span> hosts was typically allocated a class B <span data-gap="437-23">[…]</span> subnet address. This led to a rapid depletion of the class B address space and poor utilization of the assigned address space. For example, the organization that used a class B address for its <span data-gap="438-1">[…]</span> hosts was allocated enough of the address space for up to <span data-gap="438-2">[…]</span> interfaces—leaving more than <span data-gap="438-3">[…]</span> addresses that could not be used by other organizations.
 
-> [中文第 8 版第 242 页](../../references/net.pdf#page=242)　（仅供参校）第 8 版按预留两个特殊地址计算，C 类 /24 可容纳 2⁸ − 2 = 254 台主机，B 类 /16 可容纳 65 534 台，示例机构仅需 2 000 个地址，闲置超过 63 000 个。
+> 中文第 8 版第 242 页　（仅供参校）第 8 版按预留两个特殊地址计算，C 类 /24 可容纳 2⁸ − 2 = 254 台主机，B 类 /16 可容纳 65 534 台，示例机构仅需 2 000 个地址，闲置超过 63 000 个。
 
 <a id="b40"></a>
 
@@ -328,7 +328,7 @@ Given our discussion about Internet addresses and the <span style="border-bottom
 
 [Figure 4.25](net-4-3.md#b70) shows the operation of a NAT-enabled router. The NAT-enabled router, residing in the home, has an interface that is part of the home network on the right of [Figure 4.25](net-4-3.md#b70). Addressing within the home network is exactly as we have seen above—all four interfaces in the home network have the same subnet address of <span data-gap="447-1">[…]</span> The address space <span data-gap="447-2">[…]</span> is one of three portions of the IP address space that is reserved in \[RFC 1918\] for a <strong>private network</strong> or a <strong>realm with private addresses</strong>, such as the home network in [Figure 4.25](net-4-3.md#b70). A realm with private addresses refers to a network whose addresses only have meaning to devices within that network. To see why this is important, consider the fact that there are hundreds of thousands of home networks, many using the same address space, <span data-gap="447-3">[…]</span> Devices within a given home network can send packets to each other using <span data-gap="447-4">[…]</span> addressing. However, packets forwarded <em>beyond</em> the home network into the larger global Internet clearly cannot use these addresses (as either a source or a destination address) because there are hundreds of thousands of networks using this block of addresses. That is, the <span data-gap="447-5">[…]</span> addresses can only have meaning within the given home network. But if private addresses only have meaning within a given network, how is addressing handled when packets are sent to or received from the global Internet, where addresses are necessarily unique? The answer lies in understanding NAT.
 
-> [中文第 8 版第 245 页](../../references/net.pdf#page=245)　（仅供参校）第 8 版将家庭子网标为 10.0.0.0/24，它位于 RFC 1918 保留的专用地址块 10.0.0.0/8 中。
+> 中文第 8 版第 245 页　（仅供参校）第 8 版将家庭子网标为 10.0.0.0/24，它位于 RFC 1918 保留的专用地址块 10.0.0.0/8 中。
 
 <a id="b70"></a>
 
@@ -359,7 +359,7 @@ If all datagrams arriving at the NAT router from the WAN have the same destinati
 
 Consider the example in [Figure 4.25](net-4-3.md#b70). Suppose a user sitting in a home network behind host <span style="border-bottom:1px dotted currentColor" data-gap="448-1">10.0.0.1</span> requests a Web page on some Web server (port <span style="border-bottom:1px dotted currentColor" data-gap="448-2">80</span>) with IP address <span style="border-bottom:1px dotted currentColor" data-gap="448-3">128.119.40.186.</span> The host <span style="border-bottom:1px dotted currentColor" data-gap="448-4">10.0.0.1</span> assigns the (arbitrary) source port number <span style="border-bottom:1px dotted currentColor" data-gap="448-5">3345</span> and sends the datagram into the LAN. The NAT router receives the datagram, generates a new source port number <span style="border-bottom:1px dotted currentColor" data-gap="448-6">5001</span> for the datagram, replaces the source IP address with its WAN-side IP address <span style="border-bottom:1px dotted currentColor" data-gap="448-7">138.76.29.7,</span> and replaces the original source port number <span style="border-bottom:1px dotted currentColor" data-gap="448-8">3345</span> with the new source port number <span style="border-bottom:1px dotted currentColor" data-gap="448-9">5001.</span> When generating a new source port number, the NAT router can select any source port number that is not currently in the NAT translation table. (Note that because a port number field is <span data-gap="448-10">[…]</span> long, the NAT protocol can support over <span data-gap="448-11">[…]</span> simultaneous connections with a single WAN-side IP address for the router!) NAT in the router also adds an entry to its NAT translation table. The Web server, blissfully unaware that the arriving datagram containing the HTTP request has been manipulated by the NAT router, responds with a datagram whose destination address is the IP address of the NAT router, and whose destination port number is <span style="border-bottom:1px dotted currentColor" data-gap="448-12">5001.</span> When this datagram arrives at the NAT router, the router indexes the NAT translation table using the destination IP address and destination port number to obtain the appropriate IP address <span style="border-bottom:1px dotted currentColor" data-gap="448-13">(10.0.0.1)</span> and destination port number <span style="border-bottom:1px dotted currentColor" data-gap="448-14">(3345)</span> for the browser in the home network. The router then rewrites the datagram’s <span data-gap="449-1">[…]</span>
 
-> [中文第 8 版第 246 页](../../references/net.pdf#page=246)　（仅供参校）第 8 版举例时指出端口号占 16 比特，单个外网地址可对应超过 60 000 条并发连接，回包的目的地址和端口在本例中还原为 10.0.0.1 和 3345。
+> 中文第 8 版第 246 页　（仅供参校）第 8 版举例时指出端口号占 16 比特，单个外网地址可对应超过 60 000 条并发连接，回包的目的地址和端口在本例中还原为 10.0.0.1 和 3345。
 
 <a id="b74"></a>
 
@@ -461,7 +461,7 @@ As noted above, a comparison of [Figure 4.26](net-4-3.md#b93) with [Figure 4.17]
 
 - <em>Payload length.</em> This <span data-gap="454-4">[…]</span> value is treated as an unsigned integer giving the number of bytes in the <span style="border-bottom:1px dotted currentColor" data-gap="454-5">IPv6</span> datagram following the fixed-length, <span data-gap="454-6">[…]</span> datagram header.
 
-> [中文第 8 版第 249 页](../../references/net.pdf#page=249)　（仅供参校）第 8 版中 IPv6 的流量类型、流标签、有效载荷长度字段依次占 8、20、16 比特，有效载荷长度不计固定的 40 字节基本首部。
+> 中文第 8 版第 249 页　（仅供参校）第 8 版中 IPv6 的流量类型、流标签、有效载荷长度字段依次占 8、20、16 比特，有效载荷长度不计固定的 40 字节基本首部。
 
 <a id="b99"></a>
 

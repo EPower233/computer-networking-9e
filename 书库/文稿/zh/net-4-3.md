@@ -4,7 +4,7 @@
 
 > 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-4-3)
 
-[参校 · 中文第 8 版 · 4.3 网际协议](../../references/net.pdf#page=235)
+参校 · 中文第 8 版第 235 页 · 4.3 网际协议
 
 <a id="b0"></a>
 
@@ -30,7 +30,7 @@
 
 - 首部长度。由于 <span style="border-bottom:1px dotted currentColor" data-gap="429-5">IPv4</span> 数据报所含选项的数量可变（这些选项位于 <span style="border-bottom:1px dotted currentColor" data-gap="429-6">IPv4</span> 数据报首部中），因此需要用这 <span data-gap="429-7">[…]</span> 来确定有效载荷（例如封装在该数据报中的传输层报文段）在 IP 数据报中的实际起始位置。大多数 IP 数据报都不含选项，因此典型的 IP 数据报首部长度为 <span data-gap="429-8">[…]</span>。
 
-> [中文第 8 版第 236 页](../../references/net.pdf#page=236)　（仅供参校）第 8 版的 IPv4 首部长度字段占 4 比特，不含选项时首部通常为 20 字节。
+> 中文第 8 版第 236 页　（仅供参校）第 8 版的 IPv4 首部长度字段占 4 比特，不含选项时首部通常为 20 字节。
 
 <a id="b6"></a>
 
@@ -40,7 +40,7 @@
 
 - 数据报长度。这是 IP 数据报的总长度（首部加数据），以字节为单位。由于该字段长 <span data-gap="429-13">[…]</span>，IP 数据报的理论最大长度为 <span data-gap="429-14">[…]</span>。不过，数据报的长度很少超过 <span data-gap="429-15">[…]</span>，这样一个 IP 数据报就能装入最大长度的以太网帧的有效载荷字段。
 
-> [中文第 8 版第 236 页](../../references/net.pdf#page=236)　（仅供参校）第 8 版中总长度字段占 16 比特，数据报的理论上限为 65 535 字节，而以太网示例中的常见上限为 1 500 字节。
+> 中文第 8 版第 236 页　（仅供参校）第 8 版中总长度字段占 16 比特，数据报的理论上限为 65 535 字节，而以太网示例中的常见上限为 1 500 字节。
 
 <a id="b8"></a>
 
@@ -50,19 +50,19 @@
 
 - 生存时间。设置生存时间（TTL）字段，是为了确保数据报不会在网络中无休止地循环（例如，因存在持续很久的路由环路而循环）。数据报每经过一台路由器处理，该字段的值就减 1。如果 TTL 字段的值降到 <span data-gap="430-2">[…]</span>，路由器就必须丢弃该数据报。
 
-> [中文第 8 版第 236 页](../../references/net.pdf#page=236)　（仅供参校）第 8 版中，TTL 字段递减至 0 时，路由器必须丢弃该数据报。
+> 中文第 8 版第 236 页　（仅供参校）第 8 版中，TTL 字段递减至 0 时，路由器必须丢弃该数据报。
 
 <a id="b10"></a>
 
 - 协议。这个字段通常只在 IP 数据报到达最终目的地时才会用到。字段的值指明应将该 IP 数据报的数据部分交给哪个具体的传输层协议。例如，值为 <span data-gap="430-3">[…]</span> 表示将数据部分交给 TCP，值为 <span data-gap="430-4">[…]</span> 则表示将数据交给 UDP。所有可能取值的列表见 \[IANA Protocol Numbers 2025\]。注意，IP 数据报中协议号的作用与传输层报文段中端口号字段的作用类似。协议号把网络层与传输层连接起来，端口号则把传输层与应用层连接起来。我们将在 [第 6 章](net-6.md) 中看到，链路层帧中也有一个特殊字段，用来把链路层与网络层连接起来。
 
-> [中文第 8 版第 236 页](../../references/net.pdf#page=236)　（仅供参校）第 8 版举出的两个 IP 协议号为 6 和 17，分别对应 TCP 和 UDP。
+> 中文第 8 版第 236 页　（仅供参校）第 8 版举出的两个 IP 协议号为 6 和 17，分别对应 TCP 和 UDP。
 
 <a id="b11"></a>
 
 - 首部检验和。首部检验和帮助路由器检测收到的 IP 数据报中的比特差错。计算首部检验和时，将首部中每 <span data-gap="431-1">[…]</span> 看作一个数，并采用 <span data-gap="431-2">[…]</span> 反码运算将这些数相加。如 [第 3.3 节](net-3-3.md) 所述，将所得总和的 <span data-gap="431-3">[…]</span> 反码（称为因特网检验和）存入检验和字段。路由器为收到的每个 IP 数据报计算首部检验和。如果数据报首部携带的检验和与计算出的检验和不相等，就判定发生了差错。路由器通常会丢弃检测出差错的数据报。注意，由于 TTL 字段会发生变化，选项字段也可能变化，因此每台路由器都必须重新计算并存储检验和。\[RFC 1071\] 对快速计算因特网检验和的算法做了有趣的讨论。讲到这里，人们常问，为什么 TCP/IP 要在传输层和网络层都做差错检测呢？这样重复有几个原因。首先要注意，IP 层只对 IP 首部计算检验和，而 TCP/UDP 的检验和是针对整个 TCP/UDP 报文段计算的。其次，TCP/UDP 和 IP 不一定非得属于同一个协议栈。 原则上，TCP 可以运行在另一种网络层协议（例如 ATM）之上 \[Black 1995\]，IP 也可以携带并不打算交给 TCP/UDP 的数据。
 
-> [中文第 8 版第 237 页](../../references/net.pdf#page=237)　（仅供参校）第 8 版按每 2 字节一个数对 IP 首部做反码加法，再取和的反码作为首部检验和。
+> 中文第 8 版第 237 页　（仅供参校）第 8 版按每 2 字节一个数对 IP 首部做反码加法，再取和的反码作为首部检验和。
 
 <a id="b12"></a>
 
@@ -84,7 +84,7 @@
 
 注意，一个 IP 数据报的首部总长度为 <span data-gap="432-1">[…]</span>（假设没有选项）。如果数据报携带的是一个 TCP 报文段，那么每个数据报除了携带应用层报文外，还携带总长为 <span data-gap="432-2">[…]</span> 的首部（<span data-gap="432-3">[…]</span> 的 IP 首部加上 <span data-gap="432-4">[…]</span> 的 TCP 首部）。
 
-> [中文第 8 版第 237 页](../../references/net.pdf#page=237)　（仅供参校）第 8 版以无选项、无分片为例，IP 首部与 TCP 首部各占 20 字节，合计 40 字节。
+> 中文第 8 版第 237 页　（仅供参校）第 8 版以无选项、无分片为例，IP 首部与 TCP 首部各占 20 字节，合计 40 字节。
 
 <a id="b17"></a>
 
@@ -102,7 +102,7 @@
 
 每个 IP 地址的长度为 <span style="border-bottom:1px dotted currentColor" data-gap="433-1">32 位</span>（相当于 <span style="border-bottom:1px dotted currentColor" data-gap="433-2">4</span> 字节），因此总共有 <span data-gap="433-3">[…]</span> 个（约为 <span data-gap="433-4">[…]</span> 十亿个）可能的 IP 地址。这些地址通常用所谓的点分十进制记法来书写，即把地址中的每个字节写成十进制数，并用英文句点（点号）把各字节隔开。例如，考虑 IP 地址 <span style="border-bottom:1px dotted currentColor" data-gap="433-5">193.32.216.9</span>。其中，<span style="border-bottom:1px dotted currentColor" data-gap="433-6">193</span> 是地址中第一组 <span style="border-bottom:1px dotted currentColor" data-gap="433-7">8 位</span> 所对应的十进制数，<span style="border-bottom:1px dotted currentColor" data-gap="433-8">32</span> 是地址中第二组 <span style="border-bottom:1px dotted currentColor" data-gap="433-9">8 位</span> 所对应的十进制数，依此类推。因此，地址 <span style="border-bottom:1px dotted currentColor" data-gap="433-10">193.32.216.9</span> 用二进制表示为
 
-> [中文第 8 版第 238 页](../../references/net.pdf#page=238)　（仅供参校）第 8 版给出的 IPv4 地址总数为 2³²，约 40 亿。
+> 中文第 8 版第 238 页　（仅供参校）第 8 版给出的 IPv4 地址总数为 2³²，约 40 亿。
 
 <a id="b21"></a>
 
@@ -134,7 +134,7 @@
 
 用 IP 的术语来说，把三个主机接口和一个路由器接口互连起来的这个网络构成了一个子网 \[RFC 950\]。（因特网文献中也把子网称为 IP 网络，或简称为网络。）IP 编址为这个子网分配了一个地址 <span style="border-bottom:1px dotted currentColor" data-gap="434-1">223.1.1.0/24</span>，其中 <span data-gap="434-2">[…]</span> <span data-gap="434-3">[…]</span> 这种记法有时称为子网掩码，表示这个 <span style="border-bottom:1px dotted currentColor" data-gap="434-5">32 位</span> 数值最左边的 <span style="border-bottom:1px dotted currentColor" data-gap="434-4">24 位</span> 确定了子网地址。因此，子网 <span style="border-bottom:1px dotted currentColor" data-gap="434-6">223.1.1.0/24</span> 由三个主机接口 <span style="border-bottom:1px dotted currentColor" data-gap="434-7">（223.1.1.1、223.1.1.2</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="434-8">223.1.1.3）</span>，以及一个路由器接口 <span style="border-bottom:1px dotted currentColor" data-gap="434-9">（223.1.1.4）</span> 组成。任何新接入子网 <span style="border-bottom:1px dotted currentColor" data-gap="434-10">223.1.1.0/24</span> 的主机都必须有一个形如 <span data-gap="434-11">[…]</span> 的地址。[图 4.18](net-4-3.md#b26) 中还画出了另外两个子网，即网络 <span style="border-bottom:1px dotted currentColor" data-gap="434-12">223.1.2.0/24</span> 和子网 <span style="border-bottom:1px dotted currentColor" data-gap="434-13">223.1.3.0/24</span>。[图 4.19](net-4-3.md#b29) 展示了 [图 4.18](net-4-3.md#b26) 中的三个 IP 子网。
 
-> [中文第 8 版第 238 页](../../references/net.pdf#page=238)　（仅供参校）第 8 版使用 /24（读作 slash-24）表示由地址最左侧的 24 比特确定子网。
+> 中文第 8 版第 238 页　（仅供参校）第 8 版使用 /24（读作 slash-24）表示由地址最左侧的 24 比特确定子网。
 
 <a id="b29"></a>
 
@@ -148,7 +148,7 @@
 
 IP 对子网的定义并不限于将多台主机与一个路由器接口相连的以太网网段。为了更好地理解这一点，请看 [图 4.20](net-4-3.md#b33)，图中三台路由器通过点对点链路彼此相连。每台路由器都有三个接口，两条点对点链路各占一个接口，另一个接口用于将这台路由器直接连接到两台主机的广播链路。这里有哪些子网呢？其中三个子网 <span data-gap="435-1">[…]</span>、<span data-gap="435-2">[…]</span> 和 <span data-gap="435-3">[…]</span> 与我们在 [图 4.18](net-4-3.md#b26) 中见到的子网类似。但要注意，这个例子中还有另外三个子网。子网 <span data-gap="435-4">[…]</span> 由连接路由器 <span data-gap="435-5">[…]</span> 和 <span data-gap="435-6">[…]</span> 的接口组成，子网 <span data-gap="435-7">[…]</span> 由连接路由器 <span data-gap="435-8">[…]</span> 和 <span data-gap="435-9">[…]</span> 的接口组成，第三个子网 <span data-gap="435-10">[…]</span> 由连接路由器 <span data-gap="435-11">[…]</span> 和 <span data-gap="435-12">[…]</span> 的接口组成。对于由路由器和主机互连而成的一般系统，我们可以用下面的办法来确定系统中的子网。
 
-> [中文第 8 版第 239 页](../../references/net.pdf#page=239)　（仅供参校）第 8 版图 4-20 的三个主机子网为 223.1.1.0/24、223.1.2.0/24、223.1.3.0/24，R1–R2、R2–R3、R3–R1 的点对点子网依次为 223.1.9.0/24、223.1.8.0/24、223.1.7.0/24。
+> 中文第 8 版第 239 页　（仅供参校）第 8 版图 4-20 的三个主机子网为 223.1.1.0/24、223.1.2.0/24、223.1.3.0/24，R1–R2、R2–R3、R3–R1 的点对点子网依次为 223.1.9.0/24、223.1.8.0/24、223.1.7.0/24。
 
 <a id="b31"></a>
 
@@ -174,7 +174,7 @@ IP 对子网的定义并不限于将多台主机与一个路由器接口相连�
 
 因特网的地址分配策略称为无类别域间路由选择（CIDR，读作 cider）\[RFC 4632\]。CIDR 推广了子网编址的概念。和子网编址一样，<span style="border-bottom:1px dotted currentColor" data-gap="436-1">32 位</span> 的 IP 地址分成两部分，仍写成点分十进制形式 <span data-gap="436-2">[…]</span>，其中 <span style="border-bottom:1px dotted currentColor" data-gap="436-3"><em>x</em></span> 表示地址第一部分的比特数。
 
-> [中文第 8 版第 240 页](../../references/net.pdf#page=240)　（仅供参校）第 8 版用 a.b.c.d/x 表示地址，x 指示网络前缀的比特数。
+> 中文第 8 版第 240 页　（仅供参校）第 8 版用 a.b.c.d/x 表示地址，x 指示网络前缀的比特数。
 
 <a id="b37"></a>
 
@@ -184,13 +184,13 @@ IP 对子网的定义并不限于将多台主机与一个路由器接口相连�
 
 地址中剩下的 <span data-gap="437-4">[…]</span> 可以看作用来区分组织内部各台设备的部分，这些设备都具有相同的网络前缀。组织内部的路由器在转发分组时，就要考虑这些比特。这些低位比特可以有（也可以没有）前面讨论过的那种进一步划分子网的结构。例如，假设 CIDR 地址 <span data-gap="437-6">[…]</span> 的前 <span data-gap="437-5">[…]</span> 指定了组织的网络前缀，该组织所有设备的 IP 地址都共有这个前缀。那么，剩下的 <span data-gap="437-7">[…]</span> 就标识组织内的具体主机。根据组织的内部结构，可以像前面讨论的那样，使用最右边的这 <span data-gap="437-8">[…]</span> 个比特在组织内划分子网。例如，<span data-gap="437-9">[…]</span> 可以指该组织内部的某个特定子网。
 
-> [中文第 8 版第 241 页](../../references/net.pdf#page=241)　（仅供参校）第 8 版以 a.b.c.d/21 为例，网络前缀占 21 比特，其余 11 比特可用来区分主机或继续划分子网，例如划出一个 /24 子网。
+> 中文第 8 版第 241 页　（仅供参校）第 8 版以 a.b.c.d/21 为例，网络前缀占 21 比特，其余 11 比特可用来区分主机或继续划分子网，例如划出一个 /24 子网。
 
 <a id="b39"></a>
 
 在采用 CIDR 之前，IP 地址网络部分的长度只能是 <span data-gap="437-10">[…]</span> 或 <span data-gap="437-11">[…]</span>。这种编址方案称为分类编址，因为子网地址长度为 <span data-gap="437-12">[…]</span>、<span data-gap="437-13">[…]</span> 和 <span data-gap="437-14">[…]</span> 的子网分别称为 A 类、B 类和 C 类网络。随着拥有中小型子网的组织数量迅速增长，要求 IP 地址的子网部分长度必须恰好为 <span data-gap="437-15">[…]</span> 或 <span data-gap="437-16">[…]</span> 的做法暴露出了问题。一个 C 类 <span data-gap="437-17">[…]</span> 子网最多只能容纳 <span data-gap="437-18">[…]</span> 台主机（<span data-gap="437-19">[…]</span> 个地址中有两个留作特殊用途），对许多组织来说太小了。然而，一个 B 类 <span data-gap="437-20">[…]</span> 子网最多可以支持 <span data-gap="437-21">[…]</span> 台主机，又太大了。采用分类编址时，比方说，一个有 <span data-gap="437-22">[…]</span> 台主机的组织通常会获分配一个 B 类 <span data-gap="437-23">[…]</span> 子网地址。这使 B 类地址空间迅速耗尽，已分配的地址空间利用率却很低。例如，那个为 <span data-gap="438-1">[…]</span> 台主机使用一个 B 类地址的组织，分得的地址空间足以供多达 <span data-gap="438-2">[…]</span> 个接口使用，结果有超过 <span data-gap="438-3">[…]</span> 个地址闲置着，其他组织却无法使用。
 
-> [中文第 8 版第 242 页](../../references/net.pdf#page=242)　（仅供参校）第 8 版按预留两个特殊地址计算，C 类 /24 可容纳 2⁸ − 2 = 254 台主机，B 类 /16 可容纳 65 534 台，示例机构仅需 2 000 个地址，闲置超过 63 000 个。
+> 中文第 8 版第 242 页　（仅供参校）第 8 版按预留两个特殊地址计算，C 类 /24 可容纳 2⁸ − 2 = 254 台主机，B 类 /16 可容纳 65 534 台，示例机构仅需 2 000 个地址，闲置超过 63 000 个。
 
 <a id="b40"></a>
 
@@ -328,7 +328,7 @@ DHCP 报文
 
 [图 4.25](net-4-3.md#b70) 展示了一台启用了 NAT 的路由器的工作过程。这台路由器位于家中，它的一个接口属于 [图 4.25](net-4-3.md#b70) 右侧的家庭网络。家庭网络内部的编址方式与我们前面看到的完全相同，家庭网络中的四个接口都有相同的子网地址 <span data-gap="447-1">[…]</span>。\[RFC 1918\] 从 IP 地址空间中划出三个地址块，保留给专用网络或使用专用地址的地址域（如 [图 4.25](net-4-3.md#b70) 中的家庭网络），<span data-gap="447-2">[…]</span> 就是其中之一。所谓使用专用地址的地址域，是指其中的地址只对该网络内部的设备有意义的网络。要理解这一点为什么重要，不妨想想，成千上万的家庭网络中有许多都使用同一个地址空间 <span data-gap="447-3">[…]</span>。在某个家庭网络内部，各设备可以使用 <span data-gap="447-4">[…]</span> 编址相互发送分组。但转发到家庭网络之外、进入更广阔的全球因特网的分组，显然不能把这些地址用作源地址或目的地址，因为有数十万个网络都在使用这个地址块。也就是说，<span data-gap="447-5">[…]</span> 地址只能在给定的家庭网络内部有意义。 可是，如果专用地址只在某个特定网络内部有意义，那么向全球因特网发送分组或从中接收分组时，该怎样处理编址问题呢？毕竟全球因特网上的地址必须是唯一的。理解了 NAT，你就知道答案了。
 
-> [中文第 8 版第 245 页](../../references/net.pdf#page=245)　（仅供参校）第 8 版将家庭子网标为 10.0.0.0/24，它位于 RFC 1918 保留的专用地址块 10.0.0.0/8 中。
+> 中文第 8 版第 245 页　（仅供参校）第 8 版将家庭子网标为 10.0.0.0/24，它位于 RFC 1918 保留的专用地址块 10.0.0.0/8 中。
 
 <a id="b70"></a>
 
@@ -359,7 +359,7 @@ NAT 转换表
 
 考虑 [图 4.25](net-4-3.md#b70) 中的例子。假设家庭网络中的一位用户通过主机 <span style="border-bottom:1px dotted currentColor" data-gap="448-1">10.0.0.1</span>，向 IP 地址为 <span style="border-bottom:1px dotted currentColor" data-gap="448-3">128.119.40.186</span> 的某台 Web 服务器（端口 <span style="border-bottom:1px dotted currentColor" data-gap="448-2">80</span>）请求一个 Web 页面。主机 <span style="border-bottom:1px dotted currentColor" data-gap="448-4">10.0.0.1</span> 分配一个（任意选取的）源端口号 <span style="border-bottom:1px dotted currentColor" data-gap="448-5">3345</span>，并将数据报发送到局域网。NAT 路由器收到数据报，为它生成一个新的源端口号 <span style="border-bottom:1px dotted currentColor" data-gap="448-6">5001</span>，把源 IP 地址换成自己的广域网侧 IP 地址 <span style="border-bottom:1px dotted currentColor" data-gap="448-7">138.76.29.7</span>，再把原来的源端口号 <span style="border-bottom:1px dotted currentColor" data-gap="448-8">3345</span> 换成新的源端口号 <span style="border-bottom:1px dotted currentColor" data-gap="448-9">5001</span>。生成新源端口号时，NAT 路由器可以选取当前 NAT 转换表中尚未使用的任意源端口号。（注意，由于端口号字段长 <span data-gap="448-10">[…]</span>，使用 NAT 协议的路由器只需一个广域网侧 IP 地址，就能同时支持超过 <span data-gap="448-11">[…]</span> 条连接！）路由器中的 NAT 还会在 NAT 转换表中添加一个表项。 Web 服务器全然不知携带 HTTP 请求到达的数据报已经被 NAT 路由器改动过，它发回一个数据报作为响应，其中目的地址为 NAT 路由器的 IP 地址，目的端口号为 <span style="border-bottom:1px dotted currentColor" data-gap="448-12">5001</span>。这个数据报到达 NAT 路由器时，路由器用目的 IP 地址和目的端口号作为索引查找 NAT 转换表，得到家庭网络中该浏览器对应的 IP 地址 <span style="border-bottom:1px dotted currentColor" data-gap="448-13">（10.0.0.1）</span> 和目的端口号 <span style="border-bottom:1px dotted currentColor" data-gap="448-14">（3345）</span>。随后，路由器改写数据报的 <span data-gap="449-1">[…]</span>
 
-> [中文第 8 版第 246 页](../../references/net.pdf#page=246)　（仅供参校）第 8 版举例时指出端口号占 16 比特，单个外网地址可对应超过 60 000 条并发连接，回包的目的地址和端口在本例中还原为 10.0.0.1 和 3345。
+> 中文第 8 版第 246 页　（仅供参校）第 8 版举例时指出端口号占 16 比特，单个外网地址可对应超过 60 000 条并发连接，回包的目的地址和端口在本例中还原为 10.0.0.1 和 3345。
 
 <a id="b74"></a>
 
@@ -461,7 +461,7 @@ IDS 可以提供进一步的保护。IDS 通常部署在网络边界处，执行
 
 - 有效载荷长度。这个长度为 <span data-gap="454-4">[…]</span> 的值按无符号整数解释，给出 <span style="border-bottom:1px dotted currentColor" data-gap="454-5">IPv6</span> 数据报中位于固定长度为 <span data-gap="454-6">[…]</span> 的数据报首部之后的字节数。
 
-> [中文第 8 版第 249 页](../../references/net.pdf#page=249)　（仅供参校）第 8 版中 IPv6 的流量类型、流标签、有效载荷长度字段依次占 8、20、16 比特，有效载荷长度不计固定的 40 字节基本首部。
+> 中文第 8 版第 249 页　（仅供参校）第 8 版中 IPv6 的流量类型、流标签、有效载荷长度字段依次占 8、20、16 比特，有效载荷长度不计固定的 40 字节基本首部。
 
 <a id="b99"></a>
 

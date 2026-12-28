@@ -4,7 +4,7 @@
 
 > 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-7-5)
 
-[参校 · 中文第 8 版 · 7.5 移动性管理原理](../../references/net.pdf#page=399)
+参校 · 中文第 8 版第 399 页 · 7.5 移动性管理原理
 
 <a id="b0"></a>
 
@@ -98,7 +98,7 @@
 
 我们在 [第 7.3.2 节](net-7-3.md#b46)（[图 7.22](net-7-3.md#b59)）中了解到，传统的 WiFi 网络称为基本服务集（BSS），其中包含一个 AP 以及连接到该 AP 的一个或多个无线设备。[图 7.44](net-7-5.md#b22) 展示了扩展服务集（ESS）的概念。ESS 由多个 BSS（例如 <span style="border-bottom:1px dotted currentColor" data-gap="777-3">BSS<sub>2</sub></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="777-4">BSS<sub>3</sub></span>）及其接入点集合（例如 [图 7.44](net-7-5.md#b22) 中的 <span style="border-bottom:1px dotted currentColor" data-gap="777-5">AP<sub>2</sub></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="777-6">AP<sub>3</sub></span>）组成。假设 ESS 中的每个 AP 都使用相同的 SSID，那么无论从设备角度看还是从网络层角度看，ESS 在逻辑上都只是一个无线局域网，因为其中的设备和 AP 都位于同一个第 <span data-gap="777-7">[…]</span> 层子网内。事实上，从网络层的角度看，在 [图 7.44](net-7-5.md#b22) 中的 <span style="border-bottom:1px dotted currentColor" data-gap="777-8">BSS<sub>2</sub></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="777-9">BSS<sub>3</sub></span> 之间移动的设备甚至算不上在移动，因为它从未离开自己所在的子网！IEEE 802.11 标准引入了快速基本服务集转换（FT），以加快设备在 ESS 内的各 AP 之间移动时的 <span data-gap="777-10">[…]</span> 身份鉴别过程，同时允许 AP 向设备推荐 ESS 内其他可能适合它连接的 AP。
 
-> [中文第 8 版第 385 页](../../references/net.pdf#page=385)　（仅供参校）第 8 版用 H1 从 BSS1 移到 BSS2 说明跨接入点切换时保持 IP 地址的条件，即设备仍在同一 IP 子网内。本版采用图 7.44 的扩展服务集示例，应按本版图中的编号阅读。
+> 中文第 8 版第 385 页　（仅供参校）第 8 版用 H1 从 BSS1 移到 BSS2 说明跨接入点切换时保持 IP 地址的条件，即设备仍在同一 IP 子网内。本版采用图 7.44 的扩展服务集示例，应按本版图中的编号阅读。
 
 <a id="b22"></a>
 
@@ -172,7 +172,7 @@
 
 既然移动 IP 已经有了技术解决方案，阻碍其部署的原因也许是缺少足以推动部署的商业需求和使用场景 \[Arkko 2012\]，再加上蜂窝网络抢占了先机，及时开发并部署了其他移动性解决方案。回想一下，早在 25 年前，<span data-gap="782-2">[…]</span> 蜂窝网络就已经为移动语音服务（移动用户的“杀手级应用”）提供了解决方案，全球移动数据服务也已初具雏形。这些服务的背后是用户向归属网络运营商付费订购服务的模式，以及运营商之间的商业协议和付款安排。正是这些安排让用户得以从归属网络漫游到受访网络。传统因特网缺少这样一套支持漫游的商业基础设施。
 
-> [中文第 8 版第 409 页](../../references/net.pdf#page=409)　（仅供参校）第 8 版第 7.6.2 节单列移动 IP，写作时称相关协议已标准化 20 多年。本版将其并入移动性讨论，时间表述已更新，不应沿用旧版年数。
+> 中文第 8 版第 409 页　（仅供参校）第 8 版第 7.6.2 节单列移动 IP，写作时称相关协议已标准化 20 多年。本版将其并入移动性讨论，时间表述已更新，不应沿用旧版年数。
 
 <a id="b39"></a>
 

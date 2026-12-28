@@ -26,7 +26,7 @@ The most important changes in this ninth edition are the following:
 
 <a id="b5"></a>
 
-- <strong>[Chapter 1](net-1.md)</strong> has been updated to reflect the ever-expanding reach and use of the Internet and its applications. A recent trend now reflected in both [Chapters 1](net-1.md) and 2 is the continuing evolution of the Internet’s structure in which user applications communicate with numerous small-scale servers over a multi-tiered Internet topology to a flatter structure in which applications increasingly communicate with servers located close to end users in datacenters operated by “hyperscalars” or in large content distribution networks.
+- <strong>[Chapter 1](net-1.md)</strong> has been updated to reflect the ever-expanding reach and use of the Internet and its applications. A recent trend now reflected in both [Chapters 1](net-1.md) and [2](net-2.md) is the continuing evolution of the Internet’s structure in which user applications communicate with numerous small-scale servers over a multi-tiered Internet topology to a flatter structure in which applications increasingly communicate with servers located close to end users in datacenters operated by “hyperscalars” or in large content distribution networks.
 
 <a id="b6"></a>
 
@@ -126,7 +126,7 @@ Student resources are available on the Companion Website (CW) at http://pearson.
 
 <a id="b30"></a>
 
-- <em>Publisher’s Web site</em>. The Companion Website contains VideoNotes— video presentations of important topics throughout the book done by the authors, as well as walkthroughs of solutions to problems similar to those at the end of the chapter. We’ve seeded the Website with VideoNotes and online problems for [Chapters 1](net-1.md) through 5. As in earlier editions, the Website contains the interactive animations that illustrate many key networking concepts. Professors can integrate these interactive features into their lectures or use them as mini labs.
+- <em>Publisher’s Web site</em>. The Companion Website contains VideoNotes— video presentations of important topics throughout the book done by the authors, as well as walkthroughs of solutions to problems similar to those at the end of the chapter. We’ve seeded the Website with VideoNotes and online problems for [Chapters 1](net-1.md) through [5](net-5.md). As in earlier editions, the Website contains the interactive animations that illustrate many key networking concepts. Professors can integrate these interactive features into their lectures or use them as mini labs.
 
 <a id="b31"></a>
 
@@ -162,7 +162,7 @@ We provide a complete supplements package to aid instructors in teaching this co
 
 <a id="b39"></a>
 
-The first chapter of this text presents a self-contained overview of computer networking. Introducing many key concepts and terminology, this chapter sets the stage for the rest of the book. All of the other chapters directly depend on this first chapter. After completing [Chapter 1](net-1.md), we recommend instructors cover [Chapters 2](net-2.md) through 6 in sequence, following our top-down philosophy. Each of these five chapters leverages material from the preceding chapters. After completing the first six chapters, the instructor has quite a bit of flexibility. There are no interdependencies among the last two chapters, so they can be taught in any order. However, the last two chapters depends on the material in the first six chapters. Many instructors first teach the first six chapters and then teach one of the last two chapters for “dessert.”
+The [first chapter](net-1.md) of this text presents a self-contained overview of computer networking. Introducing many key concepts and terminology, this chapter sets the stage for the rest of the book. All of the other chapters directly depend on this [first chapter](net-1.md). After completing [Chapter 1](net-1.md), we recommend instructors cover [Chapters 2](net-2.md) through [6](net-6.md) in sequence, following our top-down philosophy. Each of these five chapters leverages material from the preceding chapters. After completing the first six chapters, the instructor has quite a bit of flexibility. There are no interdependencies among the last two chapters, so they can be taught in any order. However, the last two chapters depends on the material in the first six chapters. Many instructors first teach the first six chapters and then teach one of the last two chapters for “dessert.”
 
 <a id="b40"></a>
 

@@ -4,7 +4,7 @@
 
 > 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-5-4)
 
-[参校 · 中文第 8 版 · 5.4 ISP 之间的路由选择和 BGP](../../references/net.pdf#page=281)
+参校 · 中文第 8 版第 281 页 · 5.4 ISP 之间的路由选择和 BGP
 
 <a id="b0"></a>
 
@@ -30,7 +30,7 @@ BGP 可以说是因特网所有协议中最重要的一个（唯一能与之争�
 
 在 BGP 中，分组的路由选择以 CIDR 前缀为目的地，每个前缀代表一个子网或一组子网，无须具体到某个目的地址。在 BGP 的世界里，目的地可以写成 <span data-gap="512-1">[…]</span> 这样的形式，本例中它包含 <span data-gap="512-2">[…]</span> 个 IP 地址。因此，路由器的转发表会有形如 <span data-gap="512-3">[…]</span> 的表项，其中 <span data-gap="512-4">[…]</span> 是一个前缀（如 <span data-gap="512-5">[…]</span>），<span data-gap="512-6">[…]</span> 是路由器某个接口的接口号。
 
-> [中文第 8 版第 281 页](../../references/net.pdf#page=281)　（仅供参校）第 8 版的示例前缀为 138.16.68/22，包含 1 024 个地址，转发表项 (x,I) 中 x 为前缀，I 为接口号。
+> 中文第 8 版第 281 页　（仅供参校）第 8 版的示例前缀为 138.16.68/22，包含 1 024 个地址，转发表项 (x,I) 中 x 为前缀，I 为接口号。
 
 <a id="b6"></a>
 
@@ -56,7 +56,7 @@ BGP 可以说是因特网所有协议中最重要的一个（唯一能与之争�
 
 考虑 [图 5.8](net-5-4.md#b13) 所示的网络。可以看到，这个简单网络有三个自治系统，分别是 <span style="border-bottom:1px dotted currentColor" data-gap="513-1">AS1、AS2</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="513-2">AS3</span>。如图所示，<span style="border-bottom:1px dotted currentColor" data-gap="513-3">AS3</span> 包含一个前缀为 <span style="border-bottom:1px dotted currentColor" data-gap="513-4"><em>x</em></span> 的子网。在每个 AS 中，路由器分为网关路由器和内部路由器两类。网关路由器位于 AS 边缘，直接连接到其他 AS 中的一台或多台路由器。内部路由器只连接本 AS 内部的主机和路由器。例如，在 <span data-gap="513-5">[…]</span> 中，路由器 <span data-gap="513-6">[…]</span> 是网关路由器，路由器 <span data-gap="513-7">[…]</span>、<span data-gap="513-8">[…]</span> 和 <span data-gap="513-9">[…]</span> 是内部路由器。
 
-> [中文第 8 版第 282 页](../../references/net.pdf#page=282)　（仅供参校）第 8 版图 5-8 以 AS1 为例，1c 是网关路由器，1a、1b、1d 是内部路由器，后面添加新链路之前的拓扑适用这一划分。
+> 中文第 8 版第 282 页　（仅供参校）第 8 版图 5-8 以 AS1 为例，1c 是网关路由器，1a、1b、1d 是内部路由器，后面添加新链路之前的拓扑适用这一划分。
 
 <a id="b13"></a>
 
@@ -74,7 +74,7 @@ BGP 可以说是因特网所有协议中最重要的一个（唯一能与之争�
 
 上一段关于通告 BGP 可达性信息的讨论应该已经讲清了大致思路，但还不够精确，因为实际上相互发送报文的是路由器，自治系统本身并不发送报文。为了弄清这一点，我们重新考察 [图 5.8](net-5-4.md#b13) 中的例子。在 BGP 中，路由器两两之间通过使用 <span data-gap="514-1">[…]</span> 号端口的半永久性 TCP 连接交换路由信息。每条这样的 TCP 连接，连同通过该连接发送的所有 BGP 报文，统称为一条 BGP 连接。进一步说，跨越两个 AS 的 BGP 连接称为外部 BGP（eBGP）连接，同一 AS 内部的路由器之间的 BGP 会话称为内部 BGP（iBGP）连接。[图 5.9](net-5-4.md#b17) 给出了 [图 5.8](net-5-4.md#b13) 所示网络中 BGP 连接的例子。通常，每条直接连接不同 AS 中网关路由器的链路上都有一条 eBGP 连接。因此，在 [图 5.9](net-5-4.md#b17) 中，网关路由器 <span style="border-bottom:1px dotted currentColor" data-gap="514-2">1c</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="514-3">2a</span> 之间有一条 eBGP 连接，网关路由器 <span style="border-bottom:1px dotted currentColor" data-gap="514-4">2c</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="514-5">3a</span> 之间也有一条 eBGP 连接。
 
-> [中文第 8 版第 282 页](../../references/net.pdf#page=282)　（仅供参校）第 8 版在此给出的 BGP 会话使用 TCP 端口 179。
+> 中文第 8 版第 282 页　（仅供参校）第 8 版在此给出的 BGP 会话使用 TCP 端口 179。
 
 <a id="b17"></a>
 
@@ -92,7 +92,7 @@ BGP 可以说是因特网所有协议中最重要的一个（唯一能与之争�
 
 传播可达性信息需要同时使用 iBGP 和 eBGP 会话。再次考虑向 <span style="border-bottom:1px dotted currentColor" data-gap="514-7">AS1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="514-8">AS2</span> 中的所有路由器通告前缀 <span style="border-bottom:1px dotted currentColor" data-gap="514-6"><em>x</em></span> 的可达性信息的过程。首先，网关路由器 <span style="border-bottom:1px dotted currentColor" data-gap="514-9">3a</span> 向网关路由器 <span style="border-bottom:1px dotted currentColor" data-gap="515-2">2c</span> 发送 eBGP 报文 <span data-gap="515-1">[…]</span>。随后，网关路由器 <span style="border-bottom:1px dotted currentColor" data-gap="515-3">2c</span> 向 <span style="border-bottom:1px dotted currentColor" data-gap="515-5">AS2</span> 中所有其他路由器（包括网关路由器 <span style="border-bottom:1px dotted currentColor" data-gap="515-6">2a</span>）发送 iBGP 报文“<span data-gap="515-4">[…]</span>”。接着，网关路由器 <span style="border-bottom:1px dotted currentColor" data-gap="515-7">2a</span> 向网关路由器 <span style="border-bottom:1px dotted currentColor" data-gap="515-9">1c</span> 发送 eBGP 报文 <span data-gap="515-8">[…]</span>。最后，网关路由器 <span style="border-bottom:1px dotted currentColor" data-gap="515-10">1c</span> 使用 iBGP 向 <span style="border-bottom:1px dotted currentColor" data-gap="515-12">AS1</span> 中的所有路由器发送报文 <span data-gap="515-11">[…]</span>。这个过程完成后，<span style="border-bottom:1px dotted currentColor" data-gap="515-13">AS1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="515-14">AS2</span> 中的每台路由器都知道了 <span style="border-bottom:1px dotted currentColor" data-gap="515-15"><em>x</em></span> 的存在，也知道了一条通往 <span data-gap="515-16">[…]</span> 的 AS 路径。
 
-> [中文第 8 版第 282 页](../../references/net.pdf#page=282)　（仅供参校）第 8 版例中 3a 向 2c 通告「AS3 x」，2c 在 AS2 内转发该通告，随后 2a 向 1c 通告「AS2 AS3 x」，1c 再向 AS1 内部传播。
+> 中文第 8 版第 282 页　（仅供参校）第 8 版例中 3a 向 2c 通告「AS3 x」，2c 在 AS2 内转发该通告，随后 2a 向 1c 通告「AS2 AS3 x」，1c 再向 AS1 内部传播。
 
 <a id="b20"></a>
 
@@ -122,7 +122,7 @@ BGP 可以说是因特网所有协议中最重要的一个（唯一能与之争�
 
 NEXT-HOP 属性有一个微妙而重要的用途，它是连接 AS 间路由选择协议与 AS 内部路由选择协议的关键纽带。NEXT-HOP 是 AS-PATH 起点处的路由器接口的 IP 地址。为了深入理解这个属性，我们再次参看 [图 5.10](net-5-4.md#b25)。如 [图 5.10](net-5-4.md#b25) 所示，从 <span style="border-bottom:1px dotted currentColor" data-gap="516-2">AS1</span> 经过 <span style="border-bottom:1px dotted currentColor" data-gap="516-3">AS2</span> 到 x 的路由 <span data-gap="516-1">[…]</span>，其 NEXT-HOP 属性为路由器 <span style="border-bottom:1px dotted currentColor" data-gap="516-4">2a</span> 左侧接口的 IP 地址。从 <span style="border-bottom:1px dotted currentColor" data-gap="516-6">AS1</span> 绕过 <span style="border-bottom:1px dotted currentColor" data-gap="516-8">AS2</span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="516-7"><em>x</em></span> 的路由 <span data-gap="516-5">[…]</span>，其 NEXT-HOP 属性为路由器 <span style="border-bottom:1px dotted currentColor" data-gap="516-9">3d</span> 最左侧接口的 IP 地址。总之，在这个简化的例子中，<span style="border-bottom:1px dotted currentColor" data-gap="516-10">AS1</span> 中的每台路由器都会获知通往前缀 <span style="border-bottom:1px dotted currentColor" data-gap="516-11"><em>x</em></span> 的两条 BGP 路由。
 
-> [中文第 8 版第 284 页](../../references/net.pdf#page=284)　（仅供参校）第 8 版中，经过 AS2 的路由「AS2 AS3 x」以 2a 左侧接口地址为 NEXT-HOP，直达 AS3 的路由「AS3 x」以 3d 最左侧接口地址为 NEXT-HOP。
+> 中文第 8 版第 284 页　（仅供参校）第 8 版中，经过 AS2 的路由「AS2 AS3 x」以 2a 左侧接口地址为 NEXT-HOP，直达 AS3 的路由「AS3 x」以 3d 最左侧接口地址为 NEXT-HOP。
 
 <a id="b27"></a>
 
@@ -148,7 +148,7 @@ NEXT-HOP 属性有一个微妙而重要的用途，它是连接 AS 间路由选�
 
 考虑 [图 5.10](net-5-4.md#b25) 所示网络中的路由器 <span data-gap="517-1">[…]</span>。如刚才所述，这台路由器会获知两条可以到达前缀 <span style="border-bottom:1px dotted currentColor" data-gap="517-2"><em>x</em></span> 的 BGP 路由。采用热土豆路由选择时，路由器会比较到各条候选路由起点处的 NEXT-HOP 路由器的开销，选择开销最低的那条路由。在这个例子中，路由器 <span data-gap="517-3">[…]</span> 会查阅自己的 AS 内部路由信息，找出到 NEXT-HOP 路由器 <span style="border-bottom:1px dotted currentColor" data-gap="517-4">2a</span> 的 AS 内部最低开销路径，以及到 NEXT-HOP 路由器 <span style="border-bottom:1px dotted currentColor" data-gap="517-5">3d</span> 的 AS 内部最低开销路径，比较这两条路径的开销，选择开销较低的路径所对应的路由。例如，假设开销定义为经过的链路数。那么，从路由器 <span data-gap="517-6">[…]</span> 到路由器 <span style="border-bottom:1px dotted currentColor" data-gap="517-7">2a</span> 的最低开销为 <span data-gap="517-8">[…]</span>，从路由器 <span data-gap="517-9">[…]</span> 到路由器 <span style="border-bottom:1px dotted currentColor" data-gap="517-10">3d</span> 的最低开销为 <span data-gap="517-11">[…]</span>，因此将选中路由器 <span style="border-bottom:1px dotted currentColor" data-gap="517-12">2a</span>。随后，路由器 <span data-gap="517-13">[…]</span> 查阅自己的转发表（由 AS 内部路由选择算法配置），找到通往路由器 <span style="border-bottom:1px dotted currentColor" data-gap="517-15">2a</span> 的最低开销路径上的接口 <span data-gap="517-14">[…]</span>。接着，它将 <span data-gap="517-16">[…]</span> 加入自己的转发表。
 
-> [中文第 8 版第 284 页](../../references/net.pdf#page=284)　（仅供参校）第 8 版例中，1b 比较开销 2 和 3，选择 2a 并添加表项 (x,I)。旧版在第二个开销处写成 2d，与同段前文的下一跳 3d 不一致。
+> 中文第 8 版第 284 页　（仅供参校）第 8 版例中，1b 比较开销 2 和 3，选择 2a 并添加表项 (x,I)。旧版在第二个开销处写成 2d，与同段前文的下一跳 3d 不一致。
 
 <a id="b33"></a>
 
@@ -178,7 +178,7 @@ NEXT-HOP 属性有一个微妙而重要的用途，它是连接 AS 间路由选�
 
 热土豆路由选择的基本思想是，让路由器 <span data-gap="517-17">[…]</span> 尽快（更准确地说，以尽可能低的开销）将分组送出自己所在的 AS，无须考虑分组离开本 AS 后到达目的地所需的开销。在“热土豆路由选择”这个名称中，分组好比手里拿着的一颗烫手的热土豆。因为烫得厉害，你想尽快把它递给另一个人（另一个 AS）。所以，热土豆路由选择是一种自私的算法，它力求降低本 AS 内部的开销，却不考虑端到端开销中本 AS 以外的其他部分。注意，采用热土豆路由选择时，同一 AS 中的两台路由器可能会为同一个前缀选择两条不同的 AS 路径。例如，我们刚刚看到，路由器 <span data-gap="518-1">[…]</span> 会经由 <span style="border-bottom:1px dotted currentColor" data-gap="518-2">AS2</span> 把分组发往 <span style="border-bottom:1px dotted currentColor" data-gap="518-3"><em>x</em></span>。然而，路由器 <span data-gap="518-4">[…]</span> 会绕过 <span style="border-bottom:1px dotted currentColor" data-gap="518-5">AS2</span>，将分组直接发送到 <span data-gap="518-6">[…]</span>，再到达 <span data-gap="518-7">[…]</span>。
 
-> [中文第 8 版第 284 页](../../references/net.pdf#page=284)　（仅供参校）第 8 版用 1b 和 1d 对比同一 AS 内的不同选择，前者经 AS2 到达 x，后者绕过 AS2，直接向 AS3 转发。
+> 中文第 8 版第 284 页　（仅供参校）第 8 版用 1b 和 1d 对比同一 AS 内的不同选择，前者经 AS2 到达 x，后者绕过 AS2，直接向 AS3 转发。
 
 <a id="b40"></a>
 
@@ -208,7 +208,7 @@ NEXT-HOP 属性有一个微妙而重要的用途，它是连接 AS 间路由选�
 
 举个例子，再来考虑 [图 5.10](net-5-4.md#b25) 中的路由器 <span data-gap="519-1">[…]</span>。回想一下，通往前缀 <span style="border-bottom:1px dotted currentColor" data-gap="519-2"><em>x</em></span> 的 BGP 路由恰有两条，一条经过 <span style="border-bottom:1px dotted currentColor" data-gap="519-3">AS2</span>，另一条绕过 <span style="border-bottom:1px dotted currentColor" data-gap="519-4">AS2</span>。还记得，如果只采用热土豆路由选择，那么 BGP 就会让分组经由 <span style="border-bottom:1px dotted currentColor" data-gap="519-5">AS2</span> 到达前缀 x。但在上述路由选择算法中，规则 <span style="border-bottom:1px dotted currentColor" data-gap="519-6">2</span> 先于规则 <span style="border-bottom:1px dotted currentColor" data-gap="519-7">3</span> 应用，使得 BGP 选中绕过 <span style="border-bottom:1px dotted currentColor" data-gap="519-8">AS2</span> 的路由，因为这条路由的 AS 路径更短。由此可见，采用上述路由选择算法时，BGP 就不再是一种自私的算法了，它优先寻找 AS 路径较短的路由（因而很可能缩短端到端时延）。
 
-> [中文第 8 版第 285 页](../../references/net.pdf#page=285)　（仅供参校）第 8 版以 1b 说明选择规则的先后次序，先比较 AS-PATH 长度时会绕过 AS2，与只按热土豆原则决策的结果不同。
+> 中文第 8 版第 285 页　（仅供参校）第 8 版以 1b 说明选择规则的先后次序，先比较 AS-PATH 长度时会绕过 AS2，与只按热土豆原则决策的结果不同。
 
 <a id="b47"></a>
 
@@ -310,7 +310,7 @@ NEXT-HOP 属性有一个微妙而重要的用途，它是连接 AS 间路由选�
 
 要实现这些目标，首先需要接入因特网，为此你要与本地 ISP 签订合同并连接到它的网络。你的公司将有一台网关路由器，它将连接到本地 ISP 的一台路由器。这条连接可以是利用现有电话基础设施建立的 DSL 连接，也可以是通往 ISP 路由器的租用线路，还可以采用[第 1 章](net-1.md)中所述的许多其他接入方案之一。在最简单的情况下，本地 ISP 还会给你提供一个 IP 地址范围，例如包含 <span data-gap="525-2">[…]</span> 个地址的一个 <span data-gap="525-1">[…]</span> 地址范围。有了物理连接和 IP 地址范围之后，你要从该地址范围中为 Web 服务器、邮件服务器、DNS 服务器和网关路由器各分配一个 IP 地址，并将其他 IP 地址分配给公司网络中的其他服务器和联网设备。（如果 ISP 使用了[第 4.3.3 节](net-4-3.md#b66)所述的 NAT，那么服务器的地址配置就会稍复杂一些。）
 
-> [中文第 8 版第 288 页](../../references/net.pdf#page=288)　（仅供参校）第 8 版在公司联网示例中使用包含 256 个地址的 /24 地址块。
+> 中文第 8 版第 288 页　（仅供参校）第 8 版在公司联网示例中使用包含 256 个地址的 /24 地址块。
 
 <a id="b72"></a>
 

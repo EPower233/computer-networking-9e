@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-4-5)
 
-[参校 · 中文第 8 版 · 4.5 实践原则 · 互联网架构原则](../../references/net.pdf#page=257)
+参校 · 中文第 8 版第 257 页 · 4.5 实践原则 · 互联网架构原则
 
 <a id="b0"></a>
 
@@ -50,7 +50,7 @@ For a recent interesting recent perspective (and retrospective) on the Internet 
 
 The third principle in RFC 1958— that “intelligence is end to end rather than hidden in the network”—speaks to the placement of functionality within the network. Here, we’ve seen that until the recent rise of middleboxes, most Internet functionality was indeed placed at the network’s edge. It’s worth noting that, in direct contrast with the <span data-gap="474-1">[…]</span> century telephone network—which had “dumb” (non-programmable) endpoints and smart switches—the Internet has always had smart endpoints (programmable computers), enabling complex functionality to be placed at those endpoints. But a more principled argument for actually placing functionality at the endpoints was made in an extremely influential paper \[Saltzer 1984\] that articulated the “end-to-end argument.” It stated:
 
-> [中文第 8 版第 258 页](../../references/net.pdf#page=258)　（仅供参校）第 8 版以 20 世纪的电话网为例，比较电话网与因特网在端点和网络内部之间的功能分配。
+> 中文第 8 版第 258 页　（仅供参校）第 8 版以 20 世纪的电话网为例，比较电话网与因特网在端点和网络内部之间的功能分配。
 
 <a id="b11"></a>
 

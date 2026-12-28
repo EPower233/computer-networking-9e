@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-5-1)
 
-[参校 · 中文第 8 版 · 5.1 概述](../../references/net.pdf#page=266)
+参校 · 中文第 8 版第 266 页 · 5.1 概述
 
 <a id="b0"></a>
 
@@ -12,9 +12,9 @@
 
 <a id="b1"></a>
 
-Let’s quickly set the context for our study of the network control plane by recalling [Figures 4.2](net-4-1.md#b10) and 4.3. There, we saw that the forwarding table (in the case of destination-based forwarding) and the flow table (in the case of generalized forwarding) were the principal elements that linked the network layer’s data and control planes. We learned that these tables specify the local data-plane forwarding behavior of a router. We saw that in the case of generalized forwarding, the actions taken could include not only forwarding a packet to a router’s output port, but also dropping a packet, replicating a packet, and/or rewriting layer <span data-gap="481-1">[…]</span>, <span data-gap="481-2">[…]</span> or <span data-gap="481-3">[…]</span> packet-header fields.
+Let’s quickly set the context for our study of the network control plane by recalling [Figures 4.2](net-4-1.md#b10) and [4.3](net-4-1.md#b18). There, we saw that the forwarding table (in the case of destination-based forwarding) and the flow table (in the case of generalized forwarding) were the principal elements that linked the network layer’s data and control planes. We learned that these tables specify the local data-plane forwarding behavior of a router. We saw that in the case of generalized forwarding, the actions taken could include not only forwarding a packet to a router’s output port, but also dropping a packet, replicating a packet, and/or rewriting layer <span data-gap="481-1">[…]</span>, <span data-gap="481-2">[…]</span> or <span data-gap="481-3">[…]</span> packet-header fields.
 
-> [中文第 8 版第 266 页](../../references/net.pdf#page=266)　（仅供参校）第 8 版此处列出的可改写字段分别来自第 2、3、4 层的首部。
+> 中文第 8 版第 266 页　（仅供参校）第 8 版此处列出的可改写字段分别来自第 2、3、4 层的首部。
 
 <a id="b2"></a>
 
@@ -22,11 +22,11 @@ In this chapter, we’ll study how those forwarding and flow tables are computed
 
 <a id="b3"></a>
 
-- <em>Per-router control</em>. [Figure 5.1](net-5-1.md#b6) illustrates the case where a routing algorithm runs in each and every router; both a forwarding and a routing function are contained within each router. Each router has a routing component that communicates with the routing components in other routers to compute the values for its forwarding table. This per-router control approach has been used in the Internet for decades. The OSPF and BGP protocols that we’ll study in [Sections 5.3](net-5-3.md) and 5.4 are based on this per-router approach to control.
+- <em>Per-router control</em>. [Figure 5.1](net-5-1.md#b6) illustrates the case where a routing algorithm runs in each and every router; both a forwarding and a routing function are contained within each router. Each router has a routing component that communicates with the routing components in other routers to compute the values for its forwarding table. This per-router control approach has been used in the Internet for decades. The OSPF and BGP protocols that we’ll study in [Sections 5.3](net-5-3.md) and [5.4](net-5-4.md) are based on this per-router approach to control.
 
 <a id="b4"></a>
 
-- <em>Logically centralized control</em>. [Figure 5.2](net-5-1.md#b8) illustrates the case in which a logically centralized controller computes and distributes the forwarding tables to be used by each and every router. As we saw in [Sections 4.4](net-4-4.md) and 4.5, the generalized match-plus-action abstraction allows the router to perform traditional IP forwarding as well as a rich set of other functions (load sharing, firewalling, and NAT) that had been previously implemented in separate middleboxes.
+- <em>Logically centralized control</em>. [Figure 5.2](net-5-1.md#b8) illustrates the case in which a logically centralized controller computes and distributes the forwarding tables to be used by each and every router. As we saw in [Sections 4.4](net-4-4.md) and [4.5](net-4-5.md), the generalized match-plus-action abstraction allows the router to perform traditional IP forwarding as well as a rich set of other functions (load sharing, firewalling, and NAT) that had been previously implemented in separate middleboxes.
 
 <a id="b6"></a>
 

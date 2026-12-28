@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-2-2)
 
-[参校 · 中文第 8 版 · 2.2 Web 和 HTTP](../../references/net.pdf#page=82)
+参校 · 中文第 8 版第 82 页 · 2.2 Web 和 HTTP
 
 <a id="b0"></a>
 
@@ -82,7 +82,7 @@ In many Internet applications, the client and server communicate for an extended
 
 Let’s walk through the steps of transferring a Web page from server to client for the case of non-persistent connections. Let’s suppose the page consists of a base HTML file and <span data-gap="157-1">[…]</span> JPEG images, and that all <span data-gap="157-2">[…]</span> of these objects reside on the same server. Further suppose the URL for the base HTML file is
 
-> [中文第 8 版第 84 页](../../references/net.pdf#page=84)　旧版例中的页面含 1 个基本 HTML 文件和 10 幅 JPEG 图像。非持续连接每次只传送一个对象，取回整页共需 11 条 TCP 连接。
+> 中文第 8 版第 84 页　旧版例中的页面含 1 个基本 HTML 文件和 10 幅 JPEG 图像。非持续连接每次只传送一个对象，取回整页共需 11 条 TCP 连接。
 
 <a id="b18"></a>
 
@@ -357,7 +357,7 @@ Although cookies often simplify the Internet shopping experience for the user, t
 
 We learned earlier in [Figure 2.7](net-2-2.md#b30) that the minimum delay from when your browser first requests an object from a Web server and when your browser receives that object is <span data-gap="169-1">[…]</span>— one RTT to establish a TCP connection between your browser and the server, and another RTT to send the HTTP request and receive the HTTP response. We’ll learn shortly that the most recent version of HTTP <span data-gap="169-2">[…]</span> has been optimized to require just one RTT to request a web page in many cases. But can we cut that this delay to something even <em>less</em> that one RTT? Wouldn’t a delay of <em>zero</em> be great? Although this might seem to defy the law of physics, this can indeed happen with <strong>browser caching,</strong> a technique implemented in all modern Web browsers, and used extensively in the Web. One estimate is that <span data-gap="169-3">[…]</span> of Web requests receive HTTP responses with the types of explicit browser caching instructions that we’ll study below <strong>\[Web almanac 2021\]</strong>.
 
-> [中文第 8 版第 85 页](../../references/net.pdf#page=85)　旧版用两个 RTT 估算新建 TCP 连接并取得响应所需的往返时间。传输对象本身的时间另计。
+> 中文第 8 版第 85 页　旧版用两个 RTT 估算新建 TCP 连接并取得响应所需的往返时间。传输对象本身的时间另计。
 
 <a id="b78"></a>
 
@@ -410,7 +410,7 @@ We see in this case, that the Web server still sends a response message but does
 
 <a id="b88"></a>
 
-<span style="border-bottom:1px dotted currentColor" data-gap="171-1">HTTP/2</span> \[RFC 7540\], standardized in 2015, was the first new version of HTTP since <span data-gap="171-2">[…]</span> which was standardized in 1997. Since standardization, <span style="border-bottom:1px dotted currentColor" data-gap="171-3">HTTP/2</span> has taken off, with about <span data-gap="171-4">[…]</span> of the top <span data-gap="171-5">[…]</span> websites supporting <span style="border-bottom:1px dotted currentColor" data-gap="171-6">HTTP/2</span> in 2024 \[W3Techs\]. Most browsers—including Google Chrome, Microsoft Edge, Safari, Opera, and Firefox—also support <span style="border-bottom:1px dotted currentColor" data-gap="172-1">HTTP/2</span>. Usage in recent years has declined some due to the emergence of <span style="border-bottom:1px dotted currentColor" data-gap="172-2">HTTP/3</span>, discussed in Seciton 2.2.7.
+<span style="border-bottom:1px dotted currentColor" data-gap="171-1">HTTP/2</span> \[RFC 7540\], standardized in 2015, was the first new version of HTTP since <span data-gap="171-2">[…]</span> which was standardized in 1997. Since standardization, <span style="border-bottom:1px dotted currentColor" data-gap="171-3">HTTP/2</span> has taken off, with about <span data-gap="171-4">[…]</span> of the top <span data-gap="171-5">[…]</span> websites supporting <span style="border-bottom:1px dotted currentColor" data-gap="171-6">HTTP/2</span> in 2024 \[W3Techs\]. Most browsers—including Google Chrome, Microsoft Edge, Safari, Opera, and Firefox—also support <span style="border-bottom:1px dotted currentColor" data-gap="172-1">HTTP/2</span>. Usage in recent years has declined some due to the emergence of <span style="border-bottom:1px dotted currentColor" data-gap="172-2">HTTP/3</span>, discussed in [Section 2.2.7](net-2-2.md#b100).
 
 <a id="b89"></a>
 
@@ -424,7 +424,7 @@ To motivate the need for <span style="border-bottom:1px dotted currentColor" dat
 
 TCP congestion control, discussed in detail in [Chapter 3](net-3.md), also provides browsers an unintended incentive to use multiple parallel TCP connections rather than a single persistent connection. Very roughly speaking, TCP congestion control aims to give each TCP connection sharing a bottleneck link an equal share of the available bandwidth of that link; so if there are <span data-gap="173-1">[…]</span> TCP connections operating over a bottleneck link, then each connection approximately gets <span data-gap="173-2">[…]</span> of the bandwidth. By opening multiple parallel TCP connections to transport a single Web page, the browser can “cheat” and grab a larger portion of the link bandwidth. Many <span data-gap="173-3">[…]</span> browsers open up to six parallel TCP connections not only to circumvent HOL blocking but also to obtain more bandwidth.
 
-> [中文第 8 版第 94 页](../../references/net.pdf#page=94)　旧版用 n 表示共享瓶颈链路的 TCP 连接数，按近似均分计算，每条连接分得可用带宽的 1/n。
+> 中文第 8 版第 94 页　旧版用 n 表示共享瓶颈链路的 TCP 连接数，按近似均分计算，每条连接分得可用带宽的 1/n。
 
 <a id="b92"></a>
 
@@ -438,7 +438,7 @@ One of the primary goals of <span style="border-bottom:1px dotted currentColor" 
 
 The <span style="border-bottom:1px dotted currentColor" data-gap="173-6">HTTP/2</span> solution for HOL blocking is to break each message into small frames, and interleave the request and response messages on the same TCP connection. To understand this, more thoroughly consider again the example of a Web page consisting of one large video clip and, say, <span data-gap="173-7">[…]</span> smaller objects. Thus the server will receive <span data-gap="173-8">[…]</span> concurrent requests from any browser wanting to see this Web page. For each of these requests, the server needs to send <span data-gap="173-9">[…]</span> competing HTTP response messages to the browser over the same TCP connection. For simplicity, suppose all frames are of fixed length, the video clip consists of <span data-gap="173-10">[…]</span> frames, and each of the smaller objects consists of two frames. With frame interleaving, after sending one frame from the video clip, the first frame of each of the small objects are sent. Then after sending the second frame of the video clip, the last frame of each of the small objects are sent. Thus, all of the smaller objects are sent after sending a total of <span data-gap="173-11">[…]</span> frames. If interleaving were not used, the smaller objects would be sent only after sending <span data-gap="173-12">[…]</span> frames. Thus the <span style="border-bottom:1px dotted currentColor" data-gap="173-13">HTTP/2</span> framing mechanism can significantly decrease user-perceived delay.
 
-> [中文第 8 版第 94 页](../../references/net.pdf#page=94)　旧版例中，视频有 1,000 帧，另有 8 个小对象，各占 2 帧。交错发送时共发出 18 帧便能发完全部小对象，先传完整段视频再传小对象时则要发出 1,016 帧。
+> 中文第 8 版第 94 页　旧版例中，视频有 1,000 帧，另有 8 个小对象，各占 2 帧。交错发送时共发出 18 帧便能发完全部小对象，先传完整段视频再传小对象时则要发出 1,016 帧。
 
 <a id="b95"></a>
 
@@ -456,7 +456,7 @@ In addition to breaking down each HTTP message into independent frames, the fram
 
 Message prioritization allows developers to customize the relative priority of requests to better optimize application performance. As we just learned, the framing sub-layer organizes messages into parallel streams of data destined to the same requestor. When a client sends concurrent requests to a server, it can prioritize the responses it is requesting by assigning a weight between <span data-gap="174-3">[…]</span> and <span data-gap="174-4">[…]</span> to each message. The higher number indicates higher priority. Using these weights, the server can send first the frames for the responses with the highest priority. In addition to this, the client also states each message’s dependency on other messages by specifying the ID of the message on which it depends.
 
-> [中文第 8 版第 94 页](../../references/net.pdf#page=94)　旧版介绍的 HTTP/2 优先级方案使用 1 至 256 的权重，数值越大表示优先级越高。
+> 中文第 8 版第 94 页　旧版介绍的 HTTP/2 优先级方案使用 1 至 256 的权重，数值越大表示优先级越高。
 
 <a id="b99"></a>
 

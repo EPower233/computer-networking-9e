@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-4-2)
 
-[参校 · 中文第 8 版 · 4.2 路由器工作原理](../../references/net.pdf#page=222)
+参校 · 中文第 8 版第 222 页 · 4.2 路由器工作原理
 
 <a id="b0"></a>
 
@@ -16,7 +16,7 @@ A high-level view of a generic router architecture is shown in [Figure 4.4](net-
 
 <a id="b2"></a>
 
-- <em>Input ports.</em> An <strong>input port</strong> performs several key functions. It performs the physical layer function of terminating an incoming physical link at a router; this is shown in the leftmost box of an input port and the rightmost box of an output port in [Figure 4.4](net-4-2.md#b7). An input port also performs link-layer functions needed to interoperate with the link layer at the other side of the incoming link; this is represented by the middle boxes in the input and output ports. Perhaps most crucially, a lookup function is also performed at the input port; this will occur in the rightmost box of the input port. It is here that the forwarding table is consulted to determine the router output port to which an arriving packet will be forwarded via the switching fabric. Control packets (for example, packets carrying routing protocol information) are forwarded from an input port to the routing processor. Note that the term “port” here—referring to the physical input and output router interfaces—is distinctly different from the software ports associated with network applications and sockets discussed in [Chapters 2](net-2.md) and 3. In practice, the number of ports supported by a router can range from a relatively small number in enterprise routers, to hundreds of <span data-gap="402-1">[…]</span> ports in a router at an ISP’s edge, where the number of incoming lines tends to be the greatest. The Juniper <span data-gap="402-2">[…]</span> edge router, for example, supports up to <span data-gap="402-3">[…]</span> Ethernet ports, with an overall router system capacity of <span data-gap="402-4">[…]</span> \[Juniper MX 2020 2025\].
+- <em>Input ports.</em> An <strong>input port</strong> performs several key functions. It performs the physical layer function of terminating an incoming physical link at a router; this is shown in the leftmost box of an input port and the rightmost box of an output port in [Figure 4.4](net-4-2.md#b7). An input port also performs link-layer functions needed to interoperate with the link layer at the other side of the incoming link; this is represented by the middle boxes in the input and output ports. Perhaps most crucially, a lookup function is also performed at the input port; this will occur in the rightmost box of the input port. It is here that the forwarding table is consulted to determine the router output port to which an arriving packet will be forwarded via the switching fabric. Control packets (for example, packets carrying routing protocol information) are forwarded from an input port to the routing processor. Note that the term “port” here—referring to the physical input and output router interfaces—is distinctly different from the software ports associated with network applications and sockets discussed in [Chapters 2](net-2.md) and [3](net-3.md). In practice, the number of ports supported by a router can range from a relatively small number in enterprise routers, to hundreds of <span data-gap="402-1">[…]</span> ports in a router at an ISP’s edge, where the number of incoming lines tends to be the greatest. The Juniper <span data-gap="402-2">[…]</span> edge router, for example, supports up to <span data-gap="402-3">[…]</span> Ethernet ports, with an overall router system capacity of <span data-gap="402-4">[…]</span> \[Juniper MX 2020 2025\].
 
 <a id="b3"></a>
 
@@ -28,7 +28,7 @@ A high-level view of a generic router architecture is shown in [Figure 4.4](net-
 
 <a id="b5"></a>
 
-- <em>Routing processor.</em> The routing processor performs control-plane functions. In traditional routers, it executes the routing protocols (which we’ll study in [Sections 5.3](net-5-3.md) and 5.4), maintains routing tables and attached link state information, and computes the forwarding table for the router. In SDN routers, the routing processor is responsible for communicating with the remote controller in order to (among other activities) receive forwarding table entries computed by the remote controller, and install these entries in the router’s input ports. The routing processor also performs the network <span data-gap="403-6">[…]</span>
+- <em>Routing processor.</em> The routing processor performs control-plane functions. In traditional routers, it executes the routing protocols (which we’ll study in [Sections 5.3](net-5-3.md) and [5.4](net-5-4.md)), maintains routing tables and attached link state information, and computes the forwarding table for the router. In SDN routers, the routing processor is responsible for communicating with the remote controller in order to (among other activities) receive forwarding table entries computed by the remote controller, and install these entries in the router’s input ports. The routing processor also performs the network <span data-gap="403-6">[…]</span>
 
 <a id="b7"></a>
 
@@ -42,7 +42,7 @@ A high-level view of a generic router architecture is shown in [Figure 4.4](net-
 
 A router’s input ports, output ports, and switching fabric are almost always implemented in hardware, as shown in [Figure 4.4](net-4-2.md#b7). To appreciate why a hardware implementation is needed, consider that with a <span data-gap="403-1">[…]</span> input link and a <span data-gap="403-2">[…]</span> IP datagram, the input port has only <span data-gap="403-3">[…]</span> to process the datagram before another datagram may arrive. If <span data-gap="403-4">[…]</span> ports are combined on a line card (as is often done in practice), the datagram-processing pipeline must operate <span data-gap="403-5">[…]</span> times faster—far too fast for software implementation. Forwarding hardware can be implemented either using a router vendor’s own hardware designs, or constructed using purchased merchant-silicon chips (for example, as sold by companies such as Intel and Broadcom).
 
-> [中文第 8 版第 223 页](../../references/net.pdf#page=223)　（仅供参校）第 8 版的示例采用 100 Gbps 输入链路和 64 字节数据报，处理时间仅为 5.12 ns，若一块线路卡合并 N 个端口，流水线就要以 N 倍速率运行。
+> 中文第 8 版第 223 页　（仅供参校）第 8 版的示例采用 100 Gbps 输入链路和 64 字节数据报，处理时间仅为 5.12 ns，若一块线路卡合并 N 个端口，流水线就要以 N 倍速率运行。
 
 <a id="b9"></a>
 
@@ -145,7 +145,7 @@ The switching fabric is at the very heart of a router, as it is through this fab
 
 - <em>Switching via memory.</em> The simplest, earliest routers were traditional computers, with switching between input and output ports being done under direct control of the CPU (routing processor). Input and output ports functioned as traditional <span data-gap="410-1">[…]</span> devices in a traditional operating system. An input port with an arriving packet first signaled the routing processor via an interrupt. The packet was then copied from the input port into processor memory. The routing processor then extracted the destination address from the header, looked up the appropriate output port in the forwarding table, and copied the packet to the output port’s buffers. In this scenario, if the memory bandwidth is such that a maximum of <span data-gap="410-2">[…]</span> packets per second can be written into, or read from, memory, then the overall forwarding throughput (the total rate at which packets are transferred from input ports to output ports) must be less than <span data-gap="410-3">[…]</span>. Note also that two packets cannot be forwarded at the same time, even if they have different destination ports, since only one memory read/write can be done at a time over the shared system bus.
 
-> [中文第 8 版第 227 页](../../references/net.pdf#page=227)　（仅供参校）第 8 版把每秒最多能读出或写入的分组数记为 B，因每次转发要先写后读，总转发吞吐量小于 B/2 个分组每秒。
+> 中文第 8 版第 227 页　（仅供参校）第 8 版把每秒最多能读出或写入的分组数记为 B，因每次转发要先写后读，总转发吞吐量小于 B/2 个分组每秒。
 
 <a id="b32"></a>
 
@@ -159,13 +159,13 @@ Some modern routers switch via memory. A major difference from early routers, ho
 
 - <em>Switching via an interconnection network.</em> One way to overcome the bandwidth limitation of a single, shared bus is to use a more sophisticated interconnection network, such as those that have been used in the past to interconnect processors in a multiprocessor computer architecture. A crossbar switch is an interconnection network consisting of <span data-gap="412-1">[…]</span> buses that connect <span data-gap="412-2">[…]</span> input ports to <span data-gap="412-3">[…]</span> output ports, as shown in [Figure 4.6](net-4-2.md#b37). Each vertical bus intersects each horizontal bus at a crosspoint which can be <span data-gap="412-4">[…]</span>
 
-> [中文第 8 版第 227 页](../../references/net.pdf#page=227)　（仅供参校）第 8 版的纵横式交换机用 2N 条总线连接 N 个输入端口与 N 个输出端口。
+> 中文第 8 版第 227 页　（仅供参校）第 8 版的纵横式交换机用 2N 条总线连接 N 个输入端口与 N 个输出端口。
 
 <a id="b35"></a>
 
 More sophisticated interconnection networks use multiple stages of switching elements to allow packets from different input ports to proceed towards the same output port at the same time through the multi-stage switching fabric. See \[Tobagi 1990\] for a survey of switch architectures. The Cisco <span data-gap="412-5">[…]</span> series uses a two-stage leaf-spine interconnection network \[Cisco 8000 2020\]. The Cisco CRS employs a three-stage non-blocking switching strategy. A router’s switching capacity can also be scaled by running multiple switching fabrics in parallel. In this approach, input ports and output ports are connected to <span data-gap="412-6">[…]</span> switching fabrics that operate in parallel. An input port breaks a packet into <span data-gap="412-7">[…]</span> smaller chunks, and sends (“sprays”) the chunks through <span data-gap="412-8">[…]</span> of these <span data-gap="412-9">[…]</span> switching fabrics to the selected output port, which reassembles the <span data-gap="412-10">[…]</span> chunks back into the original packet.
 
-> [中文第 8 版第 228 页](../../references/net.pdf#page=228)　（仅供参校）第 8 版将一个分组拆成 K 块，分送到 N 个并行交换结构中的 K 个，再在输出端口重组。
+> 中文第 8 版第 228 页　（仅供参校）第 8 版将一个分组拆成 K 块，分送到 N 个并行交换结构中的 K 个，再在输出端口重组。
 
 <a id="b37"></a>
 
@@ -203,7 +203,7 @@ If we consider input and output port functionality and the configurations shown 
 
 Suppose that the input and output line speeds (transmission rates) all have an identical transmission rate of <span data-gap="414-1">[…]</span> packets per second, and that there are <span data-gap="414-2">[…]</span> input ports and <span data-gap="414-3">[…]</span> output ports. To further simplify the discussion, let’s assume that all packets have the same fixed length, and that packets arrive to input ports in a synchronous manner. That is, the time to send a packet on any link is equal to the time to receive a packet on any link, and during such an interval of time, either zero or one packets can arrive on an input link. Define the switching fabric transfer rate <span data-gap="414-4">[…]</span> as the rate at which packets can be moved from input port to output port. If <span data-gap="414-5">[…]</span> is <span data-gap="414-6">[…]</span> times faster than <span data-gap="414-7">[…]</span> then only negligible queuing will occur at the input ports. This is because even in the worst case, where all <span data-gap="414-8">[…]</span> input lines are receiving packets, and all packets are to be forwarded to the same output port, each batch of <span data-gap="414-9">[…]</span> packets (one packet per input port) can be cleared through the switch fabric before the next batch arrives.
 
-> [中文第 8 版第 228 页](../../references/net.pdf#page=228)　（仅供参校）第 8 版设输入、输出各有 N 个端口，单条线路速率为 R\_line，交换结构传送速率为 R\_switch，例中条件为 R\_switch = N × R\_line。
+> 中文第 8 版第 228 页　（仅供参校）第 8 版设输入、输出各有 N 个端口，单条线路速率为 R\_line，交换结构传送速率为 R\_switch，例中条件为 R\_switch = N × R\_line。
 
 <a id="b45"></a>
 
@@ -217,7 +217,7 @@ But what happens if the switch fabric is not fast enough (relative to the input 
 
 [Figure 4.8](net-4-2.md#b49) shows an example in which two packets at the front of their input queues are destined for the same upper-right output port. Suppose that the switch fabric chooses to transfer the packet from the front of the upper-left queue. In this case, the first packet in the lower-left queue must wait. But not only must this first packet wait, so too must the second packet that is queued behind that packet in the lower-left queue, even though there is <em>no</em> contention for the middle-right output port (the destination for the second packet in the lower queue). This phenomenon is known as <strong>head-of-the-line</strong> (<strong>HOL</strong>) <strong>blocking</strong> in an input-queued switch—a queued packet in an input queue must wait for transfer through the fabric (even though its output port is free) because it is blocked by another packet at the head of the line. \[Karol 1987\] shows that due to HOL blocking, the input queue will grow to unbounded length (informally, this is equivalent to saying that significant packet loss will occur) under certain assumptions as soon as the packet arrival rate on the input links reaches only <span data-gap="415-1">[…]</span> percent of their capacity. A number of solutions to HOL blocking are discussed in \[McKeown 1997\].
 
-> [中文第 8 版第 229 页](../../references/net.pdf#page=229)　（仅供参校）第 8 版引用 \[Karol 1987\] 时给出的比例为 58%，这一结果以文中所述的特定假设为前提。
+> 中文第 8 版第 229 页　（仅供参校）第 8 版引用 \[Karol 1987\] 时给出的比例为 58%，这一结果以文中所述的特定假设为前提。
 
 <a id="b49"></a>
 
@@ -235,7 +235,7 @@ But what happens if the switch fabric is not fast enough (relative to the input 
 
 Let’s next consider whether queueing can occur at a switch’s output ports. Suppose that <span data-gap="416-1">[…]</span> is again <span data-gap="416-2">[…]</span> times faster than <span data-gap="416-3">[…]</span> and that packets arriving at each of the <span data-gap="416-4">[…]</span> input ports are destined to the same output port. In this case, in the time it takes to send a single packet onto the outgoing link, <span data-gap="416-5">[…]</span> new packets will arrive at this output port (one from each of the <span data-gap="416-6">[…]</span> input ports). Since the output port can transmit only a single packet in a unit of time (the packet transmission time), the <span data-gap="416-7">[…]</span> arriving packets will have to queue (wait) for transmission over the outgoing link. Then <span data-gap="416-8">[…]</span> more packets can possibly arrive in the time it takes to transmit just one of the <span data-gap="416-9">[…]</span> packets that had just previously been queued. And so on. Thus, packet queues can form at the output ports even when the switching fabric is <span data-gap="416-10">[…]</span> times faster than the port line speeds. Eventually, the number of queued packets can grow large enough to exhaust available memory at the output port.
 
-> [中文第 8 版第 229 页](../../references/net.pdf#page=229)　（仅供参校）第 8 版仍假设 R\_switch = N × R\_line，若 N 个输入端口同时向同一输出端口送包，则输出链路每发出一个分组，可能又有 N 个分组到达。
+> 中文第 8 版第 229 页　（仅供参校）第 8 版仍假设 R\_switch = N × R\_line，若 N 个输入端口同时向同一输出端口送包，则输出链路每发出一个分组，可能又有 N 个分组到达。
 
 <a id="b52"></a>
 
@@ -265,7 +265,7 @@ Our study above has shown how a packet queue forms when bursts of packets arrive
 
 For many years, the rule of thumb \[RFC 3439\] for buffer sizing was that the amount of buffering <span data-gap="418-1">[…]</span> should be equal to an average round-trip time (<span data-gap="418-2">[…]</span> say <span data-gap="418-3">[…]</span>) times the link capacity <span data-gap="418-4">[…]</span> Thus, a <span data-gap="418-5">[…]</span> link with an RTT of <span data-gap="418-6">[…]</span> would need an amount of buffering equal to <span data-gap="418-7">[…]</span> Gbits of buffers. This result was based on an analysis of the queueing dynamics of a relatively small number of TCP flows \[Villamizar 1994\]. More recent theoretical and experimental efforts \[Appenzeller 2004\], however, suggest that when a large number of <em>independent</em> TCP flows <span data-gap="418-8">[…]</span> pass through a link, the amount of buffering needed is <span data-gap="418-9">[…]</span> In core networks, where a large number of TCP flows typically pass through large backbone router links, the value of <span data-gap="418-10">[…]</span> can be large, with the decrease in needed buffer size becoming quite significant. \[Appenzeller 2004; Wischik 2005; Beheshti 2008\] provide very readable discussions of the buffer-sizing problem from a theoretical, implementation, and operational standpoint.
 
-> [中文第 8 版第 230 页](../../references/net.pdf#page=230)　（仅供参校）第 8 版给出经验式 B = RTT × C，例中 250 ms 与 10 Gbps 对应 2.5 Gbit，若有大量独立 TCP 流，则估算式改为 B = RTT × C / √N，其中 N 是流数。
+> 中文第 8 版第 230 页　（仅供参校）第 8 版给出经验式 B = RTT × C，例中 250 ms 与 10 Gbps 对应 2.5 Gbit，若有大量独立 TCP 流，则估算式改为 B = RTT × C / √N，其中 N 是流数。
 
 <a id="b59"></a>
 
@@ -275,7 +275,7 @@ It’s temping to think that more buffering <em>must</em> be better—larger buf
 
 In the discussion above, we’ve implicitly assumed that many independent senders are competing for bandwidth and buffers at a congested link. While this is probably an excellent assumption for routers within the network core, at the network edge this may not hold. [Figure 4.10(a)](net-4-2.md#b62) shows a home router sending TCP segments to a remote game server. Following \[Nichols 2012\], suppose that it takes <span data-gap="418-13">[…]</span> to transmit a packet (containing a gamer’s TCP segment), that there are negligible queueing delays elsewhere on the path to the game server, and that the RTT is <span data-gap="419-1">[…]</span> As shown in [Figure 4.10(b)](net-4-2.md#b62), suppose that at time <span data-gap="419-2">[…]</span> a burst of <span style="border-bottom:1px dotted currentColor" data-gap="419-3">25</span> packets arrives to the queue. One of these queued packets is then transmitted once every <span data-gap="419-4">[…]</span> so that at <span data-gap="419-5">[…]</span> the first ACK arrives, just as the <span data-gap="419-6">[…]</span> packet is being transmitted. This ACK arrival causes the TCP sender to send another packet, which is queued at the outgoing link of the home router. At <span data-gap="419-7">[…]</span> the next ACK arrives, and another TCP segment is released by the gamer and is queued, as the 22nd packet is being transmitted, and so on. You should convince yourself that in this scenario, ACK clocking results in a new packet arriving at the queue every time a queued packet is sent, resulting in queue size at the home router’s outgoing link that is <em>always</em> five packets! That is, the end-end-pipe is full (delivering packets to the destination at the path bottleneck rate of one packet every <span data-gap="419-8">[…]</span> but the amount of queueing delay is constant and <em>persistent</em>. As a result, the gamer is unhappy with the delay, and the parent (who even knows wireshark!) is confused because he or she doesn’t understand why delays are persistent and excessively long, even when there is no other traffic on the home network.
 
-> [中文第 8 版第 231 页](../../references/net.pdf#page=231)　（仅供参校）第 8 版正文写 RTT 为 200 ms，图 4-10(a) 却标为 250 ms，两者不一致，因而不宜从旧版推定本例各分组的发送时刻。
+> 中文第 8 版第 231 页　（仅供参校）第 8 版正文写 RTT 为 200 ms，图 4-10(a) 却标为 250 ms，两者不一致，因而不宜从旧版推定本例各分组的发送时刻。
 
 <a id="b62"></a>
 
@@ -429,4 +429,4 @@ A generalized form of round robin queuing that has been widely implemented in ro
 
 WFQ differs from round robin in that each class may receive a differential amount of service in any interval of time. Specifically, each class, <span data-gap="427-1">[…]</span> is assigned a weight, <span data-gap="427-2">[…]</span> Under WFQ, during any interval of time during which there are class <span data-gap="427-3">[…]</span> packets to send, class <span data-gap="427-4">[…]</span> will then be guaranteed to receive a fraction of service equal to <span data-gap="427-5">[…]</span> where the sum in the denominator is taken over all classes that also have packets queued for transmission. In the worst case, even if all classes have queued packets, class <span data-gap="427-6">[…]</span> will still be guaranteed to receive a fraction <span data-gap="427-7">[…]</span> of the bandwidth, where in this worst case the sum in the denominator is over <em>all</em> classes. Thus, for a link with transmission rate <span data-gap="427-8">[…]</span> class <span data-gap="427-9">[…]</span> will always achieve a throughput of at least <span data-gap="427-10">[…]</span> Our description of WFQ has been idealized, as we have not considered the fact that packets are discrete and a packet’s transmission will not be interrupted to begin transmission of another packet; \[Demers 1990; Parekh 1993\] discuss this packetization issue.
 
-> [中文第 8 版第 234 页](../../references/net.pdf#page=234)　（仅供参校）第 8 版中第 i 类的服务份额为 wᵢ / Σwⱼ，分母对有分组排队的类别求和，若对全部类别求和，则速率为 R 的链路上该类的吞吐量下界为 Rwᵢ / Σwⱼ。
+> 中文第 8 版第 234 页　（仅供参校）第 8 版中第 i 类的服务份额为 wᵢ / Σwⱼ，分母对有分组排队的类别求和，若对全部类别求和，则速率为 R 的链路上该类的吞吐量下界为 Rwᵢ / Σwⱼ。

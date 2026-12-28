@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-2-1)
 
-[参校 · 中文第 8 版 · 2.1 网络应用原理](../../references/net.pdf#page=72)
+参校 · 中文第 8 版第 72 页 · 2.1 网络应用原理
 
 <a id="b0"></a>
 
@@ -150,7 +150,7 @@ When a transport-layer protocol doesn’t provide reliable data transfer, some o
 
 In [Chapter 1](net-1.md), we introduced the concept of available throughput, which, in the context of a communication session between two processes along a network path, is the rate at which the sending process can deliver bits to the receiving process. Because other sessions will be sharing the bandwidth along the network path, and because these other sessions will be coming and going, the available throughput can fluctuate with time. These observations lead to another natural service that a transport-layer protocol could provide, namely, guaranteed available throughput at some specified rate. With such a service, the application could request a guaranteed throughput of <span data-gap="144-1">[…]</span>, and the transport protocol would then ensure that the available throughput is always at least <span data-gap="144-2">[…]</span> Such a guaranteed throughput service would appeal to many applications. For example, if an Internet telephony application encodes voice at <span data-gap="144-3">[…]</span>, it needs to send data into the network and have data delivered to the receiving application at this rate. If the transport protocol cannot provide this throughput, the application would need to encode at a lower rate (and receive enough throughput to sustain this lower coding rate) or may have to give up, since receiving, say, half of the needed throughput is of little or no use to this Internet telephony application. Applications that have throughput requirements are said to be <strong>bandwidth-sensitive applications</strong>. Many current multimedia applications are bandwidth sensitive, although some multimedia applications may use adaptive coding techniques to encode digitized voice or video at a rate that matches the currently available throughput.
 
-> [中文第 8 版第 78 页](../../references/net.pdf#page=78)　旧版将应用请求的最低吞吐量记为 r 比特/秒，并以语音编码速率为 32 kbps 的因特网电话说明持续供给数据的要求。
+> 中文第 8 版第 78 页　旧版将应用请求的最低吞吐量记为 r 比特/秒，并以语音编码速率为 32 kbps 的因特网电话说明持续供给数据的要求。
 
 <a id="b36"></a>
 
@@ -164,7 +164,7 @@ While bandwidth-sensitive applications have specific throughput requirements, <s
 
 A transport-layer protocol can also provide timing guarantees. As with throughput guarantees, timing guarantees can come in many shapes and forms. An example guarantee might be that every bit that the sender pumps into the socket arrives at the receiver’s socket no more than <span data-gap="145-1">[…]</span> later. Such a service would be appealing to interactive real-time applications, such as Internet telephony, video conferencing, metaverses, and multiplayer games, all of which require tight timing constraints on data delivery in order to be effective, see \[Gauthier 1999; Ramjee 1994\]. Long delays in Internet telephony, for example, tend to result in unnatural pauses in the conversation; in a multiplayer game or virtual interactive metaverses, a long delay between taking an action and seeing the response from the environment (for example, from another player at the end of an end-to-end connection) makes the application feel less realistic. For non-real-time applications, lower delay is always preferable to higher delay, but no tight constraint is placed on the end-to-end delays.
 
-> [中文第 8 版第 78 页](../../references/net.pdf#page=78)　旧版的举例要求每个比特从发送套接字到接收套接字的时间不超过 100 毫秒。这是示例中的服务要求，并非所有传输协议都作此承诺。
+> 中文第 8 版第 78 页　旧版的举例要求每个比特从发送套接字到接收套接字的时间不超过 100 毫秒。这是示例中的服务要求，并非所有传输协议都作此承诺。
 
 <a id="b39"></a>
 

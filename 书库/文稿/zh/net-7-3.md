@@ -4,7 +4,7 @@
 
 > 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-7-3)
 
-[参校 · 中文第 8 版 · 7.3 802.11 无线局域网](../../references/net.pdf#page=375)
+参校 · 中文第 8 版第 375 页 · 7.3 802.11 无线局域网
 
 <a id="b0"></a>
 
@@ -12,7 +12,7 @@
 
 <a id="b1"></a>
 
-我们先在 [第 7.3.1 节](net-7-3.md#b2) 中研究接入网内的众多设备和基站如何共享无线电信道。由于我们已在 [第 6.3 节](net-6-3.md) 中学过多路访问问题，这里将重点考察如何针对无线信道，专门运用在那里学过的基本技术（FDM、TDM 和随机接入）。有了这些共同的基础知识，再加上 [第 7.2 节](net-7-2.md) 中打下的基础，我们就可以在第 7.3.2 节和[第 7.3.3 节](net-7-3.md#b98)中分别学习两种主要的无线接入网，即 <span style="border-bottom:1px dotted currentColor" data-gap="712-3">802.11</span> WiFi 无线局域网和 <span style="border-bottom:1px dotted currentColor" data-gap="712-4">4/5G</span> 无线电接入网。接着，我们将转向与无线接入网有关的几个更专门的主题。在 [第 7.3.4 节](net-7-3.md#b159) 中，我们将了解无线设备如何发现无线接入网的存在，以及加入这类网络时最初要执行哪些步骤。在 [第 7.3.5 节](net-7-3.md#b179) 中，我们将深入探讨信道共享，研究带宽分配以及如何调度帧在上行和下行信道上的传输。[第 7.3.6 节](net-7-3.md#b210) 介绍无线网络设备的能耗问题。
+我们先在 [第 7.3.1 节](net-7-3.md#b2) 中研究接入网内的众多设备和基站如何共享无线电信道。由于我们已在 [第 6.3 节](net-6-3.md) 中学过多路访问问题，这里将重点考察如何针对无线信道，专门运用在那里学过的基本技术（FDM、TDM 和随机接入）。有了这些共同的基础知识，再加上 [第 7.2 节](net-7-2.md) 中打下的基础，我们就可以在[第 7.3.2 节](net-7-3.md#b46)和[第 7.3.3 节](net-7-3.md#b98)中分别学习两种主要的无线接入网，即 <span style="border-bottom:1px dotted currentColor" data-gap="712-3">802.11</span> WiFi 无线局域网和 <span style="border-bottom:1px dotted currentColor" data-gap="712-4">4/5G</span> 无线电接入网。接着，我们将转向与无线接入网有关的几个更专门的主题。在 [第 7.3.4 节](net-7-3.md#b159) 中，我们将了解无线设备如何发现无线接入网的存在，以及加入这类网络时最初要执行哪些步骤。在 [第 7.3.5 节](net-7-3.md#b179) 中，我们将深入探讨信道共享，研究带宽分配以及如何调度帧在上行和下行信道上的传输。[第 7.3.6 节](net-7-3.md#b210) 介绍无线网络设备的能耗问题。
 
 <a id="b2"></a>
 
@@ -233,7 +233,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 | <span data-gap="723-22">[…]</span> | WiFi <span data-gap="723-23">[…]</span> | 2020 | <span data-gap="723-24">[…]</span> | <span data-gap="723-25">[…]</span> | <span data-gap="723-26">[…]</span> | OFDM OFDM MIMO |
 | <span data-gap="723-27">[…]</span> | WiFi <span data-gap="723-28">[…]</span> | 2024 | <span data-gap="723-29">[…]</span> | <span data-gap="723-30">[…]</span> | <span data-gap="723-31">[…]</span> | OFDM OFDM |
 
-> [中文第 8 版第 375 页](../../references/net.pdf#page=375)　（仅供参校）第 8 版表 7-1 将 802.11ax 的年份标为预期值，本版增加了带宽、物理层和 2024 年条目，旧表数据不宜直接移用。
+> 中文第 8 版第 375 页　（仅供参校）第 8 版表 7-1 将 802.11ax 的年份标为预期值，本版增加了带宽、物理层和 2024 年条目，旧表数据不宜直接移用。
 
 <a id="b53"></a>
 
@@ -375,7 +375,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 帧的核心是有效载荷，通常是一个 IP 数据报、一个 MAC 控制帧或一个 ARP 分组。尽管这个字段允许长达 <span style="border-bottom:1px dotted currentColor" data-gap="730-1">2,312 字节</span>，但通常小于 <span data-gap="730-2">[…]</span>。与以太网帧一样，<span style="border-bottom:1px dotted currentColor" data-gap="730-3">802.11</span> 帧也包含一个 <span style="border-bottom:1px dotted currentColor" data-gap="730-4">32 位</span> 的循环冗余校验（CRC）字段，使接收方能够检测所收帧中的比特差错。我们已经看到，无线局域网中的比特差错比有线局域网中常见得多，因此 CRC 在这里更为有用。
 
-> [中文第 8 版第 382 页](../../references/net.pdf#page=382)　（仅供参校）第 8 版所述 802.11 有效载荷字段最长为 2 312 字节，通常小于 1 500 字节。
+> 中文第 8 版第 382 页　（仅供参校）第 8 版所述 802.11 有效载荷字段最长为 2 312 字节，通常小于 1 500 字节。
 
 <a id="b80"></a>
 
@@ -389,7 +389,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 - 地址 <span data-gap="730-9">[…]</span> 是发送 <span style="border-bottom:1px dotted currentColor" data-gap="730-10">802.11</span> 帧的设备的 MAC 地址。因此，如果由一台无线设备（非 AP）发送该帧，就把它的 MAC 地址填入地址 <span data-gap="730-11">[…]</span> 字段。同样，如果由 AP 发送该帧，就把 AP 的 MAC 地址填入地址 <span data-gap="730-12">[…]</span> 字段。
 
-> [中文第 8 版第 383 页](../../references/net.pdf#page=383)　（仅供参校）第 8 版依次讲解地址 2、地址 1、地址 3，分别指无线帧发送方、无线帧接收方和本例中有线侧路由器接口的 MAC 地址。
+> 中文第 8 版第 383 页　（仅供参校）第 8 版依次讲解地址 2、地址 1、地址 3，分别指无线帧发送方、无线帧接收方和本例中有线侧路由器接口的 MAC 地址。
 
 <a id="b83"></a>
 
@@ -411,7 +411,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 - 以太网帧到达 AP 后，AP 先将这个 <span data-gap="731-16">[…]</span> 以太网帧转换为 <span style="border-bottom:1px dotted currentColor" data-gap="731-17">802.11</span> 帧，再将其发送到无线信道中。如上所述，AP 将 <span style="border-bottom:1px dotted currentColor" data-gap="731-20">H1</span> 的 MAC 地址和自己的 MAC 地址分别填入地址 <span data-gap="731-18">[…]</span> 和 <span data-gap="731-19">[…]</span>。对于地址 <span data-gap="731-21">[…]</span>，AP 填入 <span style="border-bottom:1px dotted currentColor" data-gap="731-22">R1</span> 的 MAC 地址。这样，<span style="border-bottom:1px dotted currentColor" data-gap="731-23">H1</span> 就可以从地址 <span data-gap="731-24">[…]</span> 得知将该数据报发往这个子网的路由器接口的 MAC 地址。
 
-> [中文第 8 版第 384 页](../../references/net.pdf#page=384)　（仅供参校）第 8 版在此例中将有线侧路由器 R1 的 MAC 地址放入地址 3，H1 从这个字段获知路由器接口地址。
+> 中文第 8 版第 384 页　（仅供参校）第 8 版在此例中将有线侧路由器 R1 的 MAC 地址放入地址 3，H1 从这个字段获知路由器接口地址。
 
 <a id="b89"></a>
 
@@ -429,7 +429,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 - <span style="border-bottom:1px dotted currentColor" data-gap="732-4">H1</span> 创建一个 <span style="border-bottom:1px dotted currentColor" data-gap="732-5">802.11</span> 帧，如上所述，将 AP 的 MAC 地址和 <span style="border-bottom:1px dotted currentColor" data-gap="732-8">H1</span> 的 MAC 地址分别填入地址 <span data-gap="732-6">[…]</span> 和 <span data-gap="732-7">[…]</span> 字段。对于地址 <span data-gap="732-9">[…]</span>，<span style="border-bottom:1px dotted currentColor" data-gap="732-10">H1</span> 填入 <span style="border-bottom:1px dotted currentColor" data-gap="732-11">R1</span> 的 MAC 地址。
 
-> [中文第 8 版第 384 页](../../references/net.pdf#page=384)　（仅供参校）第 8 版在反向发送的例子中，H1 将 AP、H1、R1 的 MAC 地址依次放入地址 1、地址 2、地址 3。
+> 中文第 8 版第 384 页　（仅供参校）第 8 版在反向发送的例子中，H1 将 AP、H1、R1 的 MAC 地址依次放入地址 1、地址 2、地址 3。
 
 <a id="b92"></a>
 
@@ -967,7 +967,7 @@ PF 调度力求在性能（吞吐量）最大化和设备间的公平性之间�
 
 <span style="border-bottom:1px dotted currentColor" data-gap="755-3">802.11</span> 网络自问世以来就具备电源管理功能。WiFi 设备将 <span style="border-bottom:1px dotted currentColor" data-gap="755-4">802.11</span> 帧首部（见[图 7.26](net-7-3.md#b77)）中的电源管理比特置为 <span data-gap="755-5">[…]</span>，向接入点表明自己即将休眠。由于 AP 根据置位的电源管理比特得知设备即将休眠，AP 会缓存此后到达的、以该休眠设备为目的地的所有帧，直到该设备醒来。WiFi 设备醒来时，会扫描 AP 发出的含有流量指示图（TIM）的信标帧。TIM 指明哪些休眠设备有帧缓存在 AP 中，正等待发往这些设备。如果没有为该设备缓存的帧，它就可以再次休眠。否则，设备会发送轮询请求报文给 <span data-gap="756-1">[…]</span>
 
-> [中文第 8 版第 387 页](../../references/net.pdf#page=387)　（仅供参校）第 8 版将帧首部的电源管理比特置为 1 表示即将休眠，并说明 AP 会为休眠的设备缓存帧。
+> 中文第 8 版第 387 页　（仅供参校）第 8 版将帧首部的电源管理比特置为 1 表示即将休眠，并说明 AP 会为休眠的设备缓存帧。
 
 <a id="b217"></a>
 

@@ -4,11 +4,11 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-7-2)
 
-[参校 · 中文第 8 版 · 7.2 无线链路和网络特征](../../references/net.pdf#page=370)
+参校 · 中文第 8 版第 370 页 · 7.2 无线链路和网络特征
 
 <a id="b0"></a>
 
-You may have noticed that our study of networking so far has mostly steered clear of the physical layer. There is only so much material one can cover in a single book and an understanding of a few simple physical-layer characteristics such as bit transmission rate, bit error rate, and propagation delay has been sufficient to understand the material we’ve covered in [Chapters 2](net-2.md) through 6. But this is not so in the case of wireless networks! Thus, in this section and the next, we’ll dive down into the details of the wireless network physical layer. We’ll adopt more of a computer-science perspective than a traditional EE perspective on the wireless channel, offering more of an intuitive description of the physical layer rather than a more precise mathematical description.
+You may have noticed that our study of networking so far has mostly steered clear of the physical layer. There is only so much material one can cover in a single book and an understanding of a few simple physical-layer characteristics such as bit transmission rate, bit error rate, and propagation delay has been sufficient to understand the material we’ve covered in [Chapters 2](net-2.md) through [6](net-6.md). But this is not so in the case of wireless networks! Thus, in this section and the next, we’ll dive down into the details of the wireless network physical layer. We’ll adopt more of a computer-science perspective than a traditional EE perspective on the wireless channel, offering more of an intuitive description of the physical layer rather than a more precise mathematical description.
 
 <a id="b1"></a>
 
@@ -100,7 +100,7 @@ We know from our everyday experience (e.g., from listening to AM, FM, or satelli
 
 - <em>Interfering transmitters</em>. Certain radio frequency bands are reserved for “unlicensed” use, meaning that <em>many</em> industrial and consumer devices can transmit radio waves in that band, subject to power restrictions. One of these bands is the <span data-gap="688-1">[…]</span> band, where baby monitors, garage door openers, and many other home devices can all transmit signals. Even more importantly, many networks—WiFi, Bluetooth and Zigbee (IEEE 802.15.4) networks, for example—use the unlicensed <span data-gap="688-2">[…]</span> band and do so in an uncoordinated manner. Of course, it’s fine when it’s <em>your</em> WiFi network using this band, but nearby networks owned by <em>others</em> look just like noise to your network! As the saying goes, “One person’s network transmission is another person’s noise.”
 
-> [中文第 8 版第 370 页](../../references/net.pdf#page=370)　（仅供参校）第 8 版以 2.4 GHz 频段为例，说明同频段运行的无绳电话与 802.11b 无线局域网可能相互干扰。
+> 中文第 8 版第 370 页　（仅供参校）第 8 版以 2.4 GHz 频段为例，说明同频段运行的无绳电话与 802.11b 无线局域网可能相互干扰。
 
 <a id="b23"></a>
 
@@ -332,7 +332,7 @@ In cellular networks, MIMO techniques are also used to send from one sender to <
 
 <a id="b79"></a>
 
-The radio spectrum is the range of the electromagnetic spectrum from <span data-gap="698-5">[…]</span> Hz to <span data-gap="698-6">[…]</span> THz. The radio spectrum is considered a national asset and thus its use is regulated by individual countries, with some coordination (but no regulation) provided by a United Nations agency known as the International Telecommunication Union (ITU). Typically, a country assigns specific frequency ranges of the radio spectrum for specific uses. A popular poster graphic (“popular” at least among radio geeks!) \[NTIA 2016\] shows the allocation of the US radio spectrum for uses that include maritime and aeronautical radio navigation; terrestrial AM, FM, and television broadcasting; satellite broadcasting; radio location (e.g., GPS); amateur radio; radio astronomy; weather radar, consumer wireless devices, and of course, to the wireless networks covered in [Sections 7.3](net-7-3.md) through 7.6.
+The radio spectrum is the range of the electromagnetic spectrum from <span data-gap="698-5">[…]</span> Hz to <span data-gap="698-6">[…]</span> THz. The radio spectrum is considered a national asset and thus its use is regulated by individual countries, with some coordination (but no regulation) provided by a United Nations agency known as the International Telecommunication Union (ITU). Typically, a country assigns specific frequency ranges of the radio spectrum for specific uses. A popular poster graphic (“popular” at least among radio geeks!) \[NTIA 2016\] shows the allocation of the US radio spectrum for uses that include maritime and aeronautical radio navigation; terrestrial AM, FM, and television broadcasting; satellite broadcasting; radio location (e.g., GPS); amateur radio; radio astronomy; weather radar, consumer wireless devices, and of course, to the wireless networks covered in [Sections 7.3](net-7-3.md) through [7.6](net-7-6.md).
 
 <a id="b80"></a>
 
@@ -558,13 +558,13 @@ A constellation diagram can also provide us with additional insight about how no
 
 <a id="b133"></a>
 
-[Figures 7.15](net-7-2.md#b128) and 7.16 also suggest that as the constellation diagram becomes more densely packed at higher order QAMs, the effects of noise and receiver measurement error will become more pronounced. This results in higher symbol-error rates, and hence bit-error rates. While higher transmission rates might seem to <em>always</em> be desirable and thus using a higher-order QAM might also always seem like a good idea, this won’t be true if the error rate is too high! This observation offers a valuable <em>insight for physical-layer wireless communication—that it will be important for the transmitter and receiver to choose a modulation technique that is matched to the channel conditions</em>.
+[Figures 7.15](net-7-2.md#b128) and [7.16](net-7-2.md#b131) also suggest that as the constellation diagram becomes more densely packed at higher order QAMs, the effects of noise and receiver measurement error will become more pronounced. This results in higher symbol-error rates, and hence bit-error rates. While higher transmission rates might seem to <em>always</em> be desirable and thus using a higher-order QAM might also always seem like a good idea, this won’t be true if the error rate is too high! This observation offers a valuable <em>insight for physical-layer wireless communication—that it will be important for the transmitter and receiver to choose a modulation technique that is matched to the channel conditions</em>.
 
 <a id="b134"></a>
 
 [Figure 7.17](net-7-2.md#b136) illustrates this insight. Suppose the goal is to keep the <strong>bit error rate</strong> (BER) below <span data-gap="710-1">[…]</span>. At the same time, of course, we’d like to achieve the highest bit rate possible subject to this constraint. [Figure 7.17](net-7-2.md#b136) indicates that if the signal-to-noise ratio (SNR, measured in dB) is less than <span data-gap="710-2">[…]</span>, then <span style="border-bottom:1px dotted currentColor" data-gap="710-3">4-QAM</span> should be used. On the other hand, if the SNR is between <span data-gap="710-4">[…]</span> and <span data-gap="710-5">[…]</span>, then <span style="border-bottom:1px dotted currentColor" data-gap="710-6">16-QAM</span> can be used, with a correspondingly higher bit rate. And if the SNR is higher than <span data-gap="710-7">[…]</span>, then <span style="border-bottom:1px dotted currentColor" data-gap="710-8">64-QAM</span> can be used. As the SNR varies over time, the modulation technique used by the transmitter and receiver can be changed dynamically to realize the highest throughput possible at a given time, given the BER constraint. Of course, this will require that the sender and receiver coordinate to measure and report BER and SNR, and to coordinate changes in modulation technique. We’ll see how this is done when we study the 4G/5G wireless networks.
 
-> [中文第 8 版第 371 页](../../references/net.pdf#page=371)　（仅供参校）第 8 版图 7-3 比较 BPSK、QAM16 和 QAM256，本版图 7.17 比较 4-QAM、16-QAM 和 64-QAM，不能据旧图推定本版的信噪比阈值。
+> 中文第 8 版第 371 页　（仅供参校）第 8 版图 7-3 比较 BPSK、QAM16 和 QAM256，本版图 7.17 比较 4-QAM、16-QAM 和 64-QAM，不能据旧图推定本版的信噪比阈值。
 
 <a id="b136"></a>
 

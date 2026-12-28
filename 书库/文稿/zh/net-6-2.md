@@ -4,7 +4,7 @@
 
 > 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-6-2)
 
-[参校 · 中文第 8 版 · 6.2 差错检测和纠正技术](../../references/net.pdf#page=316)
+参校 · 中文第 8 版第 316 页 · 6.2 差错检测和纠正技术
 
 <a id="b0"></a>
 
@@ -86,7 +86,7 @@ $$
 
 在检验和技术中，[图 6.4](net-6-2.md#b9) 中的 <span style="border-bottom:1px dotted currentColor" data-gap="586-1"><em>d</em> 位</span> 数据被视为一串 <span data-gap="586-2">[…]</span> 整数。一种简单的检验和方法就是把这些 <span data-gap="586-3">[…]</span> 整数相加，并用所得的和作为差错检测比特。因特网检验和就基于这种方法，即把数据字节看成 <span style="border-bottom:1px dotted currentColor" data-gap="586-4">16 位</span> 整数并相加。随后取这个和的 <span data-gap="586-5">[…]</span> 反码，就得到报文段首部携带的因特网检验和。如 [第 3.3 节](net-3-3.md) 所述，接收方检验时，对收到的数据（包括检验和）求 <span data-gap="586-6">[…]</span> 反码和，再检查结果是否全为 <span style="border-bottom:1px dotted currentColor" data-gap="586-7">1</span>。如果有任何一位是 <span style="border-bottom:1px dotted currentColor" data-gap="586-8">0</span>，就说明出现了差错。RFC 1071 详细讨论了因特网检验和算法及其实现。在 TCP 和 UDP 协议中，因特网检验和的计算覆盖所有字段（包括首部和数据字段）。在 IP 中，只对 IP 首部计算检验和（因为 UDP 或 TCP 报文段有自己的检验和）。另一些协议，如 XTP \[Strayer 1992\]，对首部计算一个检验和，另对 <span data-gap="587-1">[…]</span>
 
-> [中文第 8 版第 318 页](../../references/net.pdf#page=318)　（仅供参校）第 8 版先把数据分为 k 比特的整数，因特网检验和的例子取 k = 16，和的反码作为检验和，接收端将检验和一起计入反码加法，检查结果是否全为 1。
+> 中文第 8 版第 318 页　（仅供参校）第 8 版先把数据分为 k 比特的整数，因特网检验和的例子取 k = 16，和的反码作为检验和，接收端将检验和一起计入反码加法，检查结果是否全为 1。
 
 <a id="b19"></a>
 
@@ -104,7 +104,7 @@ $$
 
 CRC 码的工作原理如下。考虑发送结点想要发送给接收结点的一块长度为 <span style="border-bottom:1px dotted currentColor" data-gap="587-5"><em>d</em> 位</span> 的数据 <span style="border-bottom:1px dotted currentColor" data-gap="587-6"><em>D</em></span>。发送方和接收方必须事先约定一个 <span data-gap="587-7">[…]</span> <span data-gap="587-8">[…]</span> 的模式，称为生成多项式，记作 <span style="border-bottom:1px dotted currentColor" data-gap="587-9"><em>G</em></span>。我们要求 <span style="border-bottom:1px dotted currentColor" data-gap="587-10"><em>G</em></span> 的最高位（最左边的比特）为 <span data-gap="587-11">[…]</span>。[图 6.6](net-6-2.md#b24) 给出了 CRC 码的核心思想。对于给定的数据块 <span style="border-bottom:1px dotted currentColor" data-gap="587-12"><em>D</em></span>，发送方要选出 <span style="border-bottom:1px dotted currentColor" data-gap="587-13"><em>r</em></span> 个附加比特 <span style="border-bottom:1px dotted currentColor" data-gap="587-14"><em>R</em></span>，将它们附在 <span style="border-bottom:1px dotted currentColor" data-gap="587-15"><em>D</em></span> 的后面，使得到的 <span style="border-bottom:1px dotted currentColor" data-gap="587-16"><em>d</em> + <em>r</em></span> 比特模式（看作一个二进制数）在模 <span data-gap="588-1">[…]</span> 运算下恰好能被 <span style="border-bottom:1px dotted currentColor" data-gap="587-17"><em>G</em></span> 整除（即没有余数）。因此，利用 CRC 检测差错的过程很简单。接收方把收到的 <span style="border-bottom:1px dotted currentColor" data-gap="588-2"><em>d</em> + <em>r</em></span> 个比特除以 <span style="border-bottom:1px dotted currentColor" data-gap="588-3"><em>G</em></span>。如果余数不为零，接收方就知道出现了差错，否则就接受数据，认为它是正确的。
 
-> [中文第 8 版第 319 页](../../references/net.pdf#page=319)　（仅供参校）第 8 版的生成多项式 G 用 r + 1 比特表示，最高位为 1，要求拼接后的比特串在模 2 运算下能被 G 整除。
+> 中文第 8 版第 319 页　（仅供参校）第 8 版的生成多项式 G 用 r + 1 比特表示，最高位为 1，要求拼接后的比特串在模 2 运算下能被 G 整除。
 
 <a id="b23"></a>
 
@@ -140,17 +140,21 @@ CRC 码的工作原理如下。考虑发送结点想要发送给接收结点的�
 
 乘法和除法与普通 <span data-gap="588-5">[…]</span> 进制运算中的乘除法相同，只是其中所需的加减运算都不进位或借位。与常规二进制运算一样，乘以 <span data-gap="588-6">[…]</span> 会使比特模式左移 <span data-gap="588-7">[…]</span> 位。因此，给定 <span style="border-bottom:1px dotted currentColor" data-gap="588-8"><em>D</em></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="588-9"><em>R</em></span>，表达式 <span style="border-bottom:1px dotted currentColor" data-gap="588-10"><em>D</em> · 2<sup><em>r</em></sup> XOR <em>R</em></span> 就给出了 [图 6.6](net-6-2.md#b24) 所示的 <span style="border-bottom:1px dotted currentColor" data-gap="588-11"><em>d</em> + <em>r</em></span> 比特模式。在下面的讨论中，我们将使用 [图 6.6](net-6-2.md#b24) 中这个 <span style="border-bottom:1px dotted currentColor" data-gap="588-12"><em>d</em> + <em>r</em></span> 比特模式的代数表示。
 
-> [中文第 8 版第 319 页](../../references/net.pdf#page=319)　（仅供参校）第 8 版用乘以 2ᵏ 表示将比特串左移 k 位。
+> 中文第 8 版第 319 页　（仅供参校）第 8 版用乘以 2ᵏ 表示将比特串左移 k 位。
 
 <a id="b30"></a>
 
 现在来讨论一个关键问题，发送方如何计算 <span style="border-bottom:1px dotted currentColor" data-gap="588-13"><em>R</em></span>？回想一下，我们要找出 <span style="border-bottom:1px dotted currentColor" data-gap="588-14"><em>R</em></span>，使得存在一个 <span data-gap="588-15">[…]</span>，满足
 
-> [中文第 8 版第 319 页](../../references/net.pdf#page=319)　（仅供参校）第 8 版先写 D × 2ʳ XOR R = nG，两边再与 R 异或得到 D × 2ʳ = nG XOR R，即 R 是 D × 2ʳ 除以 G 的模 2 除法余数。
+> 中文第 8 版第 319 页　（仅供参校）第 8 版先写 D × 2ʳ XOR R = nG，两边再与 R 异或得到 D × 2ʳ = nG XOR R，即 R 是 D × 2ʳ 除以 G 的模 2 除法余数。
 
 <a id="b31"></a>
 
-<span data-gap="588-16">[…]</span>
+<span data-gap="588-16">[…]</span><br>仅供参校 · 中文第 8 版 / Chinese 8th ed. · PDF p. 319
+
+$$
+D\cdot2^r\mathbin{\mathrm{XOR}}R=nG
+$$
 
 <a id="b32"></a>
 
@@ -158,7 +162,11 @@ CRC 码的工作原理如下。考虑发送结点想要发送给接收结点的�
 
 <a id="b33"></a>
 
-<span data-gap="589-6">[…]</span>
+<span data-gap="589-6">[…]</span><br>仅供参校 · 中文第 8 版 / Chinese 8th ed. · PDF p. 319
+
+$$
+D\cdot2^r=nG\mathbin{\mathrm{XOR}}R
+$$
 
 <a id="b34"></a>
 
@@ -166,13 +174,17 @@ CRC 码的工作原理如下。考虑发送结点想要发送给接收结点的�
 
 <a id="b35"></a>
 
-<span data-gap="589-11">[…]</span>
+<span data-gap="589-11">[…]</span><br>仅供参校 · 中文第 8 版 / Chinese 8th ed. · PDF p. 320
+
+$$
+R=\operatorname{remainder}\frac{D\cdot2^r}{G}
+$$
 
 <a id="b36"></a>
 
 [图 6.7](net-6-2.md#b38) 展示了在 <span style="border-bottom:1px dotted currentColor" data-gap="589-12"><em>D</em> = 101110</span>、<span style="border-bottom:1px dotted currentColor" data-gap="589-13"><em>d</em> = 6</span>、<span style="border-bottom:1px dotted currentColor" data-gap="589-14"><em>G</em> = 1001</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="589-15"><em>r</em> = 3</span> 的情况下如何进行这一计算。此时，发送的 <span style="border-bottom:1px dotted currentColor" data-gap="589-16">9 位</span> 为 <span style="border-bottom:1px dotted currentColor" data-gap="589-17">101 110 011</span>。你应该亲自核对这些计算，并验证确实有 <span data-gap="589-18">[…]</span>。
 
-> [中文第 8 版第 320 页](../../references/net.pdf#page=320)　（仅供参校）第 8 版图 6-7 中，商为 101011，余数为 011，正文所列等式为 D × 2ʳ = 101011 × G XOR R。
+> 中文第 8 版第 320 页　（仅供参校）第 8 版图 6-7 中，商为 101011，余数为 011，正文所列等式为 D × 2ʳ = 101011 × G XOR R。
 
 <a id="b37"></a>
 
@@ -188,7 +200,7 @@ $$
 
 人们已经为 <span data-gap="590-1">[…]</span>、<span data-gap="590-2">[…]</span>、<span data-gap="590-3">[…]</span> 和 <span data-gap="590-4">[…]</span> 的生成多项式 <span style="border-bottom:1px dotted currentColor" data-gap="590-5"><em>G</em></span> 制定了国际标准。许多 IEEE 链路层协议采用的 <span data-gap="590-6">[…]</span> <span data-gap="590-7">[…]</span> 标准所使用的生成多项式为
 
-> [中文第 8 版第 320 页](../../references/net.pdf#page=320)　（仅供参校）第 8 版依次举出 8、12、16、32 比特的 CRC 标准，给出的 CRC-32 生成多项式比特串为 100000100110000010001110110110111。
+> 中文第 8 版第 320 页　（仅供参校）第 8 版依次举出 8、12、16、32 比特的 CRC 标准，给出的 CRC-32 生成多项式比特串为 100000100110000010001110110110111。
 
 <a id="b40"></a>
 
@@ -198,4 +210,4 @@ $$
 
 每种 CRC 标准都能检测出长度小于 <span data-gap="590-9">[…]</span> 比特的突发差错。（这意味着，连续出错的比特数不超过 <span data-gap="590-10">[…]</span> 时，所有这类差错都能被检测出来。）此外，在适当的假设下，长度超过 <span data-gap="590-11">[…]</span> 比特的突发差错被检测出的概率为 <span data-gap="590-12">[…]</span>。每种 CRC 标准还都能检测出任意奇数个比特差错。关于如何实现 CRC 检测的讨论，参见 \[Williams 1993\]。CRC 码及其他能力更强的编码背后的理论超出了本书的范围。\[Schwartz 1980\] 是一本介绍该主题的优秀入门教材。
 
-> [中文第 8 版第 320 页](../../references/net.pdf#page=320)　（仅供参校）第 8 版把第一种情形写作突发差错长度小于 r + 1 比特，即不超过 r 比特，对长度大于 r + 1 比特的情形，在相应假设下给出的检出概率为 1 − 0.5ʳ。
+> 中文第 8 版第 320 页　（仅供参校）第 8 版把第一种情形写作突发差错长度小于 r + 1 比特，即不超过 r 比特，对长度大于 r + 1 比特的情形，在相应假设下给出的检出概率为 1 − 0.5ʳ。

@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-1-1)
 
-[参校 · 中文第 8 版 · 1.1 什么是因特网](../../references/net.pdf#page=20)
+参校 · 中文第 8 版第 20 页 · 1.1 什么是因特网
 
 <a id="b0"></a>
 
@@ -50,7 +50,7 @@ End systems, packet switches, and other pieces of the Internet run <strong>proto
 
 Given the importance of protocols to the Internet, it’s important that everyone agree on what each and every protocol does, so that people can create systems and products that interoperate. This is where standards come into play. <strong>Internet standards</strong> are developed by the Internet Engineering Task Force (IETF) \[IETF 2025\]. The IETF standards documents are called <strong>requests for comments (RFCs)</strong>. RFCs started out as general requests for comments (hence the name) to resolve network and protocol design problems that faced the precursor to the Internet \[Allman 2011\]. RFCs tend to be quite technical and detailed. They define protocols such as TCP, IP, HTTP (for the Web), and SMTP (for e-mail). There are currently nearly <span data-gap="41-1">[…]</span> RFCs. Other bodies also specify standards for network components, most notably for network links. The IEEE 802 LAN Standards Committee \[IEEE <span data-gap="42-1">[…]</span>
 
-> [中文第 8 版第 23 页](../../references/net.pdf#page=23)　旧版以以太网与 WiFi 说明 IEEE 802 委员会制定的链路标准。旧版的 RFC 数量和引文年份不适用于第 9 版。
+> 中文第 8 版第 23 页　旧版以以太网与 WiFi 说明 IEEE 802 委员会制定的链路标准。旧版的 RFC 数量和引文年份不适用于第 9 版。
 
 <a id="b11"></a>
 

@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-8-4)
 
-[参校 · 中文第 8 版 · 8.4 端点鉴别](../../references/net.pdf#page=436)
+参校 · 中文第 8 版第 436 页 · 8.4 端点鉴别
 
 <a id="b0"></a>
 

@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-2-4)
 
-[参校 · 中文第 8 版 · 2.4 DNS](../../references/net.pdf#page=100)
+参校 · 中文第 8 版第 100 页 · 2.4 DNS
 
 <a id="b0"></a>
 
@@ -18,7 +18,7 @@ Just as humans can be identified in many ways, so too can Internet hosts. One id
 
 We discuss IP addresses in some detail in [Chapter 4](net-4.md), but it is useful to say a few brief words about them now. An IP address consists of four bytes and has a rigid hierarchical structure. An IP address looks like `121.7.106.83`, where each period separates one of the bytes expressed in decimal notation from <span data-gap="190-3">[…]</span> to <span data-gap="190-4">[…]</span>. An IP address is hierarchical because as we scan the address from left to right, we obtain more and more specific information about where the host is located in the Internet (that is, within which network, in the network of networks). Similarly, when we scan a postal address from bottom to top, we obtain more and more specific information about where the addressee is located
 
-> [中文第 8 版第 100 页](../../references/net.pdf#page=100)　旧版以 IPv4 地址说明点分十进制写法，四个字节分别表示为 0 至 255 的十进制整数。
+> 中文第 8 版第 100 页　旧版以 IPv4 地址说明点分十进制写法，四个字节分别表示为 0 至 255 的十进制整数。
 
 <a id="b3"></a>
 
@@ -258,7 +258,7 @@ Earlier in this section, we referred to DNS query and reply messages. These are 
 
 - The first <span style="border-bottom:1px dotted currentColor" data-gap="204-1">12 bytes</span> is the <em>header section</em>, which has a number of fields. The first field is a <span data-gap="204-2">[…]</span> number that identifies the query. This identifier is copied into the reply message to a query, allowing the client to match received replies with sent queries. There are a number of flags in the flag field. A <span data-gap="204-3">[…]</span> query/reply flag indicates whether the message is a query (0) or a reply (1). A <span data-gap="204-4">[…]</span> authoritative flag is set in a reply message when a DNS server is an authoritative server for a queried name. A <span data-gap="204-5">[…]</span> recursion-desired flag is set when a client (host or DNS server) desires that the DNS server perform recursion when it doesn’t have the record. A <span data-gap="204-6">[…]</span> recursion-available field is set in a reply if the DNS server supports recursion. In the header, there are also four number-of fields. These fields indicate the number of occurrences of the four types of data sections that follow the header.
 
-> [中文第 8 版第 107 页](../../references/net.pdf#page=107)　旧版 DNS 报文首部的查询标识符长 16 比特。查询／回答、权威回答、希望递归及递归可用四个标志各占 1 比特。
+> 中文第 8 版第 107 页　旧版 DNS 报文首部的查询标识符长 16 比特。查询／回答、权威回答、希望递归及递归可用四个标志各占 1 比特。
 
 <a id="b62"></a>
 

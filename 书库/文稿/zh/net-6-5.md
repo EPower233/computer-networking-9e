@@ -4,7 +4,7 @@
 
 > 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-6-5)
 
-[参校 · 中文第 8 版 · 6.5 链路虚拟化](../../references/net.pdf#page=347)
+参校 · 中文第 8 版第 347 页 · 6.5 链路虚拟化
 
 <a id="b0"></a>
 
@@ -30,7 +30,7 @@
 
 我们从考察支持 MPLS 的路由器所处理的链路层帧的格式入手，开始学习 MPLS。[图 6.28](net-6-5.md#b7) 表明，在支持 MPLS 的设备之间传送的链路层帧，在第 <span style="border-bottom:1px dotted currentColor" data-gap="647-1">2</span> 层（如以太网）首部和第 <span style="border-bottom:1px dotted currentColor" data-gap="647-2">3</span> 层（即 IP）首部之间增加了一个很短的 MPLS 首部。RFC 3032 规定了这类链路上的 MPLS 首部格式，另一些 RFC 还规定了用于 ATM 和帧中继网络的首部。MPLS 首部中的字段包括标签、为实验用途保留的 <span data-gap="647-3">[…]</span>、用于指示一系列“堆叠”的 MPLS 首部到此结束的一个 <span style="border-bottom:1px dotted currentColor" data-gap="647-4">S 位</span>（首部堆叠是个高级话题，这里不作讨论），以及生存时间字段。
 
-> [中文第 8 版第 348 页](../../references/net.pdf#page=348)　（仅供参校）第 8 版图 6-28 所示的 MPLS 首部中，标签后的实验字段占 3 比特。
+> 中文第 8 版第 348 页　（仅供参校）第 8 版图 6-28 所示的 MPLS 首部中，标签后的实验字段占 3 比特。
 
 <a id="b6"></a>
 

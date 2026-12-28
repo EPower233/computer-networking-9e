@@ -4,11 +4,11 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-1-7)
 
-[参校 · 中文第 8 版 · 1.7 计算机网络和因特网的历史](../../references/net.pdf#page=58)
+参校 · 中文第 8 版第 58 页 · 1.7 计算机网络和因特网的历史
 
 <a id="b0"></a>
 
-[Sections 1.1](net-1-1.md) through 1.6 presented an overview of the technology of computer networking and the Internet. You should know enough now to impress your family and friends! However, if you really want to be a big hit at the next cocktail party, you should sprinkle your discourse with tidbits about the fascinating history of the Internet \[Segaller 1998\].
+[Sections 1.1](net-1-1.md) through [1.6](net-1-6.md) presented an overview of the technology of computer networking and the Internet. You should know enough now to impress your family and friends! However, if you really want to be a big hit at the next cocktail party, you should sprinkle your discourse with tidbits about the fascinating history of the Internet \[Segaller 1998\].
 
 <a id="b1"></a>
 
@@ -38,7 +38,7 @@ The work at MIT, Rand, and the NPL laid the foundations for today’s Internet. 
 
 By 1972, ARPAnet had grown to approximately <span data-gap="117-1">[…]</span> nodes and was given its first public demonstration by Robert Kahn. The first host-to-host protocol between ARPAnet end systems, known as the network-control protocol (NCP), was completed \[RFC 001\]. With an end-to-end protocol available, applications could now be written. Ray Tomlinson wrote the first e-mail program in 1972.
 
-> [中文第 8 版第 59 页](../../references/net.pdf#page=59)　旧版对 1972 年 ARPAnet 规模的描述为约 15 个结点。
+> 中文第 8 版第 59 页　旧版对 1972 年 ARPAnet 规模的描述为约 15 个结点。
 
 <a id="b8"></a>
 
@@ -72,7 +72,7 @@ By the end of the 1970s, approximately two hundred hosts were connected to the A
 
 Much of that growth resulted from several distinct efforts to create computer networks linking universities together. BITNET provided e-mail and file transfers among several universities in the Northeast. CSNET (computer science network) was formed to link university researchers who did not have access to ARPAnet. In 1986, NSFNET was created to provide access to NSF-sponsored supercomputing centers. Starting with an initial backbone speed of <span data-gap="119-1">[…]</span>, NSFNET’s backbone would be running at <span data-gap="119-2">[…]</span> by the end of the decade and would serve as a primary backbone linking regional networks.
 
-> [中文第 8 版第 60 页](../../references/net.pdf#page=60)　旧版给出的 NSFNET 初始骨干速率为 56 kbps，至 20 世纪 80 年代末提高到 1.5 Mbps。
+> 中文第 8 版第 60 页　旧版给出的 NSFNET 初始骨干速率为 56 kbps，至 20 世纪 80 年代末提高到 1.5 Mbps。
 
 <a id="b16"></a>
 
@@ -82,7 +82,7 @@ In the ARPAnet community, many of the final pieces of today’s Internet archite
 
 Paralleling this development of the ARPAnet (which was for the most part a US effort), in the early 1980s the French launched the Minitel project, an ambitious plan to bring data networking into everyone’s home. Sponsored by the French government, the Minitel system consisted of a public packet-switched network (based on the <span data-gap="120-1">[…]</span> protocol suite), Minitel servers, and inexpensive terminals with built-in low-speed modems. The Minitel became a huge success in 1984 when the French government gave away a free Minitel terminal to each French household that wanted one. Minitel sites included free sites—such as a telephone directory site—as well as private sites, which collected a usage-based fee from each user. At its peak in the mid 1990s, it offered more than <span data-gap="120-2">[…]</span> services, ranging from home banking to specialized research databases. The Minitel was in a large proportion of French homes 10 years before most Americans had ever heard of the Internet
 
-> [中文第 8 版第 60 页](../../references/net.pdf#page=60)　旧版描述的 Minitel 公共分组交换网采用 X.25 协议族。20 世纪 90 年代中期，该系统可提供两万多种服务。
+> 中文第 8 版第 60 页　旧版描述的 Minitel 公共分组交换网采用 X.25 协议族。20 世纪 90 年代中期，该系统可提供两万多种服务。
 
 <a id="b18"></a>
 

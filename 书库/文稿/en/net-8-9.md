@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-8-9)
 
-[参校 · 中文第 8 版 · 8.9 防火墙和入侵检测](../../references/net.pdf#page=458)
+参校 · 中文第 8 版第 458 页 · 8.9 防火墙和入侵检测
 
 <a id="b0"></a>
 

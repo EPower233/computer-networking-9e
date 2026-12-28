@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-6-5)
 
-[参校 · 中文第 8 版 · 6.5 链路虚拟化](../../references/net.pdf#page=347)
+参校 · 中文第 8 版第 347 页 · 6.5 链路虚拟化
 
 <a id="b0"></a>
 
@@ -30,7 +30,7 @@ Multiprotocol Label Switching (MPLS) evolved from a number of industry efforts i
 
 Let’s begin our study of MPLS by considering the format of a link-layer frame that is handled by an MPLS-capable router. [Figure 6.28](net-6-5.md#b7) shows that a link-layer frame transmitted between MPLS-capable devices has a small MPLS header added between the layer-<span style="border-bottom:1px dotted currentColor" data-gap="647-1">2</span> (e.g., Ethernet) header and layer-<span style="border-bottom:1px dotted currentColor" data-gap="647-2">3</span> (i.e., IP) header. RFC 3032 defines the format of the MPLS header for such links; headers are defined for ATM and frame-relayed networks as well in other RFCs. Among the fields in the MPLS header are the label, <span data-gap="647-3">[…]</span> reserved for experimental use, a single <span style="border-bottom:1px dotted currentColor" data-gap="647-4">S bit</span>, which is used to indicate the end of a series of “stacked” MPLS headers (an advanced topic that we’ll not cover here), and a time-to-live field.
 
-> [中文第 8 版第 348 页](../../references/net.pdf#page=348)　（仅供参校）第 8 版图 6-28 所示的 MPLS 首部中，标签后的实验字段占 3 比特。
+> 中文第 8 版第 348 页　（仅供参校）第 8 版图 6-28 所示的 MPLS 首部中，标签后的实验字段占 3 比特。
 
 <a id="b6"></a>
 

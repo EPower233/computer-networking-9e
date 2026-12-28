@@ -36,4 +36,4 @@
 
 <a id="b8"></a>
 
-> The [original contents](../../original/26.pdf#page=21) list homework questions and problems for all eight chapters, the [Chapter 1](net-1.md) Wireshark lab, socket programming assignments in [Chapter 2](net-2.md), interviews with Mockapetris, Vinton G. Cerf and Vahdat, and the references. The supplied PDF does not include separate pages for these entries.
+> The original contents (p. 21) list homework questions and problems for all eight chapters, the [Chapter 1](net-1.md) Wireshark lab, socket programming assignments in [Chapter 2](net-2.md), interviews with Mockapetris, Vinton G. Cerf and Vahdat, and the references. The supplied PDF does not include separate pages for these entries.

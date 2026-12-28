@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-5-4)
 
-[参校 · 中文第 8 版 · 5.4 ISP 之间的路由选择和 BGP](../../references/net.pdf#page=281)
+参校 · 中文第 8 版第 281 页 · 5.4 ISP 之间的路由选择和 BGP
 
 <a id="b0"></a>
 
@@ -30,7 +30,7 @@ To understand the responsibilities of BGP, consider an AS and an arbitrary route
 
 In BGP, packets are not routed to a specific destination address, but instead to CIDRized prefixes, with each prefix representing a subnet or a collection of subnets. In the world of BGP, a destination may take the form <span data-gap="512-1">[…]</span>, which for this example includes <span data-gap="512-2">[…]</span> IP addresses. Thus, a router’s forwarding table will have entries of the form <span data-gap="512-3">[…]</span>, where <span data-gap="512-4">[…]</span> is a prefix (such as <span data-gap="512-5">[…]</span>) and <span data-gap="512-6">[…]</span> is an interface number for one of the router’s interfaces.
 
-> [中文第 8 版第 281 页](../../references/net.pdf#page=281)　（仅供参校）第 8 版的示例前缀为 138.16.68/22，包含 1 024 个地址，转发表项 (x,I) 中 x 为前缀，I 为接口号。
+> 中文第 8 版第 281 页　（仅供参校）第 8 版的示例前缀为 138.16.68/22，包含 1 024 个地址，转发表项 (x,I) 中 x 为前缀，I 为接口号。
 
 <a id="b6"></a>
 
@@ -56,7 +56,7 @@ Let’s now delve into how BGP carries out these two tasks.
 
 Consider the network shown in [Figure 5.8](net-5-4.md#b13). As we can see, this simple network has three autonomous systems: <span style="border-bottom:1px dotted currentColor" data-gap="513-1">AS1, AS2</span>, and <span style="border-bottom:1px dotted currentColor" data-gap="513-2">AS3</span>. As shown, <span style="border-bottom:1px dotted currentColor" data-gap="513-3">AS3</span> includes a subnet with prefix <span style="border-bottom:1px dotted currentColor" data-gap="513-4"><em>x</em></span>. For each AS, each router is either a <strong>gateway router</strong> or an <strong>internal router</strong>. A gateway router is a router on the edge of an AS that directly connects to one or more routers in other ASs. An <strong>internal router</strong> connects only to hosts and routers within its own AS. In <span data-gap="513-5">[…]</span>, for example, router <span data-gap="513-6">[…]</span> is a gateway router; routers <span data-gap="513-7">[…]</span>, <span data-gap="513-8">[…]</span>, and <span data-gap="513-9">[…]</span> are internal routers.
 
-> [中文第 8 版第 282 页](../../references/net.pdf#page=282)　（仅供参校）第 8 版图 5-8 以 AS1 为例，1c 是网关路由器，1a、1b、1d 是内部路由器，后面添加新链路之前的拓扑适用这一划分。
+> 中文第 8 版第 282 页　（仅供参校）第 8 版图 5-8 以 AS1 为例，1c 是网关路由器，1a、1b、1d 是内部路由器，后面添加新链路之前的拓扑适用这一划分。
 
 <a id="b13"></a>
 
@@ -74,7 +74,7 @@ Let’s consider the task of advertising reachability information for prefix x t
 
 Although the discussion in the above paragraph about advertising BGP reachability information should get the general idea across, it is not precise in the sense that autonomous systems do not actually send messages to each other, but instead routers do. To understand this, let’s now re-examine the example in [Figure 5.8](net-5-4.md#b13). In BGP, pairs of routers exchange routing information over semi-permanent TCP connections using port <span data-gap="514-1">[…]</span>. Each such TCP connection, along with all the BGP messages sent over the connection, is called a <strong>BGP connection</strong>. Furthermore, a BGP connection that spans two ASs is called an <strong>external BGP (eBGP)</strong> connection, and a BGP session between routers in the same AS is called an <strong>internal BGP (iBGP)</strong> connection. Examples of BGP connections for the network in [Figure 5.8](net-5-4.md#b13) are shown in [Figure 5.9](net-5-4.md#b17). There is typically one eBGP connection for each link that directly connects gateway routers in different ASs; thus, in [Figure 5.9](net-5-4.md#b17), there is an eBGP connection between gateway routers <span style="border-bottom:1px dotted currentColor" data-gap="514-2">1c</span> and <span style="border-bottom:1px dotted currentColor" data-gap="514-3">2a</span> and an eBGP connection between gateway routers <span style="border-bottom:1px dotted currentColor" data-gap="514-4">2c</span> and <span style="border-bottom:1px dotted currentColor" data-gap="514-5">3a</span>.
 
-> [中文第 8 版第 282 页](../../references/net.pdf#page=282)　（仅供参校）第 8 版在此给出的 BGP 会话使用 TCP 端口 179。
+> 中文第 8 版第 282 页　（仅供参校）第 8 版在此给出的 BGP 会话使用 TCP 端口 179。
 
 <a id="b17"></a>
 
@@ -92,7 +92,7 @@ There are also iBGP connections between routers within each of the ASs. In parti
 
 In order to propagate the reachability information, both iBGP and eBGP sessions are used. Consider again advertising the reachability information for prefix <span style="border-bottom:1px dotted currentColor" data-gap="514-6"><em>x</em></span> to all routers in <span style="border-bottom:1px dotted currentColor" data-gap="514-7">AS1</span> and <span style="border-bottom:1px dotted currentColor" data-gap="514-8">AS2</span>. In this process, gateway router <span style="border-bottom:1px dotted currentColor" data-gap="514-9">3a</span> first sends an eBGP message <span data-gap="515-1">[…]</span> to gateway router <span style="border-bottom:1px dotted currentColor" data-gap="515-2">2c</span>. Gateway router <span style="border-bottom:1px dotted currentColor" data-gap="515-3">2c</span> then sends the iBGP message “<span data-gap="515-4">[…]</span>” to all of the other routers in <span style="border-bottom:1px dotted currentColor" data-gap="515-5">AS2</span>, including to gateway router <span style="border-bottom:1px dotted currentColor" data-gap="515-6">2a</span>. Gateway router <span style="border-bottom:1px dotted currentColor" data-gap="515-7">2a</span> then sends the eBGP message <span data-gap="515-8">[…]</span> to gateway router <span style="border-bottom:1px dotted currentColor" data-gap="515-9">1c</span>. Finally, gateway router <span style="border-bottom:1px dotted currentColor" data-gap="515-10">1c</span> uses iBGP to send the message <span data-gap="515-11">[…]</span> to all the routers in <span style="border-bottom:1px dotted currentColor" data-gap="515-12">AS1</span>. After this process is complete, each router in <span style="border-bottom:1px dotted currentColor" data-gap="515-13">AS1</span> and <span style="border-bottom:1px dotted currentColor" data-gap="515-14">AS2</span> is aware of the existence of <span style="border-bottom:1px dotted currentColor" data-gap="515-15"><em>x</em></span> and is also aware of an AS path that leads to <span data-gap="515-16">[…]</span>
 
-> [中文第 8 版第 282 页](../../references/net.pdf#page=282)　（仅供参校）第 8 版例中 3a 向 2c 通告「AS3 x」，2c 在 AS2 内转发该通告，随后 2a 向 1c 通告「AS2 AS3 x」，1c 再向 AS1 内部传播。
+> 中文第 8 版第 282 页　（仅供参校）第 8 版例中 3a 向 2c 通告「AS3 x」，2c 在 AS2 内转发该通告，随后 2a 向 1c 通告「AS2 AS3 x」，1c 再向 AS1 内部传播。
 
 <a id="b20"></a>
 
@@ -122,7 +122,7 @@ Before addressing this critical question, we need to introduce a little more BGP
 
 Providing the critical link between the inter-AS and intra-AS routing protocols, the NEXT-HOP attribute has a subtle but important use. The NEXT-HOP is the <em>IP address of the router interface that begins the AS-PATH</em>. To gain insight into this attribute, let’s again refer to [Figure 5.10](net-5-4.md#b25). As indicated in [Figure 5.10](net-5-4.md#b25), the NEXT-HOP attribute for the route <span data-gap="516-1">[…]</span> from <span style="border-bottom:1px dotted currentColor" data-gap="516-2">AS1</span> to x that passes through <span style="border-bottom:1px dotted currentColor" data-gap="516-3">AS2</span> is the IP address of the left interface on router <span style="border-bottom:1px dotted currentColor" data-gap="516-4">2a</span>. The NEXT-HOP attribute for the route <span data-gap="516-5">[…]</span> from <span style="border-bottom:1px dotted currentColor" data-gap="516-6">AS1</span> to <span style="border-bottom:1px dotted currentColor" data-gap="516-7"><em>x</em></span> that bypasses <span style="border-bottom:1px dotted currentColor" data-gap="516-8">AS2</span> is the IP address of the leftmost interface of router <span style="border-bottom:1px dotted currentColor" data-gap="516-9">3d</span>. In summary, in this toy example, each router in <span style="border-bottom:1px dotted currentColor" data-gap="516-10">AS1</span> becomes aware of two BGP routes to prefix <span style="border-bottom:1px dotted currentColor" data-gap="516-11"><em>x</em></span>:
 
-> [中文第 8 版第 284 页](../../references/net.pdf#page=284)　（仅供参校）第 8 版中，经过 AS2 的路由「AS2 AS3 x」以 2a 左侧接口地址为 NEXT-HOP，直达 AS3 的路由「AS3 x」以 3d 最左侧接口地址为 NEXT-HOP。
+> 中文第 8 版第 284 页　（仅供参校）第 8 版中，经过 AS2 的路由「AS2 AS3 x」以 2a 左侧接口地址为 NEXT-HOP，直达 AS3 的路由「AS3 x」以 3d 最左侧接口地址为 NEXT-HOP。
 
 <a id="b27"></a>
 
@@ -148,7 +148,7 @@ We are now <em>finally</em> in position to talk about BGP routing algorithms in 
 
 Consider router <span data-gap="517-1">[…]</span> in the network in [Figure 5.10](net-5-4.md#b25). As just described, this router will learn about two possible BGP routes to prefix <span style="border-bottom:1px dotted currentColor" data-gap="517-2"><em>x</em></span>. In hot potato routing, the route chosen (from among all possible routes) is that route with the least cost to the NEXT-HOP router beginning that route. In this example, router <span data-gap="517-3">[…]</span> will consult its intra-AS routing information to find the least-cost intra-AS path to NEXT-HOP router <span style="border-bottom:1px dotted currentColor" data-gap="517-4">2a</span> and the least-cost intra-AS path to NEXT-HOP router <span style="border-bottom:1px dotted currentColor" data-gap="517-5">3d</span>, and then select the route with the smallest of these least-cost paths. For example, suppose that cost is defined as the number of links traversed. Then the least cost from router <span data-gap="517-6">[…]</span> to router <span style="border-bottom:1px dotted currentColor" data-gap="517-7">2a</span> is <span data-gap="517-8">[…]</span>, the least cost from router <span data-gap="517-9">[…]</span> to router <span style="border-bottom:1px dotted currentColor" data-gap="517-10">3d</span> is <span data-gap="517-11">[…]</span>, and router <span style="border-bottom:1px dotted currentColor" data-gap="517-12">2a</span> would therefore be selected. Router <span data-gap="517-13">[…]</span> would then consult its forwarding table (configured by its intra-AS algorithm) and find the interface <span data-gap="517-14">[…]</span> that is on the least-cost path to router <span style="border-bottom:1px dotted currentColor" data-gap="517-15">2a</span>. It then adds <span data-gap="517-16">[…]</span> to its forwarding table.
 
-> [中文第 8 版第 284 页](../../references/net.pdf#page=284)　（仅供参校）第 8 版例中，1b 比较开销 2 和 3，选择 2a 并添加表项 (x,I)。旧版在第二个开销处写成 2d，与同段前文的下一跳 3d 不一致。
+> 中文第 8 版第 284 页　（仅供参校）第 8 版例中，1b 比较开销 2 和 3，选择 2a 并添加表项 (x,I)。旧版在第二个开销处写成 2d，与同段前文的下一跳 3d 不一致。
 
 <a id="b33"></a>
 
@@ -178,7 +178,7 @@ Learn from inter-AS protocol that subnet x is reachable via multiple gateways.
 
 The idea behind hot-potato routing is for router <span data-gap="517-17">[…]</span> to get packets out of its AS as quickly as possible (more specifically, with the least cost possible) without worrying about the cost of the remaining portions of the path outside of its AS to the destination. In the name “hot potato routing,” a packet is analogous to a hot potato that is burning in your hands. Because it is burning hot, you want to pass it off to another person (another AS) as quickly as possible. Hot potato routing is thus a selfish algorithm—it tries to reduce the cost in its own AS while ignoring the other components of the end-to-end costs outside its AS. Note that with hot potato routing, two routers in the same AS may choose two different AS paths to the same prefix. For example, we just saw that router <span data-gap="518-1">[…]</span> would send packets through <span style="border-bottom:1px dotted currentColor" data-gap="518-2">AS2</span> to reach <span style="border-bottom:1px dotted currentColor" data-gap="518-3"><em>x</em></span>. However, router <span data-gap="518-4">[…]</span> would bypass <span style="border-bottom:1px dotted currentColor" data-gap="518-5">AS2</span> and send packets directly to <span data-gap="518-6">[…]</span> to reach <span data-gap="518-7">[…]</span>
 
-> [中文第 8 版第 284 页](../../references/net.pdf#page=284)　（仅供参校）第 8 版用 1b 和 1d 对比同一 AS 内的不同选择，前者经 AS2 到达 x，后者绕过 AS2，直接向 AS3 转发。
+> 中文第 8 版第 284 页　（仅供参校）第 8 版用 1b 和 1d 对比同一 AS 内的不同选择，前者经 AS2 到达 x，后者绕过 AS2，直接向 AS3 转发。
 
 <a id="b40"></a>
 
@@ -208,7 +208,7 @@ In practice, BGP uses an algorithm that is more complicated than hot potato rout
 
 As an example, let’s again consider router <span data-gap="519-1">[…]</span> in [Figure 5.10](net-5-4.md#b25). Recall that there are exactly two BGP routes to prefix <span style="border-bottom:1px dotted currentColor" data-gap="519-2"><em>x</em></span>, one that passes through <span style="border-bottom:1px dotted currentColor" data-gap="519-3">AS2</span> and one that bypasses <span style="border-bottom:1px dotted currentColor" data-gap="519-4">AS2</span>. Also recall that if hot potato routing on its own were used, then BGP would route packets through <span style="border-bottom:1px dotted currentColor" data-gap="519-5">AS2</span> to prefix x. But in the above route-selection algorithm, rule <span style="border-bottom:1px dotted currentColor" data-gap="519-6">2</span> is applied before rule <span style="border-bottom:1px dotted currentColor" data-gap="519-7">3</span>, causing BGP to select the route that bypasses <span style="border-bottom:1px dotted currentColor" data-gap="519-8">AS2</span>, since that route has a shorter AS PATH. So we see that with the above route-selection algorithm, BGP is no longer a selfish algorithm—it first looks for routes with short AS paths (thereby likely reducing end-to-end delay).
 
-> [中文第 8 版第 285 页](../../references/net.pdf#page=285)　（仅供参校）第 8 版以 1b 说明选择规则的先后次序，先比较 AS-PATH 长度时会绕过 AS2，与只按热土豆原则决策的结果不同。
+> 中文第 8 版第 285 页　（仅供参校）第 8 版以 1b 说明选择规则的先后次序，先比较 AS-PATH 长度时会绕过 AS2，与只按热土豆原则决策的结果不同。
 
 <a id="b47"></a>
 
@@ -310,7 +310,7 @@ Suppose you have just created a small company that has a number of servers, incl
 
 To meet these goals, you first need to obtain Internet connectivity, which is done by contracting with, and connecting to, a local ISP. Your company will have a gateway router, which will be connected to a router in your local ISP. This connection might be a DSL connection through the existing telephone infrastructure, a leased line to the ISP’s router, or one of the many other access solutions described in [Chapter 1](net-1.md). In the simplest case, your local ISP will also provide you with an IP address range, for example, a <span data-gap="525-1">[…]</span> address range consisting of <span data-gap="525-2">[…]</span> addresses. Once you have your physical connectivity and your IP address range, you will assign one of the IP addresses (in your address range) to your Web server, one to your mail server, one to your DNS server, one to your gateway router, and other IP addresses to other servers and networking devices in your company’s network. (In the case that your ISP is using NAT, described in [Section 4.3.3](net-4-3.md#b66), your server addressing setup would be a bit more complicated.)
 
-> [中文第 8 版第 288 页](../../references/net.pdf#page=288)　（仅供参校）第 8 版在公司联网示例中使用包含 256 个地址的 /24 地址块。
+> 中文第 8 版第 288 页　（仅供参校）第 8 版在公司联网示例中使用包含 256 个地址的 /24 地址块。
 
 <a id="b72"></a>
 

@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-7-3)
 
-[参校 · 中文第 8 版 · 7.3 802.11 无线局域网](../../references/net.pdf#page=375)
+参校 · 中文第 8 版第 375 页 · 7.3 802.11 无线局域网
 
 <a id="b0"></a>
 
@@ -12,7 +12,7 @@ In this section, we’ll cover the principles and practice underlying wireless <
 
 <a id="b1"></a>
 
-We’ll begin in [Section 7.3.1](net-7-3.md#b2) by studying how the radio channel is shared among the many devices and the base station in an access network. Since we’ve already studied the multiple access problem in [Section 6.3](net-6-3.md), we’ll focus here on how the basic techniques we learned about there (FDM, TDM and random access) are specialized for a wireless channel. With this common foundation, along with the foundations from [Section 7.2](net-7-2.md), we’ll then study the two major wireless access networks: <span style="border-bottom:1px dotted currentColor" data-gap="712-3">802.11</span> WiFi WLAN and the <span style="border-bottom:1px dotted currentColor" data-gap="712-4">4/5G</span> RAN in [Sections 7.3.2](net-7-3.md#b46) and 7.3.3, respectively. We’ll then turn to more specialized topics related to the wireless access network. In [Section 7.3.4](net-7-3.md#b159), we’ll learn how a wireless device discovers the existence of a wireless access network and the initial steps taken to join such a network. In [Section 7.3.5](net-7-3.md#b179), we’ll dive deeper into channel sharing, studying bandwidth allocation and the scheduling of frame transmissions onto upstream and downstream channels. [Section 7.3.6](net-7-3.md#b210) covers energy use in wireless network devices.
+We’ll begin in [Section 7.3.1](net-7-3.md#b2) by studying how the radio channel is shared among the many devices and the base station in an access network. Since we’ve already studied the multiple access problem in [Section 6.3](net-6-3.md), we’ll focus here on how the basic techniques we learned about there (FDM, TDM and random access) are specialized for a wireless channel. With this common foundation, along with the foundations from [Section 7.2](net-7-2.md), we’ll then study the two major wireless access networks: <span style="border-bottom:1px dotted currentColor" data-gap="712-3">802.11</span> WiFi WLAN and the <span style="border-bottom:1px dotted currentColor" data-gap="712-4">4/5G</span> RAN in [Sections 7.3.2](net-7-3.md#b46) and [7.3.3](net-7-3.md#b98), respectively. We’ll then turn to more specialized topics related to the wireless access network. In [Section 7.3.4](net-7-3.md#b159), we’ll learn how a wireless device discovers the existence of a wireless access network and the initial steps taken to join such a network. In [Section 7.3.5](net-7-3.md#b179), we’ll dive deeper into channel sharing, studying bandwidth allocation and the scheduling of frame transmissions onto upstream and downstream channels. [Section 7.3.6](net-7-3.md#b210) covers energy use in wireless network devices.
 
 <a id="b2"></a>
 
@@ -233,7 +233,7 @@ Table 7.2: Evolution of major 802.11 standards
 | <span data-gap="723-22">[…]</span> | WiFi <span data-gap="723-23">[…]</span> | 2020 | <span data-gap="723-24">[…]</span> | <span data-gap="723-25">[…]</span> | <span data-gap="723-26">[…]</span> | OFDM OFDM MIMO |
 | <span data-gap="723-27">[…]</span> | WiFi <span data-gap="723-28">[…]</span> | 2024 | <span data-gap="723-29">[…]</span> | <span data-gap="723-30">[…]</span> | <span data-gap="723-31">[…]</span> | OFDM OFDM |
 
-> [中文第 8 版第 375 页](../../references/net.pdf#page=375)　（仅供参校）第 8 版表 7-1 将 802.11ax 的年份标为预期值，本版增加了带宽、物理层和 2024 年条目，旧表数据不宜直接移用。
+> 中文第 8 版第 375 页　（仅供参校）第 8 版表 7-1 将 802.11ax 的年份标为预期值，本版增加了带宽、物理层和 2024 年条目，旧表数据不宜直接移用。
 
 <a id="b53"></a>
 
@@ -375,7 +375,7 @@ The <span style="border-bottom:1px dotted currentColor" data-gap="729-1">802.11<
 
 At the heart of the frame is the payload, which typically consists of an IP datagram, a MAC control frame, or an ARP packet. Although the field is permitted to be as long as <span style="border-bottom:1px dotted currentColor" data-gap="730-1">2,312 bytes</span>, it is typically less than <span data-gap="730-2">[…]</span>. As with an Ethernet frame, an <span style="border-bottom:1px dotted currentColor" data-gap="730-3">802.11</span> frame includes a <span style="border-bottom:1px dotted currentColor" data-gap="730-4">32-bit</span> cyclic redundancy check (CRC) so that the receiver can detect bit errors in the received frame. As we’ve seen, bit errors are much more common in wireless LANs than in wired LANs, so the CRC is even more useful here.
 
-> [中文第 8 版第 382 页](../../references/net.pdf#page=382)　（仅供参校）第 8 版所述 802.11 有效载荷字段最长为 2 312 字节，通常小于 1 500 字节。
+> 中文第 8 版第 382 页　（仅供参校）第 8 版所述 802.11 有效载荷字段最长为 2 312 字节，通常小于 1 500 字节。
 
 <a id="b80"></a>
 
@@ -389,7 +389,7 @@ Perhaps the most striking difference between the <span style="border-bottom:1px 
 
 - Address <span data-gap="730-9">[…]</span> is the MAC address of the device that transmits the <span style="border-bottom:1px dotted currentColor" data-gap="730-10">802.11</span> frame. Thus, if a (non-AP) wireless device transmits the frame, its MAC address is inserted in the Address <span data-gap="730-11">[…]</span> field. Similarly, if an AP transmits the frame, the AP’s MAC address is inserted in the Address <span data-gap="730-12">[…]</span> field.
 
-> [中文第 8 版第 383 页](../../references/net.pdf#page=383)　（仅供参校）第 8 版依次讲解地址 2、地址 1、地址 3，分别指无线帧发送方、无线帧接收方和本例中有线侧路由器接口的 MAC 地址。
+> 中文第 8 版第 383 页　（仅供参校）第 8 版依次讲解地址 2、地址 1、地址 3，分别指无线帧发送方、无线帧接收方和本例中有线侧路由器接口的 MAC 地址。
 
 <a id="b83"></a>
 
@@ -411,7 +411,7 @@ To gain further insight into the purpose of Address <span data-gap="731-5">[…]
 
 - When the Ethernet frame arrives at the AP, the AP converts the <span data-gap="731-16">[…]</span> Ethernet frame to an <span style="border-bottom:1px dotted currentColor" data-gap="731-17">802.11</span> frame before transmitting the frame into the wireless channel. The AP fills in Addresses <span data-gap="731-18">[…]</span> and <span data-gap="731-19">[…]</span> with <span style="border-bottom:1px dotted currentColor" data-gap="731-20">H1’s</span> MAC address and its own MAC address, respectively, as described above. For Address <span data-gap="731-21">[…]</span>, the AP inserts the MAC address of <span style="border-bottom:1px dotted currentColor" data-gap="731-22">R1</span>. In this manner, <span style="border-bottom:1px dotted currentColor" data-gap="731-23">H1</span> can determine (from Address <span data-gap="731-24">[…]</span>) the MAC address of the router interface that sent the datagram into the subnet.
 
-> [中文第 8 版第 384 页](../../references/net.pdf#page=384)　（仅供参校）第 8 版在此例中将有线侧路由器 R1 的 MAC 地址放入地址 3，H1 从这个字段获知路由器接口地址。
+> 中文第 8 版第 384 页　（仅供参校）第 8 版在此例中将有线侧路由器 R1 的 MAC 地址放入地址 3，H1 从这个字段获知路由器接口地址。
 
 <a id="b89"></a>
 
@@ -429,7 +429,7 @@ Now consider what happens when the wireless device <span style="border-bottom:1p
 
 - <span style="border-bottom:1px dotted currentColor" data-gap="732-4">H1</span> creates an <span style="border-bottom:1px dotted currentColor" data-gap="732-5">802.11</span> frame, filling the fields for Addresses <span data-gap="732-6">[…]</span> and <span data-gap="732-7">[…]</span> with the AP’s MAC address and <span style="border-bottom:1px dotted currentColor" data-gap="732-8">H1’s</span> MAC address, respectively, as described above. For Address <span data-gap="732-9">[…]</span>, <span style="border-bottom:1px dotted currentColor" data-gap="732-10">H1</span> inserts <span style="border-bottom:1px dotted currentColor" data-gap="732-11">R1’s</span> MAC address.
 
-> [中文第 8 版第 384 页](../../references/net.pdf#page=384)　（仅供参校）第 8 版在反向发送的例子中，H1 将 AP、H1、R1 的 MAC 地址依次放入地址 1、地址 2、地址 3。
+> 中文第 8 版第 384 页　（仅供参校）第 8 版在反向发送的例子中，H1 将 AP、H1、R1 的 MAC 地址依次放入地址 1、地址 2、地址 3。
 
 <a id="b92"></a>
 
@@ -619,7 +619,7 @@ Having earlier studied the WiFi link-layer protocol stack, let’s now take a lo
 
 <a id="b133"></a>
 
-- The <strong>Radio Resource Control (RRC)</strong> is the control-plane function responsible for (i) establishing, maintaining and releasing link-layer logical channels, (ii) managing the per-device link-layer connection state ([Sections 7.3.4](net-7-3.md#b159) and 7.3.6), (iii) managing aspects of device mobility ([Section 7.4](net-7-4.md)), and (iv) performing channel quality measurement and reporting ([Section 7.3.5](net-7-3.md#b179)). The RRC accomplishes its work by configuring local link- and physical-layer state, using the <strong>RRC protocol</strong> \[3GPP RRC TS 38.331 2024\] to send control messages between the base station and a user device.
+- The <strong>Radio Resource Control (RRC)</strong> is the control-plane function responsible for (i) establishing, maintaining and releasing link-layer logical channels, (ii) managing the per-device link-layer connection state ([Sections 7.3.4](net-7-3.md#b159) and [7.3.6](net-7-3.md#b210)), (iii) managing aspects of device mobility ([Section 7.4](net-7-4.md)), and (iv) performing channel quality measurement and reporting ([Section 7.3.5](net-7-3.md#b179)). The RRC accomplishes its work by configuring local link- and physical-layer state, using the <strong>RRC protocol</strong> \[3GPP RRC TS 38.331 2024\] to send control messages between the base station and a user device.
 
 > 校注　第 7.4 节介绍核心网。这里提到的 5G 设备移动性管理可对照第 7.5.3 节及图 7.45。
 
@@ -967,7 +967,7 @@ We can identify two main approaches towards energy management via radio sleep/wa
 
 <span style="border-bottom:1px dotted currentColor" data-gap="755-3">802.11</span> networks have featured power-management capabilities since their inception. A WiFi device indicates to the access point that it will be going to sleep by setting the power-management bit in the header of an <span style="border-bottom:1px dotted currentColor" data-gap="755-4">802.11</span> frame (see [Figure 7.26](net-7-3.md#b77)) to <span data-gap="755-5">[…]</span>. Since the AP knows from the set power-transmission bit that the device is going to sleep, the AP will buffer any arriving frames that are destined for the sleeping device until that device awakens. When the WiFi device wakes up, it will scan for a beacon frame from the AP that contains a Traffic Indication Map (TIM), indicating those devices that have frames that are buffered at the AP and awaiting transmission to that sleeping device. If there are no buffered frames for the device, it can go back to sleep. Otherwise, the device will send polling request messages to <span data-gap="756-1">[…]</span>
 
-> [中文第 8 版第 387 页](../../references/net.pdf#page=387)　（仅供参校）第 8 版将帧首部的电源管理比特置为 1 表示即将休眠，并说明 AP 会为休眠的设备缓存帧。
+> 中文第 8 版第 387 页　（仅供参校）第 8 版将帧首部的电源管理比特置为 1 表示即将休眠，并说明 AP 会为休眠的设备缓存帧。
 
 <a id="b217"></a>
 

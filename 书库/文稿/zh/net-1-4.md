@@ -4,7 +4,7 @@
 
 > 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-1-4)
 
-[参校 · 中文第 8 版 · 1.4 分组交换网中的时延、丢包和吞吐量](../../references/net.pdf#page=43)
+参校 · 中文第 8 版第 43 页 · 1.4 分组交换网中的时延、丢包和吞吐量
 
 <a id="b0"></a>
 
@@ -58,7 +58,7 @@
 
 假设分组按先来先服务的方式传输，这在分组交换网络中很常见。那么，只有先于当前分组到达的所有分组都传输完毕之后，才能传输当前分组。记分组长度为 <span style="border-bottom:1px dotted currentColor" data-gap="84-1"><em>L</em></span> 比特，从路由器 A 到路由器 B 的链路传输速率为 <span style="border-bottom:1px dotted currentColor" data-gap="84-2"><em>R</em> bits/sec</span>。例如，对于一条 <span data-gap="84-3">[…]</span> 以太网链路，速率为 <span data-gap="84-4">[…]</span> <span data-gap="84-5">[…]</span>。对于一条 <span data-gap="84-6">[…]</span> 以太网链路，速率为 <span data-gap="84-7">[…]</span>。传输时延为 <span style="border-bottom:1px dotted currentColor" data-gap="84-8"><em>L</em>/<em>R</em></span>。这是将分组的所有比特推入（即传输到）链路所需的时间。在实际网络中，传输时延通常在微秒到毫秒量级。
 
-> [中文第 8 版第 44 页](../../references/net.pdf#page=44)　旧版用 R 表示从 A 到 B 的链路传输速率，举例时分别取 10 Mbps 和 100 Mbps。
+> 中文第 8 版第 44 页　旧版用 R 表示从 A 到 B 的链路传输速率，举例时分别取 10 Mbps 和 100 Mbps。
 
 <a id="b13"></a>
 
@@ -76,7 +76,7 @@
 
 即等于或略低于光速。传播时延等于两台路由器之间的距离除以传播速度。也就是说，传播时延为 <span data-gap="85-2">[…]</span>，其中 <span data-gap="85-3">[…]</span> 是路由器 A 和路由器 B 之间的距离，<em>s</em> 是链路的传播速度。当分组的最后一个比特传播到结点 B 时，它和此前到达的所有比特都已存入路由器 B。接下来，路由器 B 执行转发，上述过程继续进行。在广域网中，传播时延通常在毫秒量级。
 
-> [中文第 8 版第 44 页](../../references/net.pdf#page=44)　旧版将链路长度记为 d，将传播速率记为 s，传播时延为 d/s。所举介质的传播速率约为 2×10⁸ 至 3×10⁸ 米/秒。
+> 中文第 8 版第 44 页　旧版将链路长度记为 d，将传播速率记为 s，传播时延为 d/s。所举介质的传播速率约为 2×10⁸ 至 3×10⁸ 米/秒。
 
 <a id="b17"></a>
 
@@ -94,7 +94,7 @@
 
 打个比方，或许能让传输时延和传播时延的概念更加清楚。设想一条高速公路，每隔 <span style="border-bottom:1px dotted currentColor" data-gap="86-1">100</span> 千米就有一个收费站，如 [图 1.18](net-1-4.md#b22) 所示。可以把收费站之间的路段看作链路，把收费站看作路由器。假设汽车在高速公路上以 <span data-gap="86-2">[…]</span> 的速度行驶（即传播）。也就是说，一辆车离开收费站时，瞬间加速到 <span data-gap="86-3">[…]</span>，并在两座收费站之间保持这个速度。再假设有 <span style="border-bottom:1px dotted currentColor" data-gap="86-4">10</span> 辆车组成一支车队，按固定的顺序依次行驶。可以把每辆车看作一个比特，把整个车队看作一个分组。还假设每个收费站以每 <span data-gap="86-5">[…]</span> 放行一辆车的速率提供服务（即传输），而且此时已是深夜，高速公路上只有这支车队。最后，假设每当车队的第一辆车到达一个收费站时，它就在入口处等候，直到其余九辆车全部到达并在后面排好队。（这样，整个车队必须先存储在收费站，才能开始转发。）收费站把整个车队放行到高速公路上所需的时间为 <span data-gap="86-6">[…]</span>。这段时间相当于路由器的传输时延。一辆车从一个收费站出口行驶到下一个收费站所需的时间为 <span data-gap="86-7">[…]</span>。 这段时间相当于传播时延。因此，从车队在一个收费站前集结完毕，到它在下一个收费站前集结完毕，所需时间等于传输时延和传播时延之和，在这个例子中就是 <span data-gap="86-8">[…]</span>。
 
-> [中文第 8 版第 45 页](../../references/net.pdf#page=45)　旧版中，10 辆车按每分钟 5 辆的速度放行，共需 2 分钟。以每小时 100 千米行驶 100 千米另需 60 分钟，两项合计 62 分钟。
+> 中文第 8 版第 45 页　旧版中，10 辆车按每分钟 5 辆的速度放行，共需 2 分钟。以每小时 100 千米行驶 100 千米另需 60 分钟，两项合计 62 分钟。
 
 <a id="b22"></a>
 
@@ -108,7 +108,7 @@
 
 我们再深入考察一下这个类比。如果收费站为整个车队提供服务所需的时间，比一辆车在两座收费站之间行驶所需的时间还长，会怎样呢？例如，现在假设汽车以 <span data-gap="86-9">[…]</span> 的速度行驶，收费站每分钟放行一辆车。那么，两座收费站之间的行驶时延为 <span data-gap="86-10">[…]</span>，为整个车队提供服务所需的时间为 <span data-gap="86-11">[…]</span>。这样，车队的前几辆车会在最后几辆车离开第一个收费站之前就到达第二个收费站。分组交换网络中也会出现这种情况。一个分组的前几个比特可能已经到达一台路由器，而这个分组余下的许多比特还在等着由上一台路由器发出。
 
-> [中文第 8 版第 45 页](../../references/net.pdf#page=45)　在旧版第二种情形中，车速改为每小时 1,000 千米，站间行驶用时 6 分钟。整支车队通过收费站却要 10 分钟，所以车头到达下一站时车尾尚未出发。
+> 中文第 8 版第 45 页　在旧版第二种情形中，车速改为每小时 1,000 千米，站间行驶用时 6 分钟。整支车队通过收费站却要 10 分钟，所以车头到达下一站时车尾尚未出发。
 
 <a id="b24"></a>
 
@@ -118,11 +118,15 @@
 
 若用 <span data-gap="87-1">[…]</span>、<span data-gap="87-2">[…]</span>、<span data-gap="87-3">[…]</span> 和 <span data-gap="87-4">[…]</span> 分别表示处理时延、排队时延、传输时延和传播时延，则结点总时延为
 
-> [中文第 8 版第 45 页](../../references/net.pdf#page=45)　旧版将结点总时延写作 d\_nodal = d\_proc + d\_queue + d\_trans + d\_prop，右侧依次为处理、排队、传输和传播时延。
+> 中文第 8 版第 45 页　旧版将结点总时延写作 d\_nodal = d\_proc + d\_queue + d\_trans + d\_prop，右侧依次为处理、排队、传输和传播时延。
 
 <a id="b26"></a>
 
-<span data-gap="87-5">[…]</span>
+<span data-gap="87-5">[…]</span><br>仅供参校 · 中文第 8 版 / Chinese 8th ed. · PDF p. 45
+
+$$
+d_{\mathrm{nodal}}=d_{\mathrm{proc}}+d_{\mathrm{queue}}+d_{\mathrm{trans}}+d_{\mathrm{prop}}
+$$
 
 <a id="b27"></a>
 
@@ -140,13 +144,13 @@
 
 什么时候排队时延很大，什么时候又小到可以忽略不计呢？答案取决于流量到达队列的速率、链路的传输速率以及到达流量的性质，即流量是周期性到达还是突发到达。为了深入理解这一点，设 <em>a</em> 表示分组到达队列的平均速率（<span style="border-bottom:1px dotted currentColor" data-gap="88-6"><em>a</em></span> 的单位为分组/秒）。回想一下，<span style="border-bottom:1px dotted currentColor" data-gap="88-7"><em>R</em></span> 是传输速率，即比特被推出队列的速率（单位为比特/秒）。为简单起见，再假设所有分组都由 <span style="border-bottom:1px dotted currentColor" data-gap="88-8"><em>L</em></span> 比特组成。那么，比特到达队列的平均速率就是 <span style="border-bottom:1px dotted currentColor" data-gap="88-9"><em>La</em> bits/sec</span>。最后，假设队列非常大，基本上可以容纳无限多个比特。比值 <span style="border-bottom:1px dotted currentColor" data-gap="88-10"><em>La</em>/<em>R</em></span> 称为流量强度，在估计排队时延的大小时常起着重要作用。如果 <span data-gap="88-11">[…]</span>，那么比特到达队列的平均速率就超过了比特能够从队列中传输出去的速率。在这种糟糕的情况下，队列长度将趋于无限增长，排队时延也将趋于无穷大！因此，流量工程的一条金科玉律就是，设计系统时要使流量强度不大于 <span data-gap="88-12">[…]</span>。
 
-> [中文第 8 版第 46 页](../../references/net.pdf#page=46)　旧版以 La 表示每秒平均到达的比特数，以 R 表示每秒能传出的比特数。当 La/R &gt; 1 时，平均到达速率超过链路容量。
+> 中文第 8 版第 46 页　旧版以 La 表示每秒平均到达的比特数，以 R 表示每秒能传出的比特数。当 La/R &gt; 1 时，平均到达速率超过链路容量。
 
 <a id="b31"></a>
 
 现在考虑 <span data-gap="89-1">[…]</span> 的情形。此时，到达流量的性质会影响排队时延。例如，如果分组周期性到达，即每隔 <span style="border-bottom:1px dotted currentColor" data-gap="89-2"><em>L</em>/<em>R</em></span> 秒到达一个分组，那么每个分组到达时队列都是空的，因而没有排队时延。另一方面，如果分组按周期成批突发到达，平均排队时延就可能相当大。例如，假设每隔 <span data-gap="89-4">[…]</span> 秒就有 <span data-gap="89-3">[…]</span> 个分组同时到达。那么，第一个传输的分组没有排队时延，第二个传输的分组的排队时延为 <span style="border-bottom:1px dotted currentColor" data-gap="89-5"><em>L</em>/<em>R</em></span> 秒，更一般地说，第 <span data-gap="89-6">[…]</span> 个传输的分组的排队时延为 <span data-gap="89-7">[…]</span> <span style="border-bottom:1px dotted currentColor" data-gap="89-8"><em>L</em>/<em>R</em></span> 秒。我们把计算这个例子中的平均排队时延留给你作为练习。
 
-> [中文第 8 版第 46 页](../../references/net.pdf#page=46)　旧版在 La/R ≤ 1 的情形下，举例说明每隔 NL/R 秒同时到达 N 个分组。每批中第 n 个发送的分组需排队 (n−1)L/R 秒。
+> 中文第 8 版第 46 页　旧版在 La/R ≤ 1 的情形下，举例说明每隔 NL/R 秒同时到达 N 个分组。每批中第 n 个发送的分组需排队 (n−1)L/R 秒。
 
 <a id="b32"></a>
 
@@ -188,15 +192,19 @@
 
 到目前为止，我们的讨论都集中在结点时延上，即在单台路由器处产生的时延。现在我们考虑从源到目的地的总时延。为了把握这个概念，假设源主机与目的主机之间有 <span data-gap="91-1">[…]</span> 台路由器。我们还暂且假设网络没有拥塞（因而排队时延可以忽略），每台路由器和源主机的处理时延均为 <span data-gap="91-2">[…]</span>，每台路由器和源主机向外发送的传输速率均为 <span style="border-bottom:1px dotted currentColor" data-gap="91-3"><em>R</em> bits/sec</span>，每条链路的传播时延均为 <span data-gap="91-4">[…]</span>。把各个结点的时延累加起来，就得到端到端时延
 
-> [中文第 8 版第 47 页](../../references/net.pdf#page=47)　旧版式（1-2）假设有 N 条链路、N−1 台中间路由器，各段时延相同且忽略排队。总时延为 d\_end-end = N(d\_proc + d\_trans + d\_prop)，其中 d\_trans = L/R。
+> 中文第 8 版第 47 页　旧版式（1-2）假设有 N 条链路、N−1 台中间路由器，各段时延相同且忽略排队。总时延为 d\_end-end = N(d\_proc + d\_trans + d\_prop)，其中 d\_trans = L/R。
 
 <a id="b42"></a>
 
-<span data-gap="91-5">[…]</span> (1.2)
+<span data-gap="91-5">[…]</span> (1.2)<br>仅供参校 · 中文第 8 版 / Chinese 8th ed. · PDF p. 47
+
+$$
+d_{\text{end-end}}=N(d_{\mathrm{proc}}+d_{\mathrm{trans}}+d_{\mathrm{prop}})
+$$
 
 <a id="b43"></a>
 
-其中，仍有 <span data-gap="91-6">[…]</span>，<span style="border-bottom:1px dotted currentColor" data-gap="91-7"><em>L</em></span> 是分组长度。请注意，式 1.2 是式 1.1 的推广，式 1.1 没有考虑处理时延和传播时延。如何将式 1.2 推广到各结点的时延互不相同、每个结点又都有平均排队时延的情况，留给你来完成。
+其中，仍有 <span data-gap="91-6">[…]</span>，<span style="border-bottom:1px dotted currentColor" data-gap="91-7"><em>L</em></span> 是分组长度。请注意，[式 1.2](net-1-4.md#b42) 是[式 1.1](net-1-3.md#b11) 的推广，[式 1.1](net-1-3.md#b11) 没有考虑处理时延和传播时延。如何将[式 1.2](net-1-4.md#b42) 推广到各结点的时延互不相同、每个结点又都有平均排队时延的情况，留给你来完成。
 
 <a id="b44"></a>
 
@@ -261,13 +269,13 @@
 
 除了时延和丢包率，计算机网络中另一个关键的性能指标是端到端吞吐量。为了定义吞吐量，我们来考虑通过计算机网络把一个大文件从主机 A 传送到主机 B 的情形。例如，传送的可能是从一台计算机发往另一台计算机的一段很大的视频。在任一时刻，瞬时吞吐量就是主机 B 在该时刻接收文件的速率（以 <span data-gap="94-3">[…]</span> 为单位）。（许多应用在下载时都会在用户界面上显示瞬时吞吐量，你或许早就注意到了！不妨用 Speedtest 应用 \[Speedtest 2025\] 测量一下你的设备与因特网上各处服务器之间的端到端时延和下载吞吐量。）如果文件由 <span data-gap="94-4">[…]</span> 比特组成，主机 B 用了 <span data-gap="94-5">[…]</span> 秒接收全部 <span data-gap="95-1">[…]</span> 比特，那么这次文件传送的平均吞吐量就是 <span data-gap="95-2">[…]</span>。对于因特网电话等应用，我们希望时延低，且瞬时吞吐量始终高于某个阈值（例如，某些因特网电话应用要求超过 <span data-gap="95-3">[…]</span>，某些实时视频应用则要求超过 <span data-gap="95-4">[…]</span>）。对于另一些应用，包括涉及文件传送的应用，时延并不关键，但我们希望吞吐量尽可能高。
 
-> [中文第 8 版第 49 页](../../references/net.pdf#page=49)　旧版用 F 表示文件的比特数，用 T 表示接收完整文件所需的秒数，平均吞吐量为 F/T 比特/秒。
+> 中文第 8 版第 49 页　旧版用 F 表示文件的比特数，用 T 表示接收完整文件所需的秒数，平均吞吐量为 F/T 比特/秒。
 
 <a id="b56"></a>
 
 为了进一步理解吞吐量这一重要概念，我们来看几个例子。[图 1.20](net-1-4.md#b58)(a) 中，两个端系统（一个服务器和一个客户机）通过两条通信链路和一台路由器相连。考虑从服务器向客户机传送文件时的吞吐量。用 <span style="border-bottom:1px dotted currentColor" data-gap="95-5"><em>R</em><sub>s</sub></span> 表示服务器与路由器之间的链路速率，用 <span style="border-bottom:1px dotted currentColor" data-gap="95-6"><em>R</em><sub>c</sub></span> 表示路由器与客户机之间的链路速率。假设整个网络中传送的比特都由服务器发往客户机。现在要问，在这种理想情况下，从服务器到客户机的吞吐量是多少？为回答这个问题，我们可以把比特想象成流体，把通信链路想象成管道。显然，服务器向其链路泵入比特的速率不能超过 <span style="border-bottom:1px dotted currentColor" data-gap="95-7"><em>R</em><sub>s</sub></span> bps，路由器转发比特的速率也不能超过 <span style="border-bottom:1px dotted currentColor" data-gap="95-8"><em>R</em><sub>c</sub></span> bps。如果 <span data-gap="95-9">[…]</span>，那么服务器泵入的比特会直接“流过”路由器，以 <span style="border-bottom:1px dotted currentColor" data-gap="95-10"><em>R</em><sub>s</sub></span> bps 的速率到达客户机，因而吞吐量为 <span style="border-bottom:1px dotted currentColor" data-gap="95-11"><em>R</em><sub>s</sub></span> bps。反之，如果 <span data-gap="95-12">[…]</span>，那么路由器转发比特的速度就会赶不上接收比特的速度。 在这种情况下，比特只能以速率 <span style="border-bottom:1px dotted currentColor" data-gap="95-13"><em>R</em><sub>c</sub></span> 离开路由器，因而端到端吞吐量为 <span style="border-bottom:1px dotted currentColor" data-gap="95-14"><em>R</em><sub>c</sub></span>。（还要注意，如果比特持续以速率 <span style="border-bottom:1px dotted currentColor" data-gap="95-15"><em>R</em><sub>s</sub></span> 到达路由器，又持续以速率 <span style="border-bottom:1px dotted currentColor" data-gap="95-16"><em>R</em><sub>c</sub></span> 离开，那么路由器中积压的等待发往客户机的比特就会越来越多。这可太糟糕了！）因此，对于这个只有两条链路的简单网络，吞吐量为 min<span data-gap="95-17">[…]</span>，也就是瓶颈链路的传输速率。确定了吞吐量，现在就可以估算出，从服务器向客户机传送一个大小为 <span data-gap="95-18">[…]</span> 比特的大文件所需的时间约为 <span data-gap="95-19">[…]</span>。举个具体的例子，假设你正在下载一个 <span data-gap="95-20">[…]</span> 文件，大小为 <span data-gap="95-21">[…]</span> 比特，服务器的传输速率为 <span data-gap="95-22">[…]</span>，你的接入链路速率为 <span data-gap="95-23">[…]</span>。那么，传送该文件所需的时间为 <span data-gap="95-24">[…]</span>。当然，这些计算吞吐量和传送时间的表达式都只给出了近似值，因为它们没有考虑存储转发时延、处理时延以及协议 <span data-gap="96-11">[…]</span>。
 
-> [中文第 8 版第 49 页](../../references/net.pdf#page=49)　旧版的两条链路串联且没有其他流量时，吞吐量取 min{R\_s, R\_c}，传完 F 比特约需 F/min{R\_s, R\_c} 秒。旧版示例取 32×10⁶ 比特、2 Mbps 和 1 Mbps，约需 32 秒。
+> 中文第 8 版第 49 页　旧版的两条链路串联且没有其他流量时，吞吐量取 min{R\_s, R\_c}，传完 F 比特约需 F/min{R\_s, R\_c} 秒。旧版示例取 32×10⁶ 比特、2 Mbps 和 1 Mbps，约需 32 秒。
 
 <a id="b58"></a>
 
@@ -281,7 +289,7 @@
 
 再看[图 1.20](net-1-4.md#b58)(b)，这个网络中服务器与客户机之间有 <em>N</em> 条链路，这 <span style="border-bottom:1px dotted currentColor" data-gap="96-1"><em>N</em></span> 条链路的传输速率分别为 <span data-gap="96-2">[…]</span>。采用与分析两条链路的网络时相同的方法，可以得到从服务器向客户机传送文件时的吞吐量为 min <span data-gap="96-3">[…]</span>，同样是服务器与客户机之间路径上瓶颈链路的传输速率。
 
-> [中文第 8 版第 49 页](../../references/net.pdf#page=49)　旧版把各链路速率依次记为 R₁、R₂、…、R\_N。在没有其他流量的例子中，吞吐量为 min{R₁, R₂, …, R\_N}。
+> 中文第 8 版第 49 页　旧版把各链路速率依次记为 R₁、R₂、…、R\_N。在没有其他流量的例子中，吞吐量为 min{R₁, R₂, …, R\_N}。
 
 <a id="b60"></a>
 
@@ -299,7 +307,7 @@
 
 作为最后一个例子，来看[图 1.21](net-1-4.md#b62)(b)，其中有 <span style="border-bottom:1px dotted currentColor" data-gap="97-1">10</span> 台服务器和 <span style="border-bottom:1px dotted currentColor" data-gap="97-2">10</span> 台客户机连接到计算机网络的核心。在这个例子中，有 <span style="border-bottom:1px dotted currentColor" data-gap="97-3">10</span> 个下载任务同时进行，涉及 <span style="border-bottom:1px dotted currentColor" data-gap="97-4">10</span> 对客户机和服务器。假设当前网络中只有这 <span style="border-bottom:1px dotted currentColor" data-gap="97-5">10</span> 个下载任务产生的流量。如图所示，网络核心中有一条链路，全部 <span style="border-bottom:1px dotted currentColor" data-gap="97-6">10</span> 个下载任务的数据都要经过这条链路。用 <span style="border-bottom:1px dotted currentColor" data-gap="97-7"><em>R</em></span> 表示这条链路的传输速率 <span data-gap="97-8">[…]</span>。假设所有服务器的接入链路速率均为 <span style="border-bottom:1px dotted currentColor" data-gap="97-9"><em>R</em><sub>s</sub></span>，所有客户机的接入链路速率均为 <span style="border-bottom:1px dotted currentColor" data-gap="97-10"><em>R</em><sub>c</sub></span>，网络核心中除速率为 <span style="border-bottom:1px dotted currentColor" data-gap="97-11"><em>R</em></span> 的那条共享链路外，其余所有链路的传输速率都远大于 <span style="border-bottom:1px dotted currentColor" data-gap="97-12"><em>R</em><sub>s</sub></span>、<span style="border-bottom:1px dotted currentColor" data-gap="97-13"><em>R</em><sub>c</sub></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="97-14"><em>R</em></span>。现在我们要问，各个下载任务的吞吐量是多少？显然，如果共享链路的速率 <span style="border-bottom:1px dotted currentColor" data-gap="97-15"><em>R</em></span> 很高，比如达到 <span style="border-bottom:1px dotted currentColor" data-gap="97-16"><em>R</em><sub>s</sub></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="97-17"><em>R</em><sub>c</sub></span> 的上百倍，那么每个下载任务的吞吐量仍将是 <span data-gap="97-18">[…]</span>。但如果共享链路的速率与 <span style="border-bottom:1px dotted currentColor" data-gap="97-19"><em>R</em><sub>s</sub></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="97-20"><em>R</em><sub>c</sub></span> 处于同一数量级，又会怎样呢？这时吞吐量是多少？我们来看一个具体的例子。假设 <span data-gap="97-21">[…]</span>，<span data-gap="97-22">[…]</span>，<span data-gap="97-23">[…]</span>，且共享链路将其传输速率平均分配给这 10 个下载任务。 这时，每个下载任务的瓶颈就从接入网转移到了网络核心中的那条共享链路上，这条链路只能为每个下载任务提供 <span data-gap="98-1">[…]</span> 的吞吐量。因此，每个下载任务的端到端吞吐量现在降到了 <span data-gap="98-2">[…]</span>。
 
-> [中文第 8 版第 50 页](../../references/net.pdf#page=50)　旧版例中，服务器和客户机的接入速率分别为 2 Mbps、1 Mbps。10 个下载平分 5 Mbps 的共享链路，每个下载只能分到 500 kbps。
+> 中文第 8 版第 50 页　旧版例中，服务器和客户机的接入速率分别为 2 Mbps、1 Mbps。10 个下载平分 5 Mbps 的共享链路，每个下载只能分到 500 kbps。
 
 <a id="b64"></a>
 

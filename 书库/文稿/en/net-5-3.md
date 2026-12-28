@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-5-3)
 
-[参校 · 中文第 8 版 · 5.3 自治系统内部的路由选择和 OSPF](../../references/net.pdf#page=278)
+参校 · 中文第 8 版第 278 页 · 5.3 自治系统内部的路由选择和 OSPF
 
 <a id="b0"></a>
 
@@ -34,13 +34,13 @@ Routers within the same AS all run the same routing algorithm and have informati
 
 OSPF routing and its closely related cousin, IS-IS, are widely used for intra-AS routing in the Internet. The Open in OSPF indicates that the routing protocol specification is publicly available (for example, as opposed to Cisco’s EIGRP protocol, which was only recently became open \[Savage 2015\], after roughly 20 years as a Cisco-proprietary protocol). The most recent version of OSPF, version <span data-gap="506-2">[…]</span>, is defined in \[RFC 2328\], a public document.
 
-> [中文第 8 版第 279 页](../../references/net.pdf#page=279)　（仅供参校）第 8 版在这里所指的是 RFC 2328 规定的 OSPF 版本 2，文中对版本先后的表述应结合其引用的规范理解。
+> 中文第 8 版第 279 页　（仅供参校）第 8 版在这里所指的是 RFC 2328 规定的 OSPF 版本 2，文中对版本先后的表述应结合其引用的规范理解。
 
 <a id="b7"></a>
 
 OSPF is a link-state protocol that uses flooding of link-state information and a Dijkstra’s least-cost path algorithm. With OSPF, each router constructs a complete topological map (that is, a graph) of the entire autonomous system. Each router then locally runs Dijkstra’s shortest-path algorithm to determine a shortest-path tree to all <em>subnets</em>, with itself as the root node. Individual link costs are configured by the network administrator (see sidebar, Principles and Practice: Setting OSPF Weights). The administrator might choose to set all link costs to <span data-gap="506-3">[…]</span>, thus achieving minimum-hop routing, or might choose to set the link weights to be inversely proportional to link capacity in order to discourage traffic from using low-bandwidth links. OSPF does not mandate a policy for how link weights are set (that is the job of the network administrator), but instead provides the mechanisms (protocol) for determining least-cost path routing for the given set of link weights.
 
-> [中文第 8 版第 279 页](../../references/net.pdf#page=279)　（仅供参校）第 8 版以所有链路开销均为 1 为例，此时最低开销路径就是跳数最少的路径。
+> 中文第 8 版第 279 页　（仅供参校）第 8 版以所有链路开销均为 1 为例，此时最低开销路径就是跳数最少的路径。
 
 <a id="b8"></a>
 
@@ -62,7 +62,7 @@ In practice, the cause and effect relationship between link weights and routing 
 
 With OSPF, a router broadcasts routing information to <em>all</em> other routers in the autonomous system, not just to its neighboring routers. A router broadcasts link-state information whenever there is a change in a link’s state (for example, a change in cost or a change in up/down status). It also broadcasts a link’s state periodically (at least once every 30 minutes), even if the link’s state has not changed. RFC 2328 notes that “this periodic updating of link state advertisements adds robustness to the link state algorithm.” OSPF advertisements are contained in OSPF messages that are carried directly by IP, with an upper-layer protocol of <span data-gap="509-1">[…]</span> for OSPF. Thus, the OSPF protocol must itself implement functionality such as reliable message transfer and link-state broadcast. The OSPF protocol also checks that links are operational (via a HELLO message that is sent to an attached neighbor) and allows an OSPF router to obtain a neighboring router’s database of network-wide link state.
 
-> [中文第 8 版第 279 页](../../references/net.pdf#page=279)　（仅供参校）第 8 版在此给出的 OSPF 对应的 IP 协议号为 89。
+> 中文第 8 版第 279 页　（仅供参校）第 8 版在此给出的 OSPF 对应的 IP 协议号为 89。
 
 <a id="b13"></a>
 

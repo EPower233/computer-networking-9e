@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-3-1)
 
-[参校 · 中文第 8 版 · 3.1 概述和运输层服务](../../references/net.pdf#page=137)
+参校 · 中文第 8 版第 137 页 · 3.1 概述和运输层服务
 
 <a id="b0"></a>
 
@@ -42,13 +42,13 @@ Recall that the transport layer lies just above the network layer in the protoco
 
 Consider two houses, one on the East Coast and the other on the West Coast, with each house being home to a dozen kids. The kids in the East Coast household are cousins of the kids in the West Coast household. The kids in the two households love to write to each other—each kid writes each cousin every week, with each letter delivered by the traditional postal service in a separate envelope. Thus, each household sends <span data-gap="251-1">[…]</span> letters to the other household every week. (These kids would save a lot of money if they had e-mail!) In each of the households, there is one kid—Ann in the West Coast house and Bill in the East Coast house—responsible for mail collection and mail distribution. Each week Ann visits all her brothers and sisters, collects the mail, and gives the mail to a postal-service mail carrier, who makes daily visits to the house. When letters arrive at the West Coast house, Ann also has the job of distributing the mail to her brothers and sisters. Bill has a similar job on the East Coast.
 
-> [中文第 8 版第 138 页](../../references/net.pdf#page=138)　旧版中每户有 12 个孩子，每个孩子给对方家庭的 12 个孩子各写一封信，所以每户每周寄出 144 封。
+> 中文第 8 版第 138 页　旧版中每户有 12 个孩子，每个孩子给对方家庭的 12 个孩子各写一封信，所以每户每周寄出 144 封。
 
 <a id="b9"></a>
 
 In this example, the postal service provides logical communication between the two houses—the postal service moves mail from house to house, not from person to person. On the other hand, Ann and Bill provide logical communication among the cousins—Ann and Bill pick up mail from, and deliver mail to, their brothers and sisters. Note that from the cousins’ perspective, Ann and Bill <em>are</em> the mail service, even though Ann and Bill are only a part (the end-system part) of the end-to-end delivery process. This household example serves as a nice analogy for explaining how the transport layer relates to the network layer:
 
-> [中文第 8 版第 139 页](../../references/net.pdf#page=139)　旧版把信封里的信、孩子和家庭分别比作应用层报文、进程和主机。安和比尔在各自家里收发信件，对应传输层协议，家庭之间的邮政服务对应网络层协议。
+> 中文第 8 版第 139 页　旧版把信封里的信、孩子和家庭分别比作应用层报文、进程和主机。安和比尔在各自家里收发信件，对应传输层协议，家庭之间的邮政服务对应网络层协议。
 
 <a id="b10"></a>
 
@@ -84,7 +84,7 @@ To simplify terminology, we refer to the transport-layer packet as a <em>segment
 
 <a id="b18"></a>
 
-Before proceeding with our brief introduction of UDP and TCP, it will be useful to say a few words about the Internet’s network layer. (We’ll learn about the network layer in detail in [Chapters 4](net-4.md) and 5.) The Internet’s network-layer protocol has a name—IP, for Internet Protocol. IP provides logical communication between hosts. The IP service model is a <strong>best-effort delivery service</strong>. This means that IP makes its “best effort” to deliver segments between communicating hosts, <em>but it makes no guarantees.</em> In particular, it does not guarantee segment delivery, it does not guarantee orderly delivery of segments, and it does not guarantee the integrity of the data in the segments. For these reasons, IP is said to be an <strong>unreliable service</strong>. We also mention here that every host has at least one network-layer address, a so-called IP address. We’ll examine IP addressing in detail in [Chapter 4](net-4.md); for this chapter we need only keep in mind that each host has an IP address.
+Before proceeding with our brief introduction of UDP and TCP, it will be useful to say a few words about the Internet’s network layer. (We’ll learn about the network layer in detail in [Chapters 4](net-4.md) and [5](net-5.md).) The Internet’s network-layer protocol has a name—IP, for Internet Protocol. IP provides logical communication between hosts. The IP service model is a <strong>best-effort delivery service</strong>. This means that IP makes its “best effort” to deliver segments between communicating hosts, <em>but it makes no guarantees.</em> In particular, it does not guarantee segment delivery, it does not guarantee orderly delivery of segments, and it does not guarantee the integrity of the data in the segments. For these reasons, IP is said to be an <strong>unreliable service</strong>. We also mention here that every host has at least one network-layer address, a so-called IP address. We’ll examine IP addressing in detail in [Chapter 4](net-4.md); for this chapter we need only keep in mind that each host has an IP address.
 
 <a id="b19"></a>
 
@@ -96,4 +96,4 @@ TCP, on the other hand, offers several additional services to applications. Firs
 
 <a id="b21"></a>
 
-A protocol that provides reliable data transfer and congestion control is necessarily complex. We’ll need several sections to cover the principles of reliable data transfer and congestion control, and additional sections to cover the TCP protocol itself. These topics are investigated in [Sections 3.4](net-3-4.md) through 3.7. The approach taken in this chapter is to alternate between basic principles and the TCP protocol. For example, we’ll first discuss reliable data transfer in a general setting and then discuss how TCP specifically provides reliable data transfer. Similarly, we’ll first discuss congestion control in a general setting and then discuss how various versions of TCP perform congestion control. But before getting into all this good stuff, let’s first look at transport-layer multiplexing and demultiplexing.
+A protocol that provides reliable data transfer and congestion control is necessarily complex. We’ll need several sections to cover the principles of reliable data transfer and congestion control, and additional sections to cover the TCP protocol itself. These topics are investigated in [Sections 3.4](net-3-4.md) through [3.7](net-3-7.md). The approach taken in this chapter is to alternate between basic principles and the TCP protocol. For example, we’ll first discuss reliable data transfer in a general setting and then discuss how TCP specifically provides reliable data transfer. Similarly, we’ll first discuss congestion control in a general setting and then discuss how various versions of TCP perform congestion control. But before getting into all this good stuff, let’s first look at transport-layer multiplexing and demultiplexing.

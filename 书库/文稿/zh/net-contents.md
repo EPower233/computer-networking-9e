@@ -36,4 +36,4 @@
 
 <a id="b8"></a>
 
-> 原书目录还列出了全部八章的课后复习题和习题、[第 1 章](net-1.md)的 Wireshark 实验、[第 2 章](net-2.md)的套接字编程作业、对 Mockapetris、Vinton G. Cerf 和 Vahdat 的访谈，以及参考文献。所提供的 PDF 中没有这些条目对应的独立页面。
+> 原书目录（第 21 页）还列出了全部八章的课后复习题和习题、[第 1 章](net-1.md)的 Wireshark 实验、[第 2 章](net-2.md)的套接字编程作业、对 Mockapetris、Vinton G. Cerf 和 Vahdat 的访谈，以及参考文献。所提供的 PDF 中没有这些条目对应的独立页面。

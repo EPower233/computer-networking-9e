@@ -2,7 +2,7 @@
 
 原版第 562–563 页 · [中文](../zh/net-5-8.md) · [目录](../目录.md)
 
-[参校 · 中文第 8 版 · 5.8 小结](../../references/net.pdf#page=306)
+参校 · 中文第 8 版第 306 页 · 5.8 小结
 
 <a id="b0"></a>
 
@@ -10,7 +10,7 @@ We have now completed our two-chapter journey into the network core—a journey 
 
 <a id="b1"></a>
 
-We learned that there are two broad approaches towards building a control plane: traditional <em>per-router control</em> (where a routing algorithm runs in each and every router and the routing component in the router communicates with the routing components in other routers) and <em>software-defined networking</em> (SDN) control (where a logically centralized controller computes and distributes the forwarding tables to be used by each and every router). We studied two fundamental routing algorithms for computing least cost paths in a graph—link-state routing and distance-vector routing—in [Section 5.2](net-5-2.md); these algorithms find application in both per-router control and in SDN control. These algorithms are the basis for two widely deployed Internet routing protocols, OSPF and BGP, that we covered in [Sections 5.3](net-5-3.md) and 5.4. We covered the SDN approach to the network-layer control plane in [Section 5.5](net-5-5.md), investigating SDN network-control applications, the SDN controller, and the OpenFlow protocol for communicating between the controller and SDN-controlled devices. In [Sections 5.6](net-5-6.md) and 5.7, we covered some of the nuts and bolts of managing an IP network: ICMP (the Internet Control Message Protocol) and network management using SNMP and NETCONF/YANG.
+We learned that there are two broad approaches towards building a control plane: traditional <em>per-router control</em> (where a routing algorithm runs in each and every router and the routing component in the router communicates with the routing components in other routers) and <em>software-defined networking</em> (SDN) control (where a logically centralized controller computes and distributes the forwarding tables to be used by each and every router). We studied two fundamental routing algorithms for computing least cost paths in a graph—link-state routing and distance-vector routing—in [Section 5.2](net-5-2.md); these algorithms find application in both per-router control and in SDN control. These algorithms are the basis for two widely deployed Internet routing protocols, OSPF and BGP, that we covered in [Sections 5.3](net-5-3.md) and [5.4](net-5-4.md). We covered the SDN approach to the network-layer control plane in [Section 5.5](net-5-5.md), investigating SDN network-control applications, the SDN controller, and the OpenFlow protocol for communicating between the controller and SDN-controlled devices. In [Sections 5.6](net-5-6.md) and [5.7](net-5-7.md), we covered some of the nuts and bolts of managing an IP network: ICMP (the Internet Control Message Protocol) and network management using SNMP and NETCONF/YANG.
 
 <a id="b2"></a>
 

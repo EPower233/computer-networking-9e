@@ -4,11 +4,11 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-3-8)
 
-[参校 · 中文第 8 版 · 3.8 运输层功能的演化](../../references/net.pdf#page=203)
+参校 · 中文第 8 版第 203 页 · 3.8 运输层功能的演化
 
 <a id="b0"></a>
 
-Our discussion of specific Internet transport protocols in this chapter has focused on UDP and TCP—the two “work horses” of the Internet transport layer. However, as we’ve seen, four decades of experience with these two protocols has identified circumstances in which neither is ideally suited, and so the design and implementation of transport layer functionality has continued to evolve since these protocols were first standardized. We’ve already considered a number of advances in TCP’s evolution in [Sections 3.5](net-3-5.md) and 3.7.2.
+Our discussion of specific Internet transport protocols in this chapter has focused on UDP and TCP—the two “work horses” of the Internet transport layer. However, as we’ve seen, four decades of experience with these two protocols has identified circumstances in which neither is ideally suited, and so the design and implementation of transport layer functionality has continued to evolve since these protocols were first standardized. We’ve already considered a number of advances in TCP’s evolution in [Sections 3.5](net-3-5.md) and [3.7.2](net-3-7.md#b37).
 
 <a id="b1"></a>
 

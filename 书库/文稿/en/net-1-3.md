@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-1-3)
 
-[参校 · 中文第 8 版 · 1.3 网络核心](../../references/net.pdf#page=34)
+参校 · 中文第 8 版第 34 页 · 1.3 网络核心
 
 <a id="b0"></a>
 
@@ -26,7 +26,7 @@ Having examined the Internet’s edge, let us now delve more deeply inside the n
 
 In a network application, end systems exchange <strong>messages</strong> with each other. Messages can contain anything the application designer wants. Messages may perform a control function (for example, the “Hi” messages in our handshaking example in [Figure 1.2](net-1-1.md#b22)) or can contain data, such as an e-mail message, a JPEG image, or an <span data-gap="65-1">[…]</span> audio file. To send a message from a source end system to a destination end system, the source breaks long messages into smaller chunks of data known as <strong>packets</strong>. Between source and destination, each packet travels through communication links and <strong>packet switches</strong> (for which there are two predominant types, <strong>routers</strong> and <strong>link-layer switches</strong>). Packets are transmitted over each communication link at a rate equal to the <em>full</em> transmission rate of the link. So, if a source end system or a packet switch is sending a packet of <span style="border-bottom:1px dotted currentColor" data-gap="65-2"><em>L</em></span> bits over a link with transmission rate <span style="border-bottom:1px dotted currentColor" data-gap="65-3"><em>R</em> bits/sec</span>, then the time to transmit the packet is <span style="border-bottom:1px dotted currentColor" data-gap="65-4"><em>L</em>/<em>R</em></span> seconds.
 
-> [中文第 8 版第 35 页](../../references/net.pdf#page=35)　旧版用 R 表示链路传输速率，单位为比特/秒。长度为 L 比特的分组占用链路 L/R 秒。
+> 中文第 8 版第 35 页　旧版用 R 表示链路传输速率，单位为比特/秒。长度为 L 比特的分组占用链路 L/R 秒。
 
 <a id="b5"></a>
 
@@ -48,7 +48,7 @@ Most packet switches use <strong>store-and-forward transmission</strong> at the 
 
 Now let’s calculate the amount of time that elapses from when the source begins to send the first packet until the destination has received all three packets. As before, at time <span style="border-bottom:1px dotted currentColor" data-gap="66-7"><em>L</em>/<em>R</em></span>, the router begins to forward the first packet. But also at time <span style="border-bottom:1px dotted currentColor" data-gap="66-8"><em>L</em>/<em>R</em></span> the source will begin to send the second packet, since it has just finished sending the entire first packet. Thus, at time <span style="border-bottom:1px dotted currentColor" data-gap="66-9">2<em>L</em>/<em>R</em></span>, the destination has received the first packet and the router has received the second packet. Similarly, at time <span style="border-bottom:1px dotted currentColor" data-gap="66-10">3<em>L</em>/<em>R</em></span>, the destination has received the first two packets and the router has received the third packet. Finally, at time <span style="border-bottom:1px dotted currentColor" data-gap="66-11">4<em>L</em>/<em>R</em></span> the destination has received all three packets!
 
-> [中文第 8 版第 35 页](../../references/net.pdf#page=35)　在旧版的两段等速链路例子中，忽略传播时延，三个分组分别在 2L/R、3L/R、4L/R 时刻收齐。后两个分组可以与前一个分组在不同链路上同时传输。
+> 中文第 8 版第 35 页　在旧版的两段等速链路例子中，忽略传播时延，三个分组分别在 2L/R、3L/R、4L/R 时刻收齐。后两个分组可以与前一个分组在不同链路上同时传输。
 
 <a id="b10"></a>
 
@@ -56,13 +56,17 @@ Let’s now consider the general case of sending one packet from source to desti
 
 <a id="b11"></a>
 
-<span data-gap="67-1">[…]</span> (1.1)
+<span data-gap="67-1">[…]</span> (1.1)<br>仅供参校 · 中文第 8 版 / Chinese 8th ed. · PDF p. 36
+
+$$
+d_{\text{end-end}}=N\frac{L}{R}
+$$
 
 <a id="b12"></a>
 
 You may now want to try to determine what the delay would be for <span data-gap="67-2">[…]</span> packets sent over a series of <span data-gap="67-3">[…]</span> links.
 
-> [中文第 8 版第 36 页](../../references/net.pdf#page=36)　旧版式（1-1）给出单个分组经过 N 条等速链路的时延 d\_end-end = NL/R。随后的提问将分组数记为 P，链路数仍为 N。
+> 中文第 8 版第 36 页　旧版式（1-1）给出单个分组经过 N 条等速链路的时延 d\_end-end = NL/R。随后的提问将分组数记为 P，链路数仍为 N。
 
 <a id="b13"></a>
 
@@ -124,7 +128,7 @@ Traditional telephone networks are examples of circuit-switched networks. Consid
 
 [Figure 1.13](net-1-3.md#b29) illustrates a circuit-switched network. In this network, the four circuit switches are interconnected by four links. Each of these links has four circuits, so that each link can support four simultaneous connections. The hosts (for example, PCs and workstations) are each directly connected to one of the switches. When two hosts want to communicate, the network establishes a dedicated <strong>end-to-end connection</strong> between the two hosts. Thus, in order for Host A to communicate with Host B, the network must first reserve one circuit on each of two links. In this example, the dedicated end-to-end connection uses the second circuit in the first link and the fourth circuit in the second link. Because each link has four circuits, for each link used by the end-to-end connection, the connection gets one fourth of the link’s total transmission capacity for the duration of the connection. Thus, for example, if each link between adjacent switches has a transmission rate of <span data-gap="71-1">[…]</span> then each end-to-end circuit-switch connection gets <span data-gap="71-2">[…]</span> of dedicated transmission rate.
 
-> [中文第 8 版第 38 页](../../references/net.pdf#page=38)　旧版以 1 Mbps 链路为例，四条电路均分容量，每条端到端连接分得 250 kbps。
+> 中文第 8 版第 38 页　旧版以 1 Mbps 链路为例，四条电路均分容量，每条端到端连接分得 250 kbps。
 
 <a id="b29"></a>
 
@@ -146,7 +150,7 @@ In contrast, consider what happens when one host wants to send a packet to anoth
 
 A circuit in a link is implemented with either <strong>frequency-division multiplexing (FDM)</strong> or <strong>time-division multiplexing (TDM)</strong>. With FDM, the frequency spectrum of a link is divided up among the connections established across the link. Specifically, the link dedicates a frequency band to each connection for the duration of the connection. In telephone networks, this frequency band typically has a width of <span data-gap="72-1">[…]</span> (that is, <span data-gap="72-2">[…]</span> or <span data-gap="72-3">[…]</span> cycles per second). The width of the band is called, not surprisingly, the <strong>bandwidth</strong>. FM radio stations also use FDM to share the frequency spectrum between <span data-gap="72-4">[…]</span> and <span data-gap="72-5">[…]</span>, with each station being allocated a specific frequency band.
 
-> [中文第 8 版第 38 页](../../references/net.pdf#page=38)　旧版电话电路的带宽示例为 4 kHz，即每秒 4,000 个周期。调频广播示例中的各电台在 88 至 108 MHz 的范围内分用频谱。
+> 中文第 8 版第 38 页　旧版电话电路的带宽示例为 4 kHz，即每秒 4,000 个周期。调频广播示例中的各电台在 88 至 108 MHz 的范围内分用频谱。
 
 <a id="b33"></a>
 
@@ -156,7 +160,7 @@ For a TDM link, time is divided into frames of fixed duration, and each frame is
 
 [Figure 1.14](net-1-3.md#b36) illustrates FDM and TDM for a specific network link supporting up to four circuits. For FDM, the frequency domain is segmented into four bands, each of bandwidth <span data-gap="72-6">[…]</span>. For TDM, the time domain is segmented into frames, with four time slots in each frame; each circuit is assigned the same dedicated slot in the revolving TDM frames. For TDM, the transmission rate of a circuit is equal to the frame rate multiplied by the number of bits in a slot. For example, if the link transmits <span data-gap="73-1">[…]</span> frames per second and each slot consists of <span data-gap="73-2">[…]</span> bits, then the transmission rate of each circuit is <span data-gap="73-3">[…]</span>
 
-> [中文第 8 版第 38 页](../../references/net.pdf#page=38)　旧版图例中，频分复用的每段带宽为 4 kHz。时分复用示例中，每秒 8,000 帧，每条电路每帧占一个 8 比特时隙，速率为 64 kbps。
+> 中文第 8 版第 38 页　旧版图例中，频分复用的每段带宽为 4 kHz。时分复用示例中，每秒 8,000 帧，每条电路每帧占一个 8 比特时隙，速率为 64 kbps。
 
 <a id="b36"></a>
 
@@ -174,7 +178,7 @@ Proponents of packet switching have always argued that circuit switching is wast
 
 Before we finish our discussion of circuit switching, let’s work through a numerical example that should shed further insight on the topic. Let us consider how long it takes to send a file of <span data-gap="74-1">[…]</span> bits from Host A to Host B over a circuit-switched network. Suppose that all links in the network use TDM with <span data-gap="74-2">[…]</span> slots and have a bit rate of <span data-gap="74-3">[…]</span>. Also suppose that it takes <span data-gap="74-4">[…]</span> to establish an end-to-end circuit before Host A can begin to transmit the file. How long does it take to send the file? Each circuit has a transmission rate of <span data-gap="74-5">[…]</span> <span data-gap="74-6">[…]</span>, so it takes <span data-gap="74-7">[…]</span> to transmit the file. To this <span data-gap="74-8">[…]</span> we add the circuit establishment time, giving <span data-gap="74-9">[…]</span> to send the file. Note that the transmission time is independent of the number of links: The transmission time would be <span data-gap="74-10">[…]</span> if the end-to-end circuit passed through one link or a hundred links. (The actual end-to-end delay also includes a propagation delay; see [Section 1.4](net-1-4.md).)
 
-> [中文第 8 版第 39 页](../../references/net.pdf#page=39)　旧版例中，1.536 Mbps 的链路分为 24 个时隙，每条电路分得 64 kbps。传送 640,000 比特需要 10 秒，计入 500 毫秒的建连时间后共需 10.5 秒。
+> 中文第 8 版第 39 页　旧版例中，1.536 Mbps 的链路分为 24 个时隙，每条电路分得 64 kbps。传送 640,000 比特需要 10 秒，计入 500 毫秒的建连时间后共需 10.5 秒。
 
 <a id="b39"></a>
 
@@ -188,19 +192,19 @@ Having described circuit switching and packet switching, let us compare the two.
 
 Why is packet switching more efficient? Let’s look at a simple example. Suppose users share a <span data-gap="74-11">[…]</span> link. Also suppose that each user alternates between periods of activity, when a user generates data at a constant rate of <span data-gap="74-12">[…]</span>, and periods of inactivity, when a user generates no data. Suppose further that a user is active only <span data-gap="74-13">[…]</span> percent of the time (and is idly drinking coffee during the remaining <span data-gap="74-14">[…]</span> percent of the time). With circuit switching, <span data-gap="74-15">[…]</span> must be <em>reserved</em> for <em>each</em> user at all times. For example, with circuit-switched TDM, if a one-second frame is divided into <span data-gap="75-1">[…]</span> time slots of <span data-gap="75-2">[…]</span> each then each user would be allocated one <span data-gap="75-3">[…]</span>
 
-> [中文第 8 版第 40 页](../../references/net.pdf#page=40)　旧版假设用户共用一条 1 Mbps 链路，每人有 10% 的时间以 100 kbps 发送数据。电路交换把每秒划成 10 个各长 100 毫秒的时隙，每人固定占用一个。
+> 中文第 8 版第 40 页　旧版假设用户共用一条 1 Mbps 链路，每人有 10% 的时间以 100 kbps 发送数据。电路交换把每秒划成 10 个各长 100 毫秒的时隙，每人固定占用一个。
 
 <a id="b42"></a>
 
 Thus, the circuit-switched link can support only <span data-gap="75-4">[…]</span> simultaneous users. With packet switching, the probability that a specific user is active is <span data-gap="75-5">[…]</span> (that is, <span data-gap="75-6">[…]</span> percent). If there are <span data-gap="75-7">[…]</span> users, the probability that there are <span data-gap="75-8">[…]</span> or more simultaneously active users is approximately <span data-gap="75-9">[…]</span> (Homework Problem P8 outlines how this probability is obtained.) When there are <span data-gap="75-10">[…]</span> or fewer simultaneously active users (which happens with probability <span data-gap="75-11">[…]</span>), the aggregate arrival rate of data is less than or equal to <span data-gap="75-12">[…]</span>, the output rate of the link. Thus, when there are <span data-gap="75-13">[…]</span> or fewer active users, users’ packets flow through the link essentially without delay, as is the case with circuit switching. When there are more than <span data-gap="75-14">[…]</span> simultaneously active users, then the aggregate arrival rate of packets exceeds the output capacity of the link, and the output queue will begin to grow. (It continues to grow until the aggregate input rate falls back below <span data-gap="75-15">[…]</span>, at which point the queue will begin to diminish in length.) Because the probability of having more than <span data-gap="75-16">[…]</span> simultaneously active users is minuscule in this example, packet switching provides essentially the same performance as circuit switching, <em>but does so while allowing for more than three times the number of users.</em>
 
-> [中文第 8 版第 40 页](../../references/net.pdf#page=40)　旧版以 35 个用户为例，同时活跃的用户达到 11 个或更多的概率约为 0.0004，不超过 10 个的概率约为 0.9996。
+> 中文第 8 版第 40 页　旧版以 35 个用户为例，同时活跃的用户达到 11 个或更多的概率约为 0.0004，不超过 10 个的概率约为 0.9996。
 
 <a id="b43"></a>
 
 Let’s now consider a second simple example. Suppose there are <span data-gap="75-17">[…]</span> users and that one user suddenly generates one thousand <span data-gap="75-18">[…]</span> packets, while other users remain quiescent and do not generate packets. Under TDM circuit switching with <span data-gap="75-19">[…]</span> slots per frame and each slot consisting of <span data-gap="75-20">[…]</span>, the active user can only use its one time slot per frame to transmit data, while the remaining nine time slots in each frame remain idle. It will be <span data-gap="75-21">[…]</span> before all of the active user’s one million bits of data has been transmitted. In the case of packet switching, the active user can continuously send its packets at the full link rate of <span data-gap="75-22">[…]</span>, since there are no other users generating packets that need to be multiplexed with the active user’s packets. In this case, all of the active user’s data will be transmitted within <span data-gap="75-23">[…]</span>
 
-> [中文第 8 版第 40 页](../../references/net.pdf#page=40)　旧版假定 10 位用户中仅一位发送 1,000 个各长 1,000 比特的分组。该用户在 10 个时隙中固定占一个时需 10 秒，独占 1 Mbps 链路时只需 1 秒。
+> 中文第 8 版第 40 页　旧版假定 10 位用户中仅一位发送 1,000 个各长 1,000 比特的分组。该用户在 10 个时隙中固定占一个时需 10 秒，独占 1 Mbps 链路时只需 1 秒。
 
 <a id="b44"></a>
 

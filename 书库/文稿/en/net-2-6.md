@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-2-6)
 
-[参校 · 中文第 8 版 · 2.7 套接字编程](../../references/net.pdf#page=121)
+参校 · 中文第 8 版第 121 页 · 2.7 套接字编程
 
 <a id="b0"></a>
 
@@ -147,7 +147,7 @@ clientSocket = socket(AF_INET, SOCK_DGRAM)
 
 This line creates the client’s socket, called `clientSocket`. The first parameter indicates the address family; in particular, `AF_INET` indicates that the underlying network is using <span data-gap="231-3">[…]</span>. (Do not worry about this now—we will discuss <span data-gap="231-4">[…]</span> in [Chapter 4](net-4.md).) The second parameter indicates that the socket is of type `SOCK_DGRAM`, which means it is a UDP socket (rather than a TCP socket). Note that we are not specifying the port number of the client socket when we create it; we are instead letting the operating system do this for us. Now that the client process’s door has been created, we will want to create a message to send through the door.
 
-> [中文第 8 版第 124 页](../../references/net.pdf#page=124)　旧版 UDP 示例把 AF\_INET 解释为使用 IPv4 地址族，用 SOCK\_DGRAM 指定数据报套接字。
+> 中文第 8 版第 124 页　旧版 UDP 示例把 AF\_INET 解释为使用 IPv4 地址族，用 SOCK\_DGRAM 指定数据报套接字。
 
 <a id="b31"></a>
 
@@ -209,7 +209,7 @@ Let’s now take a look at the server side of the application:
 
 <a id="b43"></a>
 
-> The PDF has an unmatched quote in a `bind` call on this page. The listing here uses the empty host string `''` printed in the full TCP server example on [page 240](../../original/26.pdf#page=240).
+> The PDF has an unmatched quote in a `bind` call on this page. The listing here uses the empty host string `''` printed in the full TCP server example on [page 240](net-2-6.md#b85).
 
 <a id="b44"></a>
 
@@ -360,7 +360,7 @@ clientSocket = socket(AF_INET, SOCK_STREAM)
 
 This line creates the client’s socket, called `clientSocket`. The first parameter again indicates that the underlying network is using <span data-gap="238-1">[…]</span>. The second parameter indicates that the socket is of type `SOCK_STREAM`, which means it is a TCP socket (rather than a UDP socket). Note that we are again not specifying the port number of the client socket when we create it; we are instead letting the operating system do this for us. Now the next line of code is very different from what we saw in UDPClient:
 
-> [中文第 8 版第 127 页](../../references/net.pdf#page=127)　旧版 TCP 示例仍用 AF\_INET 指定 IPv4 地址族，第二个参数改用 SOCK\_STREAM 指定流式套接字。
+> 中文第 8 版第 127 页　旧版 TCP 示例仍用 AF\_INET 指定 IPv4 地址族，第二个参数改用 SOCK\_STREAM 指定流式套接字。
 
 <a id="b73"></a>
 
@@ -453,7 +453,7 @@ Similar to UDPServer, we associate the server port number, `serverPort`, with th
 
 <a id="b89"></a>
 
-> The PDF has an unmatched quote in a `bind` call on this page. The listing here uses the empty host string `''` printed in the full TCP server example on [page 240](../../original/26.pdf#page=240).
+> The PDF has an unmatched quote in a `bind` call on this page. The listing here uses the empty host string `''` printed in the full TCP server example on [page 240](net-2-6.md#b85).
 
 <a id="b90"></a>
 
@@ -499,7 +499,7 @@ In this program, after sending the modified sentence to the client, we close the
 
 <a id="b98"></a>
 
-This completes our discussion of socket programming in TCP. You are encouraged to run the two programs in two separate hosts, and also to modify them to achieve slightly different goals. You should compare the UDP program pair with the TCP program pair and see how they differ. You should also do many of the socket programming assignments described at the end of [Chapters 2](net-2.md) and 3. Finally, we hope someday, after mastering these and more advanced socket programs, you will write your own popular network application, become very rich and famous, and remember the authors of this textbook!
+This completes our discussion of socket programming in TCP. You are encouraged to run the two programs in two separate hosts, and also to modify them to achieve slightly different goals. You should compare the UDP program pair with the TCP program pair and see how they differ. You should also do many of the socket programming assignments described at the end of [Chapters 2](net-2.md) and [3](net-3.md). Finally, we hope someday, after mastering these and more advanced socket programs, you will write your own popular network application, become very rich and famous, and remember the authors of this textbook!
 
 <a id="b99"></a>
 

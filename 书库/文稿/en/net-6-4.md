@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-6-4)
 
-[参校 · 中文第 8 版 · 6.4 交换局域网](../../references/net.pdf#page=330)
+参校 · 中文第 8 版第 330 页 · 6.4 交换局域网
 
 <a id="b0"></a>
 
@@ -46,7 +46,7 @@ In truth, it is not hosts and routers that have link-layer addresses but rather 
 
 One interesting property of MAC addresses is that no two adapters have the same address. This might seem surprising given that adapters are manufactured in many countries by many companies. How does a company manufacturing adapters in Taiwan make sure that it is using different addresses from a company manufacturing adapters in Belgium? The answer is that the IEEE manages the MAC address space. In particular, when a company wants to manufacture adapters, it purchases a chunk of the address space consisting of <span data-gap="615-1">[…]</span> addresses for a nominal fee. IEEE allocates the chunk of <span data-gap="615-2">[…]</span> addresses by fixing the first <span data-gap="615-3">[…]</span> of a MAC address and letting the company create unique combinations of the last <span data-gap="615-4">[…]</span> for each adapter.
 
-> [中文第 8 版第 332 页](../../references/net.pdf#page=332)　（仅供参校）第 8 版示例中，IEEE 固定地址的前 24 比特，厂商自行分配后 24 比特，因此一个地址块含 2²⁴ 个地址。
+> 中文第 8 版第 332 页　（仅供参校）第 8 版示例中，IEEE 固定地址的前 24 比特，厂商自行分配后 24 比特，因此一个地址块含 2²⁴ 个地址。
 
 <a id="b10"></a>
 
@@ -60,7 +60,7 @@ When an adapter wants to send a frame to some destination adapter, the sending a
 
 However, sometimes a sending adapter <em>does</em> want all the other adapters on the LAN to receive and <em>process</em> the frame it is about to send. In this case, the sending adapter inserts a special MAC <strong>broadcast address</strong> into the destination address field of the frame. For LANs that use <span style="border-bottom:1px dotted currentColor" data-gap="616-3">6-byte</span> addresses (such as Ethernet and <span style="border-bottom:1px dotted currentColor" data-gap="616-4">802.11</span>), the broadcast address is a string of <span data-gap="616-5">[…]</span> consecutive <span data-gap="616-6">[…]</span> (that is, <span data-gap="616-7">[…]</span> in hexadecimal notation).
 
-> [中文第 8 版第 332 页](../../references/net.pdf#page=332)　（仅供参校）第 8 版将 6 字节 MAC 广播地址写为连续 48 个 1，十六进制表示为 FF-FF-FF-FF-FF-FF。
+> 中文第 8 版第 332 页　（仅供参校）第 8 版将 6 字节 MAC 广播地址写为连续 48 个 1，十六进制表示为 FF-FF-FF-FF-FF-FF。
 
 <a id="b13"></a>
 
@@ -102,7 +102,7 @@ Now suppose that the host with IP address <span data-gap="618-1">[…]</span> wa
 
 The important question addressed in this section is, How does the sending host determine the MAC address for the destination host with IP address <span data-gap="619-1">[…]</span>? As you might have guessed, it uses ARP. An ARP module in the sending host takes any IP address on the same LAN as input, and returns the corresponding MAC address. In the example at hand, sending host <span data-gap="619-2">[…]</span> provides its ARP module the IP address <span data-gap="619-3">[…]</span>, and the ARP module returns the corresponding MAC address <span data-gap="619-4">[…]</span>.
 
-> [中文第 8 版第 334 页](../../references/net.pdf#page=334)　（仅供参校）第 8 版的同一局域网示例中，发送方为 222.222.222.220，目标 IP 地址为 222.222.222.222，ARP 返回的 MAC 地址为 49-BD-D2-C7-56-2A。
+> 中文第 8 版第 334 页　（仅供参校）第 8 版的同一局域网示例中，发送方为 222.222.222.220，目标 IP 地址为 222.222.222.222，ARP 返回的 MAC 地址为 49-BD-D2-C7-56-2A。
 
 <a id="b23"></a>
 
@@ -176,13 +176,13 @@ There are several interesting things to note about [Figure 6.19](net-6-4.md#b34)
 
 Also note that Subnet 1 has the network address <span data-gap="622-1">[…]</span> and that Subnet <span style="border-bottom:1px dotted currentColor" data-gap="622-2">2</span> has the network address <span data-gap="622-3">[…]</span>. Thus, all of the interfaces connected to Subnet <span style="border-bottom:1px dotted currentColor" data-gap="622-4">1</span> have addresses of the form <span data-gap="622-5">[…]</span> and all of the interfaces connected to Subnet <span style="border-bottom:1px dotted currentColor" data-gap="622-6">2</span> have addresses of the form <span data-gap="622-7">[…]</span>.
 
-> [中文第 8 版第 335 页](../../references/net.pdf#page=335)　（仅供参校）第 8 版图 6-19 的两个子网分别为 111.111.111/24 和 222.222.222/24，相应的接口地址形式为 111.111.111.xxx 和 222.222.222.xxx。
+> 中文第 8 版第 335 页　（仅供参校）第 8 版图 6-19 的两个子网分别为 111.111.111/24 和 222.222.222/24，相应的接口地址形式为 111.111.111.xxx 和 222.222.222.xxx。
 
 <a id="b37"></a>
 
 Now let’s examine how a host on Subnet <span style="border-bottom:1px dotted currentColor" data-gap="622-8">1</span> would send a datagram to a host on Subnet <span style="border-bottom:1px dotted currentColor" data-gap="622-9">2</span>. Specifically, suppose that host <span data-gap="622-10">[…]</span> wants to send an IP datagram to a host <span data-gap="622-11">[…]</span>. The sending host passes the datagram to its adapter, as usual. But the sending host must also indicate to its adapter an appropriate destination MAC address. What MAC address should the adapter use? One might be tempted to guess that the appropriate MAC address is that of the adapter for host <span data-gap="622-12">[…]</span>, namely, <span data-gap="622-13">[…]</span>. This guess, however, would be wrong! If the sending adapter were to use that MAC address, then none of the adapters on Subnet <span style="border-bottom:1px dotted currentColor" data-gap="622-14">1</span> would bother to pass the IP datagram up to its network layer, since the frame’s destination address would not match the MAC address of any adapter on Subnet <span style="border-bottom:1px dotted currentColor" data-gap="622-15">1</span>. The datagram would just die and go to datagram heaven.
 
-> [中文第 8 版第 336 页](../../references/net.pdf#page=336)　（仅供参校）第 8 版中，从 111.111.111.111 发往 222.222.222.222 的数据报，在第一跳使用路由器接口 111.111.111.110 的 MAC 地址 E6-E9-00-17-BB-4B。
+> 中文第 8 版第 336 页　（仅供参校）第 8 版中，从 111.111.111.111 发往 222.222.222.222 的数据报，在第一跳使用路由器接口 111.111.111.110 的 MAC 地址 E6-E9-00-17-BB-4B。
 
 <a id="b38"></a>
 
@@ -238,7 +238,7 @@ We can learn a lot about Ethernet by examining the Ethernet frame, which is show
 
 - <em>Data field (</em><span data-gap="625-3">[…]</span> <em>to</em> <span data-gap="625-4">[…]</span><em>)</em>. This field carries the IP datagram. The maximum transmission unit (MTU) of Ethernet is <span data-gap="625-5">[…]</span>. This means that if the IP datagram exceeds <span data-gap="625-6">[…]</span> then the host has to fragment the datagram, as discussed in [Section 4.3.2](net-4-3.md#b17). The minimum size of the data field is <span data-gap="625-7">[…]</span>. This means that if the IP datagram is less than <span data-gap="625-8">[…]</span> bytes, the data field has to be “stuffed” to fill it out to <span data-gap="625-9">[…]</span>. When stuffing is used, the data passed to the network layer contains the stuffing as well as an IP datagram. The network layer uses the length field in the IP datagram header to remove the stuffing.
 
-> [中文第 8 版第 337 页](../../references/net.pdf#page=337)　（仅供参校）第 8 版以太网帧的数据字段为 46 至 1 500 字节，少于 46 字节时需要填充，MTU 为 1 500 字节。
+> 中文第 8 版第 337 页　（仅供参校）第 8 版以太网帧的数据字段为 46 至 1 500 字节，少于 46 字节时需要填充，MTU 为 1 500 字节。
 
 <a id="b51"></a>
 
@@ -252,19 +252,19 @@ We can learn a lot about Ethernet by examining the Ethernet frame, which is show
 
 - <em>Type field</em> <span data-gap="626-6">[…]</span>. The type field permits Ethernet to multiplex network-layer protocols. To understand this, we need to keep in mind that hosts can use other network-layer protocols besides IP. In fact, a given host may support multiple network-layer protocols using different protocols for different applications. For this reason, when the Ethernet frame arrives at adapter B, adapter B needs to know to which network-layer protocol it should pass (that is, demultiplex) the contents of the data field. IP and other network-layer protocols (for example, Novell IPX or AppleTalk) each have their own, standardized type number. Furthermore, the ARP protocol (discussed in the previous section) has its own type number, and if the arriving frame contains an ARP packet (i.e., has a type field of <span data-gap="626-7">[…]</span> hexadecimal), the ARP packet will be demultiplexed up to the ARP protocol. Note that the type field is analogous to the protocol field in the network-layer datagram and the port-number fields in the transport-layer segment; all of these fields serve to glue a protocol at one layer to a protocol at the layer above.
 
-> [中文第 8 版第 338 页](../../references/net.pdf#page=338)　（仅供参校）第 8 版的以太网类型字段为 2 字节，ARP 对应的类型值为十六进制 0806。
+> 中文第 8 版第 338 页　（仅供参校）第 8 版的以太网类型字段为 2 字节，ARP 对应的类型值为十六进制 0806。
 
 <a id="b54"></a>
 
 - <em>Cyclic redundancy check (CRC) (</em><span data-gap="626-8">[…]</span><em>)</em>. As discussed in [Section 6.2.3](net-6-2.md#b20), the purpose of the CRC field is to allow the receiving adapter, adapter B, to detect bit errors in the frame.
 
-> [中文第 8 版第 338 页](../../references/net.pdf#page=338)　（仅供参校）第 8 版在此标明以太网帧的 CRC 字段长度为 4 字节。
+> 中文第 8 版第 338 页　（仅供参校）第 8 版在此标明以太网帧的 CRC 字段长度为 4 字节。
 
 <a id="b55"></a>
 
 - <em>Preamble (</em><span data-gap="627-1">[…]</span><em>)</em>. The Ethernet frame begins with an <span data-gap="627-2">[…]</span> preamble field. Each of the first <span data-gap="627-3">[…]</span> of the preamble has a value of <span data-gap="627-4">[…]</span> the last byte is <span data-gap="627-5">[…]</span>. The first <span data-gap="627-6">[…]</span> of the preamble serve to “wake up” the receiving adapters and to synchronize their clocks to that of the sender’s clock. Why should the clocks be out of synchronization? Keep in mind that adapter A aims to transmit the frame at <span data-gap="627-7">[…]</span>, <span data-gap="627-8">[…]</span>, or <span data-gap="627-9">[…]</span>, depending on the type of Ethernet LAN. However, because nothing is absolutely perfect, adapter A will not transmit the frame at exactly the target rate; there will always be some <em>drift</em> from the target rate, a drift which is not <span data-gap="627-13">[…]</span>
 
-> [中文第 8 版第 338 页](../../references/net.pdf#page=338)　（仅供参校）第 8 版将前同步码计为 8 字节，前 7 字节均为 10101010，最后一字节为 10101011，传输速率举例为 10 Mbps、100 Mbps、1 Gbps。
+> 中文第 8 版第 338 页　（仅供参校）第 8 版将前同步码计为 8 字节，前 7 字节均为 10101010，最后一字节为 10101011，传输速率举例为 10 Mbps、100 Mbps、1 Gbps。
 
 <a id="b56"></a>
 
@@ -290,7 +290,7 @@ As a PhD student at Harvard University in the early 1970s, Bob Metcalfe worked o
 
 Metcalfe and Boggs’s original Ethernet ran at <span data-gap="628-1">[…]</span> and linked up to <span data-gap="628-2">[…]</span> hosts separated by up to one mile. Metcalfe and Boggs succeeded at getting most of the researchers at Xerox PARC to communicate through their Alto computers. Metcalfe then forged an alliance between Xerox, Digital, and Intel to establish Ethernet as a <span data-gap="628-3">[…]</span> Ethernet standard, ratified by the IEEE. Xerox did not show much interest in commercializing Ethernet. In 1979, Metcalfe formed his own company, <span data-gap="628-4">[…]</span>Com, which developed and commercialized networking technology, including Ethernet technology. In particular, <span data-gap="628-5">[…]</span>Com developed and marketed Ethernet cards in the early 1980s for the immensely popular IBM PCs.
 
-> [中文第 8 版第 339 页](../../references/net.pdf#page=339)　（仅供参校）第 8 版记载最初的以太网速率为 2.94 Mbps，最多连接 256 台主机，后来的标准为 10 Mbps，Metcalfe 创办的公司名为 3Com。
+> 中文第 8 版第 339 页　（仅供参校）第 8 版记载最初的以太网速率为 2.94 Mbps，最多连接 256 台主机，后来的标准为 10 Mbps，Metcalfe 创办的公司名为 3Com。
 
 <a id="b62"></a>
 
@@ -314,7 +314,7 @@ Historically, an Ethernet was initially conceived of as a segment of coaxial cab
 
 <a id="b67"></a>
 
-Ethernet has passed through a series of evolutionary steps over the years, and today’s Ethernet is very different from the original bus-topology designs using coaxial cable. In most installations today, nodes are connected to a switch via point-to-point segments made of copper wires or fiber-optic cables, as shown in [Figures 6.15](net-6-4.md#b2)–6.17.
+Ethernet has passed through a series of evolutionary steps over the years, and today’s Ethernet is very different from the original bus-topology designs using coaxial cable. In most installations today, nodes are connected to a switch via point-to-point segments made of copper wires or fiber-optic cables, as shown in [Figures 6.15](net-6-4.md#b2)–[6.17](net-6-4.md#b17).
 
 <a id="b68"></a>
 
@@ -376,7 +376,7 @@ Up until this point, we have been purposefully vague about what a switch actuall
 
 To understand how switch filtering and forwarding work, suppose a frame with destination address <span data-gap="632-5">[…]</span> arrives at the switch on interface <span data-gap="632-6">[…]</span>. The switch indexes its table with the MAC address <span data-gap="633-1">[…]</span>. There are three possible cases:
 
-> [中文第 8 版第 341 页](../../references/net.pdf#page=341)　（仅供参校）第 8 版中，目的地址 DD-DD-DD-DD-DD-DD 的帧从接口 x 到达，查无表项就向其余接口泛洪，查到 x 就过滤，查到 y ≠ x 就向 y 转发。
+> 中文第 8 版第 341 页　（仅供参校）第 8 版中，目的地址 DD-DD-DD-DD-DD-DD 的帧从接口 x 到达，查无表项就向其余接口泛洪，查到 x 就过滤，查到 y ≠ x 就向 y 转发。
 
 <a id="b80"></a>
 
@@ -439,7 +439,7 @@ Let’s walk through the self-learning property for the uppermost switch in [Fig
 
 Continuing with this same example, suppose that the aging time for this switch is <span data-gap="635-1">[…]</span> minutes, and no frames with source address <span data-gap="635-2">[…]</span> arrive to the switch between <span data-gap="635-3">[…]</span> and <span data-gap="635-4">[…]</span>. Then at time <span data-gap="635-5">[…]</span>, the switch removes this address from its table.
 
-> [中文第 8 版第 342 页](../../references/net.pdf#page=342)　（仅供参校）第 8 版中，9:39 学到的是新地址 01-12-23-34-45-56，随后 60 分钟的老化示例针对另一地址 62-FE-F7-11-89-A3，区间为 9:32 至 10:32。两项的时间不能混用。
+> 中文第 8 版第 342 页　（仅供参校）第 8 版中，9:39 学到的是新地址 01-12-23-34-45-56，随后 60 分钟的老化示例针对另一地址 62-FE-F7-11-89-A3，区间为 9:32 至 10:32。两项的时间不能混用。
 
 <a id="b94"></a>
 
@@ -461,7 +461,7 @@ Having described the basic operation of a link-layer switch, let’s now conside
 
 - <em>Heterogeneous links</em>. Because a switch isolates one link from another, the different links in the LAN can operate at different speeds and can run over different media. For example, the uppermost switch in [Figure 6.15](net-6-4.md#b2) might have three <span data-gap="636-1">[…]</span> <span data-gap="636-2">[…]</span> copper links, two <span data-gap="636-3">[…]</span> <span data-gap="636-4">[…]</span> fiber links, and one <span data-gap="636-5">[…]</span> copper link. Thus, a switch is ideal for mixing legacy equipment with new equipment.
 
-> [中文第 8 版第 343 页](../../references/net.pdf#page=343)　（仅供参校）第 8 版图 6-15 的混合链路例子采用 3 条 1 Gbps 的 1000BASE-T 铜缆链路、2 条 100 Mbps 的 100BASE-FX 光纤链路和 1 条 100BASE-T 铜缆链路。
+> 中文第 8 版第 343 页　（仅供参校）第 8 版图 6-15 的混合链路例子采用 3 条 1 Gbps 的 1000BASE-T 铜缆链路、2 条 100 Mbps 的 100BASE-FX 光纤链路和 1 条 100BASE-T 铜缆链路。
 
 <a id="b99"></a>
 
@@ -539,7 +539,7 @@ In our earlier discussion of [Figure 6.15](net-6-4.md#b2), we noted that modern 
 
 - <em>Inefficient use of switches</em>. If instead of three groups, the institution had <span data-gap="640-2">[…]</span> groups, then <span data-gap="640-3">[…]</span> first-level switches would be required. If each group were small, say less than <span data-gap="640-4">[…]</span> people, then a single <span data-gap="640-5">[…]</span>-port switch would likely be large enough to accommodate everyone, but this single switch would not provide traffic isolation.
 
-> [中文第 8 版第 345 页](../../references/net.pdf#page=345)　（仅供参校）第 8 版举例说明，若有 10 个组就要用 10 台第一级交换机，而每组少于 10 人时，一台 96 端口的交换机就能容纳所有人。
+> 中文第 8 版第 345 页　（仅供参校）第 8 版举例说明，若有 10 个组就要用 10 台第一级交换机，而每组少于 10 人时，一台 96 端口的交换机就能容纳所有人。
 
 <a id="b117"></a>
 
@@ -569,7 +569,7 @@ Returning again to [Figure 6.15](net-6-4.md#b2), let’s now suppose that rather
 
 A more scalable approach to interconnecting VLAN switches is known as <strong>VLAN trunking</strong>. In the VLAN trunking approach shown in [Figure 6.26(b)](net-6-4.md#b125), a special port on each switch (port <span style="border-bottom:1px dotted currentColor" data-gap="642-3">16</span> on the left switch and port <span style="border-bottom:1px dotted currentColor" data-gap="642-4">1</span> on the right switch) is configured as a trunk port to interconnect the two VLAN switches. The trunk port belongs to all VLANs, and frames sent to any VLAN are forwarded over the trunk link to the other switch. But this raises yet another question: How does a switch know that a frame arriving on a trunk port belongs to a particular VLAN? The IEEE has defined an extended Ethernet frame format, <span style="border-bottom:1px dotted currentColor" data-gap="643-1">802.1Q</span>, for frames crossing a VLAN trunk. As shown in [Figure 6.27](net-6-4.md#b127), the <span style="border-bottom:1px dotted currentColor" data-gap="643-2">802.1Q</span> frame consists of the standard Ethernet frame with a four-byte <strong>VLAN tag</strong> added into the header that carries the identity of the VLAN to which the frame belongs. The VLAN tag is added into a frame by the switch at the sending side of a VLAN trunk, parsed, and removed by the switch at the receiving side of the trunk. The VLAN tag itself consists of a <span style="border-bottom:1px dotted currentColor" data-gap="643-3">2-byte</span> Tag Protocol Identifier (TPID) field (with a fixed hexadecimal value of <span data-gap="643-4">[…]</span>), a <span style="border-bottom:1px dotted currentColor" data-gap="643-5">2-byte</span> Tag Control Information field that contains a <span data-gap="643-6">[…]</span> VLAN identifier field, and a <span data-gap="643-7">[…]</span> priority field that is similar in intent to the IP datagram TOS field.
 
-> [中文第 8 版第 347 页](../../references/net.pdf#page=347)　（仅供参校）第 8 版列出的标签协议标识符为十六进制 81-00，VLAN 标识符占 12 比特，优先级占 3 比特。
+> 中文第 8 版第 347 页　（仅供参校）第 8 版列出的标签协议标识符为十六进制 81-00，VLAN 标识符占 12 比特，优先级占 3 比特。
 
 <a id="b125"></a>
 

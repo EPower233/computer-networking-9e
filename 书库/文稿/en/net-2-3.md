@@ -4,7 +4,7 @@
 
 > […] marks a gap in the source file. Dotted text is an editorial reading based on another passage. [Check in the reader](../../../双语书架.html#read/net-2-3)
 
-[参校 · 中文第 8 版 · 2.3 因特网中的电子邮件](../../references/net.pdf#page=95)
+参校 · 中文第 8 版第 95 页 · 2.3 因特网中的电子邮件
 
 <a id="b0"></a>
 
@@ -30,7 +30,7 @@ In this section, we examine the application-layer protocols that are at the hear
 
 Mail servers form the core of the e-mail infrastructure. Each recipient, such as Bob, has a <strong>mailbox</strong> located in one of the mail servers. Bob’s mailbox manages and maintains the messages that have been sent to him. A typical message starts its journey in the sender’s user agent, then travels to the sender’s mail server, and then travels to the recipient’s mail server, where it is deposited in the recipient’s mailbox. When Bob wants to access the messages in his mailbox, the mail server containing his mailbox authenticates Bob (with his username and password). Alice’s mail server must also deal with failures in Bob’s mail server. If Alice’s server cannot deliver mail to Bob’s server, Alice’s server holds the message in a <strong>message queue</strong> and attempts to transfer the message later. Reattempts are often done every <span data-gap="182-1">[…]</span> or so; if there is no success after several days, the server removes the message and notifies the sender (Alice) with an e-mail message.
 
-> [中文第 8 版第 95 页](../../references/net.pdf#page=95)　旧版以约每 30 分钟重试一次说明邮件服务器的排队重发机制。
+> 中文第 8 版第 95 页　旧版以约每 30 分钟重试一次说明邮件服务器的排队重发机制。
 
 <a id="b6"></a>
 
@@ -44,7 +44,7 @@ SMTP is the principal application-layer protocol for Internet electronic mail. I
 
 SMTP, defined in RFC 5321, is at the heart of Internet electronic mail. As mentioned above, SMTP transfers messages from senders’ mail servers to the recipients’ mail servers. SMTP is much older than HTTP. (The original SMTP RFC dates back to 1982, and SMTP was around long before that.) Although SMTP has numerous wonderful qualities, as evidenced by its ubiquity in the Internet, it is nevertheless a legacy technology that possesses certain archaic characteristics. For example, it restricts the body (not just the headers) of all mail messages to simple <span data-gap="183-1">[…]</span> ASCII. This restriction made sense in the early 1980s when transmission capacity was scarce and no one was e-mailing large attachments or large image, audio, or video files. But today, in the multimedia era, the <span data-gap="183-2">[…]</span> ASCII restriction is a bit of a pain—it requires binary multimedia data to be encoded to ASCII before being sent over SMTP; and it requires the corresponding ASCII message to be decoded back to binary after SMTP transport. Recall from [Section 2.2](net-2-2.md) that HTTP does not require multimedia data to be ASCII encoded before transfer.
 
-> [中文第 8 版第 96 页](../../references/net.pdf#page=96)　旧版此处讨论的是传统 SMTP 对 7 比特 ASCII 的限制，正文和首部都在讨论范围内。
+> 中文第 8 版第 96 页　旧版此处讨论的是传统 SMTP 对 7 比特 ASCII 的限制，正文和首部都在讨论范围内。
 
 <a id="b9"></a>
 

@@ -4,7 +4,7 @@
 
 > 〔…〕表示原件缺口。点线内容是按同册文字或图表校补的读法。 [在阅读版中核对依据](../../../双语书架.html#read/net-3-7)
 
-[参校 · 中文第 8 版 · 3.7 TCP 拥塞控制](../../references/net.pdf#page=192)
+参校 · 中文第 8 版第 192 页 · 3.7 TCP 拥塞控制
 
 <a id="b0"></a>
 
@@ -74,7 +74,7 @@ LastByteSent – LastByteAcked &lt;=  min{cwnd,rwnd}
 
 一条 TCP 连接开始时，`cwnd` 通常初始化为一个很小的值 <span style="border-bottom:1px dotted currentColor" data-gap="357-1">1</span> MSS \[RFC 3390\]，因而初始发送速率大约为 MSS/RTT。例如，若 <span data-gap="357-2">[…]</span> 字节且 <span data-gap="357-3">[…]</span>，初始发送速率就只有约 <span data-gap="357-4">[…]</span>。由于 TCP 发送方可用的带宽可能远大于 MSS/RTT，发送方希望尽快探明有多少带宽可用。于是，在慢启动状态下，cwnd 的值从 <span style="border-bottom:1px dotted currentColor" data-gap="358-1">1</span> MSS 开始，每当一个已发送的报文段首次得到确认，就增加 <span style="border-bottom:1px dotted currentColor" data-gap="358-2">1</span> MSS。在 [图 3.49](net-3-7.md#b18) 的例子中，TCP 把第一个报文段送入网络，等待确认。确认到达后，TCP 发送方把拥塞窗口增大一个 MSS，发出两个最大长度的报文段。随后，这两个报文段也得到确认。每确认一个报文段，发送方就把拥塞窗口增大 <span style="border-bottom:1px dotted currentColor" data-gap="358-3">1</span> MSS，这样拥塞窗口就达到 <span style="border-bottom:1px dotted currentColor" data-gap="358-4">4</span> MSS，依此类推。这个过程使发送速率每经过一个 RTT 就翻一番。可见，在慢启动阶段，TCP 发送速率虽然起步慢，增长起来却是指数级的。
 
-> [中文第 8 版第 194 页](../../references/net.pdf#page=194)　旧版在初始窗口为 1 MSS 的例子中，取 MSS 为 500 字节，RTT 为 200 毫秒，初始发送速率约为 20 kbps。
+> 中文第 8 版第 194 页　旧版在初始窗口为 1 MSS 的例子中，取 MSS 为 500 字节，RTT 为 200 毫秒，初始发送速率约为 20 kbps。
 
 <a id="b18"></a>
 
@@ -96,7 +96,7 @@ LastByteSent – LastByteAcked &lt;=  min{cwnd,rwnd}
 
 刚进入拥塞避免状态时，`cwnd` 的值大约为上次发生拥塞时的一半，拥塞可能很快就会再次出现！因此，TCP 采取了更加保守的做法，不再每经过一个 RTT 就把 `cwnd` 的值翻倍，而是每个 RTT 只把 `cwnd` 的值增加一个 MSS \[RFC 5681\]。实现这一点有几种办法。一种常见的做法是，每当有新的确认到达时，TCP 发送方就把 cwnd 增加 MSS/cwnd 字节。例如，如果 MSS 为 <span data-gap="359-1">[…]</span>，`cwnd` 为 <span data-gap="359-2">[…]</span>，那么一个 RTT 内会发送 <span data-gap="359-3">[…]</span> 个报文段。每到达一个 ACK（假设每个报文段对应一个 ACK），拥塞窗口就增大 <span data-gap="359-4">[…]</span> MSS，因此当全部 <span data-gap="359-5">[…]</span> 个 ACK 报文段都收到时，拥塞窗口就增大了一个 MSS。
 
-> [中文第 8 版第 196 页](../../references/net.pdf#page=196)　旧版把每个新确认对应的窗口增量写成 MSS × (MSS/cwnd) 字节，例中 MSS 为 1,460 字节，cwnd 为 14,600 字节，每次约增加 1/10 MSS。第 9 版此处写作 MSS/cwnd 字节，两版的单位换算有差异。
+> 中文第 8 版第 196 页　旧版把每个新确认对应的窗口增量写成 MSS × (MSS/cwnd) 字节，例中 MSS 为 1,460 字节，cwnd 为 14,600 字节，每次约增加 1/10 MSS。第 9 版此处写作 MSS/cwnd 字节，两版的单位换算有差异。
 
 <a id="b22"></a>
 
@@ -116,7 +116,7 @@ TCP 最早的版本之一称为 TCP Tahoe。无论是超时还是收到三个重
 
 [图 3.50](net-3-7.md#b27) 展示了 Reno 和 Tahoe 两个版本的 TCP 拥塞窗口的演变过程。在这幅图中，门限的初始值为 <span style="border-bottom:1px dotted currentColor" data-gap="360-3">8</span> MSS。前八轮传输中，Tahoe 和 Reno 的动作完全相同。在慢启动期间，拥塞窗口呈指数增长，在第 4 轮传输时达到门限。随后，拥塞窗口线性增长，直到第 <span style="border-bottom:1px dotted currentColor" data-gap="360-4">8</span> 轮传输刚结束就发生了三个重复 ACK 事件。注意，发生这次丢包事件时，拥塞窗口为 <span style="border-bottom:1px dotted currentColor" data-gap="360-5">12</span> MSS。此时，`ssthresh` 的值被设为 <span data-gap="360-6">[…]</span> <span data-gap="360-7">[…]</span> <span data-gap="360-8">[…]</span>。采用 TCP Reno 时，拥塞窗口被设为 <span data-gap="360-9">[…]</span> <span data-gap="360-10">[…]</span>，随后线性增长。采用 TCP Tahoe 时，拥塞窗口被设为 <span style="border-bottom:1px dotted currentColor" data-gap="360-11">1</span> MSS，随后呈指数增长，直到达到 `ssthresh` 的值，才转为线性增长。
 
-> [中文第 8 版第 197 页](../../references/net.pdf#page=197)　旧版例中，出现三个重复 ACK 时窗口为 12 MSS，门限降至 6 MSS。Reno 在快速恢复时将窗口设为 9 MSS，Tahoe 则从 1 MSS 重新开始。
+> 中文第 8 版第 197 页　旧版例中，出现三个重复 ACK 时窗口为 12 MSS，门限降至 6 MSS。Reno 在快速恢复时将窗口设为 9 MSS，Tahoe 则从 1 MSS 重新开始。
 
 <a id="b27"></a>
 
@@ -150,17 +150,21 @@ TCP 最早的版本之一称为 TCP Tahoe。无论是超时还是收到三个重
 
 看到 TCP Reno 的锯齿状变化后，很自然就会想到，一条长期存在的 TCP Reno 连接的平均吞吐量（即平均速率）可能是多少呢？在这项分析中，我们忽略超时事件之后出现的慢启动阶段。（这些阶段通常很短，因为发送方以指数级的速度增长，很快就能结束这个阶段。）在某个往返时间间隔内，TCP 发送数据的速率取决于拥塞窗口和当前的 RTT。当窗口大小为 <span data-gap="362-1">[…]</span> 字节、当前往返时间为 RTT 秒时，TCP 的传输速率大约为 <span data-gap="362-2">[…]</span>。随后，TCP 每个 RTT 将 <span data-gap="362-3">[…]</span> 增加 <span data-gap="362-4">[…]</span> MSS，探测是否还有额外的可用带宽，直到发生丢包事件。用 <span data-gap="362-5">[…]</span> 表示发生丢包事件时 <span data-gap="362-6">[…]</span> 的值。假设在连接持续期间 RTT 和 <span data-gap="362-7">[…]</span> 大致保持不变，那么 TCP 传输速率的变化范围就是从 <span data-gap="362-8">[…]</span> 到 <span data-gap="362-9">[…]</span>。
 
-> [中文第 8 版第 199 页](../../references/net.pdf#page=199)　旧版用 w 表示当前窗口的字节数，用 W 表示检测到丢包时的窗口大小。假定 W 和 RTT 基本不变，发送速率在 W/(2 × RTT) 与 W/RTT 之间变化。
+> 中文第 8 版第 199 页　旧版用 w 表示当前窗口的字节数，用 W 表示检测到丢包时的窗口大小。假定 W 和 RTT 基本不变，发送速率在 W/(2 × RTT) 与 W/RTT 之间变化。
 
 <a id="b34"></a>
 
 由这些假设可以得到一个高度简化的宏观模型，用来描述 TCP 的稳态行为。当速率增至 <span data-gap="362-10">[…]</span> 时，网络丢弃这条连接的一个分组。随后速率减半，再每经过一个 RTT 就增加 <span data-gap="362-11">[…]</span>，直到重新达到 <span data-gap="362-12">[…]</span>。这个过程周而复始。由于 TCP 的吞吐量（即速率）在两个极值之间线性增长，所以有
 
-> [中文第 8 版第 199 页](../../references/net.pdf#page=199)　在旧版的简化稳态模型中，发送速率减半后，每经过一个 RTT 就增加 MSS/RTT。由两个端点速率取平均，得到平均吞吐量约为 0.75 × W/RTT。
+> 中文第 8 版第 199 页　在旧版的简化稳态模型中，发送速率减半后，每经过一个 RTT 就增加 MSS/RTT。由两个端点速率取平均，得到平均吞吐量约为 0.75 × W/RTT。
 
 <a id="b35"></a>
 
-<span data-gap="363-2">[…]</span>
+<span data-gap="363-2">[…]</span><br>仅供参校 · 中文第 8 版 / Chinese 8th ed. · PDF p. 199
+
+$$
+\text{Average throughput}=\frac{0.75\times W}{\mathrm{RTT}}
+$$
 
 <a id="b36"></a>
 
@@ -190,7 +194,7 @@ TCP CUBIC 与 TCP Reno 只有细微差别。同样，只有在收到 ACK 时才�
 
 - 设 <span style="border-bottom:1px dotted currentColor" data-gap="364-1"><em>W</em><sub>max</sub></span> 为 TCP 上一次检测到丢包时的拥塞窗口大小，并假定此后没有丢包，用 <span data-gap="364-2">[…]</span> 表示将来 TCP CUBIC 的窗口大小再次达到 <span style="border-bottom:1px dotted currentColor" data-gap="364-3"><em>W</em><sub>max</sub></span> 的时刻。<span data-gap="364-4">[…]</span> 的值由 CUBIC 的几个可调参数决定，也就是说，这些参数决定了协议的拥塞窗口多快能达到 <span style="border-bottom:1px dotted currentColor" data-gap="364-5"><em>W</em><sub>max</sub></span>。
 
-> [中文第 8 版第 198 页](../../references/net.pdf#page=198)　旧版把当前时刻记为 t，把不再丢包时窗口重新达到 W\_max 的时刻记为 K。t 越接近 K，窗口增长越慢，越过 K 并逐渐远离后增长又加快。
+> 中文第 8 版第 198 页　旧版把当前时刻记为 t，把不再丢包时窗口重新达到 W\_max 的时刻记为 K。t 越接近 K，窗口增长越慢，越过 K 并逐渐远离后增长又加快。
 
 <a id="b43"></a>
 
@@ -228,7 +232,7 @@ TCP CUBIC 起初得到了广泛部署。<span data-gap="365-2">[…]</span> 前�
 
 在 TCP Vegas 中，发送方对所有得到确认的分组都测量从源到目的地的路径的 RTT。设 <span data-gap="365-5">[…]</span> 为发送方这些测量值中的最小值，它出现在路径没有拥塞、分组经历的排队时延最小时。如果 TCP Vegas 的拥塞窗口大小为 `cwnd`，那么无拥塞时的吞吐量就是 cwnd/<span data-gap="366-1">[…]</span>。TCP Vegas 背后的直观想法是，如果发送方实际测得的吞吐量接近这个值，就可以提高 TCP 的发送速率，因为根据定义和测量结果，路径尚未拥塞。反之，如果发送方实际测得的吞吐量显著低于无拥塞时的吞吐量，就说明路径已经拥塞，TCP Vegas 发送方便会降低发送速率。详细说明见 \[Brakmo 1995\]。
 
-> [中文第 8 版第 200 页](../../references/net.pdf#page=200)　旧版用 RTT\_min 表示已测得的最小往返时间。窗口为 cwnd 时，Vegas 用 cwnd/RTT\_min 估计无拥塞时的吞吐量。
+> 中文第 8 版第 200 页　旧版用 RTT\_min 表示已测得的最小往返时间。窗口为 cwnd 时，Vegas 用 cwnd/RTT\_min 估计无拥塞时的吞吐量。
 
 <a id="b52"></a>
 
@@ -340,7 +344,7 @@ BBR 还设有控制发送节奏的机制，防止一大批报文段突发式地�
 
 考虑 <span data-gap="371-2">[…]</span> 条 TCP 连接，它们各有不同的端到端路径，都采用基于丢包的 AIMD 方法进行拥塞控制。每条连接都经过同一条传输速率为 <span data-gap="371-3">[…]</span> 的瓶颈链路（见 [第 7.6.2 节](net-7-6.md#b17)）。（所谓瓶颈链路，是指对每条连接来说，其路径上的所有其他链路都没有拥塞，与这条链路相比，其他链路的传输容量十分充裕。）假设每条连接都在传输一个大文件，且没有 UDP 流量经过这条瓶颈链路。如果每条连接的平均传输速率都近似等于 <span data-gap="371-4">[…]</span>，也就是说每条连接都分得同样多的链路容量，我们就称这种拥塞控制机制是公平的。
 
-> [中文第 8 版第 201 页](../../references/net.pdf#page=201)　旧版把连接数记为 K，瓶颈链路速率记为 R。若每条连接的平均速率都接近 R/K，就达到了例中所说的公平。
+> 中文第 8 版第 201 页　旧版把连接数记为 K，瓶颈链路速率记为 R。若每条连接的平均速率都接近 R/K，就达到了例中所说的公平。
 
 <a id="b79"></a>
 
@@ -374,7 +378,7 @@ TCP 的 AIMD 算法公平吗？尤其要考虑到，不同的 TCP 连接可能�
 
 假设在某一时刻，TCP 窗口的大小使连接 <span style="border-bottom:1px dotted currentColor" data-gap="373-1">1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="373-2">2</span> 获得的吞吐量如 [图 3.56](net-3-7.md#b85) 中的点 <em>A</em> 所示。由于两条连接合计占用的链路容量小于 <span style="border-bottom:1px dotted currentColor" data-gap="373-3"><em>R</em></span>，不会发生丢包，因此根据 TCP 的拥塞避免算法，两条连接每经过一个 RTT 都会将窗口增大 <span data-gap="373-4">[…]</span>。于是，表示两条连接吞吐量的点就从点 <em>A</em> 出发，沿一条 <span data-gap="373-5">[…]</span> 直线移动（两条连接的增量相等）。最终，两条连接合计占用的链路容量会超过 <span style="border-bottom:1px dotted currentColor" data-gap="373-6"><em>R</em></span>，进而出现丢包。假设连接 <span style="border-bottom:1px dotted currentColor" data-gap="373-7">1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="373-8">2</span> 在吞吐量达到点 <em>B</em> 所示的值时发生了丢包。于是，连接 <span style="border-bottom:1px dotted currentColor" data-gap="373-9">1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="373-10">2</span> 都把窗口减半。这样得到的吞吐量对应于点 <em>C</em>，它位于从 <em>B</em> 指向原点的向量的中点。由于在点 <em>C</em> 处两条连接合计占用的容量小于 <span style="border-bottom:1px dotted currentColor" data-gap="373-11"><em>R</em></span>，两条连接的吞吐量又从 <em>C</em> 出发，沿一条 <span data-gap="373-12">[…]</span> 直线增长。最终还会发生丢包，例如在点 <em>D</em> 处，两条连接又都将窗口减半，如此反复。 你应当自己推想一下，确信这两条连接实际获得的容量最终会沿着容量均分线上下波动。还要想清楚，无论两条连接最初处在这个二维空间中的什么位置，最终都会收敛到这种变化模式！尽管这一情形建立在若干理想化假设上，它仍然能让我们直观地理解为什么 TCP 会使各条连接平分容量。
 
-> [中文第 8 版第 202 页](../../references/net.pdf#page=202)　旧版假设两条连接在每个 RTT 内各将窗口增大 1 MSS。在两条坐标轴采用相同比例的吞吐量图中，两个分量等量增长对应沿 45° 直线移动。
+> 中文第 8 版第 202 页　旧版假设两条连接在每个 RTT 内各将窗口增大 1 MSS。在两条坐标轴采用相同比例的吞吐量图中，两个分量等量增长对应沿 45° 直线移动。
 
 <a id="b87"></a>
 
@@ -396,7 +400,7 @@ TCP 的 AIMD 算法公平吗？尤其要考虑到，不同的 TCP 连接可能�
 
 不过，即使能强制 UDP 流量公平行事，公平性问题仍未彻底解决。这是因为没有什么能阻止基于 TCP 的应用使用多条并行连接。例如，Web 浏览器经常使用多条并行 TCP 连接来传输一个 Web 页面中的多个对象。（在大多数浏览器中，并行连接的具体数量是可以配置的。）应用使用多条并行连接时，就会在拥塞链路上获得较大的带宽份额。举例来说，考虑一条速率为 <span data-gap="375-1">[…]</span> 的链路，正在为九个运行中的客户—服务器应用提供服务，每个应用使用一条 TCP 连接。如果又来了一个新应用，同样只使用一条 TCP 连接，那么每个应用获得的传输速率就都大约是 <span data-gap="375-2">[…]</span>。但是，如果这个新应用改用 <span data-gap="375-3">[…]</span> 条并行 TCP 连接，它获得的份额就会超过 <span data-gap="375-4">[…]</span>，这样的分配就不公平了。由于 Web 流量在因特网上无处不在，使用多条并行连接的情况相当常见。
 
-> [中文第 8 版第 203 页](../../references/net.pdf#page=203)　旧版设链路速率为 R，原有九个应用各占一条连接。新应用若开一条连接，约分得 R/10，若开 11 条并行连接，便能独占超过一半的带宽。
+> 中文第 8 版第 203 页　旧版设链路速率为 R，原有九个应用各占一条连接。新应用若开一条连接，约分得 R/10，若开 11 条并行连接，便能独占超过一半的带宽。
 
 <a id="b92"></a>
 
