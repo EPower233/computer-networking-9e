@@ -146,7 +146,7 @@ In order to deal with the issue of scale, the DNS uses a large number of servers
 
 <a id="b35"></a>
 
-![Figure 2.15: Portion of the hierarchy of DNS servers](../../assets/net/pdf5446.jpg)
+![Figure 2.15 · DNS hierarchy — Three branches connect the root to five example domains.](../../assets/net/drawings/fig-2-15-en.svg)
 
 <a id="b34"></a>
 
@@ -276,13 +276,13 @@ Earlier in this section, we referred to DNS query and reply messages. These are 
 
 - The <em>additional section</em> contains other helpful records. For example, the answer field in a reply to an MX query contains a resource record providing the canonical hostname of a mail server. The additional section contains a Type A record providing the IP address for the canonical hostname of the mail server.
 
-<a id="b66"></a>
-
-[Figure 2.19](net-2-4.md#b67): DNS message format
-
 <a id="b67"></a>
 
 <table><tbody><tr><td>Identification</td><td>Flags</td><td rowspan="3">12 bytes</td></tr><tr><td>Number of questions</td><td>Number of answer RRs</td></tr><tr><td>Number of authority RRs</td><td>Number of additional RRs</td></tr><tr><td colspan="2">Questions<br>(variable number of questions)</td><td>Name, type fields for a query</td></tr><tr><td colspan="2">Answers<br>(variable number of resource records)</td><td>RRs in response to query</td></tr><tr><td colspan="2">Authority<br>(variable number of resource records)</td><td>Records for authoritative servers</td></tr><tr><td colspan="2">Additional information<br>(variable number of resource records)</td><td>Additional “helpful” info that may be used</td></tr></tbody></table>
+
+<a id="b66"></a>
+
+[Figure 2.19](net-2-4.md#b67): DNS message format
 
 <a id="b68"></a>
 

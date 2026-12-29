@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="578" height="426" viewBox="0 0 578 426" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">频分复用与时分复用</title>
+<desc id="desc">FDM 以 4 kHz 为单位划分频带。TDM 每帧四个时隙，各帧的时隙 2 供同一对发送方和接收方使用。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<text x="34" y="38.8" text-anchor="start" font-size="20" font-weight="700" fill="var(--ink)">FDM</text>
+<rect x="116" y="54" width="252" height="43" rx="0" fill="var(--rose)" stroke="var(--edge)" stroke-width="1.45"/>
+<path d="M105 54h-10v43h10" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="55" y="81.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">4 kHz</text>
+<rect x="116" y="142" width="252" height="43" rx="0" fill="var(--lilac)" stroke="var(--edge)" stroke-width="1.45"/>
+<path d="M105 142h-10v43h10" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="55" y="169.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">4 kHz</text>
+<path d="M116 97L116 110" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M116 129L116 142" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M108 118L124 112" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M108 127L124 121" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M368 97L368 110" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M368 129L368 142" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360 118L376 112" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360 127L376 121" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M380 54h10v131h-10" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="422" y="124.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">链路</text>
+<text x="34" y="226.8" text-anchor="start" font-size="20" font-weight="700" fill="var(--ink)">TDM</text>
+<rect x="33" y="241" width="32" height="50" rx="0" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="49" y="272.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">1</text>
+<rect x="65" y="241" width="32" height="50" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="81" y="272.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--blue)">2</text>
+<rect x="97" y="241" width="32" height="50" rx="0" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="113" y="272.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">3</text>
+<rect x="129" y="241" width="32" height="50" rx="0" fill="var(--mint)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="145" y="272.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">4</text>
+<rect x="161" y="241" width="32" height="50" rx="0" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="177" y="272.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">1</text>
+<rect x="193" y="241" width="32" height="50" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="209" y="272.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--blue)">2</text>
+<rect x="225" y="241" width="32" height="50" rx="0" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="241" y="272.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">3</text>
+<rect x="257" y="241" width="32" height="50" rx="0" fill="var(--mint)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="273" y="272.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">4</text>
+<rect x="289" y="241" width="32" height="50" rx="0" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="305" y="272.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">1</text>
+<rect x="321" y="241" width="32" height="50" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="337" y="272.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--blue)">2</text>
+<rect x="353" y="241" width="32" height="50" rx="0" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="369" y="272.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">3</text>
+<rect x="385" y="241" width="32" height="50" rx="0" fill="var(--mint)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="401" y="272.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">4</text>
+<rect x="417" y="241" width="32" height="50" rx="0" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="433" y="272.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">1</text>
+<rect x="449" y="241" width="32" height="50" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="465" y="272.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--blue)">2</text>
+<rect x="481" y="241" width="32" height="50" rx="0" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="497" y="272.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">3</text>
+<rect x="513" y="241" width="32" height="50" rx="0" fill="var(--mint)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="529" y="272.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">4</text>
+<path d="M65 296V306H97V296M81 306v7" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="81" y="337.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--sub)">时隙</text>
+<path d="M161 296V306H289V296M225 306v7" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="225" y="337.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--sub)">帧</text>
+<g data-label="1">
+<rect x="33" y="363" width="32" height="42" rx="2" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="49" y="389.78" text-anchor="middle" font-size="17" font-weight="700" fill="var(--blue)">2</text>
+</g>
+<text x="83" y="389.78" text-anchor="start" font-size="17" font-weight="500" fill="var(--sub)">各帧中标为“2”的时隙都分配给同一对发送方和接收方。</text>
+</svg>

@@ -80,7 +80,7 @@ The scenario is summarized in [Figure 2.13](net-2-3.md#b18).
 
 <a id="b18"></a>
 
-![Figure 2.13: Alice sends a message to Bob](../../assets/net/pdf5027.png)
+![Figure 2.13 · A message from Alice to Bob — Alice uses her agent to submit mail. The message queue feeds SMTP delivery to Bob’s mailbox, which Bob reads through his agent.](../../assets/net/drawings/fig-2-13-en.svg)
 
 <a id="b17"></a>
 
@@ -174,7 +174,7 @@ Now let’s consider the path an e-mail message takes when it is sent from Alice
 
 <a id="b36"></a>
 
-![Figure 2.14: E-mail protocols and their communicating entities](../../assets/net/pdf5151.png)
+![Figure 2.14 · Mail protocols — Submission uses SMTP or HTTP, server-to-server transfer uses SMTP, and Bob reads using HTTP or IMAP.](../../assets/net/drawings/fig-2-14-en.svg)
 
 <a id="b35"></a>
 

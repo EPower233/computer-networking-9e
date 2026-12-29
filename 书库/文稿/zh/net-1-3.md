@@ -162,7 +162,7 @@ $$
 
 <a id="b36"></a>
 
-![Figure 1.14: With FDM, each circuit continuously gets a fraction of the bandwidth. With TDM, each circuit gets all of the bandwidth periodically during brief intervals of time (that is, during slots)](../../assets/net/pdf1875.jpg)
+![图 1.14 · 频分复用与时分复用 — FDM 以 4 kHz 为单位划分频带。TDM 每帧四个时隙，各帧的时隙 2 供同一对发送方和接收方使用。](../../assets/net/drawings/fig-1-14-zh.svg)
 
 <a id="b35"></a>
 
@@ -174,7 +174,7 @@ $$
 
 <a id="b38"></a>
 
-在结束对电路交换的讨论之前，我们来算一个数值例子，以便加深理解。考虑通过电路交换网络从主机 A 向主机 B 发送一个大小为 <span style="border-bottom:1px dotted currentColor" data-gap="74-1">640,000</span> 比特的文件需要多长时间。假设网络中的所有链路均采用每帧有 <span style="border-bottom:1px dotted currentColor" data-gap="74-2">24</span> 个时隙的 TDM，比特率均为 <span style="border-bottom:1px dotted currentColor" data-gap="74-3">1.536 Mbps</span>。再假设主机 A 开始传输文件之前，需要用 <span style="border-bottom:1px dotted currentColor" data-gap="74-4">500 msec</span> 来建立一条端到端电路。那么，发送这个文件要多长时间？每条电路的传输速率为 $1.536\,\mathrm{Mbps}/24=64$ <span style="border-bottom:1px dotted currentColor" data-gap="74-6">kbps</span>，因此传输文件需要 $640{,}000\,\mathrm{bits}/(64\,\mathrm{kbps})=10\,\mathrm{s}$。在这 <span style="border-bottom:1px dotted currentColor" data-gap="74-8">10 秒</span> 的基础上加上建立电路所需的时间，发送文件共需 <span style="border-bottom:1px dotted currentColor" data-gap="74-9">10.5 秒</span>。注意，传输时间与链路数无关。无论端到端电路经过一条链路还是一百条链路，传输时间都是 <span style="border-bottom:1px dotted currentColor" data-gap="74-10">10 秒</span>。（实际的端到端时延还包括传播时延，见 [第 1.4 节](net-1-4.md)。）
+在结束对电路交换的讨论之前，我们来算一个数值例子，以便加深理解。考虑通过电路交换网络从主机 A 向主机 B 发送一个大小为 <span style="border-bottom:1px dotted currentColor" data-gap="74-1">640,000</span> 比特的文件需要多长时间。假设网络中的所有链路均采用每帧有 <span style="border-bottom:1px dotted currentColor" data-gap="74-2">24</span> 个时隙的 TDM，比特率均为 <span style="border-bottom:1px dotted currentColor" data-gap="74-3">1.536 Mbps</span>。再假设主机 A 开始传输文件之前，需要用 <span style="border-bottom:1px dotted currentColor" data-gap="74-4">500 msec</span> 来建立一条端到端电路。那么，发送这个文件要多长时间？每条电路的传输速率为 $1.536\,\mathrm{Mbps}/24=64$ <span style="border-bottom:1px dotted currentColor" data-gap="74-6">kbps</span>，因此传输文件需要 $640{,}000\,\mathrm{bits}/\allowbreak (64\,\mathrm{kbps})=10\,\mathrm{s}$。在这 <span style="border-bottom:1px dotted currentColor" data-gap="74-8">10 秒</span> 的基础上加上建立电路所需的时间，发送文件共需 <span style="border-bottom:1px dotted currentColor" data-gap="74-9">10.5 秒</span>。注意，传输时间与链路数无关。无论端到端电路经过一条链路还是一百条链路，传输时间都是 <span style="border-bottom:1px dotted currentColor" data-gap="74-10">10 秒</span>。（实际的端到端时延还包括传播时延，见 [第 1.4 节](net-1-4.md)。）
 
 > 中文第 8 版第 39 页　旧版例中，1.536 Mbps 的链路分为 24 个时隙，每条电路分得 64 kbps。传送 640,000 比特需要 10 秒，计入 500 毫秒的建连时间后共需 10.5 秒。
 
@@ -266,7 +266,7 @@ $$
 
 <a id="b60"></a>
 
-![Figure 1.16: Interconnection of ISPs and content provider networks](../../assets/net/pdf2098.jpg)
+![图 1.16 · ISP 和内容提供商网络的互联 — 图中有 8 家接入 ISP、2 家区域 ISP、2 家第一层 ISP、1 家内容提供商和 3 个互联网交换点。](../../assets/net/drawings/fig-1-16-zh.svg)
 
 <a id="b59"></a>
 

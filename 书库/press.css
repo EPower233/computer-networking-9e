@@ -639,7 +639,7 @@ body.show-ol #outline .ol-wrap{border:0;padding:0}
 .detail-paper table{font-size:1em;max-width:none}
 .detail-paper .detail-math{cursor:copy}
 .detail-paper .detail-math .katex-display>.katex{padding-inline:1em}
-.detail-paper .detail-math .katex-display>.katex>.katex-html>.tag{position:static;display:inline-block;margin-left:1.5em}
+.detail-paper .detail-math .katex-display>.katex>.katex-html>:is(.tag,.katex-tag){position:static;display:inline-block;margin-left:1.5em}
 #flow .tex-display[data-tex]{cursor:zoom-in}
 #flow .related a{text-decoration:none}
 #flow .table-view:focus-visible{outline:2px solid var(--green);outline-offset:-2px}

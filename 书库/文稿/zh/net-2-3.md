@@ -80,7 +80,7 @@ RFC 5321 定义的 SMTP 是因特网电子邮件的核心。如上所述，SMTP 
 
 <a id="b18"></a>
 
-![Figure 2.13: Alice sends a message to Bob](../../assets/net/pdf5027.png)
+![图 2.13 · 从 Alice 到 Bob 的邮件 — Alice 在用户代理中撰写并提交邮件。邮件先进入发送方的报文队列，经 SMTP 到达 Bob 的邮箱，最后由他的用户代理读取。](../../assets/net/drawings/fig-2-13-zh.svg)
 
 <a id="b17"></a>
 
@@ -174,7 +174,7 @@ SMTP 把邮件从 Alice 的邮件服务器投递到 Bob 的邮件服务器后，
 
 <a id="b36"></a>
 
-![Figure 2.14: E-mail protocols and their communicating entities](../../assets/net/pdf5151.png)
+![图 2.14 · 电子邮件协议 — 提交邮件可用 SMTP 或 HTTP。服务器之间使用 SMTP，Bob 可用 HTTP 或 IMAP 读取邮件。](../../assets/net/drawings/fig-2-14-zh.svg)
 
 <a id="b35"></a>
 

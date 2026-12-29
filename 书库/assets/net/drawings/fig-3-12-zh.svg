@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1096" height="666" viewBox="0 0 1096 666" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">rdt2.1 接收方</title>
+<desc id="desc">虚线箭头指向初始状态。各转移的横线上方是事件，下方是动作，Λ 表示空动作或空事件。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker><marker id="m12minor" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--minor)"/></marker></defs>
+<circle cx="390" cy="333" r="68" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.8"/>
+<text x="390" y="327.81" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">等待下层</text>
+<text x="390" y="349.75" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">的分组 0</text>
+<path d="M390 263C398 182 698 182 706 254" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="381.24" y="36.44" text-anchor="start" font-size="16" font-weight="550" fill="var(--ink)" class="mono">rdt_rcv(rcvpkt) &amp;&amp; notcorrupt(rcvpkt)</text>
+<text x="381.24" y="57.44" text-anchor="start" font-size="16" font-weight="550" fill="var(--ink)" class="mono">&amp;&amp; has_seq0(rcvpkt)</text>
+<path d="M378.24 67L717.76 67" fill="none" stroke="var(--minor)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="381.24" y="88.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">extract(rcvpkt,data)</text>
+<text x="381.24" y="109.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">deliver_data(data)</text>
+<text x="381.24" y="130.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">sndpkt=make_pkt(ACK,checksum)</text>
+<text x="381.24" y="151.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">udt_send(sndpkt)</text>
+<path d="M324 313C236 283 290 174 342 271" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M324 353C236 383 290 492 342 395" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="25.08" y="143.44" text-anchor="start" font-size="16" font-weight="550" fill="var(--ink)" class="mono">rdt_rcv(rcvpkt) &amp;&amp;</text>
+<text x="25.08" y="164.44" text-anchor="start" font-size="16" font-weight="550" fill="var(--ink)" class="mono">corrupt(rcvpkt)</text>
+<path d="M22.08 174L289.92 174" fill="none" stroke="var(--minor)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="25.08" y="195.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">sndpkt=make_pkt(NAK,checksum)</text>
+<text x="25.08" y="216.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">udt_send(sndpkt)</text>
+<text x="25.08" y="473.44" text-anchor="start" font-size="16" font-weight="550" fill="var(--ink)" class="mono">rdt_rcv(rcvpkt)</text>
+<text x="25.08" y="494.44" text-anchor="start" font-size="16" font-weight="550" fill="var(--ink)" class="mono">&amp;&amp; notcorrupt(rcvpkt)</text>
+<text x="25.08" y="515.44" text-anchor="start" font-size="16" font-weight="550" fill="var(--ink)" class="mono">&amp;&amp; has_seq1(rcvpkt)</text>
+<path d="M22.08 525L289.92 525" fill="none" stroke="var(--minor)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="25.08" y="546.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">sndpkt=make_pkt(ACK,checksum)</text>
+<text x="25.08" y="567.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">udt_send(sndpkt)</text>
+<circle cx="706" cy="333" r="68" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.8"/>
+<text x="706" y="327.81" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">等待下层</text>
+<text x="706" y="349.75" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">的分组 1</text>
+<path d="M706 403C698 484 398 484 390 412" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="381.24" y="517.44" text-anchor="start" font-size="16" font-weight="550" fill="var(--ink)" class="mono">rdt_rcv(rcvpkt) &amp;&amp; notcorrupt(rcvpkt)</text>
+<text x="381.24" y="538.44" text-anchor="start" font-size="16" font-weight="550" fill="var(--ink)" class="mono">&amp;&amp; has_seq1(rcvpkt)</text>
+<path d="M378.24 548L717.76 548" fill="none" stroke="var(--minor)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="381.24" y="569.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">extract(rcvpkt,data)</text>
+<text x="381.24" y="590.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">deliver_data(data)</text>
+<text x="381.24" y="611.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">sndpkt=make_pkt(ACK,checksum)</text>
+<text x="381.24" y="632.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">udt_send(sndpkt)</text>
+<path d="M772 313C860 283 806 174 754 271" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M772 353C860 383 806 492 754 395" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="809.08" y="143.44" text-anchor="start" font-size="16" font-weight="550" fill="var(--ink)" class="mono">rdt_rcv(rcvpkt) &amp;&amp;</text>
+<text x="809.08" y="164.44" text-anchor="start" font-size="16" font-weight="550" fill="var(--ink)" class="mono">corrupt(rcvpkt)</text>
+<path d="M806.08 174L1073.92 174" fill="none" stroke="var(--minor)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="809.08" y="195.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">sndpkt=make_pkt(NAK,checksum)</text>
+<text x="809.08" y="216.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">udt_send(sndpkt)</text>
+<text x="809.08" y="473.44" text-anchor="start" font-size="16" font-weight="550" fill="var(--ink)" class="mono">rdt_rcv(rcvpkt)</text>
+<text x="809.08" y="494.44" text-anchor="start" font-size="16" font-weight="550" fill="var(--ink)" class="mono">&amp;&amp; notcorrupt(rcvpkt)</text>
+<text x="809.08" y="515.44" text-anchor="start" font-size="16" font-weight="550" fill="var(--ink)" class="mono">&amp;&amp; has_seq0(rcvpkt)</text>
+<path d="M806.08 525L1073.92 525" fill="none" stroke="var(--minor)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="809.08" y="546.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">sndpkt=make_pkt(ACK,checksum)</text>
+<text x="809.08" y="567.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">udt_send(sndpkt)</text>
+<path d="M331.81 195.83L359.57 258.93" fill="none" stroke="var(--minor)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#m12minor)"/>
+</svg>

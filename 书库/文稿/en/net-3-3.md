@@ -42,10 +42,6 @@ Now you might be wondering why an application developer would ever choose to bui
 
 [Figure 3.6](net-3-3.md#b10) lists popular Internet applications and the transport protocols that they use. As we expect, e-mail, remote terminal access, and file transfer run over TCP—all these applications need the reliable data transfer service of TCP. We learned in [Chapter 2](net-2.md) that early versions of HTTP ran over TCP but that more recent versions of HTTP run over UDP, providing their own error control and congestion control (among other services) at the application layer. Nevertheless, many important applications run over UDP rather than TCP. For example, UDP is used to carry network management (SNMP; see [Section 5.7](net-5-7.md)) data. UDP is preferred to TCP in this case, since network management applications must often run when the network is in a stressed state—precisely when reliable, congestion-controlled data transfer is difficult to achieve. Also, as we mentioned earlier, DNS usually runs over UDP, thereby avoiding TCP’s connection-establishment delays but DNS can also be run over TCP.
 
-<a id="b9"></a>
-
-[Figure 3.6](net-3-3.md#b10): Popular Internet applications and their underlying transport protocols
-
 <a id="b10"></a>
 
 | Application | Application-Layer Protocol | Underlying Transport Protocol |
@@ -60,6 +56,10 @@ Now you might be wondering why an application developer would ever choose to bui
 | Internet telephony | typically proprietary | UDP or TCP |
 | Network management | SNMP | Typically UDP |
 | Name translation | DNS | Typically UDP |
+
+<a id="b9"></a>
+
+[Figure 3.6](net-3-3.md#b10): Popular Internet applications and their underlying transport protocols
 
 <a id="b11"></a>
 
@@ -81,13 +81,13 @@ Before discussing the UDP segment structure, we mention that it <em>is</em> poss
 
 The UDP segment structure, shown in [Figure 3.7](net-3-3.md#b17), is defined in RFC 768. The application data occupies the data field of the UDP segment. For example, for DNS, the data field contains either a query message or a response message. For a streaming audio application, audio samples fill the data field. The UDP header has only four fields, each consisting of two bytes. As discussed in the previous section, the port numbers allow the destination host to pass the application data to the correct process running on the destination end system (that is, to perform the demultiplexing function). The length field specifies the number of bytes in the UDP segment (header plus data). An explicit length value is needed since the size of the data field may differ from one UDP segment to the next. The checksum is used by the receiving host to check whether errors have been introduced into the segment. In truth, the checksum is also calculated over a few of the fields in the IP header in addition to the UDP segment. But we ignore this detail in order to see the forest through the trees. We’ll discuss the checksum calculation below. Basic principles of error detection are described in [Section 6.2](net-6-2.md). The length field specifies the length of the UDP segment, including the header, in bytes.
 
-<a id="b16"></a>
-
-[Figure 3.7](net-3-3.md#b17): UDP segment structure
-
 <a id="b17"></a>
 
 <table><caption>32 bits</caption><tbody><tr><td>Source port #</td><td>Dest. port #</td></tr><tr><td>Length</td><td>Checksum</td></tr><tr><td colspan="2">Application data (message)</td></tr></tbody></table>
+
+<a id="b16"></a>
+
+[Figure 3.7](net-3-3.md#b17): UDP segment structure
 
 <a id="b18"></a>
 

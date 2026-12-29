@@ -60,7 +60,16 @@ We first consider the simplest case, in which the underlying channel is complete
 
 <a id="b14"></a>
 
-![Figure 3.9: rdt1.0—A protocol for a completely reliable channel](../../assets/net/pdf7812.jpg)
+![Figure 3.9 · rdt1.0 sender and receiver — State diagram. A dashed arrow enters the initial state. Each transition shows the event above the line and the actions below it. Λ denotes no action or a null event.](../../assets/net/drawings/fig-3-9-en.svg)
+
+**State transitions**
+
+rdt1.0 · State transitions
+
+| From → To | Event / actions |
+| --- | --- |
+| Wait for call from above (same state) | `rdt_send(data)`<br>`packet=make_pkt(data)`<br>`udt_send(packet)` |
+| Wait for call from below (same state) | `rdt_rcv(packet)`<br>`extract(packet,data)`<br>`deliver_data(data)` |
 
 <a id="b13"></a>
 
@@ -112,7 +121,19 @@ Fundamentally, three additional protocol capabilities are required in ARQ protoc
 
 <a id="b27"></a>
 
-![Figure 3.10: rdt2.0—A protocol for a channel with bit errors](../../assets/net/pdf7892.jpg)
+![Figure 3.10 · rdt2.0 sender and receiver — State diagram. A dashed arrow enters the initial state. Each transition shows the event above the line and the actions below it. Λ denotes no action or a null event.](../../assets/net/drawings/fig-3-10-en.svg)
+
+**State transitions**
+
+rdt2.0 · State transitions
+
+| From → To | Event / actions |
+| --- | --- |
+| Wait for call from above → Wait for ACK or NAK | `rdt_send(data)`<br>`sndpkt=make_pkt(data,checksum)`<br>`udt_send(sndpkt)` |
+| Wait for ACK or NAK (same state) | `rdt_rcv(rcvpkt) && isNAK(rcvpkt)`<br>`udt_send(sndpkt)` |
+| Wait for ACK or NAK → Wait for call from above | `rdt_rcv(rcvpkt) && isACK(rcvpkt)`<br>`Λ` |
+| Wait for call from below (same state) | `rdt_rcv(rcvpkt) && corrupt(rcvpkt)`<br>`sndpkt=make_pkt(NAK)`<br>`udt_send(sndpkt)` |
+| Wait for call from below (same state) | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt)`<br>`extract(rcvpkt,data)`<br>`deliver_data(data)`<br>`sndpkt=make_pkt(ACK)`<br>`udt_send(sndpkt)` |
 
 <a id="b26"></a>
 
@@ -158,7 +179,20 @@ A simple solution to this new problem (and one adopted in almost all existing da
 
 <a id="b38"></a>
 
-![Figure 3.11: rdt2.1 sender](../../assets/net/pdf7992.jpg)
+![Figure 3.11 · rdt2.1 sender — State diagram. A dashed arrow enters the initial state. Each transition shows the event above the line and the actions below it. Λ denotes no action or a null event.](../../assets/net/drawings/fig-3-11-en.svg)
+
+**State transitions**
+
+rdt2.1 · State transitions
+
+| From → To | Event / actions |
+| --- | --- |
+| Wait for call 0 from above → Wait for ACK or NAK 0 | `rdt_send(data)`<br>`sndpkt=make_pkt(0,data,checksum)`<br>`udt_send(sndpkt)` |
+| Wait for ACK or NAK 0 → Wait for call 1 from above | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && isACK(rcvpkt)`<br>`Λ` |
+| Wait for ACK or NAK 0 (same state) | `rdt_rcv(rcvpkt) && (corrupt(rcvpkt) \|\| isNAK(rcvpkt))`<br>`udt_send(sndpkt)` |
+| Wait for call 1 from above → Wait for ACK or NAK 1 | `rdt_send(data)`<br>`sndpkt=make_pkt(1,data,checksum)`<br>`udt_send(sndpkt)` |
+| Wait for ACK or NAK 1 → Wait for call 0 from above | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && isACK(rcvpkt)`<br>`Λ` |
+| Wait for ACK or NAK 1 (same state) | `rdt_rcv(rcvpkt) && (corrupt(rcvpkt) \|\| isNAK(rcvpkt))`<br>`udt_send(sndpkt)` |
 
 <a id="b37"></a>
 
@@ -166,7 +200,20 @@ A simple solution to this new problem (and one adopted in almost all existing da
 
 <a id="b40"></a>
 
-![Figure 3.12: rdt2.1 receiver](../../assets/net/pdf7997.jpg)
+![Figure 3.12 · rdt2.1 receiver — State diagram. A dashed arrow enters the initial state. Each transition shows the event above the line and the actions below it. Λ denotes no action or a null event.](../../assets/net/drawings/fig-3-12-en.svg)
+
+**State transitions**
+
+rdt2.1 · State transitions
+
+| From → To | Event / actions |
+| --- | --- |
+| Wait for 0 from below → Wait for 1 from below | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && has_seq0(rcvpkt)`<br>`extract(rcvpkt,data)`<br>`deliver_data(data)`<br>`sndpkt=make_pkt(ACK,checksum)`<br>`udt_send(sndpkt)` |
+| Wait for 0 from below (same state) | `rdt_rcv(rcvpkt) && corrupt(rcvpkt)`<br>`sndpkt=make_pkt(NAK,checksum)`<br>`udt_send(sndpkt)` |
+| Wait for 0 from below (same state) | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && has_seq1(rcvpkt)`<br>`sndpkt=make_pkt(ACK,checksum)`<br>`udt_send(sndpkt)` |
+| Wait for 1 from below → Wait for 0 from below | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && has_seq1(rcvpkt)`<br>`extract(rcvpkt,data)`<br>`deliver_data(data)`<br>`sndpkt=make_pkt(ACK,checksum)`<br>`udt_send(sndpkt)` |
+| Wait for 1 from below (same state) | `rdt_rcv(rcvpkt) && corrupt(rcvpkt)`<br>`sndpkt=make_pkt(NAK,checksum)`<br>`udt_send(sndpkt)` |
+| Wait for 1 from below (same state) | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && has_seq0(rcvpkt)`<br>`sndpkt=make_pkt(ACK,checksum)`<br>`udt_send(sndpkt)` |
 
 <a id="b39"></a>
 
@@ -180,7 +227,20 @@ Protocol `rdt2.1` uses both positive and negative acknowledgments from the recei
 
 <a id="b43"></a>
 
-![Figure 3.13: rdt2.2 sender](../../assets/net/pdf8041.jpg)
+![Figure 3.13 · rdt2.2 sender — State diagram. A dashed arrow enters the initial state. Each transition shows the event above the line and the actions below it. Λ denotes no action or a null event.](../../assets/net/drawings/fig-3-13-en.svg)
+
+**State transitions**
+
+rdt2.2 · State transitions
+
+| From → To | Event / actions |
+| --- | --- |
+| Wait for call 0 from above → Wait for ACK 0 | `rdt_send(data)`<br>`sndpkt=make_pkt(0,data,checksum)`<br>`udt_send(sndpkt)` |
+| Wait for ACK 0 → Wait for call 1 from above | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && isACK(rcvpkt,0)`<br>`Λ` |
+| Wait for ACK 0 (same state) | `rdt_rcv(rcvpkt) && (corrupt(rcvpkt) \|\| isACK(rcvpkt,1))`<br>`udt_send(sndpkt)` |
+| Wait for call 1 from above → Wait for ACK 1 | `rdt_send(data)`<br>`sndpkt=make_pkt(1,data,checksum)`<br>`udt_send(sndpkt)` |
+| Wait for ACK 1 → Wait for call 0 from above | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && isACK(rcvpkt,1)`<br>`Λ` |
+| Wait for ACK 1 (same state) | `rdt_rcv(rcvpkt) && (corrupt(rcvpkt) \|\| isACK(rcvpkt,0))`<br>`udt_send(sndpkt)` |
 
 <a id="b42"></a>
 
@@ -188,7 +248,18 @@ Protocol `rdt2.1` uses both positive and negative acknowledgments from the recei
 
 <a id="b45"></a>
 
-![Figure 3.14: rdt2.2 receiver](../../assets/net/pdf8054.jpg)
+![Figure 3.14 · rdt2.2 receiver — State diagram. A dashed arrow enters the initial state. Each transition shows the event above the line and the actions below it. Λ denotes no action or a null event.](../../assets/net/drawings/fig-3-14-en.svg)
+
+**State transitions**
+
+rdt2.2 · State transitions
+
+| From → To | Event / actions |
+| --- | --- |
+| Wait for 0 from below → Wait for 1 from below | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && has_seq0(rcvpkt)`<br>`extract(rcvpkt,data)`<br>`deliver_data(data)`<br>`sndpkt=make_pkt(ACK,0,checksum)`<br>`udt_send(sndpkt)` |
+| Wait for 0 from below (same state) | `rdt_rcv(rcvpkt) && (corrupt(rcvpkt) \|\| has_seq1(rcvpkt))`<br>`sndpkt=make_pkt(ACK,1,checksum)`<br>`udt_send(sndpkt)` |
+| Wait for 1 from below → Wait for 0 from below | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && has_seq1(rcvpkt)`<br>`extract(rcvpkt,data)`<br>`deliver_data(data)`<br>`sndpkt=make_pkt(ACK,1,checksum)`<br>`udt_send(sndpkt)` |
+| Wait for 1 from below (same state) | `rdt_rcv(rcvpkt) && (corrupt(rcvpkt) \|\| has_seq0(rcvpkt))`<br>`sndpkt=make_pkt(ACK,0,checksum)`<br>`udt_send(sndpkt)` |
 
 <a id="b44"></a>
 
@@ -220,7 +291,24 @@ From the sender’s viewpoint, retransmission is a panacea. The sender does not 
 
 <a id="b53"></a>
 
-![Figure 3.15: rdt3.0 sender](../../assets/net/pdf8114.jpg)
+![Figure 3.15 · rdt3.0 sender — State diagram. A dashed arrow enters the initial state. Each transition shows the event above the line and the actions below it. Λ denotes no action or a null event.](../../assets/net/drawings/fig-3-15-en.svg)
+
+**State transitions**
+
+rdt3.0 · State transitions
+
+| From → To | Event / actions |
+| --- | --- |
+| Wait for call 0 from above → Wait for ACK 0 | `rdt_send(data)`<br>`sndpkt=make_pkt(0,data,checksum)`<br>`udt_send(sndpkt)`<br>`start_timer` |
+| Wait for ACK 0 → Wait for call 1 from above | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && isACK(rcvpkt,0)`<br>`stop_timer` |
+| Wait for ACK 0 (same state) | `rdt_rcv(rcvpkt) && (corrupt(rcvpkt) \|\| isACK(rcvpkt,1))`<br>`Λ` |
+| Wait for ACK 0 (same state) | `timeout`<br>`udt_send(sndpkt)`<br>`start_timer` |
+| Wait for call 0 from above (same state) | `rdt_rcv(rcvpkt)`<br>`Λ` |
+| Wait for call 1 from above → Wait for ACK 1 | `rdt_send(data)`<br>`sndpkt=make_pkt(1,data,checksum)`<br>`udt_send(sndpkt)`<br>`start_timer` |
+| Wait for ACK 1 → Wait for call 0 from above | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && isACK(rcvpkt,1)`<br>`stop_timer` |
+| Wait for ACK 1 (same state) | `rdt_rcv(rcvpkt) && (corrupt(rcvpkt) \|\| isACK(rcvpkt,0))`<br>`Λ` |
+| Wait for ACK 1 (same state) | `timeout`<br>`udt_send(sndpkt)`<br>`start_timer` |
+| Wait for call 1 from above (same state) | `rdt_rcv(rcvpkt)`<br>`Λ` |
 
 <a id="b52"></a>
 
@@ -275,7 +363,7 @@ $$
 <a id="b64"></a>
 
 $$
-U_{\mathrm{sender}}=\frac{L/R}{\mathrm{RTT}+L/R}=\frac{0.008}{30.008}\approx0.00027
+U_{\mathrm{sender}}=\frac{\dfrac{L}{R}}{\mathrm{RTT}+\dfrac{L}{R}}=\frac{0.008}{30.008}\approx 0.00027
 $$
 
 <a id="b66"></a>
@@ -344,7 +432,19 @@ In practice, a packet’s sequence number is carried in a fixed-length field in 
 
 <a id="b81"></a>
 
-![Figure 3.20: Extended FSM description of the GBN sender](../../assets/net/pdf8310.jpg)
+![Figure 3.20 · GBN sender — State diagram. A dashed arrow enters the initial state. Each transition shows the event above the line and the actions below it. Λ denotes no action or a null event.](../../assets/net/drawings/fig-3-20-en.svg)
+
+**State transitions**
+
+GBN · State transitions
+
+| From → To | Event / actions |
+| --- | --- |
+| Start → Wait | `Λ`<br>`base=1`<br>`nextseqnum=1` |
+| Wait (same state) | `rdt_send(data)`<br>`if(nextseqnum<base+N){`<br><code>   sndpkt[nextseqnum]=make_pkt(nextseqnum,data,checksum)</code><br><code>   udt_send(sndpkt[nextseqnum])</code><br><code>   if(base==nextseqnum)</code><br><code>      start_timer</code><br><code>   nextseqnum++</code><br><code>   }</code><br>`else`<br><code>   refuse_data(data)</code> |
+| Wait (same state) | `timeout`<br>`start_timer`<br>`udt_send(sndpkt[base])`<br>`udt_send(sndpkt[base+1])`<br>`⋮`<br>`udt_send(sndpkt[nextseqnum-1])` |
+| Wait (same state) | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt)`<br>`base=getacknum(rcvpkt)+1`<br>`if(base==nextseqnum)`<br><code>   stop_timer</code><br>`else`<br><code>   start_timer</code> |
+| Wait (same state) | `rdt_rcv(rcvpkt) && corrupt(rcvpkt)`<br>`Λ` |
 
 <a id="b80"></a>
 
@@ -352,7 +452,17 @@ In practice, a packet’s sequence number is carried in a fixed-length field in 
 
 <a id="b83"></a>
 
-![Figure 3.21: Extended FSM description of the GBN receiver](../../assets/net/pdf8313.jpg)
+![Figure 3.21 · GBN receiver — State diagram. A dashed arrow enters the initial state. Each transition shows the event above the line and the actions below it. Λ denotes no action or a null event.](../../assets/net/drawings/fig-3-21-en.svg)
+
+**State transitions**
+
+GBN · State transitions
+
+| From → To | Event / actions |
+| --- | --- |
+| Wait (same state) | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && hasseqnum(rcvpkt,expectedseqnum)`<br>`extract(rcvpkt,data)`<br>`deliver_data(data)`<br>`sndpkt=make_pkt(expectedseqnum,ACK,checksum)`<br>`udt_send(sndpkt)`<br>`expectedseqnum++` |
+| Start → Wait | `Λ`<br>`expectedseqnum=1`<br>`sndpkt=make_pkt(0,ACK,checksum)` |
+| Wait (same state) | `default`<br>`udt_send(sndpkt)` |
 
 <a id="b82"></a>
 
@@ -382,7 +492,7 @@ The receiver’s actions in GBN are also simple. If a packet with sequence numbe
 
 <a id="b89"></a>
 
-In our GBN protocol, the receiver discards a packet that has been received correctly but has a sequence number that is larger than `expectedseqnum`. For example, if the GBN receiver is waiting for a packet with sequence number $n$, and a packet with sequence number $n+1$ arrives, that packet is discarded by the GBN receiver in [Figure 3.21](net-3-4.md#b83), even though the data in the arriving packet will eventually need to be delivered to the upper layer at the receiver. Why not buffer (but not ACK) the received data in packet $n+1$, and then ACK and deliver this packet later, following the eventual correct receipt of a packet with sequence number <span data-gap="298-6">[…]</span>? While the need for receiver buffering introduces additional complexity into the GBN receiver and requires more receiver memory, this buffering of correctly-received data with larger-than-expected sequence numbers is indeed often performed in practice.
+In our GBN protocol, the receiver discards a packet that has been received correctly but has a sequence number that is larger than `expectedseqnum`. For example, if the GBN receiver is waiting for a packet with sequence number $n$, and a packet with sequence number $n+1$ arrives, that packet is discarded by the GBN receiver in [Figure 3.21](net-3-4.md#b83), even though the data in the arriving packet will eventually need to be delivered to the upper layer at the receiver. Why not buffer (but not ACK) the received data in packet $n+1$, and then ACK and deliver this packet later, following the eventual correct receipt of a packet with sequence number $n$? While the need for receiver buffering introduces additional complexity into the GBN receiver and requires more receiver memory, this buffering of correctly-received data with larger-than-expected sequence numbers is indeed often performed in practice.
 
 > 中文第 8 版第 163 页　旧版举例时，接收方正等候 n 号分组，此时到达的 n+1 号分组即使无误，也会被这个 GBN 接收方丢弃。
 

@@ -40,7 +40,7 @@
 
 <a id="b9"></a>
 
-![Figure 3.57: (a) HTTP1.1 using TLS over TCP; HTTP3 using QUIC](../../assets/net/pdf10992.png)
+![图 3.57 · 基于 TCP 与 QUIC 的 HTTP — HTTP/1.1 使用 TLS 和 TCP。HTTP/3 中各个流分别使用 QUIC 加密和可靠数据传输，共享 UDP 之上的拥塞控制。](../../assets/net/drawings/fig-3-57-zh.svg)
 
 <a id="b8"></a>
 

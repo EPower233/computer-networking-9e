@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="307" viewBox="0 0 760 307" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">DNS hierarchy</title>
+<desc id="desc">Three branches connect the root to five example domains.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<path d="M158 173V188Q158 204 121.0 204H97.32Q84 204 84 219V231" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M158 173V188Q158 204 195.0 204H218.68Q232 204 232 219V231" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M380 173V188Q380 204 380.0 204H380.0Q380 204 380 219V231" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M602 173V188Q602 204 565.0 204H541.32Q528 204 528 219V231" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M602 173V188Q602 204 639.0 204H662.68Q676 204 676 219V231" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M380 68V86Q380 96 353.36 96H180.2Q158 96 158 111V121" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g data-label="1">
+<rect x="73" y="121" width="170" height="52" rx="7" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="158" y="152.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">com DNS servers</text>
+</g>
+<path d="M380 68V86Q380 96 380.0 96H380.0Q380 96 380 111V121" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g data-label="1">
+<rect x="295" y="121" width="170" height="52" rx="7" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="380" y="152.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">org DNS servers</text>
+</g>
+<path d="M380 68V86Q380 96 406.64 96H579.8Q602 96 602 111V121" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g data-label="1">
+<rect x="517" y="121" width="170" height="52" rx="7" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="602" y="152.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">edu DNS servers</text>
+</g>
+<g data-label="1">
+<rect x="280" y="20" width="200" height="48" rx="7" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="380" y="50.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">Root DNS servers</text>
+</g>
+<g data-label="1">
+<rect x="19" y="231" width="130" height="56" rx="7" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="84" y="254.12" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">facebook.com</text>
+<text x="84" y="274.76" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">DNS servers</text>
+</g>
+<g data-label="1">
+<rect x="167" y="231" width="130" height="56" rx="7" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="232" y="254.12" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">amazon.com</text>
+<text x="232" y="274.76" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">DNS servers</text>
+</g>
+<g data-label="1">
+<rect x="315" y="231" width="130" height="56" rx="7" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="380" y="254.12" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">pbs.org</text>
+<text x="380" y="274.76" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">DNS servers</text>
+</g>
+<g data-label="1">
+<rect x="463" y="231" width="130" height="56" rx="7" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="528" y="254.12" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">nyu.edu</text>
+<text x="528" y="274.76" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">DNS servers</text>
+</g>
+<g data-label="1">
+<rect x="611" y="231" width="130" height="56" rx="7" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="676" y="254.12" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">umass.edu</text>
+<text x="676" y="274.76" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">DNS servers</text>
+</g>
+</svg>

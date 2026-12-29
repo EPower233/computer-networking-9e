@@ -170,7 +170,11 @@ A radio signal can change in important ways as it propagates from transmitter to
 
 <a id="b38"></a>
 
-<span data-gap="690-1">[…]</span>
+$$
+\frac{P_{\mathrm{received}}}{P_{\mathrm{transmitted}}}\propto\frac{1}{f^2 d^2}
+$$
+
+> 校注　英文底本上一句将发射功率写在比值的前面，但图 7.5 和下文说明，随距离增大而减小的是接收功率。译文据此调换顺序。原式缺失，这里只按上下文补出比例关系，无法确定原式的常数和具体写法。
 
 <a id="b39"></a>
 

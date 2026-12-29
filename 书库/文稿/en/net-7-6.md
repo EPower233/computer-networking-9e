@@ -30,7 +30,9 @@ Bluetooth networks operate in the unlicensed <span style="border-bottom:1px dott
 
 <a id="b6"></a>
 
-![Figure 7.46: Bluetooth frequency hopping over time](../../assets/net/pdf24659.png)
+![Figure 7.46 · Bluetooth frequency hopping — Two networks occupy one channel per slot. Each slot lasts 625 μs. The middle channels are omitted.](../../assets/net/drawings/fig-7-46-en.svg)
+
+> 校注　原图的时间单位误印为 μsed。此处按本节正文和第 8 版第 7.3.6 节标为 625 μs。
 
 <a id="b5"></a>
 

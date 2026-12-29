@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="870" height="754" viewBox="0 0 870 754" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">GBN 发送方</title>
+<desc id="desc">虚线箭头指向初始状态。各转移的横线上方是事件，下方是动作，Λ 表示空动作或空事件。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12minor" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--minor)"/></marker><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker></defs>
+<circle cx="435" cy="410" r="59" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.8"/>
+<text x="435" y="415.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">等待</text>
+<path d="M111.73 214L376.47 366.51" fill="none" stroke="var(--minor)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#m12minor)"/>
+<text x="55.24" y="253.44" text-anchor="start" font-size="16" font-weight="550" fill="var(--ink)" class="mono">Λ</text>
+<path d="M52.24 263L167.76 263" fill="none" stroke="var(--minor)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="55.24" y="284.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">base=1</text>
+<text x="55.24" y="305.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">nextseqnum=1</text>
+<path d="M401 361C344 256 517 256 475 352" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="212.12" y="29.44" text-anchor="start" font-size="16" font-weight="550" fill="var(--ink)" class="mono">rdt_send(data)</text>
+<path d="M209.12 39L718.88 39" fill="none" stroke="var(--minor)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="212.12" y="60.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">if(nextseqnum&lt;base+N){</text>
+<text x="212.12" y="81.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">   sndpkt[nextseqnum]=make_pkt(nextseqnum,data,checksum)</text>
+<text x="212.12" y="102.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">   udt_send(sndpkt[nextseqnum])</text>
+<text x="212.12" y="123.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">   if(base==nextseqnum)</text>
+<text x="212.12" y="144.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">      start_timer</text>
+<text x="212.12" y="165.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">   nextseqnum++</text>
+<text x="212.12" y="186.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">   }</text>
+<text x="212.12" y="207.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">else</text>
+<text x="212.12" y="228.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">   refuse_data(data)</text>
+<path d="M486 442C567 508 573 319 495 375" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="582" y="368.1" text-anchor="start" font-size="15" font-weight="550" fill="var(--ink)" class="mono">timeout</text>
+<path d="M579 378L839 378" fill="none" stroke="var(--minor)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="582" y="399.1" text-anchor="start" font-size="15" font-weight="500" fill="var(--blue)" class="mono">start_timer</text>
+<text x="582" y="420.1" text-anchor="start" font-size="15" font-weight="500" fill="var(--blue)" class="mono">udt_send(sndpkt[base])</text>
+<text x="582" y="441.1" text-anchor="start" font-size="15" font-weight="500" fill="var(--blue)" class="mono">udt_send(sndpkt[base+1])</text>
+<text x="582" y="462.1" text-anchor="start" font-size="15" font-weight="500" fill="var(--blue)" class="mono">⋮</text>
+<text x="582" y="483.1" text-anchor="start" font-size="15" font-weight="500" fill="var(--blue)" class="mono">udt_send(sndpkt[nextseqnum-1])</text>
+<path d="M399 459C348 557 523 557 474 469" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="268.24" y="584.44" text-anchor="start" font-size="16" font-weight="550" fill="var(--ink)" class="mono">rdt_rcv(rcvpkt) &amp;&amp; notcorrupt(rcvpkt)</text>
+<path d="M265.24 594L604.76 594" fill="none" stroke="var(--minor)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="268.24" y="615.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">base=getacknum(rcvpkt)+1</text>
+<text x="268.24" y="636.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">if(base==nextseqnum)</text>
+<text x="268.24" y="657.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">   stop_timer</text>
+<text x="268.24" y="678.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">else</text>
+<text x="268.24" y="699.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">   start_timer</text>
+<path d="M376 415C270 452 328 559 389 462" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="60.36" y="423.44" text-anchor="start" font-size="16" font-weight="550" fill="var(--ink)" class="mono">rdt_rcv(rcvpkt) &amp;&amp;</text>
+<text x="60.36" y="444.44" text-anchor="start" font-size="16" font-weight="550" fill="var(--ink)" class="mono">corrupt(rcvpkt)</text>
+<path d="M57.36 454L226.64 454" fill="none" stroke="var(--minor)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60.36" y="475.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">Λ</text>
+</svg>

@@ -28,7 +28,9 @@ TCP 采取的办法是让每个发送方根据自己感知到的网络拥塞状�
 
 <a id="b5"></a>
 
-LastByteSent – LastByteAcked &lt;=  min{cwnd,rwnd}
+$$
+\mathrm{LastByteSent}-\mathrm{LastByteAcked}\le\min\{\mathrm{cwnd},\mathrm{rwnd}\}
+$$
 
 <a id="b6"></a>
 
@@ -136,7 +138,7 @@ TCP 最早的版本之一称为 TCP Tahoe。无论是超时还是收到三个重
 
 <a id="b31"></a>
 
-![Figure 3.51: Additive-increase, multiplicative-decrease (AIMD) congestion control](../../assets/net/pdf10404.jpg)
+![图 3.51 · 加性增、乘性减 — 拥塞窗口线性增长，发生丢包时降至约一半。](../../assets/net/drawings/fig-3-51-zh.svg)
 
 <a id="b30"></a>
 

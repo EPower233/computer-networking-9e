@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="746" height="570" viewBox="0 0 746 570" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">四种 MAC 调度算法</title>
+<desc id="desc">每个调度器从六个用户队列接收数据。四种调度方式分别采用轮询、信道质量估计值、各用户平均吞吐量以及后两者的组合。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12rust" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--rust)"/></marker><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker><marker id="m8blue" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="var(--blue)"/></marker></defs>
+<text x="144" y="38.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₁</text>
+<path d="M131 55v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="134" y="103" width="20" height="13" rx="0.65" fill="var(--gray)" stroke="var(--minor)" stroke-width="1.1"/>
+<rect x="134" y="88" width="20" height="13" rx="0.65" fill="var(--gray)" stroke="var(--minor)" stroke-width="1.1"/>
+<rect x="134" y="73" width="20" height="13" rx="0.65" fill="var(--gray)" stroke="var(--minor)" stroke-width="1.1"/>
+<text x="182" y="38.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₂</text>
+<path d="M169 55v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="172" y="103" width="20" height="13" rx="0.65" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<rect x="172" y="88" width="20" height="13" rx="0.65" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<text x="220" y="38.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₃</text>
+<path d="M207 55v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="210" y="103" width="20" height="13" rx="0.65" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.1"/>
+<text x="258" y="38.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₄</text>
+<path d="M245 55v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="248" y="103" width="20" height="13" rx="0.65" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.1"/>
+<rect x="248" y="88" width="20" height="13" rx="0.65" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.1"/>
+<rect x="248" y="73" width="20" height="13" rx="0.65" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.1"/>
+<rect x="248" y="58" width="20" height="13" rx="0.65" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.1"/>
+<text x="296" y="38.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₅</text>
+<path d="M283 55v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="286" y="103" width="20" height="13" rx="0.65" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.1"/>
+<rect x="286" y="88" width="20" height="13" rx="0.65" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.1"/>
+<text x="334" y="38.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₆</text>
+<path d="M321 55v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="324" y="103" width="20" height="13" rx="0.65" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.1"/>
+<rect x="324" y="88" width="20" height="13" rx="0.65" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.1"/>
+<rect x="324" y="73" width="20" height="13" rx="0.65" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.1"/>
+<path d="M271 131C484 114 15 114 145 129Q169 132 214 132" fill="none" stroke="var(--rust)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12rust)"/>
+<path d="M239 138L239 152" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g data-label="1">
+<rect x="125" y="166" width="228" height="50" rx="7" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="239" y="197.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">调度器</text>
+</g>
+<path d="M239 221L239 235" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="189" y="271.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">(a)  轮询 (RR)</text>
+<text x="507" y="38.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₁</text>
+<path d="M494 55v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="497" y="103" width="20" height="13" rx="0.65" fill="var(--gray)" stroke="var(--minor)" stroke-width="1.1"/>
+<rect x="497" y="88" width="20" height="13" rx="0.65" fill="var(--gray)" stroke="var(--minor)" stroke-width="1.1"/>
+<rect x="497" y="73" width="20" height="13" rx="0.65" fill="var(--gray)" stroke="var(--minor)" stroke-width="1.1"/>
+<text x="545" y="38.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₂</text>
+<path d="M532 55v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="535" y="103" width="20" height="13" rx="0.65" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<rect x="535" y="88" width="20" height="13" rx="0.65" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<text x="583" y="38.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₃</text>
+<path d="M570 55v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="573" y="103" width="20" height="13" rx="0.65" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.1"/>
+<text x="621" y="38.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₄</text>
+<path d="M608 55v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="611" y="103" width="20" height="13" rx="0.65" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.1"/>
+<rect x="611" y="88" width="20" height="13" rx="0.65" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.1"/>
+<rect x="611" y="73" width="20" height="13" rx="0.65" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.1"/>
+<rect x="611" y="58" width="20" height="13" rx="0.65" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.1"/>
+<text x="659" y="38.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₅</text>
+<path d="M646 55v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="649" y="103" width="20" height="13" rx="0.65" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.1"/>
+<rect x="649" y="88" width="20" height="13" rx="0.65" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.1"/>
+<text x="697" y="38.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₆</text>
+<path d="M684 55v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="687" y="103" width="20" height="13" rx="0.65" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.1"/>
+<rect x="687" y="88" width="20" height="13" rx="0.65" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.1"/>
+<rect x="687" y="73" width="20" height="13" rx="0.65" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.1"/>
+<path d="M602 138L602 152" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g data-label="1">
+<rect x="488" y="166" width="228" height="50" rx="7" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="602" y="197.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">调度器</text>
+</g>
+<path d="M602 221L602 235" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="420" y="186.73" text-anchor="middle" font-size="14" font-weight="500" fill="var(--sub)">信道质量</text>
+<text x="420" y="204.79" text-anchor="middle" font-size="14" font-weight="500" fill="var(--sub)">估计值</text>
+<path d="M465 196L478 196" fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)"/>
+<text x="552" y="271.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">(b)  最大吞吐量 (MT)</text>
+<text x="144" y="308.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₁</text>
+<path d="M131 325v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="134" y="373" width="20" height="13" rx="0.65" fill="var(--gray)" stroke="var(--minor)" stroke-width="1.1"/>
+<rect x="134" y="358" width="20" height="13" rx="0.65" fill="var(--gray)" stroke="var(--minor)" stroke-width="1.1"/>
+<rect x="134" y="343" width="20" height="13" rx="0.65" fill="var(--gray)" stroke="var(--minor)" stroke-width="1.1"/>
+<text x="182" y="308.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₂</text>
+<path d="M169 325v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="172" y="373" width="20" height="13" rx="0.65" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<rect x="172" y="358" width="20" height="13" rx="0.65" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<text x="220" y="308.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₃</text>
+<path d="M207 325v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="210" y="373" width="20" height="13" rx="0.65" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.1"/>
+<text x="258" y="308.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₄</text>
+<path d="M245 325v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="248" y="373" width="20" height="13" rx="0.65" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.1"/>
+<rect x="248" y="358" width="20" height="13" rx="0.65" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.1"/>
+<rect x="248" y="343" width="20" height="13" rx="0.65" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.1"/>
+<rect x="248" y="328" width="20" height="13" rx="0.65" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.1"/>
+<text x="296" y="308.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₅</text>
+<path d="M283 325v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="286" y="373" width="20" height="13" rx="0.65" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.1"/>
+<rect x="286" y="358" width="20" height="13" rx="0.65" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.1"/>
+<text x="334" y="308.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₆</text>
+<path d="M321 325v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="324" y="373" width="20" height="13" rx="0.65" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.1"/>
+<rect x="324" y="358" width="20" height="13" rx="0.65" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.1"/>
+<rect x="324" y="343" width="20" height="13" rx="0.65" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.1"/>
+<path d="M239 408L239 422" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g data-label="1">
+<rect x="125" y="436" width="228" height="50" rx="7" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="239" y="467.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">调度器</text>
+</g>
+<path d="M239 491L239 505" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="57" y="456.73" text-anchor="middle" font-size="14" font-weight="500" fill="var(--sub)">用户平均</text>
+<text x="57" y="474.79" text-anchor="middle" font-size="14" font-weight="500" fill="var(--sub)">吞吐量</text>
+<path d="M102 461L115 461" fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)"/>
+<text x="189" y="541.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">(c)  盲均等吞吐量 (BET)</text>
+<text x="507" y="308.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₁</text>
+<path d="M494 325v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="497" y="373" width="20" height="13" rx="0.65" fill="var(--gray)" stroke="var(--minor)" stroke-width="1.1"/>
+<rect x="497" y="358" width="20" height="13" rx="0.65" fill="var(--gray)" stroke="var(--minor)" stroke-width="1.1"/>
+<rect x="497" y="343" width="20" height="13" rx="0.65" fill="var(--gray)" stroke="var(--minor)" stroke-width="1.1"/>
+<text x="545" y="308.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₂</text>
+<path d="M532 325v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="535" y="373" width="20" height="13" rx="0.65" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<rect x="535" y="358" width="20" height="13" rx="0.65" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<text x="583" y="308.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₃</text>
+<path d="M570 325v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="573" y="373" width="20" height="13" rx="0.65" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.1"/>
+<text x="621" y="308.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₄</text>
+<path d="M608 325v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="611" y="373" width="20" height="13" rx="0.65" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.1"/>
+<rect x="611" y="358" width="20" height="13" rx="0.65" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.1"/>
+<rect x="611" y="343" width="20" height="13" rx="0.65" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.1"/>
+<rect x="611" y="328" width="20" height="13" rx="0.65" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.1"/>
+<text x="659" y="308.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₅</text>
+<path d="M646 325v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="649" y="373" width="20" height="13" rx="0.65" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.1"/>
+<rect x="649" y="358" width="20" height="13" rx="0.65" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.1"/>
+<text x="697" y="308.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">UE₆</text>
+<path d="M684 325v64h26v-64" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="687" y="373" width="20" height="13" rx="0.65" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.1"/>
+<rect x="687" y="358" width="20" height="13" rx="0.65" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.1"/>
+<rect x="687" y="343" width="20" height="13" rx="0.65" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.1"/>
+<path d="M602 408L602 422" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g data-label="1">
+<rect x="488" y="436" width="228" height="50" rx="7" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="602" y="467.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">调度器</text>
+</g>
+<path d="M602 491L602 505" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="420" y="430.73" text-anchor="middle" font-size="14" font-weight="500" fill="var(--sub)">信道质量</text>
+<text x="420" y="448.79" text-anchor="middle" font-size="14" font-weight="500" fill="var(--sub)">估计值</text>
+<path d="M465 445L478 445" fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)"/>
+<text x="420" y="487.73" text-anchor="middle" font-size="14" font-weight="500" fill="var(--sub)">用户平均</text>
+<text x="420" y="505.79" text-anchor="middle" font-size="14" font-weight="500" fill="var(--sub)">吞吐量</text>
+<path d="M465 477L478 477" fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)"/>
+<text x="552" y="541.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">(d)  比例公平 (PF)</text>
+</svg>

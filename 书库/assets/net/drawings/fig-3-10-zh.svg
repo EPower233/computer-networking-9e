@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="849" height="905" viewBox="0 0 849 905" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">rdt2.0 发送方和接收方</title>
+<desc id="desc">虚线箭头指向初始状态。各转移的横线上方是事件，下方是动作，Λ 表示空动作或空事件。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12minor" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--minor)"/></marker><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker></defs>
+<circle cx="111" cy="207" r="68" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.8"/>
+<text x="111" y="201.81" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">等待上层</text>
+<text x="111" y="223.75" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">调用</text>
+<circle cx="381" cy="207" r="68" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.8"/>
+<text x="381" y="201.81" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">等待 ACK</text>
+<text x="381" y="223.75" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">或 NAK</text>
+<path d="M19.13 91.65L56.8 146.91" fill="none" stroke="var(--minor)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#m12minor)"/>
+<path d="M111 137C128 92 371 92 381 128" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M381 277C364 347 124 347 111 287" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M434 164C531 118 532 290 444 254" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="115.6" y="32.44" text-anchor="start" font-size="16" font-weight="550" fill="var(--ink)" class="mono">rdt_send(data)</text>
+<path d="M112.6 42L389.4 42" fill="none" stroke="var(--minor)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="115.6" y="63.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">sndpkt=make_pkt(data,checksum)</text>
+<text x="115.6" y="84.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">udt_send(sndpkt)</text>
+<text x="520" y="196.44" text-anchor="start" font-size="16" font-weight="550" fill="var(--ink)" class="mono">rdt_rcv(rcvpkt) &amp;&amp; isNAK(rcvpkt)</text>
+<path d="M517 206L811.72 206" fill="none" stroke="var(--minor)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="520" y="227.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">udt_send(sndpkt)</text>
+<text x="106.64" y="351.44" text-anchor="start" font-size="16" font-weight="550" fill="var(--ink)" class="mono">rdt_rcv(rcvpkt) &amp;&amp; isACK(rcvpkt)</text>
+<path d="M103.64 361L398.36 361" fill="none" stroke="var(--minor)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="106.64" y="382.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--blue)" class="mono">Λ</text>
+<text x="424" y="421.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--sub)">(a) rdt2.0 发送方</text>
+<path d="M35 454L814 454" fill="none" stroke="var(--edge)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<circle cx="208" cy="659" r="68" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.8"/>
+<text x="208" y="653.82" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">等待下层</text>
+<text x="208" y="675.75" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">调用</text>
+<path d="M56.72 563.02L140.52 612.41" fill="none" stroke="var(--minor)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#m12minor)"/>
+<path d="M159 610C80 495 329 473 263 600" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M159 708C80 823 329 845 263 718" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="337" y="541.78" text-anchor="start" font-size="17" font-weight="550" fill="var(--ink)" class="mono">rdt_rcv(rcvpkt) &amp;&amp; corrupt(rcvpkt)</text>
+<path d="M334 551L665.68 551" fill="none" stroke="var(--minor)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="337" y="572.78" text-anchor="start" font-size="17" font-weight="500" fill="var(--blue)" class="mono">sndpkt=make_pkt(NAK)</text>
+<text x="337" y="593.78" text-anchor="start" font-size="17" font-weight="500" fill="var(--blue)" class="mono">udt_send(sndpkt)</text>
+<text x="337" y="717.78" text-anchor="start" font-size="17" font-weight="550" fill="var(--ink)" class="mono">rdt_rcv(rcvpkt) &amp;&amp; notcorrupt(rcvpkt)</text>
+<path d="M334 727L694.24 727" fill="none" stroke="var(--minor)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="337" y="748.78" text-anchor="start" font-size="17" font-weight="500" fill="var(--blue)" class="mono">extract(rcvpkt,data)</text>
+<text x="337" y="769.78" text-anchor="start" font-size="17" font-weight="500" fill="var(--blue)" class="mono">deliver_data(data)</text>
+<text x="337" y="790.78" text-anchor="start" font-size="17" font-weight="500" fill="var(--blue)" class="mono">sndpkt=make_pkt(ACK)</text>
+<text x="337" y="811.78" text-anchor="start" font-size="17" font-weight="500" fill="var(--blue)" class="mono">udt_send(sndpkt)</text>
+<text x="424" y="874.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--sub)">(b) rdt2.0 接收方</text>
+</svg>

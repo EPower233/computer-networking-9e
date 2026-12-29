@@ -20,10 +20,6 @@ ICMP is often considered part of IP, but architecturally it lies just above IP, 
 
 ICMP messages have a type and a code field, and contain the header and the first <span style="border-bottom:1px dotted currentColor" data-gap="545-2">8 bytes</span> of the IP datagram that caused the ICMP message to be generated in the first place (so that the sender can determine the datagram that caused the error). Selected ICMP message types are shown in [Figure 5.19](net-5-6.md#b4). Note that ICMP messages are used not only for signaling error conditions.
 
-<a id="b3"></a>
-
-[Figure 5.19](net-5-6.md#b4): ICMP message types
-
 <a id="b4"></a>
 
 | ICMP Type | Code | Description |
@@ -41,6 +37,10 @@ ICMP messages have a type and a code field, and contain the header and the first
 | 10 | 0 | router discovery |
 | 11 | 0 | TTL expired |
 | 12 | 0 | IP header bad |
+
+<a id="b3"></a>
+
+[Figure 5.19](net-5-6.md#b4): ICMP message types
 
 <a id="b5"></a>
 

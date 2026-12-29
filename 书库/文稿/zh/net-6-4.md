@@ -112,16 +112,16 @@ MAC 地址有个有趣的性质，任意两个适配器的地址都不相同。�
 
 解释了 ARP 做什么之后，我们来看看它如何工作。每台主机和路由器的内存中都有一张 ARP 表，其中存放着从 IP 地址到 MAC 地址的映射。[图 6.18](net-6-4.md#b26) 展示了主机 <span style="border-bottom:1px dotted currentColor" data-gap="619-5">222.222.222.220</span> 中一张可能的 ARP 表。ARP 表还包含生存时间（TTL）值，用来指明各条映射何时从表中删除。注意，ARP 表不一定包含子网上每台主机和路由器的表项。有些表项可能从来没有加入过这张表，另一些则可能已经过期。表项通常在加入 ARP 表 <span style="border-bottom:1px dotted currentColor" data-gap="619-6">20</span> 分钟后过期。
 
-<a id="b25"></a>
-
-[图 6.18](net-6-4.md#b26)： 222.222.222.220 中一张可能的 ARP 表
-
 <a id="b26"></a>
 
 | IP 地址 | MAC 地址 | TTL |
 | --- | --- | --- |
 | `222.222.222.221` | `88-B2-2F-54-1A-0F` | `13:45:00` |
 | `222.222.222.223` | `5C-66-AB-90-75-B1` | `13:52:00` |
+
+<a id="b25"></a>
+
+[图 6.18](net-6-4.md#b26)： 222.222.222.220 中一张可能的 ARP 表
 
 <a id="b27"></a>
 
@@ -224,15 +224,15 @@ MAC 地址有个有趣的性质，任意两个适配器的地址都不相同。�
 
 通过考察 [图 6.20](net-6-4.md#b49) 所示的以太网帧，我们可以了解许多有关以太网的知识。为了给以太网帧的讨论提供一个具体背景，考虑从一台主机向另一台主机发送一个 IP 数据报的情形，两台主机都在同一个以太网局域网上（如 [图 6.17](net-6-4.md#b17) 中的以太网局域网）。（虽然这里以太网帧的有效载荷是 IP 数据报，但要注意，以太网帧也能承载其他网络层分组。）设发送适配器 A 的 MAC 地址为 <span style="border-bottom:1px dotted currentColor" data-gap="625-1">AA-AA-AA-AA-AA-AA</span>，接收适配器 B 的 MAC 地址为 <span style="border-bottom:1px dotted currentColor" data-gap="625-2">BB-BB-BB-BB-BB-BB</span>。发送适配器将 IP 数据报封装在以太网帧中，把帧交给物理层。接收适配器从物理层接收帧，取出 IP 数据报，并将其交给网络层。在这一背景下，我们现在来考察 [图 6.20](net-6-4.md#b49) 所示的以太网帧中的 6 个字段。
 
-<a id="b48"></a>
-
-[图 6.20](net-6-4.md#b49)： 以太网帧结构
-
 <a id="b49"></a>
 
 |   |   |   |   |   |   |
 | --- | --- | --- | --- | --- | --- |
 | 前导码 | 目的地址 | 源地址 | 类型 | 数据… | CRC |
+
+<a id="b48"></a>
+
+[图 6.20](net-6-4.md#b49)： 以太网帧结构
 
 <a id="b50"></a>
 
@@ -318,13 +318,7 @@ Metcalfe 和 Boggs 最初的以太网以 <span style="border-bottom:1px dotted c
 
 <a id="b68"></a>
 
-到了 <span data-gap="630-2">[…]</span>，吉比特以太网已经有了多种标准。顾名思义，吉比特以太网以每秒一吉比特的速率传输比特。早先 <span data-gap="630-3">[…]</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="630-4">100 Mbps</span> 所用的原有以太网 MAC 协议和帧格式都保留了下来。不过，针对双绞铜线 <span style="border-bottom:1px dotted currentColor" data-gap="630-5">（1000BASE-T）</span>、光纤（<span style="border-bottom:1px dotted currentColor" data-gap="630-6">1000BASE-SX</span>、<span style="border-bottom:1px dotted currentColor" data-gap="630-7">1000BASE-LX</span>、<span style="border-bottom:1px dotted currentColor" data-gap="630-8">1000BASE-LX10</span>、<span style="border-bottom:1px dotted currentColor" data-gap="630-9">1000BASE-BX10</span>）和铜缆 <span style="border-bottom:1px dotted currentColor" data-gap="630-10">（1000BASE-CX）</span>，人们定义了速率更高的物理层。以太网允许的传输距离从双绞线的 <span style="border-bottom:1px dotted currentColor" data-gap="630-11">数十</span> 米到某些光纤物理层的 <span style="border-bottom:1px dotted currentColor" data-gap="630-12">数十</span> 千米不等。[图 6.21](net-6-4.md#b70) 展示了这些不同的标准及其共用的以太网 MAC 协议和帧格式。尽管吉比特以太网如今仍在使用，人们已经为 <span data-gap="630-13">[…]</span>、<span data-gap="630-14">[…]</span>、<span data-gap="630-15">[…]</span>、<span data-gap="630-16">[…]</span> 和 <span data-gap="630-17">[…]</span> 制定了更高速的以太网标准。
-
-<a id="b69"></a>
-
-[图 6.21](net-6-4.md#b70)： 100 Gbps 以太网标准共用一个链路层，采用不同的物理层
-
-> 校注　图题印作 100 Gbps。图内六种物理层标准均以 1000BASE 开头，同页正文以千兆以太网介绍这幅图。
+到了 <span data-gap="630-2">[…]</span>，吉比特以太网已经有了多种标准。顾名思义，吉比特以太网以每秒一吉比特的速率传输比特。早先 <span style="border-bottom:1px dotted currentColor" data-gap="630-3">10 Mbps</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="630-4">100 Mbps</span> 所用的原有以太网 MAC 协议和帧格式都保留了下来。不过，针对双绞铜线 <span style="border-bottom:1px dotted currentColor" data-gap="630-5">（1000BASE-T）</span>、光纤（<span style="border-bottom:1px dotted currentColor" data-gap="630-6">1000BASE-SX</span>、<span style="border-bottom:1px dotted currentColor" data-gap="630-7">1000BASE-LX</span>、<span style="border-bottom:1px dotted currentColor" data-gap="630-8">1000BASE-LX10</span>、<span style="border-bottom:1px dotted currentColor" data-gap="630-9">1000BASE-BX10</span>）和铜缆 <span style="border-bottom:1px dotted currentColor" data-gap="630-10">（1000BASE-CX）</span>，人们定义了速率更高的物理层。以太网允许的传输距离从双绞线的 <span style="border-bottom:1px dotted currentColor" data-gap="630-11">数十</span> 米到某些光纤物理层的 <span style="border-bottom:1px dotted currentColor" data-gap="630-12">数十</span> 千米不等。[图 6.21](net-6-4.md#b70) 展示了这些不同的标准及其共用的以太网 MAC 协议和帧格式。尽管吉比特以太网如今仍在使用，人们已经为 <span data-gap="630-13">[…]</span>、<span data-gap="630-14">[…]</span>、<span data-gap="630-15">[…]</span>、<span data-gap="630-16">[…]</span> 和 <span data-gap="630-17">[…]</span> 制定了更高速的以太网标准。
 
 <a id="b70"></a>
 
@@ -335,6 +329,12 @@ Metcalfe 和 Boggs 最初的以太网以 <span style="border-bottom:1px dotted c
 | 网络层 |   |
 | 链路层 | MAC 协议和帧格式 |
 | 物理层 | 1000BASE-T · 1000BASE-SX · 1000BASE-LX<br>1000BASE-LX10 · 1000BASE-BX10 · 1000BASE-CX |
+
+<a id="b69"></a>
+
+[图 6.21](net-6-4.md#b70)： 100 Gbps 以太网标准共用一个链路层，采用不同的物理层
+
+> 校注　图题印作 100 Gbps。图内六种物理层标准均以 1000BASE 开头，同页正文以千兆以太网介绍这幅图。
 
 <a id="b71"></a>
 
@@ -360,10 +360,6 @@ Metcalfe 和 Boggs 最初的以太网以 <span style="border-bottom:1px dotted c
 
 过滤是交换机用来确定一个帧应转发到某个接口，还是应直接丢弃的功能。转发则是交换机用来确定应将帧送往哪些接口，随后将帧移到这些接口的功能。交换机借助交换表完成过滤和转发。交换表包含局域网上一些主机和路由器的表项，但未必涵盖全部主机和路由器。交换表中的一个表项包含（1）一个 MAC 地址，（2）通往该 MAC 地址的交换机接口，以及（3）将该表项加入表中的时间。[图 6.22](net-6-4.md#b78) 给出了 [图 6.15](net-6-4.md#b2) 中最上方那台交换机的交换表示例。对帧转发的这番描述听起来可能与 [第 4 章](net-4.md) 中对数据报转发的讨论类似。事实上，在 [第 4.4 节](net-4-4.md) 讨论通用转发时，我们了解到，许多现代分组交换设备既可以配置为根据第 <span style="border-bottom:1px dotted currentColor" data-gap="632-1">2</span> 层的目的 MAC 地址进行转发（即充当第 <span style="border-bottom:1px dotted currentColor" data-gap="632-2">2</span> 层交换机），也可以配置为根据第 <span style="border-bottom:1px dotted currentColor" data-gap="632-3">3</span> 层的目的 IP 地址进行转发（即充当第 <span style="border-bottom:1px dotted currentColor" data-gap="632-4">3</span> 层路由器）。尽管如此，我们仍要作出一个重要区分，即交换机根据 MAC 地址而非 IP 地址转发分组。 我们还将看到，传统交换表（即非 SDN 环境中的交换表）的构建方式与路由器转发表的构建方式很不相同。
 
-<a id="b77"></a>
-
-[图 6.22](net-6-4.md#b78)： [图 6.15](net-6-4.md#b2) 中最上方那台交换机的部分交换表
-
 <a id="b78"></a>
 
 | 地址 | 接口 | 时间 |
@@ -371,6 +367,10 @@ Metcalfe 和 Boggs 最初的以太网以 <span style="border-bottom:1px dotted c
 | `62-FE-F7-11-89-A3` | `1` | `9:32` |
 | `7C-BA-B2-B4-91-10` | `3` | `9:36` |
 | .... | .... | .... |
+
+<a id="b77"></a>
+
+[图 6.22](net-6-4.md#b78)： [图 6.15](net-6-4.md#b2) 中最上方那台交换机的部分交换表
 
 <a id="b79"></a>
 
@@ -422,10 +422,6 @@ Metcalfe 和 Boggs 最初的以太网以 <span style="border-bottom:1px dotted c
 
 我们以 [图 6.15](net-6-4.md#b2) 中最上方那台交换机及其在 [图 6.22](net-6-4.md#b78) 中对应的交换表为例，逐步看看自学习是如何进行的。假设在 <span style="border-bottom:1px dotted currentColor" data-gap="634-1">9:39</span> 时刻，一个源地址为 <span style="border-bottom:1px dotted currentColor" data-gap="634-2">01-12-23-34-45-56</span> 的帧从接口 <span style="border-bottom:1px dotted currentColor" data-gap="634-3">2</span> 到达。再假设交换表中没有这个地址。于是，交换机就在表中添加一个新表项，如 [图 6.23](net-6-4.md#b92) 所示。
 
-<a id="b91"></a>
-
-[图 6.23](net-6-4.md#b92)： 交换机获知地址为 01-12-23-34-45-56 的适配器所在的位置
-
 <a id="b92"></a>
 
 | 地址 | 接口 | 时间 |
@@ -434,6 +430,10 @@ Metcalfe 和 Boggs 最初的以太网以 <span style="border-bottom:1px dotted c
 | `62-FE-F7-11-89-A3` | `1` | `9:32` |
 | `7C-BA-B2-B4-91-10` | `3` | `9:36` |
 | .... | .... | .... |
+
+<a id="b91"></a>
+
+[图 6.23](net-6-4.md#b92)： 交换机获知地址为 01-12-23-34-45-56 的适配器所在的位置
 
 <a id="b93"></a>
 
@@ -579,10 +579,6 @@ Metcalfe 和 Boggs 最初的以太网以 <span style="border-bottom:1px dotted c
 
 [图 6.26](net-6-4.md#b125)： 互连配置了两个 VLAN 的两台 VLAN 交换机。（a）使用两根电缆（b）采用干线连接
 
-<a id="b126"></a>
-
-[图 6.27](net-6-4.md#b127)： 原始以太网帧（上）和带 802.1Q 标签的以太网 VLAN 帧（下）
-
 <a id="b127"></a>
 
 | 原始帧 | 802.1Q 帧 |
@@ -595,6 +591,10 @@ Metcalfe 和 Boggs 最初的以太网以 <span style="border-bottom:1px dotted c
 | 类型 | 类型 |
 | 数据… | 数据… |
 | CRC | CRC（重新计算的 CRT） |
+
+<a id="b126"></a>
+
+[图 6.27](net-6-4.md#b127)： 原始以太网帧（上）和带 802.1Q 标签的以太网 VLAN 帧（下）
 
 <a id="b128"></a>
 

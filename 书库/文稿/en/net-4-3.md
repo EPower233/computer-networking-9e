@@ -72,13 +72,13 @@ Recall that the Internet’s network-layer packet is referred to as a <em>datagr
 
 - <em>Options.</em> The options fields allow an IP header to be extended. Header options were meant to be used rarely—hence the decision to save overhead <span style="border-bottom:1px dotted currentColor" data-gap="432-7">by omitting option information from the headers of datagrams that do not need it.</span>
 
-<a id="b14"></a>
-
-[Figure 4.17](net-4-3.md#b15): IPV4 datagram format
-
 <a id="b15"></a>
 
 <table><caption>32 bits</caption><tbody><tr><td>Version</td><td>Header length</td><td colspan="2">Type of service</td><td colspan="4">Datagram length (bytes)</td></tr><tr><td colspan="4">16-bit Identifier</td><td>Flags</td><td colspan="3">13-bit Fragmentation offset</td></tr><tr><td colspan="2">Time-to-live</td><td colspan="2">Upper-layer protocol</td><td colspan="4">Header checksum</td></tr><tr><td colspan="8">32-bit Source IP address</td></tr><tr><td colspan="8">32-bit Destination IP address</td></tr><tr><td colspan="8">Options (if any)</td></tr><tr><td colspan="8">Data</td></tr></tbody></table>
+
+<a id="b14"></a>
+
+[Figure 4.17](net-4-3.md#b15): IPV4 datagram format
 
 <a id="b16"></a>
 
@@ -202,7 +202,7 @@ This example of an ISP that connects eight organizations to the Internet nicely 
 
 <a id="b43"></a>
 
-![Figure 4.21: Hierarchical addressing and route aggregation](../../assets/net/pdf12861.png)
+![Figure 4.21 · Hierarchical addressing and route aggregation — Fly-By-Night-ISP aggregates eight prefixes as 200.23.16.0/20. ISPs-R-Us announces 199.31.0.0/16.](../../assets/net/drawings/fig-4-21-en.svg)
 
 <a id="b42"></a>
 
@@ -214,7 +214,7 @@ Address aggregation works extremely well when addresses are allocated in blocks 
 
 <a id="b46"></a>
 
-![Figure 4.22: ISPs-R-Us has a more specific route to Organization 1](../../assets/net/pdf12906.jpg)
+![Figure 4.22 · A more specific route to organization 1 — ISPs-R-Us advertises both 199.31.0.0/16 and the more specific 200.23.18.0/23.](../../assets/net/drawings/fig-4-22-en.svg)
 
 <a id="b45"></a>
 
@@ -433,13 +433,13 @@ The format of the <span style="border-bottom:1px dotted currentColor" data-gap="
 
 - <em>Flow labeling.</em> <span style="border-bottom:1px dotted currentColor" data-gap="453-4">IPv6</span> has an elusive definition of a <strong>flow</strong>. RFC 2460 states that this allows “labeling of packets belonging to particular flows for which the sender requests special handling, such as a non-default quality of service or real-time service.” For example, audio and video transmission might likely be treated as a flow. On the other hand, the more traditional applications, such as file transfer and e-mail, might not be treated as flows. It is possible that the traffic carried by a high-priority user (for example, someone paying for better service for their traffic) might also be treated as a <span style="border-bottom:1px dotted currentColor" data-gap="453-14">flow.</span>
 
-<a id="b92"></a>
-
-[Figure 4.26](net-4-3.md#b93): IPV6 datagram format
-
 <a id="b93"></a>
 
 <table><caption>32 bits</caption><tbody><tr><td>Version</td><td colspan="2">Traffic class</td><td colspan="5">Flow label</td></tr><tr><td colspan="4">Payload length</td><td colspan="2">Next hdr</td><td colspan="2">Hop limit</td></tr><tr><td colspan="8">Source address (128 bits)</td></tr><tr><td colspan="8">Destination address (128 bits)</td></tr><tr><td colspan="8">Data</td></tr></tbody></table>
+
+<a id="b92"></a>
+
+[Figure 4.26](net-4-3.md#b93): IPV6 datagram format
 
 <a id="b94"></a>
 

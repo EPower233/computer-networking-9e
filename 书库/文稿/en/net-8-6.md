@@ -140,7 +140,7 @@ The almost-TLS record is shown in [Figure 8.25](net-8-6.md#b34). The record cons
 
 <a id="b34"></a>
 
-![Figure 8.25: Record format for almost-TLS](../../assets/net/pdf27302.jpg)
+<table><thead><tr><th>Type</th><th>Version</th><th>Length</th><th>Data</th><th>HMAC</th></tr></thead><tbody><tr><td colspan="3"></td><td colspan="2">Encrypted with <i>E</i><sub>B</sub></td></tr></tbody></table>
 
 <a id="b33"></a>
 

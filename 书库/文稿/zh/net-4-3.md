@@ -72,13 +72,13 @@
 
 - 选项。选项字段允许扩展 IP 首部。设计者原本预计首部选项很少会用到，因此决定节省开销 <span style="border-bottom:1px dotted currentColor" data-gap="432-7">，不在每个数据报的首部中都加入选项信息。</span>
 
-<a id="b14"></a>
-
-[图 4.17](net-4-3.md#b15)： IPv4 数据报格式
-
 <a id="b15"></a>
 
 <table><caption>32 比特</caption><tbody><tr><td>版本</td><td>首部长度</td><td colspan="2">服务类型</td><td colspan="4">数据报长度（字节）</td></tr><tr><td colspan="4">16 比特标识</td><td>标志</td><td colspan="3">13 比特片偏移</td></tr><tr><td colspan="2">生存时间</td><td colspan="2">上层协议</td><td colspan="4">首部检验和</td></tr><tr><td colspan="8">32 比特源 IP 地址</td></tr><tr><td colspan="8">32 比特目的 IP 地址</td></tr><tr><td colspan="8">选项（若有）</td></tr><tr><td colspan="8">数据</td></tr></tbody></table>
+
+<a id="b14"></a>
+
+[图 4.17](net-4-3.md#b15)： IPv4 数据报格式
 
 <a id="b16"></a>
 
@@ -202,7 +202,7 @@ IP 对子网的定义并不限于将多台主机与一个路由器接口相连�
 
 <a id="b43"></a>
 
-![Figure 4.21: Hierarchical addressing and route aggregation](../../assets/net/pdf12861.png)
+![图 4.21 · 层次编址与路由聚合 — Fly-By-Night-ISP 将八个地址块聚合为 200.23.16.0/20。ISPs-R-Us 通告 199.31.0.0/16。](../../assets/net/drawings/fig-4-21-zh.svg)
 
 <a id="b42"></a>
 
@@ -214,7 +214,7 @@ IP 对子网的定义并不限于将多台主机与一个路由器接口相连�
 
 <a id="b46"></a>
 
-![Figure 4.22: ISPs-R-Us has a more specific route to Organization 1](../../assets/net/pdf12906.jpg)
+![图 4.22 · 到组织 1 的更具体路由 — ISPs-R-Us 同时通告 199.31.0.0/16 和更具体的 200.23.18.0/23。](../../assets/net/drawings/fig-4-22-zh.svg)
 
 <a id="b45"></a>
 
@@ -433,13 +433,13 @@ IDS 可以提供进一步的保护。IDS 通常部署在网络边界处，执行
 
 - 流标记。<span style="border-bottom:1px dotted currentColor" data-gap="453-4">IPv6</span> 对流的定义有些难以捉摸。RFC 2460 指出，这一机制允许“对属于特定流的分组作标记，发送方要求对这些流作特殊处理，例如提供非默认的服务质量或实时服务”。例如，音频和视频传输很可能会被当作流来处理。另一方面，文件传送和电子邮件等较为传统的应用则可能不会被当作流来处理。高优先级用户（例如，付费让自己的流量获得更好服务的用户）的流量也可能被当作 <span style="border-bottom:1px dotted currentColor" data-gap="453-14">一个流</span> 来处理。
 
-<a id="b92"></a>
-
-[图 4.26](net-4-3.md#b93)： IPv6 数据报格式
-
 <a id="b93"></a>
 
 <table><caption>32 比特</caption><tbody><tr><td>版本</td><td colspan="2">流量类别</td><td colspan="5">流标签</td></tr><tr><td colspan="4">有效载荷长度</td><td colspan="2">下一个首部</td><td colspan="2">跳数限制</td></tr><tr><td colspan="8">源地址（128 比特）</td></tr><tr><td colspan="8">目的地址（128 比特）</td></tr><tr><td colspan="8">数据</td></tr></tbody></table>
+
+<a id="b92"></a>
+
+[图 4.26](net-4-3.md#b93)： IPv6 数据报格式
 
 <a id="b94"></a>
 

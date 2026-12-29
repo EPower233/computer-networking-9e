@@ -96,7 +96,7 @@ Recall from our early discussion back in [Section 1.3](net-1-3.md) that time-div
 
 <a id="b22"></a>
 
-![Figure 6.9: A four-node TDM and FDM example](../../assets/net/pdf18439.png)
+![Figure 6.9 · Frequency- and time-division multiplexing — The link is split into 4 kHz bands in FDM. TDM has four slots per frame. Slot 2 is dedicated to the same pair in each frame.](../../assets/net/drawings/fig-6-9-en.svg)
 
 <a id="b21"></a>
 
@@ -349,7 +349,7 @@ When only one node has a frame to send, the node can transmit at the full channe
 <a id="b81"></a>
 
 $$
-\text{Efficiency}=\frac{1}{1+5\,d_{\mathrm{prop}}/d_{\mathrm{trans}}}
+\text{Efficiency}=\frac{1}{1+5\,\dfrac{d_{\mathrm{prop}}}{d_{\mathrm{trans}}}}
 $$
 
 <a id="b82"></a>

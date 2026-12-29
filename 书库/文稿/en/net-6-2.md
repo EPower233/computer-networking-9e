@@ -38,15 +38,15 @@ Let’s now examine three techniques for detecting errors in the transmitted dat
 
 Perhaps the simplest form of error detection is the use of a single <strong>parity bit</strong>. Suppose that the information to be sent, <span style="border-bottom:1px dotted currentColor" data-gap="584-1"><em>D</em></span> in [Figure 6.4](net-6-2.md#b9), has <span style="border-bottom:1px dotted currentColor" data-gap="584-2"><em>d</em> bits</span>. In an even parity scheme, the sender simply includes one additional bit and chooses its value such that the total number of <span style="border-bottom:1px dotted currentColor" data-gap="584-3">1s</span> in the <span style="border-bottom:1px dotted currentColor" data-gap="584-4"><em>d</em> + 1</span> bits (the original information plus a parity bit) is even. For odd parity schemes, the parity bit value is chosen such that there is an odd number of <span style="border-bottom:1px dotted currentColor" data-gap="584-5">1s</span>. [Figure 6.4](net-6-2.md#b9) illustrates an even parity scheme, with the single parity bit being stored in a separate field.
 
-<a id="b8"></a>
-
-[Figure 6.4](net-6-2.md#b9): One-bit even parity
-
 <a id="b9"></a>
 
 | $d$ data bits | Parity bit |
 | --- | --- |
 | `0111000110101011` | `1` |
+
+<a id="b8"></a>
+
+[Figure 6.4](net-6-2.md#b9): One-bit even parity
 
 <a id="b10"></a>
 
@@ -106,13 +106,13 @@ CRC codes operate as follows. Consider the <span style="border-bottom:1px dotted
 
 > 中文第 8 版第 319 页　（仅供参校）第 8 版的生成多项式 G 用 r + 1 比特表示，最高位为 1，要求拼接后的比特串在模 2 运算下能被 G 整除。
 
-<a id="b23"></a>
-
-[Figure 6.6](net-6-2.md#b24): CRC
-
 <a id="b24"></a>
 
 <table><thead><tr><th></th><th><span>$d$</span> bits</th><th><span>$r$</span> bits</th></tr></thead><tbody><tr><td>Bit pattern</td><td><span>$D$</span>: Data bits to be sent</td><td><span>$R$</span>: CRC bits</td></tr><tr><td>Mathematical formula</td><td colspan="2"><span>$D\cdot 2^{r}\;\mathrm{XOR}\;R$</span></td></tr></tbody></table>
+
+<a id="b23"></a>
+
+[Figure 6.6](net-6-2.md#b24): CRC
 
 <a id="b25"></a>
 

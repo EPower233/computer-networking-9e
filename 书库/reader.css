@@ -653,7 +653,8 @@ td .math.conclusion{display:inline-block;width:100%}
 
 #flow .pan {scrollbar-color:var(--rule) transparent;scrollbar-width:thin}
 #flow .pan:focus-visible {outline:1px solid var(--green);outline-offset:-1px}
-#flow .pan:is(.eq-pan,.production.steps,.cell) {
+#flow .pan:is(.eq-pan,.production.steps,.cell,.katex-display),
+.preview-body .pan.katex-display {
  background:
  linear-gradient(to right,var(--page) 70%,transparent) left center,
  linear-gradient(to left,var(--page) 70%,transparent) right center,

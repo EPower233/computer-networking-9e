@@ -35,6 +35,13 @@ function fixMarkdownCopy(el,local){
    else tag.removeAttribute('href')
   }
   if(t==='SPAN'&&tag.dataset.tex){
+  if(tag.dataset.tex==='E_B'&&tag.closest('table')){
+   // A merged HTML cell is outside Markdown math parsing.
+   const variable=mdDOM.createElement('i'),index=mdDOM.createElement('sub')
+   variable.textContent='E';index.textContent='B'
+   tag.replaceWith(variable,index)
+   continue
+  }
   tag.textContent='$'+tag.dataset.tex+'$'
   tag.removeAttribute('data-tex');tag.removeAttribute('data-display');tag.removeAttribute('data-narrow')
  }
@@ -143,7 +150,9 @@ function readingOrder(s,rows){
  const order=rows.map((b,i)=>i)
  if(s.k==='net'){
   for(let i=0;i<rows.length-1;i++){
-   if(rows[i].k!=='caption'||rows[i+1].k!=='figure')continue
+   // Diagrams represented by a native table retain their figure and caption anchors.
+   const next=rows[i+1]
+   if(rows[i].k!=='caption'||!(next.k==='figure'||next.k==='table'&&next.a?.startsWith('fig-')))continue
    if(rows[i+1].a==='fig-5-4'&&rows[i+2]?.k==='table'){
     order[i]=i+1;order[i+1]=i+2;order[i+2]=i;i+=2
    }else{order[i]=i+1;order[i+1]=i;i++}
@@ -168,7 +177,8 @@ function mdDocument(s,rows,lang='bi',local=false){
   if(local)parts.push('<a id="b'+i+'"></a>')
   parts.push(v)
   if(b.tab){
-   parts.push(lang==='en'?'**Data from the figure**':'**图中表格**')
+   const states=b.tab.e.includes('class="transitions"')
+   parts.push(states?(lang==='en'?'**State transitions**':'**状态转移表**'):(lang==='en'?'**Data from the figure**':'**图中表格**'))
    parts.push(mdRow(b.tab,lang,local))
    if(lang==='bi')parts.push(mdRow(b.tab,'en',local))
   }

@@ -120,13 +120,13 @@ TCP 为来自客户端的每个数据块配上一个 TCP 首部，形成 TCP 报
 
 - 标志字段包含 <span style="border-bottom:1px dotted currentColor" data-gap="311-1">8 个比特</span>。ACK 比特用于指明确认字段中携带的值是有效的，也就是说，该报文段包含对某个已成功接收的报文段的确认。RST、SYN 和 FIN 比特用于建立和拆除连接，正如我们 <span style="border-bottom:1px dotted currentColor" data-gap="311-3">将在本节稍后看到的那样。CWR 和 ECE 用于显式拥塞通知。PSH 位置为 1 时，接收方应立即把数据交给上层。URG 位表示发送应用将部分数据标记为紧急数据。16 比特的紧急数据指针指明紧急数据的终点，TCP 会通知接收应用</span>。
 
-<a id="b26"></a>
-
-[图 3.28](net-3-5.md#b27)： TCP 报文段结构
-
 <a id="b27"></a>
 
 <table><caption>32 比特</caption><tbody><tr><td>源端口号</td><td>目的端口号</td></tr><tr><td colspan="2">序号</td></tr><tr><td colspan="2">确认号</td></tr><tr><td>首部长度 · 未使用<br><code>CWR</code> <code>ECE</code> <code>URG</code> <code>ACK</code> <code>PSH</code> <code>RST</code> <code>SYN</code> <code>FIN</code></td><td>接收窗口</td></tr><tr><td>因特网检验和</td><td>紧急数据指针</td></tr><tr><td colspan="2">选项</td></tr><tr><td colspan="2">数据</td></tr></tbody></table>
+
+<a id="b26"></a>
+
+[图 3.28](net-3-5.md#b27)： TCP 报文段结构
 
 <a id="b28"></a>
 
@@ -148,7 +148,7 @@ TCP 把数据看作一个没有内部结构却有顺序的字节流。TCP 对序
 
 <a id="b33"></a>
 
-![Figure 3.29: Dividing file data into TCP segments](../../assets/net/pdf8800.png)
+![图 3.29 · TCP 报文段与文件字节 — 文件从字节 0 开始。第一个报文段的起点为 0，第二个覆盖 1,000 到 1,999，文件末尾的字节编号为 499,999。](../../assets/net/drawings/fig-3-29-zh.svg)
 
 <a id="b32"></a>
 
@@ -232,7 +232,9 @@ Telnet 由 RFC 854 定义，是一种常用的远程登录应用层协议。它�
 
 <a id="b52"></a>
 
-EstimatedRTT = (1 - α) · EstimatedRTT + α · SampleRTT
+$$
+\mathrm{EstimatedRTT}=(1-\alpha)\cdot \mathrm{EstimatedRTT}+\alpha\cdot \mathrm{SampleRTT}
+$$
 
 <a id="b53"></a>
 
@@ -242,7 +244,9 @@ EstimatedRTT = (1 - α) · EstimatedRTT + α · SampleRTT
 
 <a id="b54"></a>
 
-EstimatedRTT = 0.875 · EstimatedRTT + 0.125 · SampleRTT
+$$
+\mathrm{EstimatedRTT}=0.875\cdot \mathrm{EstimatedRTT}+0.125\cdot \mathrm{SampleRTT}
+$$
 
 <a id="b55"></a>
 
@@ -266,7 +270,9 @@ EstimatedRTT = 0.875 · EstimatedRTT + 0.125 · SampleRTT
 
 <a id="b60"></a>
 
-DevRTT = (1 - β) · DevRTT + β · | SampleRTT - EstimatedRTT |
+$$
+\mathrm{DevRTT}=(1-\beta)\cdot \mathrm{DevRTT}+\beta\cdot\lvert \mathrm{SampleRTT}-\mathrm{EstimatedRTT}\rvert
+$$
 
 <a id="b61"></a>
 
@@ -284,7 +290,9 @@ DevRTT = (1 - β) · DevRTT + β · | SampleRTT - EstimatedRTT |
 
 <a id="b64"></a>
 
-TimeoutInterval = EstimatedRTT + 4 · DevRTT
+$$
+\mathrm{TimeoutInterval}=\mathrm{EstimatedRTT}+4\cdot \mathrm{DevRTT}
+$$
 
 <a id="b65"></a>
 
@@ -473,7 +481,9 @@ TCP 让发送方维护一个称为接收窗口的变量，以此提供流量控�
 
 <a id="b102"></a>
 
-LastByteRcvd – LastByteRead ≤ RcvBuffer
+$$
+\mathrm{LastByteRcvd}-\mathrm{LastByteRead}\le \mathrm{RcvBuffer}
+$$
 
 <a id="b103"></a>
 
@@ -481,7 +491,9 @@ LastByteRcvd – LastByteRead ≤ RcvBuffer
 
 <a id="b104"></a>
 
-rwnd = RcvBuffer – \[LastByteRcvd – LastByteRead\]
+$$
+\mathrm{rwnd}=\mathrm{RcvBuffer}-[\mathrm{LastByteRcvd}-\mathrm{LastByteRead}]
+$$
 
 <a id="b105"></a>
 
@@ -489,7 +501,7 @@ rwnd = RcvBuffer – \[LastByteRcvd – LastByteRead\]
 
 <a id="b107"></a>
 
-![Figure 3.36: The receive window (rwnd) and the receive buffer (RcvBuffer)](../../assets/net/pdf9380.png)
+![图 3.36 · 接收窗口与接收缓存 — rwnd 是接收缓存 RcvBuffer 的可用空间。左边是来自 IP 层的数据，右边是读取数据的应用进程。](../../assets/net/drawings/fig-3-36-zh.svg)
 
 <a id="b106"></a>
 
@@ -505,7 +517,9 @@ rwnd = RcvBuffer – \[LastByteRcvd – LastByteRead\]
 
 <a id="b110"></a>
 
-LastByteSent – LastByteAcked ≤ rwnd
+$$
+\mathrm{LastByteSent}-\mathrm{LastByteAcked}\le \mathrm{rwnd}
+$$
 
 <a id="b111"></a>
 
@@ -617,7 +631,7 @@ LastByteSent – LastByteAcked ≤ rwnd
 
 <a id="b137"></a>
 
-在讨论 TCP 三次握手时我们已经看到，服务器收到 SYN 后，会分配并初始化连接变量和缓存。然后，服务器回送一个 SYNACK，并等待来自客户的 ACK 报文段。如果客户没有发送 ACK 来完成这次 <span data-gap="337-5">[…]</span> 次握手的第 3 步，服务器最终（通常在 1 分钟或更长时间后）会终止这个半开连接，收回已分配的资源。
+在讨论 TCP 三次握手时我们已经看到，服务器收到 SYN 后，会分配并初始化连接变量和缓存。然后，服务器回送一个 SYNACK，并等待来自客户的 ACK 报文段。如果客户没有发送 ACK 来完成这次 <span style="border-bottom:1px dotted currentColor" data-gap="337-5">3</span> 次握手的第 3 步，服务器最终（通常在 1 分钟或更长时间后）会终止这个半开连接，收回已分配的资源。
 
 <a id="b138"></a>
 

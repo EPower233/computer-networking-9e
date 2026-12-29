@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="642" height="194" viewBox="0 0 642 194" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">TCP file segments</title>
+<desc id="desc">A 500,000-byte file starts at byte 0. The first segment starts at 0 and the second covers bytes 1,000 to 1,999. The last byte is 499,999.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<text x="321" y="35.8" text-anchor="middle" font-size="20" font-weight="650" fill="var(--ink)">File</text>
+<path d="M21 62V52H621V62M321 52v-7" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="129" y="94.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--sub)">First segment</text>
+<path d="M23 121V111H235V121M129 111v-7" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="345" y="94.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--sub)">Second segment</text>
+<path d="M239 121V111H451V121M345 111v-7" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="21" y="129" width="72" height="44" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.35"/>
+<text x="57" y="157.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">0</text>
+<rect x="93" y="129" width="72" height="44" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.35"/>
+<text x="129" y="157.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">1</text>
+<rect x="165" y="129" width="72" height="44" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.35"/>
+<path d="M193 137L203 121" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M193 181L203 165" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M199 137L209 121" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M199 181L209 165" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="237" y="129" width="72" height="44" rx="0" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.35"/>
+<text x="273" y="157.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">1,000</text>
+<rect x="309" y="129" width="72" height="44" rx="0" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.35"/>
+<path d="M337 137L347 121" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M337 181L347 165" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M343 137L353 121" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M343 181L353 165" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="381" y="129" width="72" height="44" rx="0" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.35"/>
+<text x="417" y="157.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">1,999</text>
+<rect x="453" y="129" width="68" height="44" rx="0" fill="var(--rose)" stroke="var(--edge)" stroke-width="1.35"/>
+<path d="M479 137L489 121" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M479 181L489 165" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M485 137L495 121" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M485 181L495 165" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="521" y="129" width="100" height="44" rx="0" fill="var(--rose)" stroke="var(--edge)" stroke-width="1.35"/>
+<text x="571" y="157.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">499,999</text>
+</svg>

@@ -46,15 +46,15 @@ For English text, the Caesar cipher would work by taking each letter in the plai
 
 An improvement on the Caesar cipher is the <strong>monoalphabetic cipher</strong>, which also substitutes one letter of the alphabet with another letter of the alphabet. However, rather than substituting according to a regular pattern (e.g., substitution with an offset of $k$ for all letters), any letter can be substituted for any other letter, as long as each letter has a unique substitute letter, and vice versa. The substitution rule in [Figure 8.3](net-8-2.md#b11) shows one possible rule for encoding plaintext.
 
-<a id="b10"></a>
-
-[Figure 8.3](net-8-2.md#b11): A monoalphabetic cipher
-
 <a id="b11"></a>
 
 | Plaintext letter: | `a` | `b` | `c` | `d` | `e` | `f` | `g` | `h` | `i` | `j` | `k` | `l` | `m` | `n` | `o` | `p` | `q` | `r` | `s` | `t` | `u` | `v` | `w` | `x` | `y` | `z` |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Ciphertext letter: | `m` | `n` | `b` | `v` | `c` | `x` | `z` | `a` | `s` | `d` | `f` | `g` | `h` | `j` | `k` | `l` | `p` | `o` | `i` | `u` | `y` | `t` | `r` | `e` | `w` | `q` |
+
+<a id="b10"></a>
+
+[Figure 8.3](net-8-2.md#b11): A monoalphabetic cipher
 
 <a id="b12"></a>
 
@@ -80,16 +80,16 @@ When considering how easy it might be for Trudy to break Bob and Alice’s encry
 
 Five hundred years ago, techniques improving on monoalphabetic encryption, known as <strong>polyalphabetic encryption</strong>, were invented. The idea behind polyalphabetic encryption is to use multiple monoalphabetic ciphers, with a specific monoalphabetic cipher to encode a letter in a specific position in the plaintext message. Thus, the same letter, appearing in different positions in the plaintext message, might be encoded differently. An example of a polyalphabetic encryption scheme is shown in [Figure 8.4](net-8-2.md#b19). It has two Caesar ciphers (with $k=5$ and $k=19$), shown as rows. We might choose to use these two Caesar ciphers, $C_1$ and $C_2$, in the repeating pattern $C_1$, $C_2$, $C_2$, $C_1,$ $C_2$. That is, the first letter of plaintext is to be encoded using $C_1$, the second and third using $C_2$, the fourth using $C_1$, and the fifth using $C_2$. The pattern then repeats, with the sixth letter being encoded using $C_1$, the seventh with $C_2$, and so on. The plaintext message “`bob, i love you`.” is thus encrypted “`ghu, n etox dhz`.” Note that the first <em>b</em> in the plaintext message is encrypted using $C_1$, while the second <em>b</em> is encrypted using $C_2$. In this example, the encryption and decryption “key” is the knowledge of the two Caesar keys $(k=5\ \text{and}\ k=19)$ and the pattern $C_1$, $C_2$, $C_2$, $C_1$, $C_2$.
 
-<a id="b18"></a>
-
-[Figure 8.4](net-8-2.md#b19): A polyalphabetic cipher using two Caesar ciphers
-
 <a id="b19"></a>
 
 | Plaintext letter: | `a` | `b` | `c` | `d` | `e` | `f` | `g` | `h` | `i` | `j` | `k` | `l` | `m` | `n` | `o` | `p` | `q` | `r` | `s` | `t` | `u` | `v` | `w` | `x` | `y` | `z` |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C<sub>1</sub>(<em>k</em> = 5): | `f` | `g` | `h` | `i` | `j` | `k` | `l` | `m` | `n` | `o` | `p` | `q` | `r` | `s` | `t` | `u` | `v` | `w` | `x` | `y` | `z` | `a` | `b` | `c` | `d` | `e` |
 | C<sub>2</sub>(<em>k</em> = 19): | `t` | `u` | `v` | `w` | `x` | `y` | `z` | `a` | `b` | `c` | `d` | `e` | `f` | `g` | `h` | `i` | `j` | `k` | `l` | `m` | `n` | `o` | `p` | `q` | `r` | `s` |
+
+<a id="b18"></a>
+
+[Figure 8.4](net-8-2.md#b19): A polyalphabetic cipher using two Caesar ciphers
 
 <a id="b20"></a>
 

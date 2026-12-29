@@ -182,10 +182,6 @@ Finally, a transport protocol can provide an application with one or more securi
 
 Up until this point, we have been considering transport services that a computer network <em>could</em> provide in general. Let’s now get more specific and examine the type of transport services provided by the Internet. The Internet (and, more generally, TCP/IP networks) makes two transport protocols available to applications, UDP and TCP. When you (as an application developer) create a new network application for the Internet, one of the first decisions you have to make is whether to use UDP or TCP. Each of these protocols offers a different set of services to the invoking applications. [Figure 2.4](net-2-1.md#b44) shows the service requirements for some selected applications.
 
-<a id="b43"></a>
-
-[Figure 2.4](net-2-1.md#b44): Requirements of selected network applications
-
 <a id="b44"></a>
 
 | Application | Data Loss | Throughput | Time-Sensitive |
@@ -197,6 +193,10 @@ Up until this point, we have been considering transport services that a computer
 | Streaming stored audio/video | Loss-tolerant | Same as above | Yes: few seconds |
 | Interactive games | Loss-tolerant | Few kbps–10 kbps | Yes: 100s of msec |
 | Smartphone messaging | No loss | Elastic | Yes and no |
+
+<a id="b43"></a>
+
+[Figure 2.4](net-2-1.md#b44): Requirements of selected network applications
 
 <a id="b45"></a>
 
@@ -254,10 +254,6 @@ We have organized transport protocol services along four dimensions: reliable da
 
 [Figure 2.5](net-2-1.md#b60) indicates the transport protocols used by some popular Internet applications. We see that e-mail, remote terminal access, the Web, and file transfer all use TCP. These applications have chosen TCP primarily because TCP provides reliable data transfer, guaranteeing that all data will eventually get to its destination. Because video conferencing applications (such as Zoom) can often tolerate some loss but require a minimal rate to be effective, developers of video conferencing applications usually prefer to run their applications over UDP, thereby circumventing TCP’s congestion control mechanism and packet overheads. But because many firewalls are configured to block (most types of) UDP traffic, Internet telephony applications often are designed to use TCP as a backup if UDP communication fails.
 
-<a id="b59"></a>
-
-[Figure 2.5](net-2-1.md#b60): Popular Internet applications, their application-layer protocols, and their underlying transport protocols
-
 <a id="b60"></a>
 
 | Application | Application-Layer Protocol | Underlying Transport Protocol |
@@ -267,6 +263,10 @@ We have organized transport protocol services along four dimensions: reliable da
 | File transfer | FTP \[RFC 959\] | TCP |
 | Streaming multimedia | HTTP (e.g., YouTube), DASH | TCP |
 | Internet telephony | SIP \[RFC 3261\], RTP \[RFC 3550\], or proprietary (e.g., Zoom) | UDP or TCP |
+
+<a id="b59"></a>
+
+[Figure 2.5](net-2-1.md#b60): Popular Internet applications, their application-layer protocols, and their underlying transport protocols
 
 <a id="b61"></a>
 

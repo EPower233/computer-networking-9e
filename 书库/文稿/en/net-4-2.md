@@ -307,7 +307,7 @@ Let’s now return to the question of determining the order in which queued pack
 
 <a id="b69"></a>
 
-![Figure 4.11: FIFO queueing abstraction](../../assets/net/pdf12166.png)
+![Figure 4.11 · FIFO queueing abstraction — Packets wait for service before departing over a link.](../../assets/net/drawings/fig-4-11-en.svg)
 
 <a id="b68"></a>
 
@@ -335,7 +335,7 @@ Under priority queuing, packets arriving at the output link are classified into 
 
 <a id="b76"></a>
 
-![Figure 4.13: The priority queueing model](../../assets/net/pdf12202.jpg)
+![Figure 4.13 · Priority queueing — Packets wait for service before departing over a link.](../../assets/net/drawings/fig-4-13-en.svg)
 
 <a id="b75"></a>
 
@@ -419,7 +419,7 @@ A generalized form of round robin queuing that has been widely implemented in ro
 
 <a id="b97"></a>
 
-![Figure 4.16: Weighted fair queueing](../../assets/net/pdf12389.png)
+![Figure 4.16 · Weighted fair queueing — Arriving packets are classified into three queues served by one link with weights w₁, w₂ and w₃.](../../assets/net/drawings/fig-4-16-en.svg)
 
 <a id="b96"></a>
 

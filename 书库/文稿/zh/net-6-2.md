@@ -38,15 +38,15 @@
 
 也许最简单的检错方式就是使用单个奇偶校验位。假设待发送的信息（[图 6.4](net-6-2.md#b9) 中的 <span style="border-bottom:1px dotted currentColor" data-gap="584-1"><em>D</em></span>）长 <span style="border-bottom:1px dotted currentColor" data-gap="584-2"><em>d</em> 位</span>。采用偶校验时，发送方只需增加一个比特，并选择它的值，使 <span style="border-bottom:1px dotted currentColor" data-gap="584-4"><em>d</em> + 1</span> 个比特（原始信息加一个奇偶校验位）中 <span style="border-bottom:1px dotted currentColor" data-gap="584-3">1</span> 的总数为偶数。采用奇校验时，则选择校验位的值，使 <span style="border-bottom:1px dotted currentColor" data-gap="584-5">1</span> 的总数为奇数。[图 6.4](net-6-2.md#b9) 展示了一种偶校验方案，其中唯一的奇偶校验位存放在一个单独的字段中。
 
-<a id="b8"></a>
-
-[图 6.4](net-6-2.md#b9)： 单比特偶校验
-
 <a id="b9"></a>
 
 | $d$ 个数据比特 | 奇偶校验位 |
 | --- | --- |
 | `0111000110101011` | `1` |
+
+<a id="b8"></a>
+
+[图 6.4](net-6-2.md#b9)： 单比特偶校验
 
 <a id="b10"></a>
 
@@ -106,13 +106,13 @@ CRC 码的工作原理如下。考虑发送结点想要发送给接收结点的�
 
 > 中文第 8 版第 319 页　（仅供参校）第 8 版的生成多项式 G 用 r + 1 比特表示，最高位为 1，要求拼接后的比特串在模 2 运算下能被 G 整除。
 
-<a id="b23"></a>
-
-[图 6.6](net-6-2.md#b24)： 循环冗余校验（CRC）
-
 <a id="b24"></a>
 
 <table><thead><tr><th></th><th><span>$d$</span> 比特</th><th><span>$r$</span> 比特</th></tr></thead><tbody><tr><td>比特模式</td><td><span>$D$</span>：要发送的数据比特</td><td><span>$R$</span>：CRC 比特</td></tr><tr><td>数学公式</td><td colspan="2"><span>$D\cdot 2^{r}\;\mathrm{XOR}\;R$</span></td></tr></tbody></table>
+
+<a id="b23"></a>
+
+[图 6.6](net-6-2.md#b24)： 循环冗余校验（CRC）
 
 <a id="b25"></a>
 

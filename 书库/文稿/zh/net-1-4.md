@@ -94,7 +94,7 @@ $$
 
 <a id="b20"></a>
 
-打个比方，或许能让传输时延和传播时延的概念更加清楚。设想一条高速公路，每隔 <span style="border-bottom:1px dotted currentColor" data-gap="86-1">100</span> 千米就有一个收费站，如 [图 1.18](net-1-4.md#b22) 所示。可以把收费站之间的路段看作链路，把收费站看作路由器。假设汽车在高速公路上以 <span style="border-bottom:1px dotted currentColor" data-gap="86-2">100 km/h</span> 的速度行驶（即传播）。也就是说，一辆车离开收费站时，瞬间加速到 <span style="border-bottom:1px dotted currentColor" data-gap="86-3">100 km/h</span>，并在两座收费站之间保持这个速度。再假设有 <span style="border-bottom:1px dotted currentColor" data-gap="86-4">10</span> 辆车组成一支车队，按固定的顺序依次行驶。可以把每辆车看作一个比特，把整个车队看作一个分组。还假设每个收费站以每 <span style="border-bottom:1px dotted currentColor" data-gap="86-5">12 秒</span> 放行一辆车的速率提供服务（即传输），而且此时已是深夜，高速公路上只有这支车队。最后，假设每当车队的第一辆车到达一个收费站时，它就在入口处等候，直到其余九辆车全部到达并在后面排好队。（这样，整个车队必须先存储在收费站，才能开始转发。）收费站把整个车队放行到高速公路上所需的时间为 $(10\ \text{辆})/(5\ \text{辆/分钟})=2\ \text{分钟}$。这段时间相当于路由器的传输时延。一辆车从一个收费站出口行驶到下一个收费站所需的时间为 $100\,\mathrm{km}/(100\,\mathrm{km/h})=1\,\mathrm{h}$。 这段时间相当于传播时延。因此，从车队在一个收费站前集结完毕，到它在下一个收费站前集结完毕，所需时间等于传输时延和传播时延之和，在这个例子中就是 <span style="border-bottom:1px dotted currentColor" data-gap="86-8">62 分钟</span>。
+打个比方，或许能让传输时延和传播时延的概念更加清楚。设想一条高速公路，每隔 <span style="border-bottom:1px dotted currentColor" data-gap="86-1">100</span> 千米就有一个收费站，如 [图 1.18](net-1-4.md#b22) 所示。可以把收费站之间的路段看作链路，把收费站看作路由器。假设汽车在高速公路上以 <span style="border-bottom:1px dotted currentColor" data-gap="86-2">100 km/h</span> 的速度行驶（即传播）。也就是说，一辆车离开收费站时，瞬间加速到 <span style="border-bottom:1px dotted currentColor" data-gap="86-3">100 km/h</span>，并在两座收费站之间保持这个速度。再假设有 <span style="border-bottom:1px dotted currentColor" data-gap="86-4">10</span> 辆车组成一支车队，按固定的顺序依次行驶。可以把每辆车看作一个比特，把整个车队看作一个分组。还假设每个收费站以每 <span style="border-bottom:1px dotted currentColor" data-gap="86-5">12 秒</span> 放行一辆车的速率提供服务（即传输），而且此时已是深夜，高速公路上只有这支车队。最后，假设每当车队的第一辆车到达一个收费站时，它就在入口处等候，直到其余九辆车全部到达并在后面排好队。（这样，整个车队必须先存储在收费站，才能开始转发。）收费站把整个车队放行到高速公路上所需的时间为 $(10\ \text{辆})/\allowbreak (5\ \text{辆/分钟})=2\ \text{分钟}$。这段时间相当于路由器的传输时延。一辆车从一个收费站出口行驶到下一个收费站所需的时间为 $100\,\mathrm{km}/\allowbreak (100\,\mathrm{km/h})=1\,\mathrm{h}$。 这段时间相当于传播时延。因此，从车队在一个收费站前集结完毕，到它在下一个收费站前集结完毕，所需时间等于传输时延和传播时延之和，在这个例子中就是 <span style="border-bottom:1px dotted currentColor" data-gap="86-8">62 分钟</span>。
 
 > 中文第 8 版第 45 页　旧版中，10 辆车按每分钟 5 辆的速度放行，共需 2 分钟。以每小时 100 千米行驶 100 千米另需 60 分钟，两项合计 62 分钟。
 
@@ -158,7 +158,7 @@ $$
 
 <a id="b34"></a>
 
-![Figure 1.19: Dependence of average queuing delay on traffic intensity](../../assets/net/pdf2370.jpg)
+![图 1.19 · 平均排队时延与流量强度 — 当 La/R 接近 1 时，时延急剧增大。](../../assets/net/drawings/fig-1-19-zh.svg)
 
 <a id="b33"></a>
 

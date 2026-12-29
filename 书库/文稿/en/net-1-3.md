@@ -162,7 +162,7 @@ For a TDM link, time is divided into frames of fixed duration, and each frame is
 
 <a id="b36"></a>
 
-![Figure 1.14: With FDM, each circuit continuously gets a fraction of the bandwidth. With TDM, each circuit gets all of the bandwidth periodically during brief intervals of time (that is, during slots)](../../assets/net/pdf1875.jpg)
+![Figure 1.14 · Frequency- and time-division multiplexing — The link is split into 4 kHz bands in FDM. TDM has four slots per frame. Slot 2 is dedicated to the same pair in each frame.](../../assets/net/drawings/fig-1-14-en.svg)
 
 <a id="b35"></a>
 
@@ -174,7 +174,7 @@ Proponents of packet switching have always argued that circuit switching is wast
 
 <a id="b38"></a>
 
-Before we finish our discussion of circuit switching, let’s work through a numerical example that should shed further insight on the topic. Let us consider how long it takes to send a file of <span style="border-bottom:1px dotted currentColor" data-gap="74-1">640,000</span> bits from Host A to Host B over a circuit-switched network. Suppose that all links in the network use TDM with <span style="border-bottom:1px dotted currentColor" data-gap="74-2">24</span> slots and have a bit rate of <span style="border-bottom:1px dotted currentColor" data-gap="74-3">1.536 Mbps</span>. Also suppose that it takes <span style="border-bottom:1px dotted currentColor" data-gap="74-4">500 msec</span> to establish an end-to-end circuit before Host A can begin to transmit the file. How long does it take to send the file? Each circuit has a transmission rate of $1.536\,\mathrm{Mbps}/24=64$ <span style="border-bottom:1px dotted currentColor" data-gap="74-6">kbps</span>, so it takes $640{,}000\,\mathrm{bits}/(64\,\mathrm{kbps})=10\,\mathrm{s}$ to transmit the file. To this <span style="border-bottom:1px dotted currentColor" data-gap="74-8">10 seconds</span> we add the circuit establishment time, giving <span style="border-bottom:1px dotted currentColor" data-gap="74-9">10.5 seconds</span> to send the file. Note that the transmission time is independent of the number of links: The transmission time would be <span style="border-bottom:1px dotted currentColor" data-gap="74-10">10 seconds</span> if the end-to-end circuit passed through one link or a hundred links. (The actual end-to-end delay also includes a propagation delay; see [Section 1.4](net-1-4.md).)
+Before we finish our discussion of circuit switching, let’s work through a numerical example that should shed further insight on the topic. Let us consider how long it takes to send a file of <span style="border-bottom:1px dotted currentColor" data-gap="74-1">640,000</span> bits from Host A to Host B over a circuit-switched network. Suppose that all links in the network use TDM with <span style="border-bottom:1px dotted currentColor" data-gap="74-2">24</span> slots and have a bit rate of <span style="border-bottom:1px dotted currentColor" data-gap="74-3">1.536 Mbps</span>. Also suppose that it takes <span style="border-bottom:1px dotted currentColor" data-gap="74-4">500 msec</span> to establish an end-to-end circuit before Host A can begin to transmit the file. How long does it take to send the file? Each circuit has a transmission rate of $1.536\,\mathrm{Mbps}/24=64$ <span style="border-bottom:1px dotted currentColor" data-gap="74-6">kbps</span>, so it takes $640{,}000\,\mathrm{bits}/\allowbreak (64\,\mathrm{kbps})=10\,\mathrm{s}$ to transmit the file. To this <span style="border-bottom:1px dotted currentColor" data-gap="74-8">10 seconds</span> we add the circuit establishment time, giving <span style="border-bottom:1px dotted currentColor" data-gap="74-9">10.5 seconds</span> to send the file. Note that the transmission time is independent of the number of links: The transmission time would be <span style="border-bottom:1px dotted currentColor" data-gap="74-10">10 seconds</span> if the end-to-end circuit passed through one link or a hundred links. (The actual end-to-end delay also includes a propagation delay; see [Section 1.4](net-1-4.md).)
 
 > 中文第 8 版第 39 页　旧版例中，1.536 Mbps 的链路分为 24 个时隙，每条电路分得 64 kbps。传送 640,000 比特需要 10 秒，计入 500 毫秒的建连时间后共需 10.5 秒。
 
@@ -266,7 +266,7 @@ As shown in [Figure 1.16](net-1-3.md#b60), the Google private network attempts t
 
 <a id="b60"></a>
 
-![Figure 1.16: Interconnection of ISPs and content provider networks](../../assets/net/pdf2098.jpg)
+![Figure 1.16 · Interconnection of ISPs and content provider networks — Eight access ISPs reach two regional ISPs, two tier-1 providers and a content provider using both direct links and three IXPs.](../../assets/net/drawings/fig-1-16-en.svg)
 
 <a id="b59"></a>
 

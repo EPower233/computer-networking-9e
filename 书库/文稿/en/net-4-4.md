@@ -60,10 +60,6 @@ We’ll explore matching and actions in more detail in [Sections 4.4.1](net-4-4.
 
 > 中文第 8 版第 253 页　（仅供参校）第 8 版图 4-29 及正文将 OpenFlow 1.0 的 11 个首部字段和入端口合计为 12 项，文中引用的后续规范增加到 41 项。
 
-<a id="b13"></a>
-
-[Figure 4.29](net-4-4.md#b14): Packet matching fields, OpenFlow 1.0 flow table
-
 <a id="b14"></a>
 
 | Layer | Fields |
@@ -72,6 +68,10 @@ We’ll explore matching and actions in more detail in [Sections 4.4.1](net-4-4.
 | Link layer | Src MAC · Dst MAC · Eth Type · VLAN ID · VLAN Pri |
 | Network layer | IP Src · IP Dst · IP Proto · IP TOS |
 | Transport layer | TCP/UDP Src Port · TCP/UDP Dst Port |
+
+<a id="b13"></a>
+
+[Figure 4.29](net-4-4.md#b14): Packet matching fields, OpenFlow 1.0 flow table
 
 <a id="b15"></a>
 

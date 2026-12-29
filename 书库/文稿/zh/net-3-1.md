@@ -52,9 +52,15 @@
 
 <a id="b10"></a>
 
-$$
-\begin{aligned}\text{应用层报文}&=\text{信封中的信件}\\\text{进程}&=\text{堂表兄弟姐妹}\\\text{主机（端系统）}&=\text{家庭}\\\text{传输层协议}&=\text{Ann 和 Bill}\\\text{网络层协议}&=\text{邮政服务（包括邮车）}\end{aligned}
-$$
+<span style="border-bottom:1px dotted currentColor" data-gap="252-1">五组对应关系</span>
+
+| 网络通信 | 家庭通信类比 |
+| --- | --- |
+| 应用层报文 | 信封中的信件 |
+| 进程 | 堂表兄弟姐妹 |
+| 主机（端系统） | 家庭 |
+| 传输层协议 | Ann 和 Bill |
+| 网络层协议 | 邮政服务（包括邮车） |
 
 <a id="b11"></a>
 

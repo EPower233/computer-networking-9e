@@ -60,7 +60,16 @@
 
 <a id="b14"></a>
 
-![Figure 3.9: rdt1.0—A protocol for a completely reliable channel](../../assets/net/pdf7812.jpg)
+![图 3.9 · rdt1.0 发送方和接收方 — 虚线箭头指向初始状态。各转移的横线上方是事件，下方是动作，Λ 表示空动作或空事件。](../../assets/net/drawings/fig-3-9-zh.svg)
+
+**状态转移表**
+
+rdt1.0 · 状态转移
+
+| 状态变化 | 事件与动作 |
+| --- | --- |
+| 等待上层 调用（不变） | `rdt_send(data)`<br>`packet=make_pkt(data)`<br>`udt_send(packet)` |
+| 等待下层 调用（不变） | `rdt_rcv(packet)`<br>`extract(packet,data)`<br>`deliver_data(data)` |
 
 <a id="b13"></a>
 
@@ -112,7 +121,19 @@
 
 <a id="b27"></a>
 
-![Figure 3.10: rdt2.0—A protocol for a channel with bit errors](../../assets/net/pdf7892.jpg)
+![图 3.10 · rdt2.0 发送方和接收方 — 虚线箭头指向初始状态。各转移的横线上方是事件，下方是动作，Λ 表示空动作或空事件。](../../assets/net/drawings/fig-3-10-zh.svg)
+
+**状态转移表**
+
+rdt2.0 · 状态转移
+
+| 状态变化 | 事件与动作 |
+| --- | --- |
+| 等待上层 调用 → 等待 ACK 或 NAK | `rdt_send(data)`<br>`sndpkt=make_pkt(data,checksum)`<br>`udt_send(sndpkt)` |
+| 等待 ACK 或 NAK（不变） | `rdt_rcv(rcvpkt) && isNAK(rcvpkt)`<br>`udt_send(sndpkt)` |
+| 等待 ACK 或 NAK → 等待上层 调用 | `rdt_rcv(rcvpkt) && isACK(rcvpkt)`<br>`Λ` |
+| 等待下层 调用（不变） | `rdt_rcv(rcvpkt) && corrupt(rcvpkt)`<br>`sndpkt=make_pkt(NAK)`<br>`udt_send(sndpkt)` |
+| 等待下层 调用（不变） | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt)`<br>`extract(rcvpkt,data)`<br>`deliver_data(data)`<br>`sndpkt=make_pkt(ACK)`<br>`udt_send(sndpkt)` |
 
 <a id="b26"></a>
 
@@ -158,7 +179,20 @@
 
 <a id="b38"></a>
 
-![Figure 3.11: rdt2.1 sender](../../assets/net/pdf7992.jpg)
+![图 3.11 · rdt2.1 发送方 — 虚线箭头指向初始状态。各转移的横线上方是事件，下方是动作，Λ 表示空动作或空事件。](../../assets/net/drawings/fig-3-11-zh.svg)
+
+**状态转移表**
+
+rdt2.1 · 状态转移
+
+| 状态变化 | 事件与动作 |
+| --- | --- |
+| 等待上层 调用 0 → 等待 ACK 或 NAK 0 | `rdt_send(data)`<br>`sndpkt=make_pkt(0,data,checksum)`<br>`udt_send(sndpkt)` |
+| 等待 ACK 或 NAK 0 → 等待上层 调用 1 | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && isACK(rcvpkt)`<br>`Λ` |
+| 等待 ACK 或 NAK 0（不变） | `rdt_rcv(rcvpkt) && (corrupt(rcvpkt) \|\| isNAK(rcvpkt))`<br>`udt_send(sndpkt)` |
+| 等待上层 调用 1 → 等待 ACK 或 NAK 1 | `rdt_send(data)`<br>`sndpkt=make_pkt(1,data,checksum)`<br>`udt_send(sndpkt)` |
+| 等待 ACK 或 NAK 1 → 等待上层 调用 0 | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && isACK(rcvpkt)`<br>`Λ` |
+| 等待 ACK 或 NAK 1（不变） | `rdt_rcv(rcvpkt) && (corrupt(rcvpkt) \|\| isNAK(rcvpkt))`<br>`udt_send(sndpkt)` |
 
 <a id="b37"></a>
 
@@ -166,7 +200,20 @@
 
 <a id="b40"></a>
 
-![Figure 3.12: rdt2.1 receiver](../../assets/net/pdf7997.jpg)
+![图 3.12 · rdt2.1 接收方 — 虚线箭头指向初始状态。各转移的横线上方是事件，下方是动作，Λ 表示空动作或空事件。](../../assets/net/drawings/fig-3-12-zh.svg)
+
+**状态转移表**
+
+rdt2.1 · 状态转移
+
+| 状态变化 | 事件与动作 |
+| --- | --- |
+| 等待下层 的分组 0 → 等待下层 的分组 1 | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && has_seq0(rcvpkt)`<br>`extract(rcvpkt,data)`<br>`deliver_data(data)`<br>`sndpkt=make_pkt(ACK,checksum)`<br>`udt_send(sndpkt)` |
+| 等待下层 的分组 0（不变） | `rdt_rcv(rcvpkt) && corrupt(rcvpkt)`<br>`sndpkt=make_pkt(NAK,checksum)`<br>`udt_send(sndpkt)` |
+| 等待下层 的分组 0（不变） | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && has_seq1(rcvpkt)`<br>`sndpkt=make_pkt(ACK,checksum)`<br>`udt_send(sndpkt)` |
+| 等待下层 的分组 1 → 等待下层 的分组 0 | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && has_seq1(rcvpkt)`<br>`extract(rcvpkt,data)`<br>`deliver_data(data)`<br>`sndpkt=make_pkt(ACK,checksum)`<br>`udt_send(sndpkt)` |
+| 等待下层 的分组 1（不变） | `rdt_rcv(rcvpkt) && corrupt(rcvpkt)`<br>`sndpkt=make_pkt(NAK,checksum)`<br>`udt_send(sndpkt)` |
+| 等待下层 的分组 1（不变） | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && has_seq0(rcvpkt)`<br>`sndpkt=make_pkt(ACK,checksum)`<br>`udt_send(sndpkt)` |
 
 <a id="b39"></a>
 
@@ -180,7 +227,20 @@
 
 <a id="b43"></a>
 
-![Figure 3.13: rdt2.2 sender](../../assets/net/pdf8041.jpg)
+![图 3.13 · rdt2.2 发送方 — 虚线箭头指向初始状态。各转移的横线上方是事件，下方是动作，Λ 表示空动作或空事件。](../../assets/net/drawings/fig-3-13-zh.svg)
+
+**状态转移表**
+
+rdt2.2 · 状态转移
+
+| 状态变化 | 事件与动作 |
+| --- | --- |
+| 等待上层 调用 0 → 等待 ACK 0 | `rdt_send(data)`<br>`sndpkt=make_pkt(0,data,checksum)`<br>`udt_send(sndpkt)` |
+| 等待 ACK 0 → 等待上层 调用 1 | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && isACK(rcvpkt,0)`<br>`Λ` |
+| 等待 ACK 0（不变） | `rdt_rcv(rcvpkt) && (corrupt(rcvpkt) \|\| isACK(rcvpkt,1))`<br>`udt_send(sndpkt)` |
+| 等待上层 调用 1 → 等待 ACK 1 | `rdt_send(data)`<br>`sndpkt=make_pkt(1,data,checksum)`<br>`udt_send(sndpkt)` |
+| 等待 ACK 1 → 等待上层 调用 0 | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && isACK(rcvpkt,1)`<br>`Λ` |
+| 等待 ACK 1（不变） | `rdt_rcv(rcvpkt) && (corrupt(rcvpkt) \|\| isACK(rcvpkt,0))`<br>`udt_send(sndpkt)` |
 
 <a id="b42"></a>
 
@@ -188,7 +248,18 @@
 
 <a id="b45"></a>
 
-![Figure 3.14: rdt2.2 receiver](../../assets/net/pdf8054.jpg)
+![图 3.14 · rdt2.2 接收方 — 虚线箭头指向初始状态。各转移的横线上方是事件，下方是动作，Λ 表示空动作或空事件。](../../assets/net/drawings/fig-3-14-zh.svg)
+
+**状态转移表**
+
+rdt2.2 · 状态转移
+
+| 状态变化 | 事件与动作 |
+| --- | --- |
+| 等待下层 的分组 0 → 等待下层 的分组 1 | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && has_seq0(rcvpkt)`<br>`extract(rcvpkt,data)`<br>`deliver_data(data)`<br>`sndpkt=make_pkt(ACK,0,checksum)`<br>`udt_send(sndpkt)` |
+| 等待下层 的分组 0（不变） | `rdt_rcv(rcvpkt) && (corrupt(rcvpkt) \|\| has_seq1(rcvpkt))`<br>`sndpkt=make_pkt(ACK,1,checksum)`<br>`udt_send(sndpkt)` |
+| 等待下层 的分组 1 → 等待下层 的分组 0 | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && has_seq1(rcvpkt)`<br>`extract(rcvpkt,data)`<br>`deliver_data(data)`<br>`sndpkt=make_pkt(ACK,1,checksum)`<br>`udt_send(sndpkt)` |
+| 等待下层 的分组 1（不变） | `rdt_rcv(rcvpkt) && (corrupt(rcvpkt) \|\| has_seq0(rcvpkt))`<br>`sndpkt=make_pkt(ACK,0,checksum)`<br>`udt_send(sndpkt)` |
 
 <a id="b44"></a>
 
@@ -220,7 +291,24 @@
 
 <a id="b53"></a>
 
-![Figure 3.15: rdt3.0 sender](../../assets/net/pdf8114.jpg)
+![图 3.15 · rdt3.0 发送方 — 虚线箭头指向初始状态。各转移的横线上方是事件，下方是动作，Λ 表示空动作或空事件。](../../assets/net/drawings/fig-3-15-zh.svg)
+
+**状态转移表**
+
+rdt3.0 · 状态转移
+
+| 状态变化 | 事件与动作 |
+| --- | --- |
+| 等待上层 调用 0 → 等待 ACK 0 | `rdt_send(data)`<br>`sndpkt=make_pkt(0,data,checksum)`<br>`udt_send(sndpkt)`<br>`start_timer` |
+| 等待 ACK 0 → 等待上层 调用 1 | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && isACK(rcvpkt,0)`<br>`stop_timer` |
+| 等待 ACK 0（不变） | `rdt_rcv(rcvpkt) && (corrupt(rcvpkt) \|\| isACK(rcvpkt,1))`<br>`Λ` |
+| 等待 ACK 0（不变） | `timeout`<br>`udt_send(sndpkt)`<br>`start_timer` |
+| 等待上层 调用 0（不变） | `rdt_rcv(rcvpkt)`<br>`Λ` |
+| 等待上层 调用 1 → 等待 ACK 1 | `rdt_send(data)`<br>`sndpkt=make_pkt(1,data,checksum)`<br>`udt_send(sndpkt)`<br>`start_timer` |
+| 等待 ACK 1 → 等待上层 调用 0 | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && isACK(rcvpkt,1)`<br>`stop_timer` |
+| 等待 ACK 1（不变） | `rdt_rcv(rcvpkt) && (corrupt(rcvpkt) \|\| isACK(rcvpkt,0))`<br>`Λ` |
+| 等待 ACK 1（不变） | `timeout`<br>`udt_send(sndpkt)`<br>`start_timer` |
+| 等待上层 调用 1（不变） | `rdt_rcv(rcvpkt)`<br>`Λ` |
 
 <a id="b52"></a>
 
@@ -275,7 +363,7 @@ $$
 <a id="b64"></a>
 
 $$
-U_{\mathrm{sender}}=\frac{L/R}{\mathrm{RTT}+L/R}=\frac{0.008}{30.008}\approx0.00027
+U_{\mathrm{sender}}=\frac{\dfrac{L}{R}}{\mathrm{RTT}+\dfrac{L}{R}}=\frac{0.008}{30.008}\approx 0.00027
 $$
 
 <a id="b66"></a>
@@ -344,7 +432,19 @@ $$
 
 <a id="b81"></a>
 
-![Figure 3.20: Extended FSM description of the GBN sender](../../assets/net/pdf8310.jpg)
+![图 3.20 · GBN 发送方 — 虚线箭头指向初始状态。各转移的横线上方是事件，下方是动作，Λ 表示空动作或空事件。](../../assets/net/drawings/fig-3-20-zh.svg)
+
+**状态转移表**
+
+GBN · 状态转移
+
+| 状态变化 | 事件与动作 |
+| --- | --- |
+| 初始 → 等待 | `Λ`<br>`base=1`<br>`nextseqnum=1` |
+| 等待（不变） | `rdt_send(data)`<br>`if(nextseqnum<base+N){`<br><code>   sndpkt[nextseqnum]=make_pkt(nextseqnum,data,checksum)</code><br><code>   udt_send(sndpkt[nextseqnum])</code><br><code>   if(base==nextseqnum)</code><br><code>      start_timer</code><br><code>   nextseqnum++</code><br><code>   }</code><br>`else`<br><code>   refuse_data(data)</code> |
+| 等待（不变） | `timeout`<br>`start_timer`<br>`udt_send(sndpkt[base])`<br>`udt_send(sndpkt[base+1])`<br>`⋮`<br>`udt_send(sndpkt[nextseqnum-1])` |
+| 等待（不变） | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt)`<br>`base=getacknum(rcvpkt)+1`<br>`if(base==nextseqnum)`<br><code>   stop_timer</code><br>`else`<br><code>   start_timer</code> |
+| 等待（不变） | `rdt_rcv(rcvpkt) && corrupt(rcvpkt)`<br>`Λ` |
 
 <a id="b80"></a>
 
@@ -352,7 +452,17 @@ $$
 
 <a id="b83"></a>
 
-![Figure 3.21: Extended FSM description of the GBN receiver](../../assets/net/pdf8313.jpg)
+![图 3.21 · GBN 接收方 — 虚线箭头指向初始状态。各转移的横线上方是事件，下方是动作，Λ 表示空动作或空事件。](../../assets/net/drawings/fig-3-21-zh.svg)
+
+**状态转移表**
+
+GBN · 状态转移
+
+| 状态变化 | 事件与动作 |
+| --- | --- |
+| 等待（不变） | `rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && hasseqnum(rcvpkt,expectedseqnum)`<br>`extract(rcvpkt,data)`<br>`deliver_data(data)`<br>`sndpkt=make_pkt(expectedseqnum,ACK,checksum)`<br>`udt_send(sndpkt)`<br>`expectedseqnum++` |
+| 初始 → 等待 | `Λ`<br>`expectedseqnum=1`<br>`sndpkt=make_pkt(0,ACK,checksum)` |
+| 等待（不变） | `default`<br>`udt_send(sndpkt)` |
 
 <a id="b82"></a>
 
@@ -382,7 +492,7 @@ GBN 接收方的操作也很简单。如果正确收到序号为 $n$ 的分组�
 
 <a id="b89"></a>
 
-在我们的 GBN 协议中，如果一个分组接收无误，但序号大于 `expectedseqnum`，接收方也会丢弃它。例如，如果 GBN 接收方正在等待序号为 $n$ 的分组，此时到达的却是序号为 $n+1$ 的分组，那么 [图 3.21](net-3-4.md#b83) 中的 GBN 接收方会把这个分组丢弃，尽管这个分组中的数据最终仍需要交付给接收端的上层。为什么不先缓存收到的分组 $n+1$ 中的数据（但暂不发送 ACK），等到最终正确收到序号为 <span data-gap="298-6">[…]</span> 的分组后，再确认并交付先前缓存的这个分组呢？虽然在接收端缓存分组会增加 GBN 接收方的复杂性，还要占用更多的接收端内存，但在实际中，对于正确收到、序号却大于预期值的数据，确实经常采用这种缓存做法。
+在我们的 GBN 协议中，如果一个分组接收无误，但序号大于 `expectedseqnum`，接收方也会丢弃它。例如，如果 GBN 接收方正在等待序号为 $n$ 的分组，此时到达的却是序号为 $n+1$ 的分组，那么 [图 3.21](net-3-4.md#b83) 中的 GBN 接收方会把这个分组丢弃，尽管这个分组中的数据最终仍需要交付给接收端的上层。为什么不先缓存收到的分组 $n+1$ 中的数据（但暂不发送 ACK），等到最终正确收到序号为 $n$ 的分组后，再确认并交付先前缓存的这个分组呢？虽然在接收端缓存分组会增加 GBN 接收方的复杂性，还要占用更多的接收端内存，但在实际中，对于正确收到、序号却大于预期值的数据，确实经常采用这种缓存做法。
 
 > 中文第 8 版第 163 页　旧版举例时，接收方正等候 n 号分组，此时到达的 n+1 号分组即使无误，也会被这个 GBN 接收方丢弃。
 

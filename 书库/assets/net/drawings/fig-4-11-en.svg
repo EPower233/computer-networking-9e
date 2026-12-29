@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="216" viewBox="0 0 560 216" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">FIFO queueing abstraction</title>
+<desc id="desc">Packets wait for service before departing over a link.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker></defs>
+<text x="59" y="88.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--sub)">Arrivals</text>
+<text x="207" y="43.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">Queue (waiting area)</text>
+<path d="M21 108L105 108" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M425 108L530 108" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<rect x="119" y="68" width="22" height="80" rx="0" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="141" y="68" width="22" height="80" rx="0" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="163" y="68" width="22" height="80" rx="0" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="185" y="68" width="22" height="80" rx="0" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="207" y="68" width="22" height="80" rx="0" fill="var(--lilac)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="229" y="68" width="22" height="80" rx="0" fill="var(--lilac)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="251" y="68" width="22" height="80" rx="0" fill="var(--lilac)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="273" y="68" width="22" height="80" rx="0" fill="var(--lilac)" stroke="var(--edge)" stroke-width="1.45"/>
+<path d="M295 108L319 108" fill="none" stroke="var(--edge)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="369" cy="108" r="50" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.7"/>
+<text x="369" y="114.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--blue)">Link</text>
+<text x="369" y="192.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--sub)">(server)</text>
+<text x="482" y="88.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--sub)">Departures</text>
+</svg>

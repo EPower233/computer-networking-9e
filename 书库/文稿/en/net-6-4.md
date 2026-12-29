@@ -112,16 +112,16 @@ So we see that ARP resolves an IP address to a MAC address. In many ways it is a
 
 Now that we have explained what ARP does, let’s look at how it works. Each host and router has an <strong>ARP table</strong> in its memory, which contains mappings of IP addresses to MAC addresses. [Figure 6.18](net-6-4.md#b26) shows what an ARP table in host <span style="border-bottom:1px dotted currentColor" data-gap="619-5">222.222.222.220</span> might look like. The ARP table also contains a time-to-live (TTL) value, which indicates when each mapping will be deleted from the table. Note that a table does not necessarily contain an entry for every host and router on the subnet; some may have never been entered into the table, and others may have expired. A typical expiration time for an entry is <span style="border-bottom:1px dotted currentColor" data-gap="619-6">20</span> minutes from when an entry is placed in an ARP table.
 
-<a id="b25"></a>
-
-[Figure 6.18](net-6-4.md#b26): A possible ARP table in 222.222.222.220
-
 <a id="b26"></a>
 
 | IP Address | MAC Address | TTL |
 | --- | --- | --- |
 | `222.222.222.221` | `88-B2-2F-54-1A-0F` | `13:45:00` |
 | `222.222.222.223` | `5C-66-AB-90-75-B1` | `13:52:00` |
+
+<a id="b25"></a>
+
+[Figure 6.18](net-6-4.md#b26): A possible ARP table in 222.222.222.220
 
 <a id="b27"></a>
 
@@ -224,15 +224,15 @@ In the early 2000s, Ethernet experienced yet another major evolutionary change. 
 
 We can learn a lot about Ethernet by examining the Ethernet frame, which is shown in [Figure 6.20](net-6-4.md#b49). To give this discussion about Ethernet frames a tangible context, let’s consider sending an IP datagram from one host to another host, with both hosts on the same Ethernet LAN (for example, the Ethernet LAN in [Figure 6.17](net-6-4.md#b17).) (Although the payload of our Ethernet frame is an IP datagram, we note that an Ethernet frame can carry other network-layer packets as well.) Let the sending adapter, adapter A, have the MAC address <span style="border-bottom:1px dotted currentColor" data-gap="625-1">AA-AA-AA-AA-AA-AA</span> and the receiving adapter, adapter B, have the MAC address <span style="border-bottom:1px dotted currentColor" data-gap="625-2">BB-BB-BB-BB-BB-BB</span>. The sending adapter encapsulates the IP datagram within an Ethernet frame and passes the frame to the physical layer. The receiving adapter receives the frame from the physical layer, extracts the IP datagram, and passes the IP datagram to the network layer. In this context, let’s now examine the six fields of the Ethernet frame, as shown in [Figure 6.20](net-6-4.md#b49).
 
-<a id="b48"></a>
-
-[Figure 6.20](net-6-4.md#b49): Ethernet frame structure
-
 <a id="b49"></a>
 
 |   |   |   |   |   |   |
 | --- | --- | --- | --- | --- | --- |
 | Preamble | Dest. address | Source address | Type | Data… | CRC |
+
+<a id="b48"></a>
+
+[Figure 6.20](net-6-4.md#b49): Ethernet frame structure
 
 <a id="b50"></a>
 
@@ -318,13 +318,7 @@ Ethernet has passed through a series of evolutionary steps over the years, and t
 
 <a id="b68"></a>
 
-By the <span data-gap="630-2">[…]</span>, various standards were in place for Gigabit Ethernet, which as its name would suggest, transmits bits at a Gigabit per second. The original Ethernet MAC protocol and frame format from earlier <span data-gap="630-3">[…]</span> and <span style="border-bottom:1px dotted currentColor" data-gap="630-4">100 Mbps</span> were preserved. But higher-speed physical layers were defined for twisted-pair copper wire <span style="border-bottom:1px dotted currentColor" data-gap="630-5">(1000BASE-T)</span>, optical fiber (<span style="border-bottom:1px dotted currentColor" data-gap="630-6">1000BASE-SX</span>, <span style="border-bottom:1px dotted currentColor" data-gap="630-7">1000BASE-LX</span>, <span style="border-bottom:1px dotted currentColor" data-gap="630-8">1000BASE-LX10</span>, <span style="border-bottom:1px dotted currentColor" data-gap="630-9">1000BASE-BX10</span>) and copper cable <span style="border-bottom:1px dotted currentColor" data-gap="630-10">(1000BASE-CX)</span>. Allowable Ethernet distances range <span style="border-bottom:1px dotted currentColor" data-gap="630-11">from tens</span> of meters (for twisted pair) to <span style="border-bottom:1px dotted currentColor" data-gap="630-12">tens</span> of kilometers for some optical physical layers. [Figure 6.21](net-6-4.md#b70) shows these different standards and the common Ethernet MAC protocol and frame format. While Gigabit Ethernet remains in use today, higher speed Ethernet standards have been developed for <span data-gap="630-13">[…]</span>, <span data-gap="630-14">[…]</span>, <span data-gap="630-15">[…]</span>, <span data-gap="630-16">[…]</span>, and <span data-gap="630-17">[…]</span>.
-
-<a id="b69"></a>
-
-[Figure 6.21](net-6-4.md#b70): 100 Gbps Ethernet standards: A common link layer, different physical layers
-
-> 校注　图题印作 100 Gbps。图内六种物理层标准均以 1000BASE 开头，同页正文以千兆以太网介绍这幅图。
+By the <span data-gap="630-2">[…]</span>, various standards were in place for Gigabit Ethernet, which as its name would suggest, transmits bits at a Gigabit per second. The original Ethernet MAC protocol and frame format from earlier <span style="border-bottom:1px dotted currentColor" data-gap="630-3">10 Mbps</span> and <span style="border-bottom:1px dotted currentColor" data-gap="630-4">100 Mbps</span> were preserved. But higher-speed physical layers were defined for twisted-pair copper wire <span style="border-bottom:1px dotted currentColor" data-gap="630-5">(1000BASE-T)</span>, optical fiber (<span style="border-bottom:1px dotted currentColor" data-gap="630-6">1000BASE-SX</span>, <span style="border-bottom:1px dotted currentColor" data-gap="630-7">1000BASE-LX</span>, <span style="border-bottom:1px dotted currentColor" data-gap="630-8">1000BASE-LX10</span>, <span style="border-bottom:1px dotted currentColor" data-gap="630-9">1000BASE-BX10</span>) and copper cable <span style="border-bottom:1px dotted currentColor" data-gap="630-10">(1000BASE-CX)</span>. Allowable Ethernet distances range <span style="border-bottom:1px dotted currentColor" data-gap="630-11">from tens</span> of meters (for twisted pair) to <span style="border-bottom:1px dotted currentColor" data-gap="630-12">tens</span> of kilometers for some optical physical layers. [Figure 6.21](net-6-4.md#b70) shows these different standards and the common Ethernet MAC protocol and frame format. While Gigabit Ethernet remains in use today, higher speed Ethernet standards have been developed for <span data-gap="630-13">[…]</span>, <span data-gap="630-14">[…]</span>, <span data-gap="630-15">[…]</span>, <span data-gap="630-16">[…]</span>, and <span data-gap="630-17">[…]</span>.
 
 <a id="b70"></a>
 
@@ -335,6 +329,12 @@ By the <span data-gap="630-2">[…]</span>, various standards were in place for 
 | Network |   |
 | Link | MAC protocol and frame format |
 | Physical | 1000BASE-T · 1000BASE-SX · 1000BASE-LX<br>1000BASE-LX10 · 1000BASE-BX10 · 1000BASE-CX |
+
+<a id="b69"></a>
+
+[Figure 6.21](net-6-4.md#b70): 100 Gbps Ethernet standards: A common link layer, different physical layers
+
+> 校注　图题印作 100 Gbps。图内六种物理层标准均以 1000BASE 开头，同页正文以千兆以太网介绍这幅图。
 
 <a id="b71"></a>
 
@@ -360,10 +360,6 @@ Up until this point, we have been purposefully vague about what a switch actuall
 
 <strong>Filtering</strong> is the switch function that determines whether a frame should be forwarded to some interface or should just be dropped. <strong>Forwarding</strong> is the switch function that determines the interfaces to which a frame should be directed, and then moves the frame to those interfaces. Switch filtering and forwarding are done with a <strong>switch table</strong>. The switch table contains entries for some, but not necessarily all, of the hosts and routers on a LAN. An entry in the switch table contains (1) a MAC address, (2) the switch interface that leads toward that MAC address, and (3) the time at which the entry was placed in the table. An example switch table for the uppermost switch in [Figure 6.15](net-6-4.md#b2) is shown in [Figure 6.22](net-6-4.md#b78). This description of frame forwarding may sound similar to our discussion of datagram forwarding in [Chapter 4](net-4.md). Indeed, in our discussion of generalized forwarding in [Section 4.4](net-4-4.md), we learned that many modern packet switches can be configured to forward on the basis of layer-<span style="border-bottom:1px dotted currentColor" data-gap="632-1">2</span> destination MAC addresses (i.e., function as a layer-<span style="border-bottom:1px dotted currentColor" data-gap="632-2">2</span> switch) or layer-<span style="border-bottom:1px dotted currentColor" data-gap="632-3">3</span> IP destination addresses (i.e., function as a layer-<span style="border-bottom:1px dotted currentColor" data-gap="632-4">3</span> router). Nonetheless, we’ll make the important distinction that switches forward packets based on MAC addresses rather than on IP addresses. We will also see that a traditional (i.e., in a non-SDN context) switch table is constructed in a very different manner from a router’s forwarding table.
 
-<a id="b77"></a>
-
-[Figure 6.22](net-6-4.md#b78): Portion of a switch table for the uppermost switch in [Figure 6.15](net-6-4.md#b2)
-
 <a id="b78"></a>
 
 | Address | Interface | Time |
@@ -371,6 +367,10 @@ Up until this point, we have been purposefully vague about what a switch actuall
 | `62-FE-F7-11-89-A3` | `1` | `9:32` |
 | `7C-BA-B2-B4-91-10` | `3` | `9:36` |
 | .... | .... | .... |
+
+<a id="b77"></a>
+
+[Figure 6.22](net-6-4.md#b78): Portion of a switch table for the uppermost switch in [Figure 6.15](net-6-4.md#b2)
 
 <a id="b79"></a>
 
@@ -422,10 +422,6 @@ A switch has the wonderful property (particularly for the already-overworked net
 
 Let’s walk through the self-learning property for the uppermost switch in [Figure 6.15](net-6-4.md#b2) and its corresponding switch table in [Figure 6.22](net-6-4.md#b78). Suppose at time <span style="border-bottom:1px dotted currentColor" data-gap="634-1">9:39</span> a frame with source address <span style="border-bottom:1px dotted currentColor" data-gap="634-2">01-12-23-34-45-56</span> arrives from interface <span style="border-bottom:1px dotted currentColor" data-gap="634-3">2</span>. Suppose that this address is not in the switch table. Then the switch adds a new entry to the table, as shown in [Figure 6.23](net-6-4.md#b92).
 
-<a id="b91"></a>
-
-[Figure 6.23](net-6-4.md#b92): Switch learns about the location of an adapter with address 01-12-23-34-45-56
-
 <a id="b92"></a>
 
 | Address | Interface | Time |
@@ -434,6 +430,10 @@ Let’s walk through the self-learning property for the uppermost switch in [Fig
 | `62-FE-F7-11-89-A3` | `1` | `9:32` |
 | `7C-BA-B2-B4-91-10` | `3` | `9:36` |
 | .... | .... | .... |
+
+<a id="b91"></a>
+
+[Figure 6.23](net-6-4.md#b92): Switch learns about the location of an adapter with address 01-12-23-34-45-56
 
 <a id="b93"></a>
 
@@ -579,10 +579,6 @@ A more scalable approach to interconnecting VLAN switches is known as <strong>VL
 
 [Figure 6.26](net-6-4.md#b125): Connecting two VLAN switches with two VLANs: (a) two cables (b) trunked
 
-<a id="b126"></a>
-
-[Figure 6.27](net-6-4.md#b127): Original Ethernet frame (top), 802.1Q-tagged Ethernet VLAN frame (below)
-
 <a id="b127"></a>
 
 | Original frame | 802.1Q frame |
@@ -595,6 +591,10 @@ A more scalable approach to interconnecting VLAN switches is known as <strong>VL
 | Type | Type |
 | Data… | Data… |
 | CRC | CRC (Recomputed CRT) |
+
+<a id="b126"></a>
+
+[Figure 6.27](net-6-4.md#b127): Original Ethernet frame (top), 802.1Q-tagged Ethernet VLAN frame (below)
 
 <a id="b128"></a>
 

@@ -30,7 +30,9 @@
 
 <a id="b6"></a>
 
-![Figure 7.46: Bluetooth frequency hopping over time](../../assets/net/pdf24659.png)
+![图 7.46 · 蓝牙跳频 — 每个网络在每个时隙占用一个信道。单个时隙长 625 微秒。图中省略了中间的信道。](../../assets/net/drawings/fig-7-46-zh.svg)
+
+> 校注　原图的时间单位误印为 μsed。此处按本节正文和第 8 版第 7.3.6 节标为 625 μs。
 
 <a id="b5"></a>
 

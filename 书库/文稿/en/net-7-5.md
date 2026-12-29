@@ -34,10 +34,6 @@ Let’s begin our discussion of device mobility by carefully considering what we
 
 - <em>Mobility among multiple network providers</em>. When a mobile device roams between multiple provider networks, as in scenario (c) in [Figure 7.43](net-7-5.md#b8), the providers must coordinate handover to ensure uninterrupted ongoing communication. This inter-provider handoff significantly complicates the process.
 
-<a id="b7"></a>
-
-[Figure 7.43](net-7-5.md#b8): Various degrees of mobility, as a device maintains connectivity
-
 <a id="b8"></a>
 
 |   | Limited mobility → High mobility |
@@ -45,6 +41,10 @@ Let’s begin our discussion of device mobility by carefully considering what we
 | a. | <strong>Mobility only within a single access network.</strong> Device moves within an access network, but must disconnect and connect again when moving between access networks. |
 | b. | <strong>Mobility among access networks within a single provider network.</strong> Device moves among <em>several access networks</em> in <em>single provider</em> network, while maintaining ongoing communication. |
 | c. | <strong>Mobility among multiple network providers.</strong> Device moves among multiple provider networks, while maintaining ongoing communication. |
+
+<a id="b7"></a>
+
+[Figure 7.43](net-7-5.md#b8): Various degrees of mobility, as a device maintains connectivity
 
 <a id="b9"></a>
 

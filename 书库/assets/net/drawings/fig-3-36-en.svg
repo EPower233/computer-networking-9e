@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="625" height="267" viewBox="0 0 625 267" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Receive window and receive buffer</title>
+<desc id="desc">rwnd is the free part of RcvBuffer. Data arrives from IP and is delivered to the application process.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker></defs>
+<text x="309" y="35.14" text-anchor="middle" font-size="21" font-weight="600" fill="var(--blue)" class="mono">RcvBuffer</text>
+<path d="M145 59V49H473V59M309 49v-7" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M473 59L473 103" fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="244" y="81.14" text-anchor="middle" font-size="21" font-weight="600" fill="var(--teal)" class="mono">rwnd</text>
+<path d="M145 104V94H343V104M244 94v-7" fill="none" stroke="var(--teal)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g data-label="1">
+<rect x="145" y="112" width="198" height="130" rx="0" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="244" y="183.46" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)">Spare room</text>
+</g>
+<g data-label="1">
+<rect x="343" y="112" width="130" height="130" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="408" y="171.51" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">TCP data</text>
+<text x="408" y="194.73" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">in buffer</text>
+</g>
+<text x="74" y="153.51" text-anchor="middle" font-size="18" font-weight="500" fill="var(--sub)">Data</text>
+<text x="74" y="176.73" text-anchor="middle" font-size="18" font-weight="500" fill="var(--sub)">from IP</text>
+<path d="M24 196L131 196" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="549" y="153.51" text-anchor="middle" font-size="18" font-weight="500" fill="var(--sub)">Application</text>
+<text x="549" y="176.73" text-anchor="middle" font-size="18" font-weight="500" fill="var(--sub)">process</text>
+<path d="M478 196L591 196" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+</svg>

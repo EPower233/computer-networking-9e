@@ -50,7 +50,7 @@ Let’s assume that the application in Host A is sending data into the connectio
 
 <a id="b11"></a>
 
-![Figure 3.42: Congestion scenario 1: Throughput and delay as a function of host sending rate](../../assets/net/pdf9741.jpg)
+![Figure 3.42 · Throughput and delay with increasing sending rate — At R/2 throughput levels off and delay grows without bound.](../../assets/net/drawings/fig-3-42-en.svg)
 
 <a id="b10"></a>
 
@@ -86,7 +86,7 @@ The performance realized under scenario <span style="border-bottom:1px dotted cu
 
 <a id="b19"></a>
 
-![Figure 3.44: Scenario 2 performance with finite buffers](../../assets/net/pdf9803.jpg)
+![Figure 3.44 · Finite buffers and throughput — Three scenarios with output rates R/2, R/3 and R/4 at offered load R/2.](../../assets/net/drawings/fig-3-44.svg)
 
 <a id="b18"></a>
 
@@ -132,7 +132,7 @@ Having considered the case of extremely low traffic, let’s next examine the ca
 
 <a id="b29"></a>
 
-![Figure 3.46: Scenario 3 performance with finite buffers and multihop paths](../../assets/net/pdf9905.jpg)
+![Figure 3.46 · Finite buffers and multihop paths — Throughput first rises and then falls to nearly zero.](../../assets/net/drawings/fig-3-46-en.svg)
 
 <a id="b28"></a>
 

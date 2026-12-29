@@ -188,10 +188,6 @@ Now let’s look at the header lines in the example. The header line `Host: www.
 
 Having looked at an example, let’s now look at the general format of a request message, as shown in [Figure 2.8](net-2-2.md#b43). We see that the general format closely follows our earlier example. You may have noticed, however, that after the header lines (and the additional carriage return and line feed) there is an “entity body.” The entity body is empty with the `GET` method, but is used with the `POST` method. An HTTP client often uses the `POST` method when the user fills out a form—for example, when a user provides search words to a search engine. With a `POST` message, the user is still requesting a Web page from the server, but the specific contents of the Web page depend on what the user entered into the form fields. If the value of the method field is `POST`, then the entity body contains what the user entered into the form fields.
 
-<a id="b42"></a>
-
-[Figure 2.8](net-2-2.md#b43): General format of an HTTP request message
-
 <a id="b43"></a>
 
 | Message part | Field order |
@@ -200,6 +196,10 @@ Having looked at an example, let’s now look at the general format of a request
 | Header lines | header field name: `sp` value `cr` `lf`<br>…<br>header field name: `sp` value `cr` `lf` |
 | Blank line | `cr` `lf` |
 | Entity body | … |
+
+<a id="b42"></a>
+
+[Figure 2.8](net-2-2.md#b43): General format of an HTTP request message
 
 <a id="b44"></a>
 
@@ -262,10 +262,6 @@ Having looked at an example, let’s now examine the general format of a respons
 
 - `505 HTTP Version Not Supported`: The requested HTTP protocol version is not supported by the server.
 
-<a id="b57"></a>
-
-[Figure 2.9](net-2-2.md#b58): General format of an HTTP response message
-
 <a id="b58"></a>
 
 | Message part | Field order |
@@ -274,6 +270,10 @@ Having looked at an example, let’s now examine the general format of a respons
 | Header lines | header field name: `sp` value `cr` `lf`<br>…<br>header field name: `sp` value `cr` `lf` |
 | Blank line | `cr` `lf` |
 | Entity body | … |
+
+<a id="b57"></a>
+
+[Figure 2.9](net-2-2.md#b58): General format of an HTTP response message
 
 <a id="b59"></a>
 
@@ -484,10 +484,6 @@ We just learned about the evolution of the HTTP protocol, from <span style="bord
 
 Let’s try to clear this up. Strictly speaking, the Internet continues to have only two transport protocols, TCP and UDP. And in truth, QUIC is not actually a transport layer protocol, but is instead a sub-layer in the application layer that uses UDP to send and receive packets over the Internet, as shown in [Figure 2.11](net-2-2.md#b106). Hence the “UDP” in the name, Quick UDP Internet Connections (QUIC).
 
-<a id="b105"></a>
-
-[Figure 2.11](net-2-2.md#b106): a. traditional secure HTTP protocol stack; b. secure QUIC-based HTTP/3 protocol stack
-
 <a id="b106"></a>
 
 | Layer | a. | b. |
@@ -495,6 +491,10 @@ Let’s try to clear this up. Strictly speaking, the Internet continues to have 
 | Application | HTTP/2<br>TLS | HTTP/3 (HTTP/2 (slimmed) + QUIC) |
 | Transport | TCP | UDP |
 | Network | IP | IP |
+
+<a id="b105"></a>
+
+[Figure 2.11](net-2-2.md#b106): a. traditional secure HTTP protocol stack; b. secure QUIC-based HTTP/3 protocol stack
 
 <a id="b107"></a>
 

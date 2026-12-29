@@ -62,10 +62,6 @@ Informally, this property means that it is computationally infeasible for an int
 
 [Figure 8.8](net-8-3.md#b15) (top) shows that the <span data-gap="832-6">[…]</span> checksum for this message is <span data-gap="832-7">[…]</span> AC. A slightly different message (and a much more costly one for Bob) is shown in the bottom half of [Figure 8.8](net-8-3.md#b15). The messages “`IOU100.99BOB`” and “`IOU900.19BOB`” have the <em>same</em> checksum. Thus, this simple checksum algorithm violates the requirement above. Given the original data, it is simple to find another set of data with the same checksum. Clearly, for security purposes, we are going to need a more powerful hash function than a checksum.
 
-<a id="b14"></a>
-
-[Figure 8.8](net-8-3.md#b15): Initial message and fraudulent message have the same checksum!
-
 <a id="b15"></a>
 
 | Message | ASCII Representation |   |
@@ -74,6 +70,10 @@ Informally, this property means that it is computationally infeasible for an int
 | `0 0 . 9` | `30 30 2E 39` |   |
 | `9 B O B` | `39 42 4F 42` |   |
 |   | `B2 C1 D2 AC` | Checksum |
+
+<a id="b14"></a>
+
+[Figure 8.8](net-8-3.md#b15): Initial message and fraudulent message have the same checksum!
 
 <a id="b16"></a>
 

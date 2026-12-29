@@ -333,10 +333,6 @@ Note that the wireless user device in [Figure 7.25](net-7-3.md#b73) implements a
 
 The <span style="border-bottom:1px dotted currentColor" data-gap="729-1">802.11</span> frame is shown in [Figure 7.26](net-7-3.md#b77). Although it shares many similarities with an Ethernet frame, it also contains a number of fields that are specific to its use in wireless LANs. The numbers above each of the fields in the frame show the lengths of the fields in bytes; the numbers above each of the subfields in the frame control field give the subfield lengths in bits. In [Figure 7.26](net-7-3.md#b77), not all fields shown are always used, and there are additional optional fields that are not shown. Let’s now examine the fields in the frame as well as some of the more important subfields in the frame control field.
 
-<a id="b76"></a>
-
-[Figure 7.26](net-7-3.md#b77): 802.11 frame format (numbers indicate field length in bytes) and frame control field (numbers indicate subfield length in bits)
-
 <a id="b77"></a>
 
 | Frame field | Bytes |
@@ -366,6 +362,10 @@ The <span style="border-bottom:1px dotted currentColor" data-gap="729-1">802.11<
 | More data | 1 |
 | Protected | 1 |
 | +HTC/order | 1 |
+
+<a id="b76"></a>
+
+[Figure 7.26](net-7-3.md#b77): 802.11 frame format (numbers indicate field length in bytes) and frame control field (numbers indicate subfield length in bits)
 
 <a id="b78"></a>
 
@@ -523,7 +523,9 @@ Recall from [Section 7.3.1](net-7-3.md#b2) that a <strong>resource element (RE)<
 
 <a id="b111"></a>
 
-![Figure 7.29: 4G Resource Blocks](../../assets/net/pdf23129.png)
+![Figure 7.29 · 4G resource blocks — A 10 MHz channel contains 50 parallel resource blocks, each 180 kHz wide. The lower detail has twelve rows of seven resource elements.](../../assets/net/drawings/fig-7-29-en.svg)
+
+> 校注　底图小字标为 13 个子载波，实际画了 12 行、7 列。图 7.19 和本节正文的 84 个符号也与 12 × 7 相符。重绘采用 12 行。
 
 <a id="b110"></a>
 
@@ -859,7 +861,7 @@ Thousands of research papers have been written, and nearly as many MAC schedulin
 
 <a id="b191"></a>
 
-![Figure 7.37: Four MAC scheduling algorithms, measurements used](../../assets/net/pdf23625.png)
+![Figure 7.37 · Four MAC scheduling algorithms — Each scheduler receives six user queues. The four variants use round robin, the channel quality estimate, average throughput, or both estimates.](../../assets/net/drawings/fig-7-37-en.svg)
 
 <a id="b190"></a>
 

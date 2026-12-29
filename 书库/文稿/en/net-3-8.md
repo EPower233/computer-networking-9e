@@ -40,7 +40,7 @@ Let’s now take a closer look at QUIC, which will also serve as a nice culminat
 
 <a id="b9"></a>
 
-![Figure 3.57: (a) HTTP1.1 using TLS over TCP; HTTP3 using QUIC](../../assets/net/pdf10992.png)
+![Figure 3.57 · HTTP over TCP and QUIC — HTTP/1.1 has TLS over TCP. In HTTP/3 each stream has QUIC encryption and reliable data transfer, sharing congestion control above UDP.](../../assets/net/drawings/fig-3-57-en.svg)
 
 <a id="b8"></a>
 

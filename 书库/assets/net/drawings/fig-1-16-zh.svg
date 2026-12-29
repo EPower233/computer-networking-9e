@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="884" height="419" viewBox="0 0 884 419" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">ISP 和内容提供商网络的互联</title>
+<desc id="desc">图中有 8 家接入 ISP、2 家区域 ISP、2 家第一层 ISP、1 家内容提供商和 3 个互联网交换点。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<path d="M203 92L335 92" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M148 127.23L167.46 148" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M186.16 114.36L535.96 224.25" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M108.57 129.9L73.72 335.26" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M123.2 129.83L167.73 335.43" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M511 92L644 92" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M454.45 127.49L472.62 148" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M501.97 108.77L768 165.27" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M390.46 127.31L314.64 209.58" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M650.67 105.52L216 167.17" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M667.83 116.41L520 162.57" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M768.96 129.02L780.73 148" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M741.07 129.96L714.4 335.16" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M216 192.48L240.5 211.98" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M174.94 194L86.94 338.01" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M466 180.47L345.86 222.6" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M520 189.33L555.74 213.6" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M768 181.35L663.9 221.27" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M772.7 194L629.8 341.37" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M797.56 194L813.23 335.11" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360 245L524 245" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M251.1 280.81L199.74 340.33" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M282 284L282 335" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M312.9 280.81L364.26 340.33" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M571.34 280.86L520.57 340.26" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M602.31 284L602.73 335" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M633.14 280.76L685.1 340.41" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160 59C274 4 578 5 692 60" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="115" cy="92" rx="88" ry="38" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.8"/>
+<text x="115" y="98.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">第一层 ISP</text>
+<ellipse cx="423" cy="92" rx="88" ry="38" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.8"/>
+<text x="423" y="98.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">第一层 ISP</text>
+<ellipse cx="746" cy="92" rx="102" ry="38" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.8"/>
+<text x="746" y="86.51" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">内容提供商</text>
+<text x="746" y="109.73" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">（如 Google）</text>
+<g data-label="1">
+<rect x="162" y="148" width="54" height="46" rx="4" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="189" y="177.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">IXP</text>
+</g>
+<g data-label="1">
+<rect x="466" y="148" width="54" height="46" rx="4" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="493" y="177.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">IXP</text>
+</g>
+<g data-label="1">
+<rect x="768" y="148" width="54" height="46" rx="4" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="795" y="177.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">IXP</text>
+</g>
+<ellipse cx="282" cy="245" rx="78" ry="39" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.8"/>
+<text x="282" y="251.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">区域 ISP</text>
+<ellipse cx="602" cy="245" rx="78" ry="39" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.8"/>
+<text x="602" y="251.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">区域 ISP</text>
+<ellipse cx="68" cy="369" rx="46" ry="34" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.8"/>
+<text x="68" y="363.81" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">接入</text>
+<text x="68" y="385.75" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">ISP</text>
+<ellipse cx="175" cy="369" rx="46" ry="34" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.8"/>
+<text x="175" y="363.81" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">接入</text>
+<text x="175" y="385.75" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">ISP</text>
+<ellipse cx="282" cy="369" rx="46" ry="34" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.8"/>
+<text x="282" y="363.81" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">接入</text>
+<text x="282" y="385.75" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">ISP</text>
+<ellipse cx="389" cy="369" rx="46" ry="34" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.8"/>
+<text x="389" y="363.81" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">接入</text>
+<text x="389" y="385.75" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">ISP</text>
+<ellipse cx="496" cy="369" rx="46" ry="34" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.8"/>
+<text x="496" y="363.81" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">接入</text>
+<text x="496" y="385.75" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">ISP</text>
+<ellipse cx="603" cy="369" rx="46" ry="34" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.8"/>
+<text x="603" y="363.81" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">接入</text>
+<text x="603" y="385.75" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">ISP</text>
+<ellipse cx="710" cy="369" rx="46" ry="34" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.8"/>
+<text x="710" y="363.81" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">接入</text>
+<text x="710" y="385.75" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">ISP</text>
+<ellipse cx="817" cy="369" rx="46" ry="34" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.8"/>
+<text x="817" y="363.81" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">接入</text>
+<text x="817" y="385.75" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">ISP</text>
+</svg>

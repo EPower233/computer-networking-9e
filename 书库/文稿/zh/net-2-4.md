@@ -146,7 +146,7 @@ DNS 的一种简单设计是用一台 DNS 服务器保存所有映射关系。�
 
 <a id="b35"></a>
 
-![Figure 2.15: Portion of the hierarchy of DNS servers](../../assets/net/pdf5446.jpg)
+![图 2.15 · DNS 服务器的层次结构 — 根服务器下有三个顶级域分支，通往五组示例域名服务器。](../../assets/net/drawings/fig-2-15-zh.svg)
 
 <a id="b34"></a>
 
@@ -276,13 +276,13 @@ DNS 的一种简单设计是用一台 DNS 服务器保存所有映射关系。�
 
 - 附加区包含其他有用的记录。例如，对 MX 查询的回答中，回答区包含一条给出邮件服务器规范主机名的资源记录，附加区则包含一条 A 类型记录，给出该邮件服务器规范主机名对应的 IP 地址。
 
-<a id="b66"></a>
-
-[图 2.19](net-2-4.md#b67)： DNS 报文格式
-
 <a id="b67"></a>
 
 <table><tbody><tr><td>标识</td><td>标志</td><td rowspan="3">12 字节</td></tr><tr><td>问题数</td><td>回答资源记录数</td></tr><tr><td>权威资源记录数</td><td>附加资源记录数</td></tr><tr><td colspan="2">问题（问题数可变）</td><td>查询的名称和类型字段</td></tr><tr><td colspan="2">回答（资源记录数可变）</td><td>响应查询的资源记录</td></tr><tr><td colspan="2">权威（资源记录数可变）</td><td>权威服务器的记录</td></tr><tr><td colspan="2">附加信息（资源记录数可变）</td><td>可能用到的其他“有帮助的”信息</td></tr></tbody></table>
+
+<a id="b66"></a>
+
+[图 2.19](net-2-4.md#b67)： DNS 报文格式
 
 <a id="b68"></a>
 

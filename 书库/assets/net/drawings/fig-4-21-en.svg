@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="446" viewBox="0 0 752 446" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Hierarchical addressing and route aggregation</title>
+<desc id="desc">Fly-By-Night-ISP aggregates eight prefixes as 200.23.16.0/20. ISPs-R-Us announces 199.31.0.0/16.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker></defs>
+<path d="M179 57C209 57 211 164 256 164" fill="none" stroke="var(--edge)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="21" y="25" width="158" height="64" rx="6" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="100" y="50.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--sub)">Organization 0</text>
+<text x="100" y="74.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">200.23.16.0/23</text>
+<path d="M179 207C209 207 211 164 256 164" fill="none" stroke="var(--edge)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="21" y="175" width="158" height="64" rx="6" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="100" y="200.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--sub)">Organization 2</text>
+<text x="100" y="224.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">200.23.20.0/23</text>
+<path d="M179 307C209 307 211 164 256 164" fill="none" stroke="var(--edge)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="21" y="275" width="158" height="64" rx="6" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="100" y="300.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--sub)">Organization 7</text>
+<text x="100" y="324.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">200.23.30.0/23</text>
+<path d="M179 132C209 132 211 164 256 164" fill="none" stroke="var(--edge)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="21" y="100" width="158" height="64" rx="6" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="100" y="125.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--sub)">Organization 1</text>
+<text x="100" y="149.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">200.23.18.0/23</text>
+<circle cx="100" cy="248" r="2.15" fill="var(--minor)" stroke="none" stroke-width="1.45"/>
+<circle cx="100" cy="257" r="2.15" fill="var(--minor)" stroke="none" stroke-width="1.45"/>
+<circle cx="100" cy="266" r="2.15" fill="var(--minor)" stroke="none" stroke-width="1.45"/>
+<path d="M202 341L256 361" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M202 364L256 371" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M202 387L256 381" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M202 410L256 391" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<g data-label="1">
+<rect x="256" y="136" width="156" height="56" rx="7" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="334" y="169.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">Fly-By-Night-ISP</text>
+</g>
+<path d="M417 164L615 164" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="522" y="122.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--sub)">Route advertisement</text>
+<text x="522" y="147.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">200.23.16.0/20</text>
+<g data-label="1">
+<rect x="256" y="348" width="156" height="56" rx="7" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="334" y="381.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">ISPs-R-Us</text>
+</g>
+<path d="M417 376L615 376" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="522" y="334.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--sub)">Route advertisement</text>
+<text x="522" y="359.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">199.31.0.0/16</text>
+<g data-label="1">
+<rect x="629" y="85" width="102" height="319" rx="14" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="680" y="250.96" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)">Internet</text>
+</g>
+</svg>

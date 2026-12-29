@@ -307,7 +307,7 @@
 
 <a id="b69"></a>
 
-![Figure 4.11: FIFO queueing abstraction](../../assets/net/pdf12166.png)
+![图 4.11 · 先进先出排队模型 — 到达的分组先排队等待服务，再由链路发送。](../../assets/net/drawings/fig-4-11-zh.svg)
 
 <a id="b68"></a>
 
@@ -335,7 +335,7 @@ FIFO（也称先来先服务，即 FCFS）调度规则按照分组到达输出�
 
 <a id="b76"></a>
 
-![Figure 4.13: The priority queueing model](../../assets/net/pdf12202.jpg)
+![图 4.13 · 优先权排队 — 到达的分组先排队等待服务，再由链路发送。](../../assets/net/drawings/fig-4-13-zh.svg)
 
 <a id="b75"></a>
 
@@ -419,7 +419,7 @@ FCC 于 2015 年发布的《保护和促进开放因特网令》禁止 ISP 实�
 
 <a id="b97"></a>
 
-![Figure 4.16: Weighted fair queueing](../../assets/net/pdf12389.png)
+![图 4.16 · 加权公平排队 — 分组经分类进入三个队列，由一条链路按权重 w₁、w₂、w₃ 提供服务。](../../assets/net/drawings/fig-4-16-zh.svg)
 
 <a id="b96"></a>
 

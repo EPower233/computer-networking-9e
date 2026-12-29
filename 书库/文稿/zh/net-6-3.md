@@ -96,7 +96,7 @@
 
 <a id="b22"></a>
 
-![Figure 6.9: A four-node TDM and FDM example](../../assets/net/pdf18439.png)
+![图 6.9 · 频分复用与时分复用 — FDM 以 4 kHz 为单位划分频带。TDM 每帧四个时隙，各帧的时隙 2 供同一对发送方和接收方使用。](../../assets/net/drawings/fig-6-9-zh.svg)
 
 <a id="b21"></a>
 
@@ -349,7 +349,7 @@ Norm Abramson 是一位拥有博士学位的工程师，热爱冲浪，也对分
 <a id="b81"></a>
 
 $$
-\text{Efficiency}=\frac{1}{1+5\,d_{\mathrm{prop}}/d_{\mathrm{trans}}}
+\text{Efficiency}=\frac{1}{1+5\,\dfrac{d_{\mathrm{prop}}}{d_{\mathrm{trans}}}}
 $$
 
 <a id="b82"></a>

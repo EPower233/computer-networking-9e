@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="736" viewBox="0 0 624 736" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">基于 TCP 与 QUIC 的 HTTP</title>
+<desc id="desc">HTTP/1.1 使用 TLS 和 TCP。HTTP/3 中各个流分别使用 QUIC 加密和可靠数据传输，共享 UDP 之上的拥塞控制。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m8blue" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="var(--blue)"/></marker><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker></defs>
+<text x="313" y="40.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">(a)   在 TCP 上使用 TLS 的 HTTP/1.1</text>
+<text x="24" y="143.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--sub)" transform="rotate(-90 24 138)">应用层</text>
+<text x="24" y="284.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--sub)" transform="rotate(-90 24 279)">运输层</text>
+<rect x="45" y="59" width="254" height="158" rx="9" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<g data-label="1">
+<rect x="53" y="64" width="78" height="45" rx="3" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="92" y="81.92" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">HTTP</text>
+<text x="92" y="101.28" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">请求</text>
+</g>
+<path d="M92 112L92 121" fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)"/>
+<g data-label="1">
+<rect x="133" y="84" width="78" height="45" rx="3" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="172" y="101.92" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">HTTP</text>
+<text x="172" y="121.28" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">请求</text>
+</g>
+<path d="M172 132L172 141" fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)"/>
+<g data-label="1">
+<rect x="213" y="104" width="78" height="45" rx="3" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="252" y="121.92" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">HTTP</text>
+<text x="252" y="141.28" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">请求</text>
+</g>
+<path d="M252 152L252 161" fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)"/>
+<g data-label="1">
+<rect x="55" y="173" width="234" height="34" rx="4" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="172" y="195.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">TLS 加密</text>
+</g>
+<path d="M45 228L299 228" fill="none" stroke="var(--minor)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<g data-label="1">
+<rect x="45" y="240" width="254" height="35" rx="3" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="172" y="263.28" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">TCP RDT</text>
+</g>
+<g data-label="1">
+<rect x="45" y="279" width="254" height="35" rx="3" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="172" y="302.28" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">TCP CC</text>
+</g>
+<rect x="343" y="59" width="254" height="158" rx="9" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<g data-label="1">
+<rect x="351" y="121" width="78" height="45" rx="3" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="390" y="138.93" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">HTTP</text>
+<text x="390" y="158.28" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">请求</text>
+</g>
+<path d="M390 119L390 110" fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)"/>
+<g data-label="1">
+<rect x="431" y="101" width="78" height="45" rx="3" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="470" y="118.92" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">HTTP</text>
+<text x="470" y="138.28" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">请求</text>
+</g>
+<path d="M470 99L470 90" fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)"/>
+<g data-label="1">
+<rect x="511" y="81" width="78" height="45" rx="3" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="550" y="98.92" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">HTTP</text>
+<text x="550" y="118.28" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">请求</text>
+</g>
+<path d="M550 79L550 70" fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)"/>
+<g data-label="1">
+<rect x="353" y="173" width="234" height="34" rx="4" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="470" y="195.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">TLS 加密</text>
+</g>
+<path d="M343 228L597 228" fill="none" stroke="var(--minor)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<g data-label="1">
+<rect x="343" y="240" width="254" height="35" rx="3" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="470" y="263.28" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">TCP RDT</text>
+</g>
+<g data-label="1">
+<rect x="343" y="279" width="254" height="35" rx="3" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="470" y="302.28" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">TCP CC</text>
+</g>
+<path d="M313 277L329 277" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)" marker-start="url(#m12blue)"/>
+<text x="313" y="376.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">(b)   使用 QUIC 的 HTTP/3</text>
+<text x="24" y="518.28" text-anchor="middle" font-size="17" font-weight="600" fill="var(--sub)" transform="rotate(-90 24 512.5)">应用层</text>
+<text x="24" y="678.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--sub)" transform="rotate(-90 24 673)">运输层</text>
+<rect x="45" y="399" width="254" height="227" rx="9" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<g data-label="1">
+<rect x="53" y="409" width="78" height="45" rx="3" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="92" y="426.93" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">HTTP</text>
+<text x="92" y="446.27" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">请求</text>
+</g>
+<path d="M92 457L92 498" fill="none" stroke="var(--blue)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)"/>
+<g data-label="1">
+<rect x="53" y="507" width="78" height="44" rx="2" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="92" y="533.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">QUIC 加密</text>
+</g>
+<g data-label="1">
+<rect x="53" y="555" width="78" height="28" rx="2" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="92" y="573.76" text-anchor="middle" font-size="14" font-weight="550" fill="var(--ink)">QUIC RDT</text>
+</g>
+<g data-label="1">
+<rect x="133" y="426" width="78" height="45" rx="3" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="172" y="443.93" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">HTTP</text>
+<text x="172" y="463.27" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">请求</text>
+</g>
+<path d="M172 474L172 498" fill="none" stroke="var(--blue)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)"/>
+<g data-label="1">
+<rect x="133" y="507" width="78" height="44" rx="2" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="172" y="533.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">QUIC 加密</text>
+</g>
+<g data-label="1">
+<rect x="133" y="555" width="78" height="28" rx="2" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="172" y="573.76" text-anchor="middle" font-size="14" font-weight="550" fill="var(--ink)">QUIC RDT</text>
+</g>
+<g data-label="1">
+<rect x="213" y="443" width="78" height="45" rx="3" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="252" y="460.93" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">HTTP</text>
+<text x="252" y="480.27" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">请求</text>
+</g>
+<path d="M252 491L252 498" fill="none" stroke="var(--blue)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)"/>
+<g data-label="1">
+<rect x="213" y="507" width="78" height="44" rx="2" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="252" y="533.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">QUIC 加密</text>
+</g>
+<g data-label="1">
+<rect x="213" y="555" width="78" height="28" rx="2" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="252" y="573.76" text-anchor="middle" font-size="14" font-weight="550" fill="var(--ink)">QUIC RDT</text>
+</g>
+<g data-label="1">
+<rect x="53" y="587" width="238" height="31" rx="3" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="172" y="607.94" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">QUIC 拥塞控制</text>
+</g>
+<path d="M45 637L299 637" fill="none" stroke="var(--minor)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<g data-label="1">
+<rect x="45" y="649" width="254" height="49" rx="4" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="172" y="679.62" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">UDP</text>
+</g>
+<rect x="343" y="399" width="254" height="227" rx="9" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<g data-label="1">
+<rect x="351" y="443" width="78" height="45" rx="3" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="390" y="460.93" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">HTTP</text>
+<text x="390" y="480.27" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">请求</text>
+</g>
+<path d="M390 504L390 497" fill="none" stroke="var(--blue)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)"/>
+<g data-label="1">
+<rect x="351" y="507" width="78" height="44" rx="2" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="390" y="533.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">QUIC 加密</text>
+</g>
+<g data-label="1">
+<rect x="351" y="555" width="78" height="28" rx="2" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="390" y="573.76" text-anchor="middle" font-size="14" font-weight="550" fill="var(--ink)">QUIC RDT</text>
+</g>
+<g data-label="1">
+<rect x="431" y="426" width="78" height="45" rx="3" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="470" y="443.93" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">HTTP</text>
+<text x="470" y="463.27" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">请求</text>
+</g>
+<path d="M470 504L470 480" fill="none" stroke="var(--blue)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)"/>
+<g data-label="1">
+<rect x="431" y="507" width="78" height="44" rx="2" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="470" y="533.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">QUIC 加密</text>
+</g>
+<g data-label="1">
+<rect x="431" y="555" width="78" height="28" rx="2" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="470" y="573.76" text-anchor="middle" font-size="14" font-weight="550" fill="var(--ink)">QUIC RDT</text>
+</g>
+<g data-label="1">
+<rect x="511" y="409" width="78" height="45" rx="3" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="550" y="426.93" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">HTTP</text>
+<text x="550" y="446.27" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">请求</text>
+</g>
+<path d="M550 504L550 463" fill="none" stroke="var(--blue)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)"/>
+<g data-label="1">
+<rect x="511" y="507" width="78" height="44" rx="2" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="550" y="533.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">QUIC 加密</text>
+</g>
+<g data-label="1">
+<rect x="511" y="555" width="78" height="28" rx="2" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="550" y="573.76" text-anchor="middle" font-size="14" font-weight="550" fill="var(--ink)">QUIC RDT</text>
+</g>
+<g data-label="1">
+<rect x="351" y="587" width="238" height="31" rx="3" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="470" y="607.94" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">QUIC 拥塞控制</text>
+</g>
+<path d="M343 637L597 637" fill="none" stroke="var(--minor)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<g data-label="1">
+<rect x="343" y="649" width="254" height="49" rx="4" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="470" y="679.62" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">UDP</text>
+</g>
+<path d="M313 673L329 673" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)" marker-start="url(#m12blue)"/>
+</svg>

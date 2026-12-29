@@ -50,7 +50,7 @@
 
 <a id="b11"></a>
 
-![Figure 3.42: Congestion scenario 1: Throughput and delay as a function of host sending rate](../../assets/net/pdf9741.jpg)
+![图 3.42 · 发送速率与吞吐量、时延 — 吞吐量在 R/2 处达到上限，时延则急剧增大。](../../assets/net/drawings/fig-3-42-zh.svg)
 
 <a id="b10"></a>
 
@@ -86,7 +86,7 @@
 
 <a id="b19"></a>
 
-![Figure 3.44: Scenario 2 performance with finite buffers](../../assets/net/pdf9803.jpg)
+![Figure 3.44 · Finite buffers and throughput — Three scenarios with output rates R/2, R/3 and R/4 at offered load R/2.](../../assets/net/drawings/fig-3-44.svg)
 
 <a id="b18"></a>
 
@@ -132,7 +132,7 @@
 
 <a id="b29"></a>
 
-![Figure 3.46: Scenario 3 performance with finite buffers and multihop paths](../../assets/net/pdf9905.jpg)
+![图 3.46 · 有限缓存与多跳路径 — 吞吐量先上升，随后跌至接近零。](../../assets/net/drawings/fig-3-46-zh.svg)
 
 <a id="b28"></a>
 

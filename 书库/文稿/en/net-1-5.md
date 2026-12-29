@@ -32,7 +32,13 @@ Already, we can see some analogies here with computer networking: You are being 
 
 <a id="b7"></a>
 
-![Figure 1.23: Horizontal layering of airline functionality](../../assets/net/pdf2745.jpg)
+| Layer | Departure airport | Intermediate air-traffic control center 1 | Intermediate air-traffic control center 2 | Arrival airport |
+| --- | --- | --- | --- | --- |
+| Ticket | Ticket purchase |   |   | Ticket complaint |
+| Baggage | Baggage check |   |   | Baggage claim |
+| Gate | Gates (load) |   |   | Gates (unload) |
+| Takeoff / landing | Runway takeoff |   |   | Runway landing |
+| Airplane routing | Airplane routing | Airplane routing | Airplane routing | Airplane routing |
 
 <a id="b6"></a>
 
@@ -68,10 +74,6 @@ Protocol layering has conceptual and structural advantages \[RFC 3439\]. As we h
 
 When taken together, the protocols of the various layers are called the <strong>protocol stack</strong>. The Internet protocol stack consists of five layers: the physical, link, network, transport, and application layers, as shown in [Figure 1.24](net-1-5.md#b16). If you examine the Table of Contents, you will see that we have roughly organized this book using the layers of the Internet protocol stack. We take a <strong>top-down approach</strong>, first covering the application layer and then proceeding downward.
 
-<a id="b15"></a>
-
-[Figure 1.24](net-1-5.md#b16): The Internet protocol stack
-
 <a id="b16"></a>
 
 | Five-layer Internet protocol stack |
@@ -81,6 +83,10 @@ When taken together, the protocols of the various layers are called the <strong>
 | Network |
 | Link |
 | Physical |
+
+<a id="b15"></a>
+
+[Figure 1.24](net-1-5.md#b16): The Internet protocol stack
 
 <a id="b17"></a>
 

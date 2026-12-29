@@ -52,9 +52,15 @@ In this example, the postal service provides logical communication between the t
 
 <a id="b10"></a>
 
-$$
-\begin{aligned}\text{Application messages}&=\text{letters in envelopes}\\\text{Processes}&=\text{cousins}\\\text{Hosts (end systems)}&=\text{houses}\\\text{Transport-layer protocol}&=\text{Ann and Bill}\\\text{Network-layer protocol}&=\text{postal service (including trucks)}\end{aligned}
-$$
+<span style="border-bottom:1px dotted currentColor" data-gap="252-1">Five correspondences</span>
+
+| Network communication | Household analogy |
+| --- | --- |
+| Application messages | letters in envelopes |
+| Processes | cousins |
+| Hosts (end systems) | houses |
+| Transport-layer protocol | Ann and Bill |
+| Network-layer protocol | postal service (including trucks) |
 
 <a id="b11"></a>
 

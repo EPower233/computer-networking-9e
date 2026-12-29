@@ -16,7 +16,7 @@
 
 <a id="b3"></a>
 
-![Figure 5.3: Abstract graph model of a computer network](../../assets/net/pdf14549.jpg)
+![Figure 5.3 · Abstract graph model of a computer network — The undirected links carry ten weights.](../../assets/net/drawings/fig-5-3.svg)
 
 <a id="b2"></a>
 
@@ -161,7 +161,7 @@ LS 算法终止时，对于每个结点，我们都得到了它在从源结点�
 
 <a id="b30"></a>
 
-![Figure 5.4: Least cost path for node u](../../assets/net/native-fig-5-4.png)
+![Figure 5.4 · Least-cost paths from u — Edges u-v, u-x, x-y, y-w and y-z.](../../assets/net/drawings/fig-5-4.svg)
 
 <a id="b31"></a>
 
@@ -265,7 +265,9 @@ $$
 
 <a id="b51"></a>
 
-<span style="border-bottom:1px dotted currentColor" data-gap="495-34"><em>D</em><sub>x</sub>(<em>y</em>) = min<sub>v</sub>{<em>c</em>(<em>x</em>,<em>v</em>) + <em>D</em><sub>v</sub>(<em>y</em>)}</span>
+$$
+D_x(y)=\min_v\{c(x,v)+D_v(y)\}
+$$
 
 <a id="b52"></a>
 
@@ -427,7 +429,7 @@ $$
 
 <a id="b74"></a>
 
-![Figure 5.7: Changes in link cost](../../assets/net/pdf15340.jpg)
+![Figure 5.7 · Changes in link cost — The link from x to y changes from 4 to 1 or to 60.](../../assets/net/drawings/fig-5-7.svg)
 
 <a id="b73"></a>
 

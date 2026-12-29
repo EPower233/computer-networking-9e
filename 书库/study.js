@@ -34,9 +34,10 @@
    const order=readingOrder(s,all).filter(i=>all[i].merged==null)
    const start=Math.max(0,order.indexOf(at||0))
    const parts=order.slice(start,start+8)
+   host.dataset.section=id
    host.innerHTML=parts.map(i=>{
     const b=all[i],pair=b.z&&b.z!==b.e&&b.k!=='figure'&&b.k!=='code'
-    return '<section class="preview-item k-'+b.k+(pair?' two-texts':'')+'">'+renderPageCells(b,i)+'</section>'
+    return '<section data-i="'+i+'" class="preview-item k-'+b.k+(pair?' two-texts':'')+'">'+renderPageCells(b,i)+'</section>'
    }).join('')
    if(start+parts.length<order.length || all.some(b=>b.tab)){
     const rest=document.createElement('a')
@@ -50,8 +51,16 @@
    for(const el of host.querySelectorAll('[data-tex]')){
     el.title=en?'Enlarge formula':'放大公式'
     el.setAttribute('aria-label',el.title)
-    el.onclick=()=>openDetail(el)
-    el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}}
+   }
+   // A resize may replace column panels. Delegate zoom to the stable host.
+   host.onclick=e=>{
+    const tex=e.target.closest('[data-tex]')
+    if(tex)openDetail(tex)
+   }
+   host.onkeydown=e=>{
+    if(e.target.matches('[data-tex]')&&(e.key==='Enter'||e.key===' ')){
+     e.preventDefault();e.target.click()
+    }
    }
    fitTypography(host)
    host.removeAttribute('aria-busy')
@@ -64,7 +73,7 @@
  function adaptTables(){
   for(const view of document.querySelectorAll('#flow .k-table .table-view')){
    const grid=view.querySelector(':scope > table:only-child')
-   if(!grid||!view.clientWidth||grid.rows.length<2||!grid.tHead||grid.tHead.rows.length!==1||
+   if(!grid||grid.dataset.layout||!view.clientWidth||grid.rows.length<2||!grid.tHead||grid.tHead.rows.length!==1||
       grid.tBodies.length!==1||grid.tFoot||grid.matches('[class]:not([class=""])')||
       grid.querySelector('[rowspan],[colspan],svg,img,table,pre,.ln,.instruction,[data-display="1"]'))continue
    const header=[...grid.tHead.rows[0].cells]

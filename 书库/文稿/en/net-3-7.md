@@ -28,7 +28,9 @@ Let’s begin our study of TCP congestion control with “Classic” TCP, and ex
 
 <a id="b5"></a>
 
-LastByteSent – LastByteAcked &lt;=  min{cwnd,rwnd}
+$$
+\mathrm{LastByteSent}-\mathrm{LastByteAcked}\le\min\{\mathrm{cwnd},\mathrm{rwnd}\}
+$$
 
 <a id="b6"></a>
 
@@ -136,7 +138,7 @@ Having delved into the details of slow start, congestion avoidance, and fast rec
 
 <a id="b31"></a>
 
-![Figure 3.51: Additive-increase, multiplicative-decrease (AIMD) congestion control](../../assets/net/pdf10404.jpg)
+![Figure 3.51 · Additive increase and multiplicative decrease — The congestion window grows linearly and drops approximately by half at each loss.](../../assets/net/drawings/fig-3-51-en.svg)
 
 <a id="b30"></a>
 

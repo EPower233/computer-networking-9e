@@ -120,13 +120,13 @@ Having taken a brief look at the TCP connection, let’s examine the TCP segment
 
 - The <strong>flag field</strong> contains <span style="border-bottom:1px dotted currentColor" data-gap="311-1">8 bits</span>. The <strong>ACK bit</strong> is used to indicate that the value carried in the acknowledgment field is valid; that is, the segment contains an acknowledgment for a segment that has been successfully received. The <strong>RST</strong>, <strong>SYN</strong>, and <strong>FIN</strong> bits are used for connection setup and teardown, as we <span style="border-bottom:1px dotted currentColor" data-gap="311-3">will see later in this section. CWR and ECE are used for explicit congestion notification. When set to 1, the PSH bit tells the receiver to pass the data to the upper layer immediately. URG indicates that the sending application has marked some data as urgent. The 16-bit urgent data pointer identifies the end of the urgent data, and TCP notifies the receiving application.</span>
 
-<a id="b26"></a>
-
-[Figure 3.28](net-3-5.md#b27): TCP segment structure
-
 <a id="b27"></a>
 
 <table><caption>32 bits</caption><tbody><tr><td>Source port #</td><td>Dest. port #</td></tr><tr><td colspan="2">Sequence number</td></tr><tr><td colspan="2">Acknowledgment number</td></tr><tr><td>Header length · Unused<br><code>CWR</code> <code>ECE</code> <code>URG</code> <code>ACK</code> <code>PSH</code> <code>RST</code> <code>SYN</code> <code>FIN</code></td><td>Receive window</td></tr><tr><td>Internet checksum</td><td>Urgent data pointer</td></tr><tr><td colspan="2">Options</td></tr><tr><td colspan="2">Data</td></tr></tbody></table>
+
+<a id="b26"></a>
+
+[Figure 3.28](net-3-5.md#b27): TCP segment structure
 
 <a id="b28"></a>
 
@@ -148,7 +148,7 @@ TCP views data as an unstructured, but ordered, stream of bytes. TCP’s use of 
 
 <a id="b33"></a>
 
-![Figure 3.29: Dividing file data into TCP segments](../../assets/net/pdf8800.png)
+![Figure 3.29 · TCP file segments — A 500,000-byte file starts at byte 0. The first segment starts at 0 and the second covers bytes 1,000 to 1,999. The last byte is 499,999.](../../assets/net/drawings/fig-3-29-en.svg)
 
 <a id="b32"></a>
 
@@ -232,7 +232,9 @@ Obviously, the `SampleRTT` values will fluctuate from segment to segment due to 
 
 <a id="b52"></a>
 
-EstimatedRTT = (1 - α) · EstimatedRTT + α · SampleRTT
+$$
+\mathrm{EstimatedRTT}=(1-\alpha)\cdot \mathrm{EstimatedRTT}+\alpha\cdot \mathrm{SampleRTT}
+$$
 
 <a id="b53"></a>
 
@@ -242,7 +244,9 @@ The formula above is written in the form of a programming-language statement—t
 
 <a id="b54"></a>
 
-EstimatedRTT = 0.875 · EstimatedRTT + 0.125 · SampleRTT
+$$
+\mathrm{EstimatedRTT}=0.875\cdot \mathrm{EstimatedRTT}+0.125\cdot \mathrm{SampleRTT}
+$$
 
 <a id="b55"></a>
 
@@ -266,7 +270,9 @@ In addition to having an estimate of the RTT, it is also valuable to have a meas
 
 <a id="b60"></a>
 
-DevRTT = (1 - β) · DevRTT + β · | SampleRTT - EstimatedRTT |
+$$
+\mathrm{DevRTT}=(1-\beta)\cdot \mathrm{DevRTT}+\beta\cdot\lvert \mathrm{SampleRTT}-\mathrm{EstimatedRTT}\rvert
+$$
 
 <a id="b61"></a>
 
@@ -284,7 +290,9 @@ Given values of `EstimatedRTT` and `DevRTT`, what value should be used for TCP�
 
 <a id="b64"></a>
 
-TimeoutInterval = EstimatedRTT + 4 · DevRTT
+$$
+\mathrm{TimeoutInterval}=\mathrm{EstimatedRTT}+4\cdot \mathrm{DevRTT}
+$$
 
 <a id="b65"></a>
 
@@ -473,7 +481,9 @@ Because TCP is not permitted to overflow the allocated buffer, we must have
 
 <a id="b102"></a>
 
-LastByteRcvd – LastByteRead ≤ RcvBuffer
+$$
+\mathrm{LastByteRcvd}-\mathrm{LastByteRead}\le \mathrm{RcvBuffer}
+$$
 
 <a id="b103"></a>
 
@@ -481,7 +491,9 @@ The receive window, denoted `rwnd` is set to the amount of spare room in the buf
 
 <a id="b104"></a>
 
-rwnd = RcvBuffer – \[LastByteRcvd – LastByteRead\]
+$$
+\mathrm{rwnd}=\mathrm{RcvBuffer}-[\mathrm{LastByteRcvd}-\mathrm{LastByteRead}]
+$$
 
 <a id="b105"></a>
 
@@ -489,7 +501,7 @@ Because the spare room changes with time, `rwnd` is dynamic. The variable `rwnd`
 
 <a id="b107"></a>
 
-![Figure 3.36: The receive window (rwnd) and the receive buffer (RcvBuffer)](../../assets/net/pdf9380.png)
+![Figure 3.36 · Receive window and receive buffer — rwnd is the free part of RcvBuffer. Data arrives from IP and is delivered to the application process.](../../assets/net/drawings/fig-3-36-en.svg)
 
 <a id="b106"></a>
 
@@ -505,7 +517,9 @@ Host A in turn keeps track of two variables, `LastByteSent` and `LastByteAcked`,
 
 <a id="b110"></a>
 
-LastByteSent – LastByteAcked ≤ rwnd
+$$
+\mathrm{LastByteSent}-\mathrm{LastByteAcked}\le \mathrm{rwnd}
+$$
 
 <a id="b111"></a>
 
@@ -617,7 +631,7 @@ Our discussion above has assumed that both the client and server are prepared to
 
 <a id="b137"></a>
 
-We’ve seen in our discussion of TCP’s three-way handshake that a server allocates and initializes connection variables and buffers in response to a received SYN. The server then sends a SYNACK in response, and awaits an ACK segment from the client. If the client does not send an ACK to complete the third step of this <span data-gap="337-5">[…]</span>-way handshake, eventually (often after a minute or more) the server will terminate the half-open connection and reclaim the allocated resources.
+We’ve seen in our discussion of TCP’s three-way handshake that a server allocates and initializes connection variables and buffers in response to a received SYN. The server then sends a SYNACK in response, and awaits an ACK segment from the client. If the client does not send an ACK to complete the third step of this <span style="border-bottom:1px dotted currentColor" data-gap="337-5">3</span>-way handshake, eventually (often after a minute or more) the server will terminate the half-open connection and reclaim the allocated resources.
 
 <a id="b138"></a>
 

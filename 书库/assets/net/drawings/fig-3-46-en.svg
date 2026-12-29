@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="491" height="363" viewBox="0 0 491 363" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Finite buffers and multihop paths</title>
+<desc id="desc">Throughput first rises and then falls to nearly zero.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<path d="M83 25V300H467" fill="none" stroke="var(--ink)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M77 54L83 54" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="60.46" text-anchor="middle" font-size="19" font-weight="400" fill="var(--ink)" class="math">R/2</text>
+<text x="31" y="180.48" text-anchor="middle" font-size="22" font-weight="500" fill="var(--ink)" class="math">λ</text>
+<text x="52" y="184.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">out</text>
+<text x="263" y="337.48" text-anchor="middle" font-size="22" font-weight="500" fill="var(--ink)" class="math">λ′</text>
+<text x="284" y="341.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">in</text>
+<path d="M84 299C149 229 233 132 288 137C352 140 326 245 385 281Q407 300 464 295" fill="none" stroke="var(--blue)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

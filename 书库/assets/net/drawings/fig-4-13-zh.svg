@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="336" viewBox="0 0 640 336" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">优先权排队</title>
+<desc id="desc">到达的分组先排队等待服务，再由链路发送。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker></defs>
+<text x="65" y="120.81" text-anchor="middle" font-size="17" font-weight="550" fill="var(--sub)">到达分组</text>
+<text x="65" y="142.75" text-anchor="middle" font-size="17" font-weight="550" fill="var(--sub)">分类</text>
+<path d="M108 151.0L137 64V272L108 185.0Z" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21 161L94 161" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M517 161L610 161" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M21 175L94 175" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M517 175L610 175" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="258" y="37.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">高优先级队列（等待区）</text>
+<path d="M142 106L156 106" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<rect x="170" y="66" width="22" height="80" rx="0" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="192" y="66" width="22" height="80" rx="0" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="214" y="66" width="22" height="80" rx="0" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="236" y="66" width="22" height="80" rx="0" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="258" y="66" width="22" height="80" rx="0" fill="var(--lilac)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="280" y="66" width="22" height="80" rx="0" fill="var(--lilac)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="302" y="66" width="22" height="80" rx="0" fill="var(--lilac)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="324" y="66" width="22" height="80" rx="0" fill="var(--lilac)" stroke="var(--edge)" stroke-width="1.45"/>
+<path d="M346 106L416.99 144.27" fill="none" stroke="var(--edge)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="258" y="309.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">低优先级队列（等待区）</text>
+<path d="M142 230L156 230" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<rect x="170" y="190" width="22" height="80" rx="0" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="192" y="190" width="22" height="80" rx="0" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="214" y="190" width="22" height="80" rx="0" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="236" y="190" width="22" height="80" rx="0" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="258" y="190" width="22" height="80" rx="0" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="280" y="190" width="22" height="80" rx="0" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="302" y="190" width="22" height="80" rx="0" fill="var(--rose)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="324" y="190" width="22" height="80" rx="0" fill="var(--rose)" stroke="var(--edge)" stroke-width="1.45"/>
+<path d="M346 230L416.99 191.73" fill="none" stroke="var(--edge)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="461" cy="168" r="50" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.7"/>
+<text x="461" y="174.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--blue)">链路</text>
+<text x="461" y="252.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--sub)">（服务器）</text>
+<text x="568" y="137.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--sub)">离开</text>
+</svg>

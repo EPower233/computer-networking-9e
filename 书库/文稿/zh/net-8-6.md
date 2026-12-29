@@ -140,7 +140,7 @@ You are encouraged to walk through similar scenarios for when Trudy removes segm
 
 <a id="b34"></a>
 
-![Figure 8.25: Record format for almost-TLS](../../assets/net/pdf27302.jpg)
+<table><thead><tr><th>类型</th><th>版本</th><th>长度</th><th>数据</th><th>HMAC</th></tr></thead><tbody><tr><td colspan="3"></td><td colspan="2">用 <i>E</i><sub>B</sub> 加密</td></tr></tbody></table>
 
 <a id="b33"></a>
 

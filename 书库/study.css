@@ -20,7 +20,7 @@
 .preview-item .katex-display{margin:.35em auto}
 .preview-item .table-view{overflow:auto}
 .preview-item table{border-collapse:collapse}
-.preview-item :is(td,th){border:1px solid var(--line);padding:4px 8px}
+.preview-item :is(td,th){padding:4px 8px}
 [data-mode=zh] .preview-item.two-texts>.en,[data-mode=en] .preview-item.two-texts>.cn{display:none}
 [data-mode=bi] .preview-item.two-texts>.en+.cn,[data-mode=bi] .preview-item.two-texts>.cn+.en{margin-top:.45em;color:var(--dim)}
 #flow .table-view table[data-records]{display:block;min-width:0;max-width:100%;width:100%;font-size:1em}
@@ -61,5 +61,13 @@
 #media .math-source{border-top:1px solid var(--line);padding:12px 18px;font:14px/1.6 var(--sans);white-space:normal;max-height:20vh;overflow:auto;flex:none;color:var(--dim)}
 #flow .restored[data-empty]{display:block;min-height:1.2em;border:none}
 #flow .restored[data-tex]{border-bottom:1px dotted var(--dim)}
-#flow .restored.tex-display{display:block;text-decoration:none;max-width:100%;overflow-x:auto;position:relative;border:none}
+#flow .restored.tex-display{display:block;text-decoration:none;max-width:100%;overflow:visible;position:relative;border:none}
 #flow .restored.tex-display::after{display:block;content:'';width:1.6em;margin:0 auto .3em;border-bottom:1px dotted var(--dim)}
+
+/* On very narrow phones give a preview at least the text measure of the
+   page behind it. Preserve the reader's chosen font and all table cells. */
+@media (max-width: 460px) {
+  #modal.answer-sheet { width: calc(100vw - 8px); max-width: calc(100vw - 8px); }
+  #modal.answer-sheet .dialog-b { padding-inline: 8px; }
+  #modal.answer-sheet .answer-actions { padding-inline: 12px; }
+}

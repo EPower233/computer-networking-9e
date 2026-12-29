@@ -32,10 +32,6 @@ Let’s begin our study of MPLS by considering the format of a link-layer frame 
 
 > 中文第 8 版第 348 页　（仅供参校）第 8 版图 6-28 所示的 MPLS 首部中，标签后的实验字段占 3 比特。
 
-<a id="b6"></a>
-
-[Figure 6.28](net-6-5.md#b7): MPLS header: Located between link- and network-layer headers
-
 <a id="b7"></a>
 
 | Frame | MPLS header fields |
@@ -44,6 +40,10 @@ Let’s begin our study of MPLS by considering the format of a link-layer frame 
 | MPLS header | Label · Exp · S · TTL |
 | IP header |   |
 | Remainder of link-layer frame |   |
+
+<a id="b6"></a>
+
+[Figure 6.28](net-6-5.md#b7): MPLS header: Located between link- and network-layer headers
 
 <a id="b8"></a>
 

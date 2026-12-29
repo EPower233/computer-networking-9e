@@ -6,15 +6,23 @@ let menu,contents,toc,outline,modal,media,outlineHome
 // Separate project sites share their GitHub Pages origin. Keep both HTML
 // entry points in the same directory on one key and preserve offline data.
 const settingsName='epower:cs-library:1'+(location.protocol==='file:'?'':':'+new URL('.',location.href).pathname)
-const defaults={mode:'zh',size:16,leading:1.75,face:'sans',width:'standard',tone:'day',nav:true,margin:true,spots:{},recent:{},marks:{},last:null,zoom:1}
+const defaults={mode:'zh',size:17,leading:1.86,face:'sans',width:'standard',tone:'day',nav:true,margin:true,spots:{},recent:{},marks:{},last:null,zoom:1}
 let opts={...defaults}
 try {Object.assign(opts,JSON.parse(localStorage.getItem(settingsName)||'{}'))}catch(e){}
 if(!opts.pressVersion){
  if(opts.size===18&&opts.leading===1.85&&opts.face==='serif'){
-  opts.size=16;opts.leading=1.75;opts.face='sans'
+  opts.size=defaults.size;opts.leading=defaults.leading;opts.face='sans'
   if(opts.mode==='bi')opts.mode='zh'
  }
  opts.pressVersion=2
+}
+// Bring forward the previous stock setting only. Keep custom reading choices.
+if(opts.pressVersion===2){
+ if(opts.size===16&&opts.leading===1.75&&opts.face==='sans'){
+  opts.size=defaults.size;opts.leading=defaults.leading
+ }
+ if(opts.leading===1.85)opts.leading=1.86
+ opts.pressVersion=3
 }
 let memoryWarning=false
 function save(){try{localStorage.setItem(settingsName,JSON.stringify(opts))}catch(e){if(!memoryWarning){memoryWarning=true;toast('此浏览器暂不允许保存本地阅读记录')}}}
@@ -479,7 +487,7 @@ function diagramTable(b,i){
  const cn=opts.mode!=='en',bi=opts.mode==='bi',t=b.tab
  const body=bi?pairedTable(t.z,t.e):cell(cn?t.z:t.e,'table',cn?'zh-Hans':'en')
  const btns=bi?`<button data-act="copy-tab:${i}:zh">${ic('copy',14)} 中文</button><button data-act="copy-tab:${i}:en">${ic('copy',14)} EN</button>`:`<button data-act="copy-tab:${i}:${cn?'zh':'en'}">${ic('copy',14)} 复制 Markdown</button>`
- return `<details class="diagram-tables"><summary>${ic('right',15)}${cn?'图中表格':'Data from the figure'} · ${t.n}</summary><div class="block-tools">${bi?'<span>复制 Markdown</span>':''}<div class="push"></div>${btns}</div><div class="data-cells">${body}</div></details>`
+ return `<details class="diagram-tables"><summary>${ic('right',15)}${t.e.includes('class="transitions"')?(cn?'状态转移表':'Transitions'):cn?'图中表格':'Data from the figure'} · ${t.n}</summary><div class="block-tools">${bi?'<span>复制 Markdown</span>':''}<div class="push"></div>${btns}</div><div class="data-cells">${body}</div></details>`
 }
 // Each translated drawing follows its own choice while its section is cached.
 const figureLanguages=new WeakMap()
@@ -550,11 +558,13 @@ function overflowHints(){
  if(!current)return
  fitTypography(contents)
  window.adaptBookTables?.()
- const jobs=$$('.k-table,.k-code',contents).map(row=>[row,$$('.table-view,pre',row).find(x=>x.clientWidth)])
- const wide=jobs.map(([,x])=>!!x&&x.scrollWidth>x.clientWidth+2)
+ const preview=modal.open&&modal.querySelector('.preview-body')
+ if(preview?.clientWidth)fitTypography(preview)
+ const jobs=$$('.k-table,.k-code',contents)
+ const wide=jobs.map(row=>$$('.table-view,pre',row).some(x=>x.clientWidth&&x.scrollWidth>x.clientWidth+2))
  const formulas=$$('.eq-pan,.production.steps,.k-math .cell',contents)
  const scrollable=formulas.map(x=>x.clientWidth&&x.scrollWidth>x.clientWidth+2)
- jobs.forEach(([row],i)=>row.classList.toggle('scrollable',wide[i]))
+ jobs.forEach((row,i)=>row.classList.toggle('scrollable',wide[i]))
  formulas.forEach((pane,i)=>{
   const pan=Boolean(scrollable[i]);pane.classList.toggle('pan',pan)
   if(pan){
@@ -652,7 +662,7 @@ function sectionHTML(s,rows){
  ${btn('mark:0','mark','为本节做书签','chapter-pin'+(opts.marks[s.id+':0']?' saved':''))}</div>
  ${gap?`<div class="micro-warning">${ic('info',15)}<button data-act="about">${shelf.noRaw?'原版第 9 版底本存在局部缺字或缺式，无法确证处以 〔…〕 标注。':'原件有缺字或缺式。点 〔…〕 查看相应原页。'}</button></div>`:''}
  <div class="lang-head"><span>中文新译</span><span>English</span></div>
- <div id="flow">${view}</div>
+ <div id="flow" data-section="${safe(s.id)}">${view}</div>
  <nav class="pager">${nextCard(prev,true)}${nextCard(next,false)}</nav>
  <div class="end"><a href="#book/${key}/${vol}">${ic('list',16)} 返回目录</a><button data-act="top">回到页首 ↑</button></div>
  </article>`
@@ -833,7 +843,7 @@ function showPrefs(){
  popup('阅读设置',`<div class="pref"><span>正文字号</span><div class="size-step">${btn('size:-1','minus','缩小字号')}<b>${opts.size}</b>${btn('size:1','plus','增大字号')}</div></div>
  ${row('正文语言','mode',['中文','English','对照'],['zh','en','bi'])}
  ${row('字体','face',['衬线','无衬线'],['serif','sans'])}
- ${row('行距','leading',['紧凑','标准','舒展','宽松'],[1.58,1.75,1.85,2.08])}
+ ${row('行距','leading',['紧凑','适中','标准','宽松'],[1.58,1.75,1.86,2.08])}
  ${row('栏宽','width',['窄','标准','宽'],['narrow','standard','broad'])}
  ${row('纸色','tone',['白昼','暖纸','深色'],['day','cream','dark'])}
  ${row('边注','margin',['展开','折叠'],[true,false])}
@@ -1079,7 +1089,7 @@ function openDetail(source){
  }else{
   const cells=$$('.table-view',source).filter(el=>el.clientWidth)
   for(const cell of cells){
-   const copy=cell.cloneNode(true)
+   const copy=window.bookTables?.fullCopy(cell)||cell.cloneNode(true)
    copy.removeAttribute('tabindex')
    for(const node of $$('[id]',copy))node.removeAttribute('id')
    for(const node of $$('table',copy)){delete node.dataset.fit;delete node.dataset.records;node.style.removeProperty('--table-font')}
@@ -1370,6 +1380,12 @@ document.addEventListener('keydown',e=>{
   if(media.move&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();media.move(e.key==='ArrowLeft'?-1:1)}
   if(['ArrowLeft','ArrowRight'].includes(e.key)&&media.classList.contains('source')){e.preventDefault();act(e.key==='ArrowLeft'?'prev-page':'next-page')}
   if(['+','=','-','0'].includes(e.key)&&!e.ctrlKey)zoomBy(e.key==='-'?-1:e.key==='0'?0:1)
+  return
+ }
+ const mathPan=tgt?.closest('.tex-display.tex-pan')?.querySelector('.katex-display')
+ if(mathPan&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault()
+  mathPan.scrollLeft+=(e.key==='ArrowLeft'?-1:1)*Math.max(60,mathPan.clientWidth*.72)
   return
  }
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search();return}

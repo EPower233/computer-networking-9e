@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="304" viewBox="0 0 750 304" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Finite buffers and throughput</title>
+<desc id="desc">Three scenarios with output rates R/2, R/3 and R/4 at offered load R/2.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<path d="M76 22V230h169" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M76 56h160V236" fill="none" stroke="var(--rust)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="28" y="189.48" text-anchor="middle" font-size="22" font-weight="500" fill="var(--ink)" class="math">λ</text>
+<text x="49" y="193.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">out</text>
+<text x="141" y="274.48" text-anchor="middle" font-size="22" font-weight="500" fill="var(--ink)" class="math">λ′</text>
+<text x="162" y="278.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">in</text>
+<text x="39" y="274.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--sub)">(a)</text>
+<text x="236" y="258.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)" class="math">R/2</text>
+<text x="46" y="61.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)" class="math">R/2</text>
+<path d="M76 229L236 56" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M318 22V230h169" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M318 56h160V236" fill="none" stroke="var(--rust)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="270" y="189.48" text-anchor="middle" font-size="22" font-weight="500" fill="var(--ink)" class="math">λ</text>
+<text x="291" y="193.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">out</text>
+<text x="383" y="274.48" text-anchor="middle" font-size="22" font-weight="500" fill="var(--ink)" class="math">λ′</text>
+<text x="404" y="278.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">in</text>
+<text x="281" y="274.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--sub)">(b)</text>
+<text x="478" y="258.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)" class="math">R/2</text>
+<text x="288" y="61.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)" class="math">R/2</text>
+<path d="M318 114L478 114" fill="none" stroke="var(--rust)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="288" y="119.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)" class="math">R/3</text>
+<path d="M318 229Q438 128 478 114" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560 22V230h169" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560 56h160V236" fill="none" stroke="var(--rust)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="512" y="189.48" text-anchor="middle" font-size="22" font-weight="500" fill="var(--ink)" class="math">λ</text>
+<text x="533" y="193.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">out</text>
+<text x="625" y="274.48" text-anchor="middle" font-size="22" font-weight="500" fill="var(--ink)" class="math">λ′</text>
+<text x="646" y="278.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">in</text>
+<text x="523" y="274.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--sub)">(c)</text>
+<text x="720" y="258.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)" class="math">R/2</text>
+<text x="530" y="61.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)" class="math">R/2</text>
+<path d="M560 143L720 143" fill="none" stroke="var(--rust)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="530" y="148.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)" class="math">R/4</text>
+<path d="M560 229L720 143" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

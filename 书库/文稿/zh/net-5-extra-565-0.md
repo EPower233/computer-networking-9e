@@ -14,7 +14,7 @@
 
 <a id="b2"></a>
 
-![Network diagram](../../assets/net/pdf17589.jpg)
+![Four-node network — Nodes 0 and 2 are joined by a diagonal edge of cost 3.](../../assets/net/drawings/exercise-network.svg)
 
 <a id="b3"></a>
 

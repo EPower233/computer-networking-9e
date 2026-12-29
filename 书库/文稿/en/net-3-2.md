@@ -40,13 +40,13 @@ Now that we understand the roles of transport-layer multiplexing and demultiplex
 
 > 中文第 8 版第 142 页　旧版把端口号写作 16 比特整数，范围为 0 至 65535。其中 0 至 1023 为周知端口号，举例包括 HTTP 的 80 和 FTP 的 21。
 
-<a id="b8"></a>
-
-[Figure 3.3](net-3-2.md#b9): Source and destination port-number fields in a transport-layer segment
-
 <a id="b9"></a>
 
 <table><caption>32 bits</caption><tbody><tr><td>Source port #</td><td>Dest. port #</td></tr><tr><td colspan="2">Other header fields</td></tr><tr><td colspan="2">Application data (message)</td></tr></tbody></table>
+
+<a id="b8"></a>
+
+[Figure 3.3](net-3-2.md#b9): Source and destination port-number fields in a transport-layer segment
 
 <a id="b10"></a>
 
