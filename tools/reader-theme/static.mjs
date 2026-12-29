@@ -110,7 +110,7 @@ ${s?`<nav aria-label="${en?'Reading':'阅读'}">
 <a href="${home}">${en?'Contents':'全书目录'}</a>
 ${hasOutline?`<a class="local" href="#outline">${en?'On this page':'本节目录'}</a>`:''}
 <a class="switch" lang="${en?'zh-Hans':'en'}" href="../${alternate(lang)}/${s.id}.html">${en?'中文':'English'}</a>
-</nav>`:'<span class="edition">静态阅读版 · HTML edition</span>'}
+</nav>`:'<span class="edition">无脚本版 · No JavaScript</span>'}
 </div></header>`
 }
 

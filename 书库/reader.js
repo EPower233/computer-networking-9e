@@ -233,7 +233,7 @@ function bookHome(k){
    </nav>
    ${vols.length>1?`<nav class="folio-extras" aria-label="分册目录"><h2>配套资料</h2>${vols.filter(v=>v!==k).map(volume).join('')}</nav>`:''}
   </div>
-  <footer class="shelf-foot"><button data-act="marks">${ic('mark',16)} 书签与笔记</button><div class="record-nav"><a href="书库/静态/index.html">静态版</a><button data-act="about">版本说明</button><a href="校对记录.html">校对记录 ${ic('right',14)}</a></div></footer>
+  <footer class="shelf-foot"><button data-act="marks">${ic('mark',16)} 书签与笔记</button><div class="record-nav"><a href="书库/静态/index.html" title="逐节阅读和打印，不依赖 JavaScript">无脚本版</a><button data-act="about">版本说明</button><a href="校对记录.html">校对记录 ${ic('right',14)}</a></div></footer>
  </main>`
  for(const button of $$('.guide-entry button',contents)){
   button.onclick=()=>{
@@ -261,7 +261,7 @@ function shelfView(){
     ${prev?`<a class="last-read" href="${jump(prev.id,spot.i)}">${safe(prev.t)}</a>`:''}
   </article>`
  }).join('')}</div>
- <footer class="shelf-foot"><span>${ic('book',17)} 英文原版与中文新译</span><div class="record-nav"><a href="书库/静态/index.html">静态版</a><button data-act="about">版本说明</button><a href="校对记录.html">校对记录 ${ic('right',14)}</a></div></footer></div>`
+ <footer class="shelf-foot"><span>${ic('book',17)} 英文原版与中文新译</span><div class="record-nav"><a href="书库/静态/index.html" title="逐节阅读和打印，不依赖 JavaScript">无脚本版</a><button data-act="about">版本说明</button><a href="校对记录.html">校对记录 ${ic('right',14)}</a></div></footer></div>`
 }
 
 
@@ -880,12 +880,12 @@ function staticURL(s,i,lang=opts.mode==='en'?'en':'zh'){
 }
 function unavailable(s,retry=false){
  const title=retry?'未能打开这节内容':s?'没有找到这个段落':'没有找到这个章节'
- const message=retry?(location.protocol==='file:'?'请检查本地书库文件是否完整，或打开静态版。':'可以重试，或先用静态版阅读本节。'):s?'段落编号不在本节范围内。可以从本节开头继续。':'这个地址没有对应的章节，可以从全书目录或搜索重新定位。'
+ const message=retry?(location.protocol==='file:'?'请检查本地书库文件是否完整，或打开无脚本版。':'可以重试，或先用无脚本版阅读本节。'):s?'段落编号不在本节范围内。可以从本节开头继续。':'这个地址没有对应的章节，可以从全书目录或搜索重新定位。'
  const primary=retry?'<button data-act="retry">重新加载本节</button>':s?`<a href="${jump(s.id)}">打开本节开头</a>`:'<button data-act="search">搜索全书</button>'
  const heading=s?`<p>${safe(label(s))}</p>`:''
  document.title=title+' · 计算机网络'
  contents.innerHTML=`<div class="error read-error" role="alert" tabindex="-1"><h2>${title}</h2>${heading}<p>${message}</p><nav>${primary}
- <a href="#book/net">全书目录</a><a href="${s?staticURL(s):'书库/静态/index.html'}">${s?'本节静态版':'静态版目录'}</a></nav></div>`
+ <a href="#book/net">全书目录</a><a href="${s?staticURL(s):'书库/静态/index.html'}">${s?'本节无脚本版':'无脚本版目录'}</a></nav></div>`
  $('.read-error',contents).focus({preventScroll:true})
 }
 async function route(event){
@@ -927,7 +927,7 @@ async function route(event){
   current=s;activeShelf=family(s.k)
   document.title=label(s)+' · '+books[activeShelf].name
   head(s);navPanel(s);outline.replaceChildren()
-  contents.innerHTML=`<p class="loading">正在打开章节…<br><a href="${staticURL(s,n)}">打开本节静态版</a></p>`
+  contents.innerHTML=`<p class="loading">正在打开章节…<br><a href="${staticURL(s,n)}">打开本节无脚本版</a></p>`
   try{
    const data=await fetchSection(s.id)
    if(task!==epoch)return
@@ -1108,7 +1108,8 @@ function about(){
  <h3>原页校注</h3><p>底本里的疑似误植保留原貌，正文旁给出校注，便于查对。发现并核对的问题可从这里定位。</p>
  <details><summary>查看 ${shelf.annotations?.length||0} 条校注</summary><ol class="advice-list">${(shelf.annotations||[]).filter(([id])=>table.has(id)).map(([id,i,p,body])=>`<li><a href="${jump(id,i)}">${safe(books[family(table.get(id).k)].name)} · ${safe(table.get(id).t)} · PDF ${p}</a><div>${safe(body)}</div></li>`).join('')}</ol></details>
  <h3>Markdown 文稿</h3><p>两种语言的分节文件位于“书库 / 文稿”，可从“目录.md”进入。普通表格可以复制为 Markdown，含跨行、跨列或颜色标记的表格保留 HTML。设置面板还可以导出当前阅读模式的整节内容。</p>
- <h3>保存与备份</h3><p>书签、笔记与进度保存在当前浏览器。网页版和离线版的记录分开保存。更换浏览器或清除数据前，可在书签面板导出书签与笔记。离线使用时请将入口文件和“书库”文件夹一起保留。</p>
+ <h3>无脚本版</h3><p>本书可以逐节打开和打印，关闭 JavaScript 也能阅读。保存进度、书签和笔记请使用当前阅读器。</p>
+ <h3>保存与备份</h3><p>书签、笔记和进度只保存在当前浏览器，不会上传到 GitHub。在线和离线阅读的记录分开保存。更换浏览器或清除数据前，可在书签面板导出书签与笔记。离线使用时请将入口文件和“书库”文件夹一起保留。</p>
  <div class="hotkeys"><span><kbd>Ctrl K</kbd> 搜索</span><span><kbd>M</kbd> 标记当前段落</span><span><kbd>←</kbd> <kbd>→</kbd> 上下节</span><span><kbd>Esc</kbd> 关闭浮层</span></div>
  </div>`,'info-box')
 }
