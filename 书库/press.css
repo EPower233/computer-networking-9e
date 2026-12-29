@@ -266,17 +266,15 @@ body.show-ol #section-panel #outline .guide-close { display: inline-grid }
 #section-panel .guide-msg { font-size: 14px }
 #section-panel .ol-wrap .exercise-guide { min-width: 0 }
 #section-panel .guide-grid a { min-height: 40px }
-.reading-panel .mobile-language { display: none }
 #vp-find .reopen-toc { display: none }
 @media(min-width:960px) {
   .reading.folded #vp-find .reopen-toc { display: inline-grid; margin-right: 10px }
 }
 @media(max-width:959px) {
-  .reading-panel .mobile-language { display: block }
 }
 /* The small margin controls float outside the text measure. */
-html[data-width=narrow] { --measure: 644px }
-html[data-width=broad] { --measure: 920px }
+html[data-width=narrow] { --measure: 644px; --paired: 1110px }
+html[data-width=broad] { --measure: 920px; --paired: 1660px }
 @media (max-width:767px) {
   :root { --size: calc(16px + var(--adjust,0px)) }
   html[data-spacing=standard] { --lh: 1.83 }
@@ -537,20 +535,19 @@ body.reading #flow { margin-top: 0; font-kerning: normal }
 .reading.folded .VPLocalNav.has-sidebar { padding-left: 0 !important }
 .VPLocalNav .container { align-items: center; justify-content: space-between }
 .reading .VPLocalNav { background: var(--page); z-index: 22 }
-.book-type-toggle {
+.book-type-toggle, .book-mark-toggle {
   display: inline-flex;
-  gap: 3px;
   align-items: center;
   justify-content: center;
-  font: 600 18px/1.35 Georgia, serif;
+  font: 600 19px/1.2 Georgia, serif;
   color: var(--vp-c-text-2);
   flex: none;
-  width: 44px;
+  width: 36px;
   height: 36px;
-  margin-left: 8px;
   border-radius: 6px;
 }
-.book-type-toggle:hover { background: var(--vp-c-bg-soft); color: var(--vp-c-brand-1) }
+:is(.book-type-toggle,.book-mark-toggle):hover { background: var(--vp-c-bg-soft); color: var(--vp-c-brand-1) }
+:is(.book-type-toggle,.book-mark-toggle):focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: -2px }
 .local-guide-toggle {
   display: flex;
   align-items: center;
@@ -570,7 +567,7 @@ body.reading #flow { margin-top: 0; font-kerning: normal }
   html:has(.local-guide-toggle) { --book-offset: calc(var(--vp-nav-height) + 66px) }
 }
 @media (max-width:959px) {
-  .book-type-toggle { margin-left: 0; order: 2; height: 44px; width: 44px }
+  .book-type-toggle, .book-mark-toggle { order: 2; height: 44px; width: 38px }
   .VPLocalNav .local-guide-toggle { padding-inline: 6px }
 }
 
@@ -701,8 +698,8 @@ body.show-ol #outline .guide-list .jump{padding-block:9px}
   background: var(--vp-c-bg);
   padding: 0;
   border: 1px solid var(--vp-c-divider);
-  width: min(390px, calc(100vw - 28px));
-  max-height: min(84dvh, 760px);
+  width: min(440px, calc(100vw - 28px));
+  max-height: min(92dvh, 880px);
   position: fixed;
   inset: 0;
   margin: auto;
@@ -710,7 +707,7 @@ body.show-ol #outline .guide-list .jump{padding-block:9px}
   box-shadow: var(--vp-shadow-4);
   overscroll-behavior-y: contain;
 }
-.reading-panel::backdrop { background: rgba(8,11,23,.48) }
+.reading-panel::backdrop { background: rgba(8,11,23,.42); backdrop-filter: blur(3px) }
 .reading-panel .dialog-h {
   position: sticky;
   inset-block-start: 0;
@@ -724,53 +721,38 @@ body.show-ol #outline .guide-list .jump{padding-block:9px}
   z-index: 1;
 }
 .reading-panel .dialog-h button { font-size: 25px; width: 38px; height: 38px }
-.reading-panel .reading-tools button {
-  width: auto;
-  padding: 0 10px;
-  font-size: 15px;
-  border-radius: 6px;
-  color: var(--vp-c-text-2);
+.reading-panel .dialog-h h2 { font-weight: 600; font-size: 15px }
+.reading-panel .dialog-b { padding: 18px 22px 20px }
+.reading-panel .dialog-h { padding: 12px 14px 12px 20px }
+.book-type .book-row > span { white-space: nowrap }
+.book-type .size-value { font-variant-numeric: tabular-nums; min-width: 24px; min-height: 32px; font-weight: 500 }
+.book-type .size-step button:disabled { opacity: .35 }
+.book-type .pick { padding: 5px 12px; color: var(--dim) }
+.book-type .pick[aria-pressed=true] { background: var(--page); color: var(--green) }
+.book-type .width-hint { font-size: 12px; color: var(--dim); margin: -4px 0 8px }
+.book-type .width-hint + .pref { border-top: 1px solid var(--line) }
+.book-type .book-actions { flex-wrap: wrap; row-gap: 9px }
+.book-type .book-actions a { font-size: 13px; color: var(--dim) }
+.book-type .tools-row > :hover { color: var(--green); text-decoration: underline; text-underline-offset: .2em }
+.book-type .tools-row button { min-height: 24px }
+#flow .advice-fold { margin-top: .72em }
+#flow .advice-fold .advice { margin-top: 0 }
+@media (max-width:767px) {
+  .book-type :is(.option-width,.width-hint) { display: none }
 }
-.reading-tools { margin-inline-start: -10px }
-.reading-panel .dialog-b { padding: 18px 20px 22px }
-.book-type .book-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; margin-top: 16px }
-.book-type .book-row > div {
-  display: flex;
-  width: 74%;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 7px;
+@media (pointer: coarse) {
+  .book-type .option-spotlight { display: none }
 }
-.book-type .book-row button { flex: 1; line-height: 38px; border-radius: 6px }
-.book-type .book-row button:disabled { opacity: .35 }
-.book-type .book-row [aria-pressed="true"] { background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); font-weight: 600 }
-.book-type .sample { font: var(--size)/var(--lh) var(--reading); text-wrap: balance }
-.book-actions {
-  margin-top: 22px;
-  padding-top: 14px;
-  border-top: 1px solid var(--vp-c-divider);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-evenly;
-  color: var(--vp-c-brand-1);
-  gap: 8px;
-  font-size: 14px;
-  line-height: 2.4;
+@media (max-width:420px) {
+  .book-type .book-row { padding: 9px 0; gap: 5px; font-size: 13px }
+  .book-type .pick { padding-inline: clamp(5px, 3.8vw - 7px, 10px); min-height: 31px }
+  .book-type .tools-row { font-size: 13px; margin-top: 10px; padding-top: 10px; gap: 8px; flex-wrap: wrap }
 }
-.book-actions button:disabled { color: var(--vp-c-text-2); cursor: progress }
-.book-actions button:hover, .book-actions a:hover { text-decoration: underline; text-underline-offset: .24em }
-
-.reading-tools { display: flex; gap: 1px }
-.reading-panel .dialog-h { flex: none }
-.reading-panel .reading-tools button { flex: none; line-height: 1.4 }
-.reading-panel .reading-tools [aria-pressed=true] { color: var(--ink); font-weight: 600 }
-.reading-panel .reading-tools button:hover, .book-type .book-row button:hover:not([aria-pressed=true]) { background: var(--pane) }
-.book-type .book-row button { padding: 0; color: var(--ink); font-size: 14px; box-shadow: none }
-.book-type .sample { overflow-wrap: anywhere }
-.book-type .more-type { margin: 12px 0 0; color: var(--dim); font-size: 13px }
-.book-type .more-type summary { width: max-content; list-style: revert; padding: 4px 0; cursor: pointer }
-.book-type .more-type[open] { color: var(--ink) }
-.book-type .more-type .book-row { margin-top: 10px }
-.book-type .book-actions { margin-top: 12px }
+@media (max-width:359px) {
+  .VPLocalNav .local-aa { width: 34px }
+  .VPLocalNav .container .local-guide-toggle { padding-inline: 3px }
+  .book-type .seg .pick { font-size: 12px }
+}
 .mark-choices { font-size: 14px; margin-bottom: 12px }
 .mark-choices p { color: var(--ink); margin-bottom: 10px }
 .mark-choices button { color: var(--green); min-height: 40px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--line) }
@@ -784,7 +766,6 @@ body.show-ol #outline .guide-list .jump{padding-block:9px}
 .reading-panel .dialog-b button:disabled { cursor: default }
 @media (max-width:390px) {
   .reading-panel .dialog-b { padding-inline: 16px }
-  .book-type .book-row button { font-size: 13px }
 }
 
 /* Search starts with relevant examples and grows only when there are results. */
@@ -903,26 +884,48 @@ body.show-ol #outline .guide-list .jump{padding-block:9px}
 @media (min-width:768px) and (max-width:959px) {
   .VPNav .VPNavBarExtra { margin-right: 0 }
 }
-@media (pointer: coarse) and (min-width:769px) and (max-width:1440px) {
-  .tk-theme-enhance__popover { left: auto !important; right: 42px !important }
+
+/* The reading width is a cap; the outer VitePress column can be narrower.
+   In that case let the wide preset reclaim some inner padding, and size
+   the narrow preset relative to the space actually available. */
+@media (min-width:768px) {
+  html[layout-mode=original][data-width=narrow] .Layout .VPDoc.has-sidebar .content-container {
+    max-width: min(86%, 644px)
+  }
+  html[layout-mode=original][data-width=broad] .Layout .VPDoc.has-sidebar {
+    padding-inline: 12px
+  }
 }
-.VPNav .tk-theme-enhance[role=button] { cursor: pointer }
-#reader-theme-panel .tk-segmented-item > input[type=radio] {
- display: block !important;
- position: absolute;
- inline-size: 1px;
- block-size: 1px;
- margin: 0;
- padding: 0;
- clip-path: inset(50%);
- pointer-events: none;
+@media (min-width:960px) {
+  html[layout-mode=original][data-width=broad] .Layout .VPDoc.has-sidebar {
+    padding-inline: 8px
+  }
+  html[layout-mode=original][data-width=broad] .Layout .VPDoc > .container > .content {
+    padding-inline: 4px
+  }
 }
-.VPNav .tk-theme-enhance[role=button]:focus-visible .tk-icon,
-#reader-theme-panel :is([role=switch],li[role=radio],input[type=range]):focus-visible,
-#reader-theme-panel label.tk-segmented-item:has(> input:focus-visible) {
- outline: 2px solid var(--vp-c-brand-1);
- outline-offset: 2px;
- border-radius: 5px;
+@media (min-width:1280px) {
+  html[layout-mode=original][data-width=broad] .Layout .VPDoc.has-sidebar {
+    padding-inline: 12px
+  }
+  html[layout-mode=original][data-width=broad] .Layout .VPDoc > .container > .content {
+    padding-inline: 8px
+  }
 }
-#reader-theme-panel { max-height: calc(100dvh - 78px); overflow-y: auto; overscroll-behavior: contain }
-#reader-theme-panel :focus-visible { scroll-margin-block: 8px }
+@media (min-width:1280px) {
+  html[data-mode=bi][layout-mode=original][data-width=narrow] body.reading .Layout .VPDoc.has-sidebar .content-container {
+    max-width: min(89%, 1110px)
+  }
+}
+/* Pins stay inside the available gutter in the wide preset. */
+@media (min-width:768px) {
+  html[data-width=broad][layout-mode=original] #flow .marginal { right: 100%; width: 18px }
+  html[data-width=broad][layout-mode=original] #flow .marginal .pin {
+    width: 18px; display: flex; align-items: center; justify-content: center
+  }
+}
+@media (min-width:768px) and (max-width:1279px) {
+  html[data-width=broad][layout-mode=original] #flow .marginal,
+  html[data-width=broad][layout-mode=original] #flow .marginal .pin { width: 12px }
+  html[data-width=broad][layout-mode=original] #flow .marginal .pin svg { width: 10px }
+}

@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url'
+import { safeTeekStorage } from './teek-storage.mjs'
 
 const here = f => fileURLToPath(new URL(f, import.meta.url))
 const normalize = id => id?.split(/[?#]/, 1)[0].replaceAll('\\', '/')
@@ -6,11 +7,17 @@ const normalize = id => id?.split(/[?#]/, 1)[0].replaceAll('\\', '/')
 // Replace the owner of Teek's hover layer at build time. Hiding that layer
 // with CSS would leave its scroll listeners and a second switch alive.
 export function readerEnhance() {
-  let hover = false, scoped = false, palette = false
+  let hover = false, scoped = false, palette = false, panel = false
   return {
     name: 'reader-enhance',
     enforce: 'pre',
     resolveId(id, importer) {
+      // Only the book button. Keep the nested question marks on hover.
+      if (id === '../../../common/popover/src/index.vue2.mjs' &&
+          normalize(importer)?.endsWith('/theme-enhance/src/index.vue2.mjs')) {
+        panel = true
+        return here('./theme/ThemePanel.vue')
+      }
       if (id === './components/spotlight-hover.vue2.mjs' &&
           normalize(importer)?.endsWith('/theme-enhance/src/spotlight.vue2.mjs')) {
         hover = true
@@ -20,6 +27,7 @@ export function readerEnhance() {
     },
     transform(source, id) {
       const file = normalize(id)
+      if (file.endsWith('/vitepress-theme-teek/es/composables/use-storage.mjs')) return safeTeekStorage(source)
       if (file.endsWith('/vitepress-theme-teek/es/components/theme/theme-enhance/src/namespace.mjs')) {
         if (!source.includes('ns.storageKey("spotlight")')) this.error('Unrecognized Teek preference keys')
         scoped = true
@@ -54,7 +62,7 @@ export function readerEnhance() {
       }
     },
     buildEnd(error) {
-      if (!error && (!hover || !scoped || !palette)) this.error('Teek changed. Check spotlight, storage and color integration.')
+      if (!error && (!hover || !scoped || !palette || !panel)) this.error('Teek changed. Check theme panel, spotlight, storage and color integration.')
     }
   }
 }

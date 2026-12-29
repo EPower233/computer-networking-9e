@@ -119,8 +119,10 @@ function apply(){
  document.body.classList.toggle('folded',!opts.nav)
  document.body.classList.toggle('notes',opts.margin)
 }
-function typeButton(cls=''){
- return `<button type="button" class="reading-aa book-type-toggle ${cls}" data-act="prefs" title="文字排版与书签" aria-label="文字排版与书签" aria-haspopup="dialog">Aa${ic('mark',14)}</button>`
+function readingButtons(local=false){
+ const cls=local?'local-aa':'open-settings'
+ return `<button type="button" class="all-marks book-mark-toggle ${cls}" data-act="marks" aria-label="书签与笔记" title="书签与笔记" aria-haspopup="dialog">${ic('mark',18)}</button>
+ <button type="button" class="reading-aa book-type-toggle ${cls}" data-act="prefs" title="阅读设置" aria-label="阅读设置" aria-haspopup="dialog">Aa</button>`
 }
 function head(s){
  const key=s?family(s.k):activeShelf
@@ -143,7 +145,9 @@ function head(s){
  <select aria-label="正文语言">${modes.map((x,i)=>`<option value="${x}" ${opts.mode===x?'selected':''}>${languages[i]}</option>`).join('')}</select></label>`}`
  const selector=$('.language-menu select')
  if(selector)selector.onchange=()=>{act('mode:'+selector.value,selector);$('.language-menu select')?.focus({preventScroll:true})}
- menu.innerHTML=s?`<div class="bar-in">${shelf.noRaw?'':`<button class="original" title="打开当前原书页" data-act="source">${ic('file',16)}<span id="current-page">${s.p}</span></button>`}${typeButton('open-settings')}</div>`:''
+ // Keep the opener mounted while the reader changes language or paper.
+ // A native dialog returns focus to this exact element on Escape.
+ if(!s||!shelf.noRaw||!menu.firstElementChild)menu.innerHTML=s?`<div class="bar-in">${shelf.noRaw?'':`<button class="original" title="打开当前原书页" data-act="source">${ic('file',16)}<span id="current-page">${s.p}</span></button>`}${readingButtons()}</div>`:''
  const vp=$('.vp-doc,.shelf-doc')
  if(vp){vp.classList.toggle('vp-doc',!!s);vp.classList.toggle('shelf-doc',!s)}
  if(window.bookRoute)window.bookRoute(s?s.id:'home')
@@ -591,7 +595,8 @@ function seeAlso(b){
  ).join('')}</div></aside>`
 }
 function rowAdvice(b,s,i){
- const note=b.note?`<aside class="advice"><b>校注</b><span>${safe(b.note)}</span>${shelf.noRaw?'':`<button data-act="page:${s.d}:${b.notePage||b.p}">${ic('file',14)} 原页 ${b.notePage||b.p}</button>`}</aside>`:''
+ let note=b.note?`<aside class="advice"><b>校注</b><span>${safe(b.note)}</span>${shelf.noRaw?'':`<button data-act="page:${s.d}:${b.notePage||b.p}">${ic('file',14)} 原页 ${b.notePage||b.p}</button>`}</aside>`:''
+ if(note&&!opts.margin)note=`<details class="aside-drop advice-fold"><summary>${ic('right',14)}<b>校注</b><span>${safe(b.note.slice(0,76))}</span></summary>${note}</details>`
  if(!b.comparison)return note
  const p=b.comparison[0][0]
  return note+`<button data-act="variant:${i}" class="witness">${ic('book',15)} 参校 · 中文第 ${shelf.versions[family(s.k)].edition} 版 · 第 ${p} 页${ic('right',13)}</button>`
@@ -760,13 +765,16 @@ function sectionHTML(s,rows){
   const shared=!trans||k==='code'||k==='figure'
   const lead=i===0||rows[i-1].p!==pg
   const saved=!!opts.marks[s.id+':'+i]
-  const inside=renderPageCells(b,i)
+  // The files include width, height and aspect ratio. Reserve each slot
+  // without putting distant illustrations ahead of the search index.
+  const rendered=renderPageCells(b,i)
+  const inside=location.protocol==='file:'?rendered:rendered.replace(/<img src=/g,'<img loading="lazy" src=')
   const mark=btn('mark:'+i,'mark',saved?'查看书签或笔记':'添加书签或笔记','pin'+(saved?' saved':''),'tabindex="-1"')
   const page=shelf.noRaw?'':`<button class="pg${lead?' visible':''}" data-act="page:${s.d}:${pg}" ${lead?'':'tabindex="-1"'} aria-label="核对 PDF 第 ${pg} 页" title="核对 PDF 第 ${pg} 页">${pg}</button>`
   const tableTools=k==='table'?(opts.mode==='bi'&&trans?`<span>复制 Markdown</span><button data-act="copy:${i}:zh">${ic('copy',14)} 中文</button><button data-act="copy:${i}:en">${ic('copy',14)} EN</button>`:`<button data-act="copy:${i}">${ic('copy',14)} 复制 Markdown</button>`):''
   const codeTools=k==='code'?`${trans?`<button class="code-switch" data-act="comment:${i}">${opts.mode==='en'?'看中文注释':'看英文注释'}</button>`:''}<button data-act="copy:${i}">${ic('copy',14)} 复制</button>`:''
   const toolbar=k==='code'||k==='table'?`<div class="block-tools"><span>${k==='code'?(key==='net'?'代码与输出':'伪代码与程序'):'表格'}</span><div class="push"></div>${tableTools}${codeTools}</div>`:''
-  const aside=k==='aside'&&!opts.margin
+  const aside=['aside','note','footnote'].includes(k)&&!opts.margin
   const title=aside?text(opts.mode==='en'?b.e:b.z||b.e):''
   const cells=`<div class="cells">${inside}</div>`
   const body=aside?`<details class="aside-drop"><summary>${ic('right',14)}<b>${opts.mode==='en'?'Note':'边注'}</b><span>${safe(title.slice(0,80))}</span></summary>${cells}</details>`:cells
@@ -818,7 +826,7 @@ function savePosition(writeHistory=true){
 function toBlock(i,flash=false,trace=''){
  const target=by('b'+(blocks[i]?.merged??i))
  if(!target){window.scrollTo(0,0);return}
- const detail=$('.aside-drop',target);if(detail)detail.open=true
+ for(const detail of $$('.aside-drop',target))detail.open=true
  const spot=/^\d+-\d+$/.test(trace)&&$$('[data-gap]',target).find(t=>t.dataset.gap===trace&&t.getClientRects().length)
  if(spot){
   spot.scrollIntoView({block:'center'})
@@ -1025,50 +1033,54 @@ function popup(title,body,style=''){
  else $('button[data-act=close]',modal)?.focus({preventScroll:true})
  $('.dialog-b',modal).scrollTop=0
 }
-// One small, keyboard-accessible panel for typography and annotations.
+// The bookmark list and the settings panel have independent toolbar triggers.
 function readerPanel(tab,html){
- const settings=tab==='prefs'
- const saved=modal.open&&modal.classList.contains('reading-panel')
- const focus=saved?document.activeElement?.dataset.act:null
- const oldScroll=saved&&modal.classList.contains(settings?'settings':'bookmarks')?$('.dialog-b',modal).scrollTop:0
- const index=opts.marks?Object.values(opts.marks).filter(v=>table.has(v.sid)).length:0
- const name=settings?'文字排版':'书签与笔记'
+ const settings=tab==='prefs',name=settings?'阅读设置':'书签与笔记'
+ const updating=modal.open&&modal.classList.contains(settings?'settings':'bookmarks')
+ const focus=updating?document.activeElement?.dataset.act:null
+ const oldScroll=updating?$('.dialog-b',modal).scrollTop:0
  modal.className='reading-panel '+(settings?'settings book-type':'bookmarks')
- modal.setAttribute('aria-label','文字排版与书签')
- modal.innerHTML=`<div class="dialog-h">
- <div class="reading-tools" role="group" aria-label="阅读工具">
- <button data-act="prefs" aria-pressed="${settings}">文字排版</button>
- <button data-act="marks" aria-pressed="${!settings}">书签${index?' · '+index:''}</button></div>
+ modal.setAttribute('aria-label',name)
+ modal.innerHTML=`<div class="dialog-h"><h2>${name}</h2>
  ${btn('close','cross','关闭','','autofocus')}</div><div class="dialog-b" role="region" aria-label="${name}">${html}</div>`
  if(!modal.open)modal.showModal()
- if(saved||!modal.contains(document.activeElement)){
+ if(updating||!modal.contains(document.activeElement)){
   const active=$$('button',modal).find(v=>v.dataset.act===focus&&!v.disabled)
-  ;(active||$('.reading-tools [aria-pressed=true]',modal)).focus({preventScroll:true})
+  ;(active||$('.dialog-h button',modal)).focus({preventScroll:true})
  }
  $('.dialog-b',modal).scrollTop=oldScroll
+}
+function currentTextSize(){
+ const flow=by('flow')
+ return flow?Math.round(parseFloat(getComputedStyle(flow).fontSize)):opts.size-(innerWidth<768?1:0)
 }
 function showPrefs(){
  if(!current)return showMarks()
  if(!modal.open&&selectedBlock()!=null)captureSelection()
- const wide=modal.open&&$('details.more-type[open]',modal)
- const row=(title,field,labels,values)=>`<div class="book-row"><span>${title}</span><div role="group" aria-label="${title}">${labels.map((v,i)=>pick('set:'+field+':'+values[i],v,opts[field]===values[i])).join('')}</div></div>`
- const b=books[family(current.k)]
- const layout=document.documentElement.getAttribute('layout-mode')
- const canMeasure=(!layout||layout==='original')&&opts.mode!=='bi'&&innerWidth>=768
- readerPanel('prefs',`<div class="sample">${safe(b.name)} · ${safe(b.extras)}<br><span lang="en">${safe(b.title)}</span></div>
- <div class="book-row"><span>字号</span><div role="group" aria-label="字号"><button data-act="size:-1" aria-label="减小字号" ${opts.size<=14?'disabled':''}>A−</button><button data-act="size:default" aria-label="默认字号">默认</button><button data-act="size:1" aria-label="增大字号" ${opts.size>=27?'disabled':''}>A+</button></div></div>
- <div class="mobile-language">${row('语言','mode',['中文','English','对照'],['zh','en','bi'])}</div>
- ${row('字体','face',['黑体','宋体'],['sans','serif'])}
+ const theme=window.readerTheme
+ const row=(title,field,labels,values,value=opts[field])=>`<div class="pref book-row option-${field}"><span>${title}</span><div class="seg" role="group" aria-label="${title}">${labels.map((v,i)=>pick('set:'+field+':'+values[i],v,value===values[i])).join('')}</div></div>`
+ const target=markTarget()
+ const displaySize=currentTextSize()
+ readerPanel('prefs',`<div class="pref book-row"><span>正文字号</span><div role="group" class="size-step" aria-label="正文字号">
+ ${btn('size:-1','minus','减小字号','',opts.size<=14?'disabled':'')}<button class="size-value" data-act="size:default" aria-label="默认字号" title="恢复默认字号">${displaySize}</button>${btn('size:1','plus','增大字号','',opts.size>=27?'disabled':'')}</div></div>
+ ${row('正文语言','mode',['中文','English','对照'],['zh','en','bi'])}
+ ${row('字体','face',['衬线','无衬线'],['serif','sans'])}
  ${row('行距','leading',['紧凑','适中','标准','宽松'],[1.58,1.75,1.86,2.12])}
- <details class="more-type" ${wide?'open':''}><summary>更多选项</summary>
+ ${row('栏宽','width',['窄','标准','宽'],['narrow','standard','broad'],theme?.custom?null:opts.width)}
+ ${theme?.custom?'<p class="width-hint">正在使用自定布局，选择栏宽可切回正文布局。</p>':''}
  ${row('纸色','tone',['白昼','暖纸','深色'],['day','cream','dark'])}
- ${canMeasure?row('行宽','width',['窄','标准','宽'],['narrow','standard','broad']):''}
+ ${row('边注','margin',['展开','折叠'],[true,false])}
+ ${theme?row('聚光灯','spotlight',['关闭','侧边','底色'],['off','aside','under'],theme.spotlight):''}
+ <div class="tools-row"><button data-act="marks">${ic('mark',15)} 书签与笔记</button>
+ ${target?`<button data-act="mark:${target.i}">${opts.marks[current.id+':'+target.i]?'编辑段落笔记':target.selected?'标记选中段落':'标记当前段落'}</button>`:''}</div>
  <div class="tools-row"><button data-act="reset">恢复默认</button><button data-act="about">版本与校对说明</button></div>
- </details>
- <div class="book-actions">
- <a href="${staticURL(current,scrollY?lastBlock:null)}" title="无脚本单页，含完整小节和图表">单页与打印版</a>
- ${ready?'<button data-act="md">导出 Markdown</button><button data-act="print">打印当前版面</button>':''}</div>`)
+ <div class="tools-row book-actions">
+ ${ready?`<button data-act="md">${ic('download',15)} 导出本节 Markdown</button><button data-act="print">打印本节</button>`:''}
+ <a href="${staticURL(current,scrollY?lastBlock:null)}" title="无脚本单页，含完整小节和图表">单页与打印版</a></div>`)
 }
+window.addEventListener('reader:theme',()=>{
+ if(booted&&modal.open&&modal.classList.contains('settings'))showPrefs()
+})
 function about(){
  const missing=(shelf.gapCount||0)-Object.keys(shelf.gaps||{}).length
  const bookCount=Object.keys(books).length
@@ -1113,20 +1125,18 @@ function search(){
  const q=by('query'),area=by('search-results')
  q.dataset.scope='all';q.focus()
  q.oninput=q.oncompositionend=e=>{
-  searchTask++;clearTimeout(q.timer)
+  searchTask++;clearTimeout(q.timer);q.timer=null
+  searchState(area,'loading')
   area.replaceChildren();by('search-status').textContent=''
   if(!e.isComposing)q.timer=setTimeout(()=>{if(q.isConnected&&modal.open)runSearch()},120)
  }
- q.onkeydown=async e=>{
-  if(e.isComposing)return
+ q.onkeydown=e=>{
+  if(e.isComposing||e.keyCode===229)return
   if(e.key==='Escape'){e.preventDefault();modal.close();return}
   if(!['Enter','ArrowDown'].includes(e.key))return
   e.preventDefault()
-  if(!area.firstElementChild){
-   const wait=runSearch(e.key==='Enter'),seq=searchTask
-   await wait
-   if(seq!==searchTask||!modal.open||!q.isConnected)return
-  }
+  // Flush the debounce, but never defer a keystroke until a download completes.
+  if(q.timer)runSearch(e.key==='Enter')
   const link=$('a',area)
   if(e.key==='Enter')link?.click();else link?.focus()
  }
@@ -1278,24 +1288,39 @@ function searchLink(hit,words,phrase){
  }
  return `<a class="hit ${family(s.k)}" href="${jump(s.id,i)}"${hint?' data-alternate':''}${direct?' data-number="'+safe(direct[0])+'"':''}><span class="hit-origin">${safe(group(s))}${tag?' · '+tag:''}</span><strong>${render(label(s))}</strong>${body}</a>`
 }
-function searchPage(area,status,items,words,phrase,summary){
- const en=opts.mode==='en',step=36,total=items.length
- area.replaceChildren()
- if(!total){
-  status.textContent=summary
-  if(!summary)area.innerHTML='<p class="empty">'+(en?'No matches found.':'没有找到匹配内容。')+'</p>'
-  return
+function searchState(area,state){
+ area.dataset.searchState=state
+ area.setAttribute('aria-busy',String(state==='loading'))
+}
+// Also used by documents.cjs so the local section matches the published index.
+function searchRows(rows){
+ const decoder=document.createElement('textarea')
+ function rich(value=''){
+  decoder.innerHTML=value
+   .replace(/<span\b[^>]*data-tex="([^"]+)"[^>]*><\/span>/g,' $1 ')
+   .replace(/<\/?(?:sup|sub|em|b|strong)>/g,'').replace(/<[^>]*>/g,' ')
+  return decoder.value.trim().replace(/\s+/g,' ')
  }
+ return rows.map(row=>[rich(row.z),rich(row.e),
+  ...(row.tab?[rich(row.tab.z),rich(row.tab.e)]:[])].join('\n').trim())
+}
+const sectionSearchCache=new WeakMap()
+function searchPage(area,status,items,words,phrase){
+ const en=opts.mode==='en',step=36
  const more=document.createElement('button')
  more.type='button';more.className='search-more'
- area.append(more)
- let shown=0
+ let shown=0,summary='',retryButton
  function append(focus){
-  const start=shown
-  const batch=items.slice(start,start+step)
-  more.insertAdjacentHTML('beforebegin',batch.map(hit=>searchLink(hit,hit.direct||words,hit.direct?.[0]||phrase)).join(''))
-  shown+=batch.length
+  const start=shown,total=items.length
+  // Growing the result set must not displace an active link or a later page.
+  if(shown<total){
+   if(!more.isConnected)area.append(more)
+   const batch=items.slice(start,focus?start+step:Math.max(step,shown))
+   more.insertAdjacentHTML('beforebegin',batch.map(hit=>searchLink(hit,hit.direct||words,hit.direct?.[0]||phrase)).join(''))
+   shown+=batch.length
+  }
   status.textContent=summary+(total>step?' · '+(en?'Showing ':'已显示 ')+shown+' / '+total:'')
+  if(retryButton)status.append(retryButton)
   if(shown===total)more.remove()
   else more.textContent=en?'Show more ('+(total-shown)+' remaining)':'加载更多（剩余 '+(total-shown)+' 条）'
   if(focus){
@@ -1304,7 +1329,19 @@ function searchPage(area,status,items,words,phrase,summary){
   }
  }
  more.onclick=()=>append(true)
- append(false)
+ return (state,message,retry)=>{
+  summary=message
+  retryButton=null
+  if(retry){
+   retryButton=document.createElement('button')
+   retryButton.type='button';retryButton.className='pick'
+   retryButton.textContent=en?'Retry':'重试'
+   retryButton.onclick=retry
+  }
+  append(false)
+  if(!items.length&&state==='ready')area.innerHTML='<p class="empty">'+(en?'No matches found.':'没有找到匹配内容。')+'</p>'
+  searchState(area,state)
+ }
 }
 function result(sid,q='',row=null,desc=''){
  const s=table.get(sid),k=family(s.k)
@@ -1331,7 +1368,7 @@ function questionHits(task,key,pinned){
 async function runSearch(activate=false){
  const seq=++searchTask,q=by('query')
  if(!q||!modal.open)return
- clearTimeout(q.timer)
+ clearTimeout(q.timer);q.timer=null
  const scope=q.dataset.scope,raw=q.value.trim(),phrase=searchFold(raw).replace(/\s+/g,' ')
  const area=by('search-results'),status=by('search-status'),en=opts.mode==='en'
  const keys=Object.keys(books)
@@ -1339,20 +1376,22 @@ async function runSearch(activate=false){
  const stale=()=>seq!==searchTask||!modal.open||!q.isConnected
  area.replaceChildren();area.scrollTop=0
  if(!phrase){
+  searchState(area,'idle')
   const examples=en?['TCP','packet switching','§3.5.1','Figure 3.27','Table 5.1']:['TCP','分组交换','§3.5.1','图 3.27','表 5.1']
   status.innerHTML=scope==='all'?`<div class="suggest">${en?'Try':'试试'}${examples.map(v=>`<button type="button" data-act="example:${safe(v)}">${safe(v)}</button>`).join('')}</div>`:safe(scope==='chapter'?group(current):label(current))
   return
  }
  const words=[...new Set(phrase.split(' '))]
- const direct=[],titles=[],body=[],target=lookupNumber(raw)
+ const items=[],titles=[],local=[],target=lookupNumber(raw)
+ const render=searchPage(area,status,items,words,phrase)
  let pinned
  if(target&&inside(table.get(target[0]))){
   const [id,i,zh,english]=target
   const number=phrase.replace(/[^\d.-]/g,'').replace(/^-?\./,'').replaceAll('-','.')
   pinned=jump(id,i)
-  direct.push({s:table.get(id),i,text:i==null?'':(en?english:zh)||english,direct:[number||phrase]})
+  items.push({s:table.get(id),i,text:i==null?'':(en?english:zh)||english,direct:[number||phrase]})
   if(activate){
-   searchPage(area,status,direct,words,phrase,en?'1 direct match':'精确定位 1 条');return
+   render('ready',en?'1 direct match':'精确定位 1 条');return
   }
  }
  function collect(list,s,i,text){
@@ -1362,30 +1401,53 @@ async function runSearch(activate=false){
   list.push({s,i,text,exact})
  }
  for(const s of routes)if(inside(s)&&keys.includes(family(s.k)))collect(titles,s,null,null)
- status.textContent=en?'Searching…':'正在检索…'
- let unavailable=false
- try{
-  await Promise.all(keys.map(k=>indexCache[k]?null:loadFile('search/'+k)))
-  if(stale())return
-  for(const k of keys){
-   for(const [id,texts] of indexCache[k]){
-    const s=table.get(id)
-    if(inside(s))texts.forEach((text,i)=>collect(body,s,i,text))
-   }
-  }
- }catch(e){
-  if(stale())return
-  unavailable=true
+ const section=current&&blocks.length===current.n?current:null
+ if(section){
+  if(!sectionSearchCache.has(blocks))sectionSearchCache.set(blocks,searchRows(blocks))
+  sectionSearchCache.get(blocks).forEach((text,i)=>collect(local,section,i,text))
  }
- const hits=[...titles,...body],exact=hits.filter(h=>h.exact)
- const items=[...direct,...exact,...hits.filter(h=>!h.exact)]
- const parts=[]
- if(direct.length)parts.push(en?'1 direct match':'精确定位 1 条')
- if(titles.length)parts.push(en?titles.length+(titles.length===1?' title':' titles'):titles.length+' 个标题')
- if(body.length)parts.push(en?body.length+(body.length===1?' paragraph':' paragraphs'):body.length+' 段正文')
- if(words.length>1&&exact.length&&exact.length<hits.length)parts.push(en?exact.length+' with exact phrase':exact.length+' 条连续匹配')
- if(unavailable)parts.push(en?'Could not load the text index.':'正文索引加载失败，请检查书库文件夹。')
- searchPage(area,status,items,words,phrase,parts.join(' · '))
+ // Apply the same ranking with a warm or cold cache. Never reorder visible hits.
+ function add(hits){
+  items.push(...hits.filter(h=>h.exact),...hits.filter(h=>!h.exact))
+ }
+ add([...titles,...local])
+ function show(state){
+  const parts=[],body=items.length-titles.length-Number(!!pinned)
+  if(pinned)parts.push(en?'1 direct match':'精确定位 1 条')
+  if(titles.length)parts.push(en?titles.length+(titles.length===1?' title':' titles'):titles.length+' 个标题')
+  if(body)parts.push(en?body+(body===1?' paragraph':' paragraphs'):body+' 段正文')
+  if(words.length>1){
+   const exact=items.filter(h=>h.exact).length
+   if(exact&&exact<titles.length+body)parts.push(en?exact+' with exact phrase':exact+' 条连续匹配')
+  }
+  if(state==='loading')parts.push(en?'Loading full text…':'正在加载全文索引…')
+  if(state==='error')parts.push(en?'Could not load the text index.':'全文索引加载失败。')
+  render(state,parts.join(' · '),state==='error'?()=>{q.focus();complete()}:null)
+ }
+ if(scope==='section'&&section){show('ready');return}
+ async function complete(){
+  const body=[]
+  try{
+   const missing=keys.filter(k=>!Array.isArray(indexCache[k]))
+   if(missing.length){
+    show('loading')
+    await Promise.all(missing.map(k=>loadFile('search/'+k)))
+    if(stale())return
+   }
+   for(const k of keys){
+    for(const [id,texts] of indexCache[k]){
+     const s=table.get(id)
+     if(s!==section&&inside(s))texts.forEach((text,i)=>collect(body,s,i,text))
+    }
+   }
+  }catch(e){
+   if(!stale())show('error')
+   return
+  }
+  add(body)
+  show('ready')
+ }
+ return complete()
 }
 function showMarks(){
  const marks=Object.values(opts.marks).sort((a,b)=>b.updated-a.updated)
@@ -1985,6 +2047,37 @@ async function copyText(s){
   popup('复制内容','<textarea id="copy-val"></textarea>');by('copy-val').value=s;by('copy-val').select()
  }
 }
+async function printSection(){
+ const flow=by('flow')
+ if(!flow||!ready)return
+ const images=$$('img',flow)
+ const pending=images.filter(img=>!img.complete)
+ if(pending.length){
+  popup('打印本节','<p id="print-wait" role="status">正在载入插图…</p><div class="tools-row"><button data-act="close">取消打印</button></div>','info-box')
+  const status=by('print-wait')
+  let count=0
+  await Promise.all(pending.map(img=>new Promise(resolve=>{
+   function done(){
+    img.removeEventListener('load',done)
+    img.removeEventListener('error',done)
+    status.textContent=`正在载入插图（${++count} / ${pending.length}）`
+    resolve()
+   }
+   if(img.complete){done();return}
+   img.addEventListener('load',done)
+   img.addEventListener('error',done)
+   img.loading='eager'
+  })))
+  if(!flow.isConnected||!modal.open||status!==by('print-wait'))return
+ }
+ const broken=images.filter(img=>!img.naturalWidth)
+ if(broken.length){
+  popup('插图未载入',`<p>有 ${broken.length} 张插图暂时无法显示。可以重试，或打印当前可见内容。</p><div class="tools-row"><button data-act="retry-print">重试</button><button data-act="print-visible">仍然打印</button></div>`,'info-box')
+  return
+ }
+ modal.close()
+ window.print()
+}
 function goSection(step){
  if(!current)return
  const target=sections[bucket(current.d)][order[current.id]+step]
@@ -2047,10 +2140,14 @@ function act(s,trigger){
   }
   case 'tone':opts.tone=opts.tone==='dark'?'day':'dark';redraw('tone');break
   case 'set':
+   if(x==='spotlight'&&window.readerTheme){window.readerTheme.spotlight=y;showPrefs();break}
+   if(x==='width')window.readerTheme?.useTextWidth()
    opts[x]=x==='leading'?Number(y):x==='margin'?y==='true':y
    redraw(x);showPrefs();break
   case 'size':opts.size=x==='default'?17:Math.max(14,Math.min(27,opts.size+Number(x)));redraw('size');showPrefs();break
-  case 'reset':opts={...defaults,pressVersion:4,mode:opts.mode,marks:opts.marks,last:opts.last,spots:opts.spots,recent:opts.recent};redraw('mode');showPrefs();break
+  case 'reset':
+   if(window.readerTheme){window.readerTheme.useTextWidth();window.readerTheme.spotlight='aside'}
+   opts={...defaults,pressVersion:4,mode:opts.mode,marks:opts.marks,last:opts.last,spots:opts.spots,recent:opts.recent};redraw('mode');showPrefs();break
   case 'search':search();break
   case 'retry':route();break
   case 'scope':
@@ -2085,7 +2182,11 @@ function act(s,trigger){
    break
   }
   case 'md':exportMD();modal.close();break
-  case 'print':modal.close();window.print();break
+  case 'print':printSection();break
+  case 'retry-print':
+   for(const img of $$('#flow img'))if(!img.naturalWidth){img.loading='eager';img.src=img.src}
+   printSection();break
+  case 'print-visible':modal.close();window.print();break
  }
 }
 document.addEventListener('click',e=>{
@@ -2147,6 +2248,12 @@ document.addEventListener('keydown',e=>{
  if(!booted||e.isComposing)return
  const tgt=e.target instanceof Element?e.target:null
  if(media.open)return mediaKeys(e)
+ if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='p'&&ready&&current){
+  if(modal.open&&(by('print-wait')||$('[data-act="retry-print"]',modal))){e.preventDefault();return}
+  if((!modal.open||modal.classList.contains('settings'))&&$$('#flow img').some(img=>!img.complete||!img.naturalWidth)){
+   e.preventDefault();printSection();return
+  }
+ }
  const mathPan=tgt?.closest('.tex-display.tex-pan')?.querySelector('.katex-display')
  if(mathPan&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&['ArrowLeft','ArrowRight'].includes(e.key)){
   e.preventDefault()
@@ -2225,6 +2332,8 @@ function holdReadingLine(before){
 }
 window.addEventListener('resize',()=>{
  if(!booted)return
+ const size=modal.open&&$('.size-value',modal)
+ if(size)size.textContent=currentTextSize()
  const before=readingLine
  const changed=ready&&current&&before&&before.width!==innerWidth&&before.row?.isConnected
  if(changed){
@@ -2295,174 +2404,16 @@ function bindReaderNavMenus(){
  window.addEventListener('hashchange',reset)
 }
 
-// Teek 1.6.3. Keep Vue's popover, transitions, focus trap, storage and inputs.
-function bindReaderThemeKeys(){
- const host=document.querySelector('.VPNavBar .content-body')
- if(!host||host.dataset.themeKeysBound)return
- host.dataset.themeKeysBound='true'
- let previous,dispose,frame=0
- function connect(){
-  frame=0
-  const trigger=host.querySelector('.tk-theme-enhance')
-  const panel=document.querySelector('#tk-popover-container .tk-theme-enhance__popover')
-  if(previous===trigger&&panel&&panel.id==='reader-theme-panel')return
-  dispose?.();previous=null
-  if(!trigger||!panel)return
-  previous=trigger
-  const controller=new AbortController()
-  const listen=(node,type,handler,options={})=>node.addEventListener(type,handler,{...options,signal:controller.signal})
-  const attr=(node,key,val)=>{if(node.getAttribute(key)!==String(val))node.setAttribute(key,String(val))}
-  panel.id='reader-theme-panel'
-  attr(panel,'role','dialog');attr(panel,'aria-label','主题增强')
-  trigger.tabIndex=0
-  attr(trigger,'role','button');attr(trigger,'aria-label','主题增强')
-  attr(trigger,'aria-haspopup','dialog');attr(trigger,'aria-controls',panel.id)
-  const radio='input[type=radio]',range='input[type=range]',sw='.tk-theme-enhance__switch',chip='.color-list > li'
-  const all=(sel,root=panel)=>Array.from(root.querySelectorAll(sel))
-  const title=e=>e.closest('.tk-theme-enhance__content > div')?.querySelector('.tk-theme-enhance__title')?.getAttribute('aria-label')
-  const percent=e=>{
-   const value=Math.ceil(e.valueAsNumber/100)+'%'
-   attr(e,'aria-valuetext',value)
-   attr(e,'aria-description','当前上限 '+value)
-  }
-  function refresh(){
-   for(const icon of all('.tk-theme-enhance__title .tk-icon,.tk-segmented-item__content'))attr(icon,'aria-hidden',true)
-   for(const group of all('fieldset.tk-segmented')){
-    const label=title(group)||'阅读设置'
-    attr(group,'aria-label',label)
-    for(const input of all(radio,group)){
-     attr(input,'name','reader-theme-'+label)
-     attr(input,'aria-label',input.closest('label').title)
-     attr(input,'tabindex',input.checked&&!input.disabled?0:-1)
-    }
-   }
-   for(const el of all(range)){
-    const label=title(el)
-    if(label){attr(el,'aria-label',label);attr(el.closest('.tk-input-slide'),'aria-label',label)}
-    percent(el)
-   }
-   for(const el of all(sw)){
-    attr(el,'role','switch');attr(el,'tabindex',0);attr(el,'aria-label','主题色扩散')
-    attr(el,'aria-checked',el.classList.contains('is-checked'))
-   }
-   for(const list of all('.color-list')){
-    attr(list,'role','radiogroup');attr(list,'aria-label',list.previousElementSibling?.textContent||'主题色板')
-    const items=all('li',list)
-    const chosen=items.find(el=>el.querySelector('.color-wrapper.is-active'))
-    for(const el of items){
-     attr(el,'role','radio');attr(el,'aria-checked',el===chosen)
-     attr(el,'tabindex',el===(chosen||items[0])?0:-1)
-    }
-   }
-  }
-  let pinned=false,tapWasOpen=null,focusFrame=0
-  const visible=()=>panel.style.display!=='none'&&!panel.classList.contains('tk-fade-linear-leave-active')
-  const hover=(el,on)=>el.dispatchEvent(new MouseEvent(on?'mouseenter':'mouseleave'))
-  const inside=node=>trigger.contains(node)||panel.contains(node)
-  let outside
-  function sync(){
-   const open=visible()
-   attr(trigger,'aria-expanded',open)
-   if(!open){outside?.abort();outside=null;return}
-   if(outside)return
-   outside=new AbortController()
-   const options={capture:true,signal:outside.signal}
-   const dismiss=e=>{if(!inside(e.target))close(false)}
-   document.addEventListener('pointerdown',dismiss,options)
-   document.addEventListener('focusin',dismiss,options)
-   document.addEventListener('keydown',e=>{
-    if(e.key!=='Escape'||e.defaultPrevented||e.isComposing||document.querySelector('dialog[open]'))return
-    e.preventDefault();e.stopPropagation();close(pinned||inside(document.activeElement))
-   },options)
-  }
-  function close(restore=false){
-   pinned=false;cancelAnimationFrame(focusFrame)
-   hover(panel,false);hover(trigger,false)
-   if(restore&&trigger.isConnected)trigger.focus({preventScroll:true})
-  }
-  function open(keyboard){
-   pinned=true;hover(trigger,true)
-   if(!keyboard)return
-   cancelAnimationFrame(focusFrame)
-   focusFrame=requestAnimationFrame(()=>{
-    if(!pinned||!visible())return
-    refresh()
-    const first=all('input[type=radio]:checked,.tk-theme-enhance__switch,.color-list [tabindex="0"]').find(el=>el.getClientRects().length)
-    first?.focus({preventScroll:true})
-
-   })
-  }
-  // With a pointer, hovering a control must not steal focus from the page.
-  listen(panel,'focus-trap.focus-after-trapped',e=>e.preventDefault())
-  listen(panel,'focus-trap.focus-after-released',e=>e.preventDefault())
-  for(const el of [trigger,panel])listen(el,'mouseleave',e=>{
-   if(e.target===el&&pinned)e.stopImmediatePropagation()
-  },{capture:true})
-  listen(trigger,'keydown',e=>{
-   if(e.isComposing||e.altKey||e.metaKey||e.ctrlKey||!['Enter',' '].includes(e.key))return
-   e.preventDefault();e.stopPropagation()
-   if(!e.repeat)open(true)
-  })
-  // Touch browsers synthesize mouseenter before click. Record intent before
-  // that sequence, suppress only Teek's touchstart toggle, then act once.
-  listen(trigger,'pointerdown',e=>{tapWasOpen=e.pointerType==='touch'?visible():null},{passive:true})
-  listen(trigger,'pointercancel',()=>{tapWasOpen=null})
-  listen(trigger,'touchstart',e=>e.stopImmediatePropagation(),{capture:true,passive:true})
-  listen(trigger,'click',e=>{
-   const was=tapWasOpen;tapWasOpen=null
-   if(was!==null){if(was)close();else open(false)}
-   else if(!e.detail)open(true)
-  })
-  // Teek's looping Tab handler sets preventScroll. Reveal off-screen
-  // controls inside the panel only, leaving the reader's scroll intact.
-  listen(panel,'focusin',e=>{
-   const target=e.target.closest('label')||e.target
-   const a=target.getBoundingClientRect(),b=panel.getBoundingClientRect()
-   if(a.top<b.top+8)panel.scrollTop+=a.top-b.top-8
-   else if(a.bottom>b.bottom-8)panel.scrollTop+=a.bottom-b.bottom+8
-  })
-  listen(panel,'input',e=>{if(e.target.matches(range))percent(e.target)})
-  listen(panel,'keydown',e=>{
-   if(e.isComposing||e.metaKey||e.ctrlKey||e.altKey)return
-   const el=e.target,key=e.key
-   if(key==='Tab')pinned=true
-   if(el.matches(range))return
-   if(el.matches(chip)&&['ArrowLeft','ArrowUp','ArrowRight','ArrowDown','Home','End'].includes(key)){
-    e.preventDefault();e.stopPropagation()
-    const list=all('li',el.parentElement),n=list.length
-    const delta=key==='ArrowLeft'||key==='ArrowUp'?-1:1
-    const next=list[key==='Home'?0:key==='End'?n-1:(list.indexOf(el)+delta+n)%n]
-    next.focus();next.click()
-   }else if((key==='Enter'&&el.matches(radio))||(['Enter',' '].includes(key)&&el.matches(sw+','+chip))){
-    e.preventDefault();e.stopPropagation()
-    if(!e.repeat)el.click()
-   }
-  })
-  const state=new MutationObserver(sync)
-  state.observe(panel,{attributes:true,attributeFilter:['style','class']})
-  const controls=new MutationObserver(refresh)
-  controls.observe(panel.querySelector('.tk-theme-enhance__content'),{subtree:true,childList:true,attributes:true,attributeFilter:['class','checked']})
-  refresh();sync()
-  listen(window,'hashchange',()=>close())
-  dispose=()=>{cancelAnimationFrame(focusFrame);outside?.abort();state.disconnect();controls.disconnect();controller.abort();dispose=null}
- }
- function schedule(){if(!frame)frame=requestAnimationFrame(connect)}
- // Vue removes and remounts the actual control at 768px. Only watch direct
- // children of this one toolbar, never the article or the document tree.
- new MutationObserver(schedule).observe(host,{childList:true})
- schedule()
-}
 function boot(){
  if(booted||!notes||!window.katex||!window.renderTypography||typeof readingOrder!=='function')return
  menu=by('bar');contents=by('content');toc=by('toc');outline=by('outline');modal=by('modal');media=by('media')
  if(!menu||!contents||!toc||!outline)return
  booted=true
  bindReaderNavMenus()
- bindReaderThemeKeys()
  const mobile=$('.VPLocalNav .container')
  if(mobile)mobile.querySelector('.menu')?.insertAdjacentHTML('afterend',`
    <button class="mobile-guide local-guide-toggle" data-act="outline" aria-controls="outline" aria-expanded="false" aria-haspopup="dialog">本节目录 ${ic('down',13)}</button>
-   ${typeButton('local-aa')}`)
+   ${readingButtons(true)}`)
  outlineHome=outline.parentElement
  bindReaderSidebar()
  const panel=by('section-panel')

@@ -22,17 +22,9 @@ async function main(){
   for(let i=0;i<ids.length;i+=8){
    const docs=await p.evaluate(async ids=>{
     const items=[]
-    const decoder=document.createElement('textarea')
-    function rich(value=''){
-     decoder.innerHTML=value
-      .replace(/<span\b[^>]*data-tex="([^"]+)"[^>]*><\/span>/g,' $1 ')
-      .replace(/<\/?(?:sup|sub|em|b|strong)>/g,'').replace(/<[^>]*>/g,' ')
-     return decoder.value.trim().replace(/\s+/g,' ')
-    }
     for(const id of ids){
      const s=table.get(id),rows=await fetchSection(id)
-     const index=rows.map(row=>[rich(row.z),rich(row.e),
-      ...(row.tab?[rich(row.tab.z),rich(row.tab.e)]:[])].join('\n').trim())
+     const index=searchRows(rows)
      items.push({id,index,order:readingOrder(s,rows),n:s.n,
       zh:mdDocument(s,rows,'zh',true),en:mdDocument(s,rows,'en',true)})
     }
