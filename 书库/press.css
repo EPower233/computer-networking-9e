@@ -364,10 +364,15 @@ body.reading #flow { margin-top: 0; font-kerning: normal }
 }
 /* Progress bar under VitePress navbar */
 #progress {
-  top: var(--vp-nav-height, 64px);
+  top: calc(var(--vp-nav-height, 64px) - 2px);
   height: 2px;
   background: var(--vp-c-brand-1);
   z-index: 35;
+  pointer-events: none;
+}
+/* On phones the tall title bar scrolls away. The sticky row starts at y=0. */
+@media screen and (max-width: 959.98px) {
+  body.reading #progress { top: 0 }
 }
 
 /* Primary buttons match VitePress brand */

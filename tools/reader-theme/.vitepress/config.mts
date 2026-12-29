@@ -20,6 +20,6 @@ export default defineConfig({
     darkModeSwitchLabel:'外观',darkModeSwitchTitle:'切换到深色模式',lightModeSwitchTitle:'切换到浅色模式',skipToContentLabel:'跳至正文',
     articleUpdate:{enabled:false},articleAnalyze:{enabled:false,imageViewer:{enabled:false}},docAnalysis:{enabled:false},docFooterComment:false,
     pageNav:false,articleShare:false, image:{enabled:false},
-    breadcrumb:{enabled:false},backTop:{enabled:false}
+    breadcrumb:{enabled:false},backTop:{enabled:false},toComment:{enabled:false}
   }
 })
