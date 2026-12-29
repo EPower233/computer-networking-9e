@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="730" height="468" viewBox="0 0 730 468" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">差错检测与纠正的应用场景</title>
+<desc id="desc">链路层首部和数据报组成数据 D，与 EDC 一起经过易出错的链路。接收方检查 D′ 和 EDC′，决定是否向上交付数据报。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker></defs>
+<path d="M130 21L130 41" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M515 41L515 25" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g data-label="1">
+<rect x="49" y="42" width="162" height="48" rx="7" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="130" y="71.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">数据报</text>
+</g>
+<g data-label="1">
+<rect x="434" y="42" width="162" height="48" rx="7" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="515" y="71.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">数据报</text>
+</g>
+<rect x="21" y="119" width="48" height="48" rx="6" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="45" y="148" text-anchor="middle" font-size="18" fill="var(--ink)">H<tspan dy="4" font-size="14">l</tspan></text>
+<path d="M45 169L45 299" fill="none" stroke="var(--blue)" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M130 92L130 299" fill="none" stroke="var(--blue)" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M20 300V289H240V300M186 289V281" fill="none" stroke="var(--sub)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="187" y="270.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">d 个数据比特</text>
+<rect x="20" y="310" width="220" height="46" rx="1" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="130" y="340.14" text-anchor="middle" font-size="21" font-weight="400" fill="var(--ink)" class="math">D</text>
+<g data-label="1">
+<rect x="240" y="310" width="90" height="46" rx="1" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="285" y="338.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">EDC</text>
+</g>
+<path d="M240 310L240 356" fill="none" stroke="var(--ink)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="405" y="310" width="220" height="46" rx="1" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="515" y="340.14" text-anchor="middle" font-size="21" font-weight="400" fill="var(--ink)" class="math">D′</text>
+<g data-label="1">
+<rect x="625" y="310" width="90" height="46" rx="1" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="670" y="338.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">EDC′</text>
+</g>
+<path d="M625 310L625 356" fill="none" stroke="var(--ink)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130 358V390Q130 405 145 405H244" fill="none" stroke="var(--blue)" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M474 405H500Q515 405 515 390V358" fill="none" stroke="var(--blue)" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M265 387H466C478 387 478 423 466 423H265Z" fill="var(--gray)" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M265 387C253 387 253 423 265 423C277 423 277 387 265 387Z" fill="var(--shade)" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="365" y="451.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">易发生比特差错的链路</text>
+<path d="M515 308L515 281" fill="none" stroke="var(--blue)" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M515 140L591 205L515 270L439 205Z" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="515" y="200.12" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">D′ 中的比特</text>
+<text x="515" y="220.76" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">都正确吗？</text>
+<path d="M515 90L515 140" fill="none" stroke="var(--blue)" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M592 205L702 205" fill="none" stroke="var(--blue)" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<circle cx="515" cy="115" r="16" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="515" y="120.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">是</text>
+<circle cx="651" cy="205" r="16" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="651" y="210.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">否</text>
+<text x="651" y="247.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">检测到差错</text>
+</svg>

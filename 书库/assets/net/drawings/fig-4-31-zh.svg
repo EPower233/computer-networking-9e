@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="414" height="448" viewBox="0 0 414 448" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">细腰形的因特网沙漏</title>
+<desc id="desc">应用与运输层的多种协议通过 IP 接入多种链路和物理介质。IP 位于沙漏的细腰。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<path d="M28 29Q26 65 49 104H365Q388 65 386 29Z" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M49 104Q82 158 132 182H282Q332 158 365 104Z" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M132 182Q190 224 132 266H282Q224 224 282 182Z" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M132 266Q82 290 49 344H365Q332 290 282 266Z" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M49 344Q26 383 28 419H386Q388 383 365 344Z" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="18" y="16" width="378" height="18" rx="9" fill="var(--shade)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="18" y="414" width="378" height="18" rx="9" fill="var(--shade)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="111" y="62.8" text-anchor="middle" font-size="20" font-weight="500" fill="var(--ink)">HTTP</text>
+<text x="198" y="62.8" text-anchor="middle" font-size="20" font-weight="500" fill="var(--ink)">SMTP</text>
+<text x="281" y="62.8" text-anchor="middle" font-size="20" font-weight="500" fill="var(--ink)">RTP</text>
+<text x="336" y="76.48" text-anchor="middle" font-size="22" font-weight="600" fill="var(--ink)">…</text>
+<text x="159" y="90.8" text-anchor="middle" font-size="20" font-weight="500" fill="var(--ink)">QUIC</text>
+<text x="242" y="90.8" text-anchor="middle" font-size="20" font-weight="500" fill="var(--ink)">DASH</text>
+<text x="161" y="149.16" text-anchor="middle" font-size="24" font-weight="550" fill="var(--ink)">TCP</text>
+<text x="251" y="149.16" text-anchor="middle" font-size="24" font-weight="550" fill="var(--ink)">UDP</text>
+<text x="207" y="232.5" text-anchor="middle" font-size="25" font-weight="650" fill="var(--ink)">IP</text>
+<text x="207" y="296.12" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">以太网   PPP   …</text>
+<text x="207" y="325.12" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">PDCP   WiFi   蓝牙</text>
+<text x="111" y="386.8" text-anchor="middle" font-size="20" font-weight="500" fill="var(--ink)">铜线</text>
+<text x="207" y="386.8" text-anchor="middle" font-size="20" font-weight="500" fill="var(--ink)">无线电</text>
+<text x="303" y="386.8" text-anchor="middle" font-size="20" font-weight="500" fill="var(--ink)">光纤</text>
+</svg>

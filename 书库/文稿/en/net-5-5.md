@@ -34,7 +34,7 @@ Four key characteristics of an SDN architecture can be identified \[Kreutz 2015\
 
 <a id="b7"></a>
 
-![Figure 5.14: Components of the SDN architecture: SDN-controlled switches, the SDN controller, network-control applications](../../assets/net/pdf16458.jpg)
+![Figure 5.14 · Components of the SDN architecture: SDN-controlled switches, the SDN controller, network-control applications — Routing, access control and load balancing use the northbound API. The controller manages five switches through the southbound API.](../../assets/net/drawings/fig-5-14-en.svg)
 
 <a id="b6"></a>
 
@@ -74,7 +74,7 @@ As noted above, the SDN control plane divides broadly into two components—the 
 
 <a id="b17"></a>
 
-![Figure 5.15: Components of an SDN controller](../../assets/net/pdf16522.jpg)
+![Figure 5.15 · Components of an SDN controller — The controller provides application abstractions, distributed network state, and communication with controlled devices.](../../assets/net/drawings/fig-5-15-en.svg)
 
 <a id="b16"></a>
 
@@ -152,7 +152,7 @@ In order to solidify our understanding of the interaction between SDN-controlled
 
 <a id="b36"></a>
 
-![Figure 5.16: SDN controller scenario: Link-state change](../../assets/net/pdf16621.jpg)
+![Figure 5.16 · SDN controller scenario: Link-state change — After s1 reports a link change, the Dijkstra application obtains updated state. OpenFlow distributes new flow rules to s1, s2 and s4, leaving s3 unchanged.](../../assets/net/drawings/fig-5-16-en.svg)
 
 <a id="b35"></a>
 
@@ -232,7 +232,7 @@ Open Network Operating System (ONOS<sup>®</sup>) \[ONOS 2025\] is an open-sourc
 
 <a id="b55"></a>
 
-![Figure 5.17: ONOS controller architecture](../../assets/net/pdf16735.jpg)
+![Figure 5.17 · ONOS controller architecture — The ONOS distributed core sits between northbound application abstractions and southbound abstractions and protocols for switches.](../../assets/net/drawings/fig-5-17-en.svg)
 
 <a id="b54"></a>
 
@@ -252,7 +252,7 @@ Orion \[Ferguson 2021\] is the second-generation SDN platform used to control Go
 
 <a id="b59"></a>
 
-![Figure 5.18: Google’s Orion SDN](../../assets/net/pdf16767.jpg)
+![Figure 5.18 · Google’s Orion SDN — Orion apps and core components share a network information base. The flow and topology managers connect to the OpenFlow front end, which exchanges messages with devices in the Orion domain.](../../assets/net/drawings/fig-5-18-en.svg)
 
 <a id="b58"></a>
 

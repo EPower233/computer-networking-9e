@@ -60,7 +60,7 @@ Consider the network shown in [Figure 5.8](net-5-4.md#b13). As we can see, this 
 
 <a id="b13"></a>
 
-![Figure 5.8: Network with three autonomous systems. AS3 includes a subnet with prefix x](../../assets/net/pdf15872.jpg)
+![Figure 5.8 · Network with three autonomous systems. AS3 includes a subnet with prefix x — AS1 connects to AS2 through 1c and 2a. AS2 connects to AS3 through 2c and 3a. Prefix x attaches to 3d.](../../assets/net/drawings/fig-5-8-en.svg)
 
 <a id="b12"></a>
 
@@ -78,7 +78,7 @@ Although the discussion in the above paragraph about advertising BGP reachabilit
 
 <a id="b17"></a>
 
-![Figure 5.9: eBGP and iBGP connections](../../assets/net/pdf15920.jpg)
+![Figure 5.9 · eBGP and iBGP connections — Each AS has a full mesh of iBGP sessions among its four routers. The eBGP sessions connect 1c to 2a and 2c to 3a.](../../assets/net/drawings/fig-5-9-en.svg)
 
 <a id="b16"></a>
 
@@ -112,7 +112,7 @@ Before addressing this critical question, we need to introduce a little more BGP
 
 <a id="b25"></a>
 
-![Figure 5.10: Network augmented with peering link between AS1 and AS3](../../assets/net/pdf15996.jpg)
+![Figure 5.10 · Network augmented with peering link between AS1 and AS3 — A peering link joins 1d and 3d. The next hops for the two routes from AS1 to x are the left interfaces of 2a and 3d.](../../assets/net/drawings/fig-5-10-en.svg)
 
 <a id="b24"></a>
 
@@ -228,7 +228,7 @@ To make our discussion concrete, let’s describe how a CDN might use IP-anycast
 
 <a id="b52"></a>
 
-![Figure 5.12: Using IP-anycast to bring users to the closest CDN server](../../assets/net/pdf16157.jpg)
+![Figure 5.12 · Using IP-anycast to bring users to the closest CDN server — CDN servers A and B both advertise 212.21.21.21. They attach to 3b and 1d respectively. AS2 learns routes from AS1 and AS4 and forwards toward the closer server B.](../../assets/net/drawings/fig-5-12-en.svg)
 
 <a id="b51"></a>
 
@@ -252,7 +252,7 @@ Let’s illustrate some of the basic concepts of BGP routing policy with a simpl
 
 <a id="b58"></a>
 
-![Figure 5.13: A simple BGP policy scenario](../../assets/net/pdf16232.jpg)
+![Figure 5.13 · A simple BGP policy scenario — Providers A, B and C interconnect. Customer W connects to A. X connects to both B and C. Y connects to C.](../../assets/net/drawings/fig-5-13-en.svg)
 
 <a id="b57"></a>
 

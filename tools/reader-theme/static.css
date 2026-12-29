@@ -246,7 +246,7 @@ footer { padding: 18px 0; border-top: 1px solid var(--rule); font-size: 14px }
 @media screen and (prefers-color-scheme: dark) {
   :root { color-scheme: dark; --paper: #1b1b1f; --ink: #e3e3df; --muted: #b4b6c1; --soft: #24252b; --rule: #393a43; --hint: #282e48; --link: #a8b1ff; --evidence: #efbc8e }
   .plate img.network-art { color-scheme: dark }
-  .plate img.paper { filter: invert(.93) hue-rotate(180deg); mix-blend-mode: screen }
+  .plate img.paper { filter: invert(1) hue-rotate(180deg) brightness(.94); mix-blend-mode: screen }
   .katex [style*="#1674af" i] { color: #80caff !important }
   .katex [style*="#cb402b" i] { color: #ff9986 !important }
   .katex [style*="#6864b6" i] { color: #c0baff !important }

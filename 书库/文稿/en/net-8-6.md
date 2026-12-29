@@ -64,7 +64,7 @@ During the handshake phase, Bob needs to (a) establish a TCP connection with Ali
 
 <a id="b14"></a>
 
-![Figure 8.24: The almost-TLS handshake, beginning with a TCP connection](../../assets/net/pdf27224.jpg)
+![Figure 8.24 · The almost-TLS handshake, beginning with a TCP connection — TCP connection, TLS hello and certificate, generation and transmission of the master secret.](../../assets/net/drawings/fig-8-24-en.svg)
 
 <a id="b13"></a>
 
@@ -188,7 +188,7 @@ Once the Client Finished message has been sent, the client can immediately send 
 
 <a id="b45"></a>
 
-![Figure 8.26: TLS 1.3 Handshake](../../assets/net/pdf27364.jpg)
+![Figure 8.26 · TLS 1.3 Handshake — TLS 1.3 handshake messages between client and server.](../../assets/net/drawings/fig-8-26-en.svg)
 
 <a id="b44"></a>
 

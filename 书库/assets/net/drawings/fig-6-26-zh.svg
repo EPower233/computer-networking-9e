@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="890" height="548" viewBox="0 0 890 548" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">互连两台 VLAN 交换机</title>
+<desc id="desc">图 a 分别用两根电缆连接端口 1 和 8、端口 16 和 1。图 b 仅用一条干线连接左侧端口 16 和右侧端口 1，同时承载两个 VLAN。右侧端口 2、3、6 属于电气工程系，端口 4、5、7 属于计算机科学系。</desc>
+<style>svg{--violet:#c5bde5;--orange:#f9ac70;--screen:#d9eabf;--chip:#b7ace3;--chip2:#87c59b}
+@media(prefers-color-scheme:dark){svg{--violet:#4d4077;--orange:#84411e;--screen:#496552;--chip:#756396;--chip2:#32755c}}svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<path d="M47 74L69.08 15H392.6L431 74Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M234.1 38.54L315.04 24.26L298.97 21.14L358.97 19.25L345.44 32.88L332.6 30.1L235.75 50.52Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M235.74 50.46L330.97 64.74L315.2 67.86L386.09 69.75L356.47 56.12L345.26 58.9L234.09 38.48Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M234.1 38.54L149.2 24.26L164.41 21.14L103.88 19.25L121.19 32.88L133.26 30.1L235.75 50.52Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M235.74 50.46L144.47 64.74L161.1 67.86L90.73 69.75L116.59 56.12L128.57 58.9L234.09 38.48Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="47" y="74" width="48" height="36" rx="0" fill="var(--violet)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="51" y="91.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--ink)">1</text>
+<rect x="47" y="110" width="48" height="36" rx="0" fill="var(--violet)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="95" y="74" width="48" height="36" rx="0" fill="var(--violet)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="95" y="110" width="48" height="36" rx="0" fill="var(--violet)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="143" y="74" width="48" height="36" rx="0" fill="var(--violet)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="143" y="110" width="48" height="36" rx="0" fill="var(--violet)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="191" y="74" width="48" height="36" rx="0" fill="var(--violet)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="191" y="110" width="48" height="36" rx="0" fill="var(--violet)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="239" y="74" width="48" height="36" rx="0" fill="var(--orange)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="239" y="110" width="48" height="36" rx="0" fill="var(--orange)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="287" y="74" width="48" height="36" rx="0" fill="var(--orange)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="287" y="110" width="48" height="36" rx="0" fill="var(--orange)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="335" y="74" width="48" height="36" rx="0" fill="var(--orange)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="335" y="110" width="48" height="36" rx="0" fill="var(--orange)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="383" y="74" width="48" height="36" rx="0" fill="var(--orange)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="383" y="110" width="48" height="36" rx="0" fill="var(--orange)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="387" y="127.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--ink)">16</text>
+<path d="M531.6 15V74.4L570 146V74Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M570 74L531.6 15H692.4L762 74Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M633.55 38.54L661.74 24.26L651.08 21.14L679.31 19.25L684.21 32.88L675.45 30.1L644.51 50.52Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M644.45 50.46L704.11 64.74L698.89 67.86L735.93 69.75L709.51 56.12L706.28 58.9L633.49 38.48Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M633.55 38.54L579.22 24.26L584.15 21.14L552.46 19.25L572.52 32.88L576.2 30.1L644.51 50.52Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M644.45 50.46L610.93 64.74L621.88 67.86L588.3 69.75L589.76 56.12L598.08 58.9L633.49 38.48Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="570" y="74" width="48" height="36" rx="0" fill="var(--orange)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="574" y="91.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--ink)">1</text>
+<rect x="570" y="110" width="48" height="36" rx="0" fill="var(--violet)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="618" y="74" width="48" height="36" rx="0" fill="var(--violet)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="618" y="110" width="48" height="36" rx="0" fill="var(--orange)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="666" y="74" width="48" height="36" rx="0" fill="var(--orange)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="666" y="110" width="48" height="36" rx="0" fill="var(--violet)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="714" y="74" width="48" height="36" rx="0" fill="var(--orange)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="714" y="110" width="48" height="36" rx="0" fill="var(--violet)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="718" y="127.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--ink)">8</text>
+<path d="M412 132H451C501 132 512 96 557 96H599" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="412" cy="132" r="3.6" fill="var(--ink)" stroke="none" stroke-width="1.45"/>
+<circle cx="599" cy="96" r="3.6" fill="var(--ink)" stroke="none" stroke-width="1.45"/>
+<path d="M76 96H37Q25 96 25 108V162Q25 176 39 176H730Q743 176 743 163V132" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="76" cy="96" r="3.6" fill="var(--ink)" stroke="none" stroke-width="1.45"/>
+<circle cx="743" cy="132" r="3.6" fill="var(--ink)" stroke="none" stroke-width="1.45"/>
+<text x="20" y="200.12" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)">a.</text>
+<path d="M47 300L69.08 241H392.6L431 300Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M234.1 264.54L315.04 250.26L298.97 247.14L358.97 245.25L345.44 258.88L332.6 256.1L235.75 276.52Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M235.74 276.46L330.97 290.74L315.2 293.86L386.09 295.75L356.47 282.12L345.26 284.9L234.09 264.48Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M234.1 264.54L149.2 250.26L164.41 247.14L103.88 245.25L121.19 258.88L133.26 256.1L235.75 276.52Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M235.74 276.46L144.47 290.74L161.1 293.86L90.73 295.75L116.59 282.12L128.57 284.9L234.09 264.48Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="47" y="300" width="48" height="36" rx="0" fill="var(--lemon)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="51" y="317.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--ink)">1</text>
+<rect x="47" y="336" width="48" height="36" rx="0" fill="var(--violet)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="51" y="353.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--ink)">2</text>
+<rect x="95" y="300" width="48" height="36" rx="0" fill="var(--violet)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="95" y="336" width="48" height="36" rx="0" fill="var(--violet)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="99" y="353.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--ink)">4</text>
+<rect x="143" y="300" width="48" height="36" rx="0" fill="var(--violet)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="143" y="336" width="48" height="36" rx="0" fill="var(--violet)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="191" y="300" width="48" height="36" rx="0" fill="var(--violet)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="191" y="336" width="48" height="36" rx="0" fill="var(--violet)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="195" y="353.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--ink)">8</text>
+<rect x="239" y="300" width="48" height="36" rx="0" fill="var(--orange)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="243" y="317.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--ink)">9</text>
+<rect x="239" y="336" width="48" height="36" rx="0" fill="var(--orange)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="243" y="353.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--ink)">10</text>
+<rect x="287" y="300" width="48" height="36" rx="0" fill="var(--orange)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="287" y="336" width="48" height="36" rx="0" fill="var(--orange)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="335" y="300" width="48" height="36" rx="0" fill="var(--orange)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="335" y="336" width="48" height="36" rx="0" fill="var(--orange)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="383" y="300" width="48" height="36" rx="0" fill="var(--orange)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="387" y="317.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--ink)">15</text>
+<rect x="383" y="336" width="48" height="36" rx="0" fill="var(--lemon)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="387" y="353.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--ink)">16</text>
+<path d="M531.6 241V300.4L570 372V300Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M570 300L531.6 241H692.4L762 300Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M633.55 264.54L661.74 250.26L651.08 247.14L679.31 245.25L684.21 258.88L675.45 256.1L644.51 276.52Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M644.45 276.46L704.11 290.74L698.89 293.86L735.93 295.75L709.51 282.12L706.28 284.9L633.49 264.48Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M633.55 264.54L579.22 250.26L584.15 247.14L552.46 245.25L572.52 258.88L576.2 256.1L644.51 276.52Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M644.45 276.46L610.93 290.74L621.88 293.86L588.3 295.75L589.76 282.12L598.08 284.9L633.49 264.48Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="570" y="300" width="48" height="36" rx="0" fill="var(--lemon)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="574" y="317.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--ink)">1</text>
+<rect x="570" y="336" width="48" height="36" rx="0" fill="var(--violet)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="574" y="353.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--ink)">2</text>
+<rect x="618" y="300" width="48" height="36" rx="0" fill="var(--violet)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="622" y="317.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--ink)">3</text>
+<rect x="618" y="336" width="48" height="36" rx="0" fill="var(--orange)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="622" y="353.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--ink)">4</text>
+<rect x="666" y="300" width="48" height="36" rx="0" fill="var(--orange)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="670" y="317.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--ink)">5</text>
+<rect x="666" y="336" width="48" height="36" rx="0" fill="var(--violet)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="670" y="353.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--ink)">6</text>
+<rect x="714" y="300" width="48" height="36" rx="0" fill="var(--orange)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="718" y="317.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--ink)">7</text>
+<rect x="714" y="336" width="48" height="36" rx="0" fill="var(--lemon)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="757" y="353.44" text-anchor="end" font-size="16" font-weight="500" fill="var(--ink)">8</text>
+<path d="M421 358H451C501 358 512 322 557 322H599" fill="none" stroke="var(--ink)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="421" cy="358" r="3.6" fill="var(--ink)" stroke="none" stroke-width="1.45"/>
+<circle cx="599" cy="322" r="3.6" fill="var(--ink)" stroke="none" stroke-width="1.45"/>
+<text x="441" y="318.44" text-anchor="start" font-size="16" font-weight="400" fill="var(--ink)">干线链路</text>
+<path d="M76 358L33 414" fill="none" stroke="var(--ink)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="76" cy="358" r="3.4" fill="var(--ink)" stroke="none" stroke-width="1.45"/>
+<g transform="translate(33 438.94) rotate(0) scale(0.86)">
+<path d="M-6 8H6L8 18H-8Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-26" y="-29" width="52" height="39" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4"/>
+<rect x="-22" y="-25" width="44" height="30" rx="1.8" fill="var(--screen)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-19 -21H-7L-19 -9Z" fill="var(--mint)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/>
+<rect x="-13" y="16" width="26" height="3" rx="1" fill="var(--gray)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-23 22H23L29 30H-29Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-20 24.6H20M-22 27.4H22" fill="none" stroke="var(--minor)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M124 358L91 414" fill="none" stroke="var(--ink)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="124" cy="358" r="3.4" fill="var(--ink)" stroke="none" stroke-width="1.45"/>
+<g transform="translate(91 438.94) rotate(0) scale(0.86)">
+<path d="M-6 8H6L8 18H-8Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-26" y="-29" width="52" height="39" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4"/>
+<rect x="-22" y="-25" width="44" height="30" rx="1.8" fill="var(--screen)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-19 -21H-7L-19 -9Z" fill="var(--mint)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/>
+<rect x="-13" y="16" width="26" height="3" rx="1" fill="var(--gray)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-23 22H23L29 30H-29Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-20 24.6H20M-22 27.4H22" fill="none" stroke="var(--minor)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M220 358L177 414" fill="none" stroke="var(--ink)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="220" cy="358" r="3.4" fill="var(--ink)" stroke="none" stroke-width="1.45"/>
+<g transform="translate(177 438.94) rotate(0) scale(0.86)">
+<path d="M-6 8H6L8 18H-8Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-26" y="-29" width="52" height="39" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4"/>
+<rect x="-22" y="-25" width="44" height="30" rx="1.8" fill="var(--screen)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-19 -21H-7L-19 -9Z" fill="var(--mint)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/>
+<rect x="-13" y="16" width="26" height="3" rx="1" fill="var(--gray)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-23 22H23L29 30H-29Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-20 24.6H20M-22 27.4H22" fill="none" stroke="var(--minor)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M276 322L248 414" fill="none" stroke="var(--ink)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="276" cy="322" r="3.4" fill="var(--ink)" stroke="none" stroke-width="1.45"/>
+<g transform="translate(248 438.94) rotate(0) scale(0.86)">
+<path d="M-6 8H6L8 18H-8Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-26" y="-29" width="52" height="39" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4"/>
+<rect x="-22" y="-25" width="44" height="30" rx="1.8" fill="var(--screen)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-19 -21H-7L-19 -9Z" fill="var(--mint)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/>
+<rect x="-13" y="16" width="26" height="3" rx="1" fill="var(--gray)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-23 22H23L29 30H-29Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-20 24.6H20M-22 27.4H22" fill="none" stroke="var(--minor)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M276 358L309 414" fill="none" stroke="var(--ink)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="276" cy="358" r="3.4" fill="var(--ink)" stroke="none" stroke-width="1.45"/>
+<g transform="translate(309 438.94) rotate(0) scale(0.86)">
+<path d="M-6 8H6L8 18H-8Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-26" y="-29" width="52" height="39" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4"/>
+<rect x="-22" y="-25" width="44" height="30" rx="1.8" fill="var(--screen)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-19 -21H-7L-19 -9Z" fill="var(--mint)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/>
+<rect x="-13" y="16" width="26" height="3" rx="1" fill="var(--gray)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-23 22H23L29 30H-29Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-20 24.6H20M-22 27.4H22" fill="none" stroke="var(--minor)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M415 322L398 414" fill="none" stroke="var(--ink)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="415" cy="322" r="3.4" fill="var(--ink)" stroke="none" stroke-width="1.45"/>
+<g transform="translate(398 438.94) rotate(0) scale(0.86)">
+<path d="M-6 8H6L8 18H-8Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-26" y="-29" width="52" height="39" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4"/>
+<rect x="-22" y="-25" width="44" height="30" rx="1.8" fill="var(--screen)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-19 -21H-7L-19 -9Z" fill="var(--mint)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/>
+<rect x="-13" y="16" width="26" height="3" rx="1" fill="var(--gray)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-23 22H23L29 30H-29Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-20 24.6H20M-22 27.4H22" fill="none" stroke="var(--minor)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M599 358L535 414" fill="none" stroke="var(--ink)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="599" cy="358" r="3.4" fill="var(--ink)" stroke="none" stroke-width="1.45"/>
+<g transform="translate(535 438.94) rotate(0) scale(0.86)">
+<path d="M-6 8H6L8 18H-8Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-26" y="-29" width="52" height="39" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4"/>
+<rect x="-22" y="-25" width="44" height="30" rx="1.8" fill="var(--screen)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-19 -21H-7L-19 -9Z" fill="var(--mint)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/>
+<rect x="-13" y="16" width="26" height="3" rx="1" fill="var(--gray)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-23 22H23L29 30H-29Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-20 24.6H20M-22 27.4H22" fill="none" stroke="var(--minor)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M655 322L595 414" fill="none" stroke="var(--ink)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="655" cy="322" r="3.4" fill="var(--ink)" stroke="none" stroke-width="1.45"/>
+<g transform="translate(595 438.94) rotate(0) scale(0.86)">
+<path d="M-6 8H6L8 18H-8Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-26" y="-29" width="52" height="39" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4"/>
+<rect x="-22" y="-25" width="44" height="30" rx="1.8" fill="var(--screen)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-19 -21H-7L-19 -9Z" fill="var(--mint)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/>
+<rect x="-13" y="16" width="26" height="3" rx="1" fill="var(--gray)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-23 22H23L29 30H-29Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-20 24.6H20M-22 27.4H22" fill="none" stroke="var(--minor)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M695 358L655 414" fill="none" stroke="var(--ink)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="695" cy="358" r="3.4" fill="var(--ink)" stroke="none" stroke-width="1.45"/>
+<g transform="translate(655 438.94) rotate(0) scale(0.86)">
+<path d="M-6 8H6L8 18H-8Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-26" y="-29" width="52" height="39" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4"/>
+<rect x="-22" y="-25" width="44" height="30" rx="1.8" fill="var(--screen)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-19 -21H-7L-19 -9Z" fill="var(--mint)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/>
+<rect x="-13" y="16" width="26" height="3" rx="1" fill="var(--gray)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-23 22H23L29 30H-29Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-20 24.6H20M-22 27.4H22" fill="none" stroke="var(--minor)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M647 358L675.16 375.92" fill="none" stroke="var(--ink)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M684.84 382.08L735 414" fill="none" stroke="var(--ink)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="647" cy="358" r="3.4" fill="var(--ink)" stroke="none" stroke-width="1.45"/>
+<g transform="translate(735 438.94) rotate(0) scale(0.86)">
+<path d="M-6 8H6L8 18H-8Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-26" y="-29" width="52" height="39" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4"/>
+<rect x="-22" y="-25" width="44" height="30" rx="1.8" fill="var(--screen)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-19 -21H-7L-19 -9Z" fill="var(--mint)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/>
+<rect x="-13" y="16" width="26" height="3" rx="1" fill="var(--gray)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-23 22H23L29 30H-29Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-20 24.6H20M-22 27.4H22" fill="none" stroke="var(--minor)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M695 322L795 414" fill="none" stroke="var(--ink)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="695" cy="322" r="3.4" fill="var(--ink)" stroke="none" stroke-width="1.45"/>
+<g transform="translate(795 438.94) rotate(0) scale(0.86)">
+<path d="M-6 8H6L8 18H-8Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-26" y="-29" width="52" height="39" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4"/>
+<rect x="-22" y="-25" width="44" height="30" rx="1.8" fill="var(--screen)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-19 -21H-7L-19 -9Z" fill="var(--mint)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/>
+<rect x="-13" y="16" width="26" height="3" rx="1" fill="var(--gray)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-23 22H23L29 30H-29Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-20 24.6H20M-22 27.4H22" fill="none" stroke="var(--minor)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M743 322L855 414" fill="none" stroke="var(--ink)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="743" cy="322" r="3.4" fill="var(--ink)" stroke="none" stroke-width="1.45"/>
+<g transform="translate(855 438.94) rotate(0) scale(0.86)">
+<path d="M-6 8H6L8 18H-8Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-26" y="-29" width="52" height="39" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4"/>
+<rect x="-22" y="-25" width="44" height="30" rx="1.8" fill="var(--screen)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-19 -21H-7L-19 -9Z" fill="var(--mint)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/>
+<rect x="-13" y="16" width="26" height="3" rx="1" fill="var(--gray)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-23 22H23L29 30H-29Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-20 24.6H20M-22 27.4H22" fill="none" stroke="var(--minor)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<circle cx="124" cy="434" r="2.9" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="134" cy="434" r="2.9" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="144" cy="434" r="2.9" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="342" cy="434" r="2.9" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="352" cy="434" r="2.9" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="362" cy="434" r="2.9" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<text x="109" y="494.1" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">电气工程系</text>
+<text x="109" y="515.1" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">（VLAN 端口 2–8）</text>
+<text x="333" y="494.1" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">计算机科学系</text>
+<text x="333" y="515.1" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">（VLAN 端口 9–15）</text>
+<text x="595" y="494.1" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">电气工程系</text>
+<text x="595" y="515.1" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">（VLAN 端口 2、3、6）</text>
+<text x="795" y="494.1" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">计算机科学系</text>
+<text x="795" y="515.1" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">（VLAN 端口 4、5、7）</text>
+<text x="20" y="536.12" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)">b.</text>
+</svg>

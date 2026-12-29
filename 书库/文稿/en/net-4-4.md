@@ -16,7 +16,7 @@ In generalized forwarding, a match-plus-action table generalizes the notion of t
 
 <a id="b3"></a>
 
-![Figure 4.28: Generalized forwarding: Each packet switch contains a match-plus-action table that is computed and distributed by a remote controller](../../assets/net/pdf13610.jpg)
+![Figure 4.28 · Generalized forwarding and local flow tables — A remote controller communicates with five packet switches. Each local flow table has headers, counters and actions. An arriving packet with header values 0100 and 1101 is forwarded on port 2.](../../assets/net/drawings/fig-4-28-en.svg)
 
 <a id="b2"></a>
 
@@ -129,7 +129,7 @@ Having now considered both the match and action components of generalized forwar
 
 <a id="b29"></a>
 
-![Figure 4.30: OpenFlow match-plus-action network with three packet switches, 6 hosts, and an OpenFlow controller](../../assets/net/pdf13852.jpg)
+![Figure 4.30 · An OpenFlow match-plus-action network — Dashed lines link the controller to the three switches. Each has four numbered interfaces to two other switches and two hosts.](../../assets/net/drawings/fig-4-30-en.svg)
 
 <a id="b28"></a>
 

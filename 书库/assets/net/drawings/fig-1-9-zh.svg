@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="748" height="292" viewBox="0 0 748 292" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">典型的家庭网络</title>
+<desc id="desc">无线接入点连接家用路由器，家用路由器再通过有线电视前端接入因特网。双向箭头表示两个方向都可以传输数据。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker></defs>
+<g transform="translate(13 14) scale(1)">
+<g transform="translate(0 0) scale(1)">
+<path d="M0 88L162.0 0L324 88v5l-8 -3V260H8V90l-8 3Z" fill="var(--gray)" stroke="var(--minor)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".48"/>
+</g>
+<g transform="translate(73 126) scale(1.08)">
+<g transform="translate(0 -25) scale(1)">
+<path d="M-11 -10Q0 -20 11 -10M-7 -6Q0 -13 7 -6M-3 -2Q0 -5 3 -2" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="1.5" r="1.5" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+</g>
+<rect x="-23" y="-20" width="46" height="31" rx="3" fill="var(--shade)" stroke="var(--edge)" stroke-width="1.6"/>
+<rect x="-19.5" y="-16.5" width="39" height="24" rx="1.4" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<path d="M-16 4L-2 -12M-7 4L1 -5" fill="none" stroke="var(--teal)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/>
+<path d="M-23 11H23L29 22Q29 24 25 24H-25Q-29 24 -29 22Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-19 14H19M-21 17H21" fill="none" stroke="var(--minor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 3"/>
+<path d="M-4 21L4 21" fill="none" stroke="var(--teal)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(236 130) scale(1.1)">
+<g transform="translate(0 -25) scale(1)">
+<path d="M-11 -10Q0 -20 11 -10M-7 -6Q0 -13 7 -6M-3 -2Q0 -5 3 -2" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="1.5" r="1.5" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+</g>
+<rect x="-23" y="-20" width="46" height="31" rx="3" fill="var(--shade)" stroke="var(--edge)" stroke-width="1.6"/>
+<rect x="-19.5" y="-16.5" width="39" height="24" rx="1.4" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<path d="M-16 4L-2 -12M-7 4L1 -5" fill="none" stroke="var(--teal)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/>
+<path d="M-5 11V15L-12 18H12L5 15V11Z" fill="var(--shade)" stroke="var(--edge)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(37 24) scale(0.67)">
+<path d="M-11 -10Q0 -20 11 -10M-7 -6Q0 -13 7 -6M-3 -2Q0 -5 3 -2" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="1.5" r="1.5" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+</g>
+<g transform="translate(24 32) scale(1)">
+<path d="M-20 -4H20L24 4H-24Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-17 -1H17M-18 1.5H18" fill="none" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2.5"/>
+</g>
+</g>
+<g transform="translate(136 111) scale(1)">
+<g transform="translate(-10 -44) scale(1)">
+<path d="M-11 -10Q0 -20 11 -10M-7 -6Q0 -13 7 -6M-3 -2Q0 -5 3 -2" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="1.5" r="1.5" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+</g>
+<path d="M-16 -38L-25 -32V34L-16 40Z" fill="var(--shade)" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-16" y="-38" width="36" height="78" rx="2" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.7"/>
+<path d="M-16 -8H20M-10 -27V-15M-10 0V14" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(184 72) scale(1)">
+<g transform="translate(0 -26) scale(1)">
+<path d="M-11 -10Q0 -20 11 -10M-7 -6Q0 -13 7 -6M-3 -2Q0 -5 3 -2" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="1.5" r="1.5" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+</g>
+<path d="M-5 6V-17A5 5 0 0 1 5 -17V6A10 10 0 1 1 -5 6Z" fill="var(--mint)" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -11L0 12" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="14" r="5.4" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<path d="M9 -16H16M9 -10H13M9 -4H16M9 2H13" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M164 208L267 208" fill="none" stroke="var(--ink)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(164 208) scale(1)">
+<path d="M-17 1H-29V-16" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(-29 -19) scale(1.1)">
+<path d="M-11 -10Q0 -20 11 -10M-7 -6Q0 -13 7 -6M-3 -2Q0 -5 3 -2" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="1.5" r="1.5" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+</g>
+<rect x="-22" y="-2" width="44" height="13" rx="3" fill="var(--shade)" stroke="var(--edge)" stroke-width="1.5"/>
+<path d="M-22 1L-17 -11H17L22 1Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-13" cy="6" r="1.65" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="-6" cy="6" r="1.65" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="1" cy="6" r="1.65" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="8" cy="6" r="1.65" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<circle cx="15" cy="6" r="1.65" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+</g>
+<g transform="translate(267 208) scale(1)">
+<path d="M-28 -3V5C-28 19 28 19 28 5V-3Z" fill="var(--shade)" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-28 -3A28 11 0 1 0 28 -3A28 11 0 1 0 -28 -3Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-17 -10L-9 -10L-11 -8L0 -3L11 -8L9 -10H17L14 -4L13 -6L4 -2L13 2L14 0L17 6H9L11 4L0 -1L-11 4L-9 6H-17L-14 0L-13 2L-4 -2L-13 -6L-14 -4Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="162" y="247.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">家庭网络</text>
+</g>
+<g transform="translate(457 157) scale(1)">
+<path d="M0 22L43.56 0H88.44000000000001L132 22v5l-8 -3V100H8V24l-8 3Z" fill="var(--gray)" stroke="var(--minor)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".48"/>
+</g>
+<g transform="translate(637 167) scale(0.99 1.04)">
+<path d="M12 43C10 24 22 13 34 15C42 -3 65 -1 73 17C86 13 97 30 95 48C104 62 99 83 89 86C79 100 69 94 58 95C47 101 37 98 30 92C14 97 4 87 4 75C-4 64 1 49 12 43Z" fill="var(--azure)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".42"/>
+</g>
+<path d="M308 222L465 222" fill="none" stroke="var(--ink)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M581 222L641 222" fill="none" stroke="var(--ink)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M343 205L451 205" fill="none" stroke="var(--blue)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)" marker-start="url(#m12blue)"/>
+<path d="M595 205L627 205" fill="none" stroke="var(--blue)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)" marker-start="url(#m12blue)"/>
+<text x="523" y="213.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">有线电视</text>
+<text x="523" y="237.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">前端</text>
+<text x="687" y="226.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">因特网</text>
+</svg>

@@ -124,7 +124,7 @@ These four interfaces are also interconnected to each other by a network <em>tha
 
 <a id="b26"></a>
 
-![Figure 4.18: Interface addresses and subnets](../../assets/net/pdf12662.jpg)
+![Figure 4.18 · Interface addresses and subnets — The router connects the left, right and bottom subnets through interfaces 223.1.1.4, 223.1.2.9 and 223.1.3.27, respectively.](../../assets/net/drawings/fig-4-18-en.svg)
 
 <a id="b25"></a>
 
@@ -138,7 +138,7 @@ In IP terms, this network interconnecting three host interfaces and one router i
 
 <a id="b29"></a>
 
-![Figure 4.19: Subnet addresses](../../assets/net/pdf12697.jpg)
+![Figure 4.19 · Subnet addresses — The left, right and bottom subnets are 223.1.1.0/24, 223.1.2.0/24 and 223.1.3.0/24.](../../assets/net/drawings/fig-4-19-en.svg)
 
 <a id="b28"></a>
 
@@ -156,7 +156,7 @@ The IP definition of a subnet is not restricted to Ethernet segments that connec
 
 <a id="b33"></a>
 
-![Figure 4.20: Three routers interconnecting six subnets](../../assets/net/pdf12738.jpg)
+![Figure 4.20 · Three routers interconnecting six subnets — Each router has one interface to a subnet with two hosts. The three point-to-point links connecting R1, R2 and R3 form three more subnets.](../../assets/net/drawings/fig-4-20-en.svg)
 
 <a id="b32"></a>
 
@@ -269,7 +269,7 @@ DHCP is a client-server protocol. A client is typically a newly arriving host wa
 
 <a id="b58"></a>
 
-![Figure 4.23: DHCP client and server](../../assets/net/pdf13009.jpg)
+![Figure 4.23 · DHCP client and server — The arriving client joins the subnet on the right with DHCP server 223.1.2.5 and router interface 223.1.2.9.](../../assets/net/drawings/fig-4-23-en.svg)
 
 <a id="b57"></a>
 
@@ -289,7 +289,7 @@ For a newly arriving host, the DHCP protocol is a four-step process, as shown in
 
 <a id="b63"></a>
 
-![Figure 4.24: DHCP client-server interaction](../../assets/net/pdf13053.jpg)
+![Figure 4.24 · DHCP client-server interaction — The arriving client and server 223.1.2.5 use transaction ID 654 for discovery and offer, then 655 for request and acknowledgment. The lease for 223.1.2.4 lasts 3600 seconds.](../../assets/net/drawings/fig-4-24-en.svg)
 
 **Data from the figure**
 
@@ -332,7 +332,7 @@ Given our discussion about Internet addresses and the <span style="border-bottom
 
 <a id="b70"></a>
 
-![Figure 4.25: Network address translation](../../assets/net/pdf13117.jpg)
+![Figure 4.25 · Network address translation — The NAT router maps 10.0.0.1 port 3345 to 138.76.29.7 port 5001 for a request to 128.119.40.186 port 80. The reverse mapping rewrites the destination of the reply.](../../assets/net/drawings/fig-4-25-en.svg)
 
 **Data from the figure**
 
@@ -517,7 +517,7 @@ The approach to <span style="border-bottom:1px dotted currentColor" data-gap="45
 
 <a id="b112"></a>
 
-![Figure 4.27: Tunneling](../../assets/net/pdf13535.jpg)
+![Figure 4.27 · Tunneling — An IPv6 datagram from A to F is carried inside IPv4 from B to E. Routers C and D see the outer IPv4 header.](../../assets/net/drawings/fig-4-27-en.svg)
 
 <a id="b111"></a>
 

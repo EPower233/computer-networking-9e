@@ -189,7 +189,7 @@ Before completing our discussion of the LS algorithm, let us consider a patholog
 
 <a id="b35"></a>
 
-![Figure 5.5: Oscillations with congestion-sensitive routing](../../assets/net/pdf14927.jpg)
+![Figure 5.5 · Oscillations with congestion-sensitive routing — Nodes z and x each inject one unit of traffic, while y injects e. All traffic goes to w. Routing alternates between clockwise and counterclockwise paths as link costs change.](../../assets/net/drawings/fig-5-5-en.svg)
 
 <a id="b34"></a>
 
@@ -323,7 +323,7 @@ Recall that the LS algorithm is a centralized algorithm in the sense that it req
 
 <a id="b61"></a>
 
-![Figure 5.6: Distance-vector (DV) algorithm in operation](../../assets/net/pdf15236.jpg)
+![Figure 5.6 · Distance-vector (DV) algorithm in operation — The xy, yz and xz links cost 2, 1 and 7. All three nodes send their initial vectors. Only x and z announce changed vectors in the next round. The final cost from x to z is 3.](../../assets/net/drawings/fig-5-6-en.svg)
 
 **Data from the figure**
 

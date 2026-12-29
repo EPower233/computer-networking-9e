@@ -48,7 +48,7 @@ As shown in [Figure 8.7](net-8-3.md#b11), a hash function takes an input, $m$, a
 
 <a id="b11"></a>
 
-![Figure 8.7: Hash functions](../../assets/net/pdf26247.jpg)
+![Figure 8.7 · Hash functions — A long message m from Bob to Alice, a many-to-one hash function and a fixed-length hash H(m).](../../assets/net/drawings/fig-8-7-en.svg)
 
 <a id="b10"></a>
 
@@ -138,7 +138,7 @@ A summary of the procedure is shown in [Figure 8.9](net-8-3.md#b31). Readers sho
 
 <a id="b31"></a>
 
-![Figure 8.9: Message authentication code (MAC)](../../assets/net/pdf26376.jpg)
+![Figure 8.9 · Message authentication code (MAC) — The diagram shows message m, shared secret s, two H(·) boxes, the Internet and a comparison diamond.](../../assets/net/drawings/fig-8-9-en.svg)
 
 <a id="b30"></a>
 
@@ -182,7 +182,7 @@ Suppose that Bob wants to digitally sign a document, <em>m</em>. We can think of
 
 <a id="b42"></a>
 
-![Figure 8.10: Creating a digital signature for a document](../../assets/net/pdf26430.jpg)
+![Figure 8.10 · Creating a digital signature for a document — Bob’s message m to Alice, an encryption algorithm, Bob’s private key and a signed message.](../../assets/net/drawings/fig-8-10-en.svg)
 
 <a id="b41"></a>
 
@@ -214,7 +214,7 @@ In the context of Bob sending a message to Alice, [Figure 8.11](net-8-3.md#b50) 
 
 <a id="b50"></a>
 
-![Figure 8.11: Sending a digitally signed message](../../assets/net/pdf26498.jpg)
+![Figure 8.11 · Sending a digitally signed message — Bob’s long message to Alice, a fixed-length hash and a signed hash. The message and signature point to the package for Alice.](../../assets/net/drawings/fig-8-11-en.svg)
 
 <a id="b49"></a>
 
@@ -222,7 +222,7 @@ In the context of Bob sending a message to Alice, [Figure 8.11](net-8-3.md#b50) 
 
 <a id="b52"></a>
 
-![Figure 8.12: Verifying a signed message](../../assets/net/pdf26509.jpg)
+![Figure 8.12 · Verifying a signed message — Alice receives the long message and signed hash. The diamond in the lower right compares the two fixed-length hashes.](../../assets/net/drawings/fig-8-12-en.svg)
 
 <a id="b51"></a>
 
@@ -252,7 +252,7 @@ This all sounds fine until clever Trudy comes along. As shown in [Figure 8.13](n
 
 <a id="b59"></a>
 
-![Figure 8.13: Trudy masquerades as Bob using public key cryptography](../../assets/net/pdf26546.jpg)
+![Figure 8.13 · Trudy masquerades as Bob using public key cryptography — Trudy’s letter bears Bob’s name. The illustration shows Alice, the mailbox, a signed message digest and a puzzled Bob with a pizza.](../../assets/net/drawings/fig-8-13-en.svg)
 
 <a id="b58"></a>
 
@@ -276,7 +276,7 @@ Binding a public key to a particular entity is typically done by a <strong>Certi
 
 <a id="b65"></a>
 
-![Figure 8.14: Bob has his public key certified by the CA](../../assets/net/pdf26587.jpg)
+![Figure 8.14 · Bob has his public key certified by the CA — Bob, the Certification Authority (CA), the CA’s private key and Bob’s signed certificate containing his public key.](../../assets/net/drawings/fig-8-14-en.svg)
 
 <a id="b64"></a>
 

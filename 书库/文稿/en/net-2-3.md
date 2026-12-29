@@ -20,7 +20,7 @@ In this section, we examine the application-layer protocols that are at the hear
 
 <a id="b4"></a>
 
-![Figure 2.12: A high-level view of the Internet e-mail system](../../assets/net/pdf4961.jpg)
+![Figure 2.12 · The Internet e-mail system — Three mail servers exchange messages pairwise over SMTP. Each has an outgoing message queue and user mailboxes. The three networks contain one, two and three user agents.](../../assets/net/drawings/fig-2-12-en.svg)
 
 <a id="b3"></a>
 

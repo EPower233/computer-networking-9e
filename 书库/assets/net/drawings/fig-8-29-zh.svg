@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="295" viewBox="0 0 760 295" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">IPsec 数据报格式</title>
+<desc id="desc">数据报下方展开 ESP 首部和尾部，括线标出认证与加密范围。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<path d="M138 175H221Q226 205 269 219H90Q130 206 138 175ZM584 175H669Q674 205 742 219H477Q570 210 584 175Z" fill="var(--shade)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
+<g data-label="1">
+<rect x="18" y="114" width="120" height="61" rx="0" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="78" y="149.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">新 IP 首部</text>
+</g>
+<g data-label="1">
+<rect x="138" y="114" width="83" height="61" rx="0" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="179.5" y="149.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">ESP 首部</text>
+</g>
+<g data-label="1">
+<rect x="221" y="114" width="119" height="61" rx="0" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="280.5" y="149.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">原始 IP 首部</text>
+</g>
+<g data-label="1">
+<rect x="340" y="114" width="244" height="61" rx="0" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="462" y="149.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">原始 IP 数据报有效载荷</text>
+</g>
+<g data-label="1">
+<rect x="584" y="114" width="85" height="61" rx="0" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="626.5" y="149.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">ESP 尾部</text>
+</g>
+<g data-label="1">
+<rect x="669" y="114" width="73" height="61" rx="0" fill="var(--gray)" stroke="var(--sub)" stroke-width="1.45"/>
+<text x="705.5" y="139.62" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">ESP</text>
+<text x="705.5" y="160.26" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">MAC</text>
+</g>
+<g data-label="1">
+<rect x="90" y="219" width="88" height="56" rx="0" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="134" y="252.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">SPI</text>
+</g>
+<g data-label="1">
+<rect x="178" y="219" width="91" height="56" rx="0" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="223.5" y="252.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">序号</text>
+</g>
+<g data-label="1">
+<rect x="477" y="219" width="88" height="56" rx="0" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="521" y="252.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">填充</text>
+</g>
+<g data-label="1">
+<rect x="565" y="219" width="88" height="56" rx="0" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="609" y="252.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">填充长度</text>
+</g>
+<g data-label="1">
+<rect x="653" y="219" width="89" height="56" rx="0" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="697.5" y="242.12" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">下一个</text>
+<text x="697.5" y="262.76" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">首部</text>
+</g>
+<path d="M138 107V48H669V87M403.5 48V40M221 107V94H669V107M445 94V86" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="403.5" y="30.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">对“墨西哥玉米卷”进行认证</text>
+<text x="445" y="75.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">加密</text>
+</svg>

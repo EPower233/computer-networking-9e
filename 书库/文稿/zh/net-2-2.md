@@ -48,7 +48,7 @@ HTTP 规定了 Web 客户端如何向 Web 服务器请求网页，以及服务�
 
 <a id="b10"></a>
 
-![Figure 2.6: HTTP request-response behavior](../../assets/net/pdf4166.jpg)
+![图 2.6 · HTTP 的请求与响应过程 — 运行 Edge 的个人计算机和运行 Chrome 的安卓手机分别向 Apache Web 服务器发出 HTTP 请求，服务器向各自的客户返回响应。](../../assets/net/drawings/fig-2-6-zh.svg)
 
 <a id="b9"></a>
 
@@ -132,7 +132,7 @@ http://www.someSchool.edu/someDepartment/home.index
 
 <a id="b30"></a>
 
-![Figure 2.7: Back-of-the-envelope calculation for the time needed to request and receive an HTML file](../../assets/net/pdf4298.jpg)
+![图 2.7 · 请求并接收 HTML 文件所需的时间 — 建立 TCP 连接用一个 RTT，请求文件到收到第一个比特又用一个 RTT，之后还要加上文件传输时间。](../../assets/net/drawings/fig-2-7-zh.svg)
 
 <a id="b29"></a>
 
@@ -317,7 +317,7 @@ Set-cookie: 1678
 
 <a id="b69"></a>
 
-![Figure 2.10: Keeping user state with cookies](../../assets/net/pdf4577.jpg)
+![图 2.10 · 使用 cookie 维护用户状态 — 浏览器原有 ebay 的标识号 8734。首次访问 amazon 后，服务器新建记录并返回标识号 1678。浏览器将 1678 用于随后的请求以及一周后的请求，服务器据此访问数据库。](../../assets/net/drawings/fig-2-10-zh.svg)
 
 <a id="b68"></a>
 

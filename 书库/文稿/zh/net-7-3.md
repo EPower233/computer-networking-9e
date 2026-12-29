@@ -48,7 +48,7 @@
 
 <a id="b11"></a>
 
-![Figure 7.18: Power spectrum of (a) an idealized single wideband channel; (b) frequency division multiplexing (FDM) with 12 subchannels; (c) orthogonal FDM (OFDM) with 12 subchannels](../../assets/net/pdf22365.jpg)
+![图 7.18 · 单一宽带信道、FDM 和 OFDM 的功率谱 — 三个子图用同一频率刻度。FDM 的 12 条子信道之间有 11 个保护频带。OFDM 的 12 条子信道频谱彼此重叠。](../../assets/net/drawings/fig-7-18-zh.svg)
 
 <a id="b10"></a>
 
@@ -76,7 +76,7 @@
 
 <a id="b17"></a>
 
-![Figure 7.19: Orthogonal Frequency Division Multiple Access (OFDMA): combining frequency division and time division multiplexing](../../assets/net/pdf22422.jpg)
+![图 7.19 · 正交频分多址（OFDMA） — 横轴表示时间，纵轴表示频率。图中有 7 个微时隙和 12 条彩色子信道。](../../assets/net/drawings/fig-7-19-zh.svg)
 
 <a id="b16"></a>
 
@@ -120,7 +120,7 @@ CSMA/CA 是一种载波侦听多路访问（CSMA）协议，和我们在 [第 6.
 
 <a id="b28"></a>
 
-![Figure 7.20: CSMA/CA uses link-layer acknowledgments](../../assets/net/pdf22497.jpg)
+![图 7.20 · CSMA/CA 使用链路层确认 — 源站点等待 DIFS 后发送 DATA。目的站点收到完整数据帧后等待 SIFS，再发回 ACK。](../../assets/net/drawings/fig-7-20-zh.svg)
 
 <a id="b27"></a>
 
@@ -172,7 +172,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b41"></a>
 
-![Figure 7.21: Collision avoidance using RTS/CTS](../../assets/net/pdf22570.jpg)
+![图 7.21 · 使用 RTS/CTS 避免碰撞 — 源站点的 RTS 和 DATA 到达目的站点，未到达右侧其他节点。目的站点发出的 CTS 和 ACK 向两侧传播。其他节点听到 CTS 后推迟接入。](../../assets/net/drawings/fig-7-21-zh.svg)
 
 <a id="b40"></a>
 
@@ -269,7 +269,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b59"></a>
 
-![Figure 7.22: Elements of 802.11 Wireless LAN](../../assets/net/pdf22729.jpg)
+![图 7.22 · 802.11 无线局域网的组成部分 — BSS 1 中的三个站点和 BSS 2 中的四个站点分别使用各自的接入点。两个接入点通过同一台交换机或路由器接入因特网。](../../assets/net/drawings/fig-7-22-zh.svg)
 
 <a id="b58"></a>
 
@@ -285,7 +285,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b63"></a>
 
-![Figure 7.23: WiFi channels in the 2.4 and 5 GHz bands](../../assets/net/pdf22757.jpg)
+![图 7.23 · 2.4 GHz 和 5 GHz 频段中的 WiFi 信道 — 上图给出美国 2.4 GHz 频段的 11 条信道，突出显示 1、6、11。下图按 20、40、80、160 MHz 带宽排列 5 GHz 频段的信道编号。](../../assets/net/drawings/fig-7-23-zh.svg)
 
 <a id="b62"></a>
 
@@ -309,7 +309,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b69"></a>
 
-![Figure 7.24: Intervals of CSMA/CA, OFDM, and OFDMA](../../assets/net/pdf22820.jpg)
+![图 7.24 · CSMA/CA、OFDM 和 OFDMA 各自使用的时间区间 — 灰色窄条为使用 OFDM 的 CSMA/CA 接入时段。设备 a、b、b 分别在 t₀、t₁、t₃ 后独占白色信道。t₂ 后从上到下为设备 1、4、5、2，t₄ 后为设备 1、3、2。](../../assets/net/drawings/fig-7-24-zh.svg)
 
 <a id="b68"></a>
 
@@ -327,7 +327,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b73"></a>
 
-![Figure 7.25: WiFi: the wireless link layer](../../assets/net/pdf22843.jpg)
+![图 7.25 · WiFi 的无线链路层 — 终端实现五层协议栈。接入点的无线侧使用 802.11 MAC，有线侧使用 802.3 MAC。虚线表示终端与接入点之间的 MAC 控制平面逻辑连接。](../../assets/net/drawings/fig-7-25-zh.svg)
 
 <a id="b72"></a>
 
@@ -423,7 +423,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b89"></a>
 
-![Figure 7.27: Use of address fields in 802.11 frames: sending frames between H1 and R1](../../assets/net/pdf22964.jpg)
+![图 7.27 · 在 H1 和 R1 之间发送 802.11 帧 — 无线站点 H1 经 BSS 1 的接入点与路由器 R1 双向交换帧。BSS 2 也通过自己的接入点连接到 R1。](../../assets/net/drawings/fig-7-27-zh.svg)
 
 <a id="b88"></a>
 
@@ -493,7 +493,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b106"></a>
 
-![Figure 7.28: Major elements of a 5G network](../../assets/net/pdf23088.jpg)
+![图 7.28 · 5G 网络的主要组成部分 — 两个无线接入区域内的用户设备经各自的基站接入 5G 核心网。核心网连接到因特网。上方列出 AMF、UPF 等 11 项核心网功能。](../../assets/net/drawings/fig-7-28-zh.svg)
 
 **图中表格**
 
@@ -551,7 +551,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b115"></a>
 
-![Figure 7.30: Bands, channels, and subcarriers](../../assets/net/pdf23163.jpg)
+![图 7.30 · 频段、信道和子载波 — 一个频段分成多个信道，每个信道又分成多个子载波。](../../assets/net/drawings/fig-7-30-zh.svg)
 
 <a id="b114"></a>
 
@@ -619,7 +619,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b131"></a>
 
-![Figure 7.31: 5G RAN protocol stacks at the user device and base station](../../assets/net/pdf23261.jpg)
+![图 7.31 · 用户设备和基站中的 5G RAN 协议栈 — 用户平面采用 SDAP，控制平面采用 RRC。两者共用 PDCP、RLC、MAC 和物理层。虚线表示对等实体之间的逻辑连接。](../../assets/net/drawings/fig-7-31-zh.svg)
 
 <a id="b130"></a>
 
@@ -663,7 +663,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b141"></a>
 
-![Figure 7.32: 5G base station RAN control and packet-processing pipeline](../../assets/net/pdf23339.jpg)
+![图 7.32 · 5G 基站的 RAN 控制和分组处理流水线 — RRC 控制各处理阶段。控制报文从 PDCP 进入流水线，用户数据报从 SDAP 进入。下图标出基站、设备及核心网功能。](../../assets/net/drawings/fig-7-32-zh.svg)
 
 <a id="b140"></a>
 
@@ -679,7 +679,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b145"></a>
 
-![Figure 7.33: Disaggregation: functional split of a 5G base station into three “units”](../../assets/net/pdf23375.jpg)
+![图 7.33 · 5G 基站的功能拆分 — 集中式单元包含 RRC、SDAP、PDCP。分布式单元包含 RLC、MAC 和部分物理层。无线单元包含其余物理层、数模转换和射频前端。下方两条回路分别表示实时和近实时要求。](../../assets/net/drawings/fig-7-33-zh.svg)
 
 <a id="b144"></a>
 
@@ -699,7 +699,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b150"></a>
 
-![Figure 7.34: SD-RAN: a software-defined RAN control plane](../../assets/net/pdf23395.jpg)
+![图 7.34 · SD-RAN，软件定义的 RAN 控制平面 — 重构后的 RRC 包含控制平面代理、具有 R-NIB 的实时智能控制器和处理负载均衡、切换、QoS 等的 xApp。](../../assets/net/drawings/fig-7-34-zh.svg)
 
 <a id="b149"></a>
 
@@ -769,7 +769,7 @@ WiFi 设备扫描可用网络并选定要关联的 AP 后，会向该 AP 发送�
 
 <a id="b167"></a>
 
-![Figure 7.35: Associating with a WiFi network](../../assets/net/pdf23484.jpg)
+![图 7.35 · 与 WiFi 网络关联 — H1 收到两个 AP 的信标帧，选择 AP 2，向它发出关联请求并收到关联响应。](../../assets/net/drawings/fig-7-35-zh.svg)
 
 **图中表格**
 
@@ -823,7 +823,7 @@ WiFi 设备扫描可用网络并选定要关联的 AP 后，会向该 AP 发送�
 
 <a id="b177"></a>
 
-![Figure 7.36: Associating with a 5G network](../../assets/net/pdf23531.jpg)
+![图 7.36 · 与 5G 网络关联 — H1 接收两个 5G 网络的 SSB 和 SIB，向基站 2 发送 RRC 连接建立请求并收到响应。](../../assets/net/drawings/fig-7-36-zh.svg)
 
 <a id="b176"></a>
 
@@ -1019,7 +1019,7 @@ $$
 
 <a id="b222"></a>
 
-![Figure 7.38: A user device’s light sleep cycle, with short and long DRX cycles](../../assets/net/pdf23784.jpg)
+![图 7.38 · 用户设备的短 DRX 周期和长 DRX 周期 — 设备先进入短 DRX 周期，随后进入长 DRX 周期。基站缓存到达的分组，待设备醒来并接受调度后再传送。](../../assets/net/drawings/fig-7-38-zh.svg)
 
 <a id="b221"></a>
 
@@ -1053,7 +1053,7 @@ LoRa（见[第 7.5.3 节](net-7-5.md#b24)）\[Sematech 2019a, 2019b; Sinha 2017\
 
 <a id="b229"></a>
 
-![Figure 7.39: LoRa wake-and-send](../../assets/net/pdf23848.jpg)
+![图 7.39 · LoRa 的醒来即发方式 — 设备两次醒来都先发送上行帧。第二次醒来时，网关才能向设备发送等待中的下行控制报文。](../../assets/net/drawings/fig-7-39-zh.svg)
 
 <a id="b228"></a>
 

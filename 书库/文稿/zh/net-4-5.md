@@ -28,7 +28,7 @@
 
 <a id="b6"></a>
 
-![Figure 4.31: The narrow-waisted Internet hourglass](../../assets/net/pdf14202.jpg)
+![图 4.31 · 细腰形的因特网沙漏 — 应用与运输层的多种协议通过 IP 接入多种链路和物理介质。IP 位于沙漏的细腰。](../../assets/net/drawings/fig-4-31-zh.svg)
 
 <a id="b5"></a>
 

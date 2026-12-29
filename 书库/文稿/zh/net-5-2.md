@@ -16,7 +16,7 @@
 
 <a id="b3"></a>
 
-![Figure 5.3 · Abstract graph model of a computer network — The undirected links carry ten weights.](../../assets/net/drawings/fig-5-3.svg)
+![图 5.3 · 计算机网络的抽象图模型 — 10 条无向链路分别标有权值。](../../assets/net/drawings/fig-5-3.svg)
 
 <a id="b2"></a>
 
@@ -161,7 +161,7 @@ LS 算法终止时，对于每个结点，我们都得到了它在从源结点�
 
 <a id="b30"></a>
 
-![Figure 5.4 · Least-cost paths from u — Edges u-v, u-x, x-y, y-w and y-z.](../../assets/net/drawings/fig-5-4.svg)
+![图 5.4 · 从 u 出发的最低费用路径 — 包含 u–v、u–x、x–y、y–w 和 y–z 五条边。](../../assets/net/drawings/fig-5-4.svg)
 
 <a id="b31"></a>
 
@@ -189,7 +189,7 @@ LS 算法终止时，对于每个结点，我们都得到了它在从源结点�
 
 <a id="b35"></a>
 
-![Figure 5.5: Oscillations with congestion-sensitive routing](../../assets/net/pdf14927.jpg)
+![图 5.5 · 对拥塞敏感的路由选择引起的振荡 — z、x 各注入 1 个单位流量，y 注入 e，目的地均为 w。链路开销随负载改变，路由在顺时针与逆时针之间反复切换。](../../assets/net/drawings/fig-5-5-zh.svg)
 
 <a id="b34"></a>
 
@@ -323,7 +323,7 @@ $$
 
 <a id="b61"></a>
 
-![Figure 5.6: Distance-vector (DV) algorithm in operation](../../assets/net/pdf15236.jpg)
+![图 5.6 · 距离向量（DV）算法的运行过程 — 相邻链路 xy、yz、xz 的开销分别为 2、1、7。各结点先交换初始距离向量，随后只有 x 和 z 更新自己的向量并再次通告邻居。最终 x 到 z 的最小开销为 3。](../../assets/net/drawings/fig-5-6-zh.svg)
 
 **图中表格**
 
@@ -429,7 +429,7 @@ $$
 
 <a id="b74"></a>
 
-![Figure 5.7 · Changes in link cost — The link from x to y changes from 4 to 1 or to 60.](../../assets/net/drawings/fig-5-7.svg)
+![图 5.7 · 链路费用的变化 — 从 x 到 y 的链路费用由 4 变为 1 或 60。](../../assets/net/drawings/fig-5-7.svg)
 
 <a id="b73"></a>
 

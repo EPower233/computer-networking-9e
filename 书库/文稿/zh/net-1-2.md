@@ -16,7 +16,7 @@
 
 <a id="b3"></a>
 
-![Figure 1.3: End-system interaction](../../assets/net/pdf1192.jpg)
+![图 1.3 · 端系统之间的交互 — 双向箭头表示两个端系统之间的交互。黄色圆圈标出了移动网络中的笔记本电脑和企业网络中的服务器。](../../assets/net/drawings/fig-1-3-zh.svg)
 
 <a id="b2"></a>
 
@@ -60,7 +60,7 @@ Google、微软、亚马逊和阿里巴巴等因特网公司已经建起了规�
 
 <a id="b13"></a>
 
-![Figure 1.4: Access networks](../../assets/net/pdf1279.jpg)
+![图 1.4 · 接入网 — 蓝色粗线标出移动网络、家庭网络和企业网络中的接入链路。本地或区域 ISP 与全国性或全球性 ISP 及内容提供商网络互连。](../../assets/net/drawings/fig-1-4-zh.svg)
 
 <a id="b12"></a>
 
@@ -80,7 +80,7 @@ Google、微软、亚马逊和阿里巴巴等因特网公司已经建起了规�
 
 <a id="b18"></a>
 
-![Figure 1.5: DSL Internet access](../../assets/net/pdf1311.jpg)
+![图 1.5 · DSL 因特网接入 — 分离器把家用电话和 DSL 调制解调器接到已有的电话线上。中心局的 DSLAM 将数据送往因特网，将通话送往电话网。](../../assets/net/drawings/fig-1-5-zh.svg)
 
 <a id="b17"></a>
 
@@ -120,7 +120,7 @@ DSL 利用的是电话公司现有的本地电话基础设施，电缆因特网�
 
 <a id="b27"></a>
 
-![Figure 1.6: A hybrid fiber-coaxial access network](../../assets/net/pdf1353.jpg)
+![图 1.6 · 光纤同轴混合接入网 — 两个光纤节点分别通过同轴电缆连接数百户家庭，并各用一根光缆接到有线电视前端的 CMTS。](../../assets/net/drawings/fig-1-6-zh.svg)
 
 <a id="b26"></a>
 
@@ -148,7 +148,7 @@ DSL 利用的是电话公司现有的本地电话基础设施，电缆因特网�
 
 <a id="b34"></a>
 
-![Figure 1.7: FTTH Internet access](../../assets/net/pdf1413.jpg)
+![图 1.7 · FTTH 因特网接入 — 三个住户的 ONT 分别用一根专用光纤接到分光器，再通过一根共享光纤接到中心局的 OLT，经路由器接入因特网。](../../assets/net/drawings/fig-1-7-zh.svg)
 
 <a id="b33"></a>
 
@@ -168,7 +168,7 @@ DSL 利用的是电话公司现有的本地电话基础设施，电缆因特网�
 
 <a id="b39"></a>
 
-![Figure 1.8: Ethernet Internet access](../../assets/net/pdf1442.jpg)
+![图 1.8 · 通过以太网接入因特网 — 三台计算机各通过一条 1 Gbps 链路接入以太网交换机。交换机还连接服务器，并经机构路由器通往该机构的 ISP。](../../assets/net/drawings/fig-1-8-zh.svg)
 
 <a id="b38"></a>
 
@@ -184,7 +184,7 @@ DSL 利用的是电话公司现有的本地电话基础设施，电缆因特网�
 
 <a id="b43"></a>
 
-![Figure 1.9: A typical home network](../../assets/net/pdf1462.jpg)
+![图 1.9 · 典型的家庭网络 — 无线接入点连接家用路由器，家用路由器再通过有线电视前端接入因特网。双向箭头表示两个方向都可以传输数据。](../../assets/net/drawings/fig-1-9-zh.svg)
 
 <a id="b42"></a>
 

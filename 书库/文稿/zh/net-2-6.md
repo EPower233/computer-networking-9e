@@ -76,7 +76,7 @@
 
 <a id="b18"></a>
 
-![Figure 2.22: The client-server application using UDP](../../assets/net/pdf6507.jpg)
+![图 2.22 · 使用 UDP 的客户机–服务器应用 — 客户端向 serverIP 的端口 x 发送 UDP 数据报。服务器根据客户地址和端口号发回回答，客户端读取回答后关闭套接字。](../../assets/net/drawings/fig-2-22-zh.svg)
 
 <a id="b17"></a>
 
@@ -305,7 +305,7 @@ serverSocket.sendto(modifiedMessage.encode(), clientAddress)
 
 <a id="b63"></a>
 
-![Figure 2.23: The TCPServer process has two sockets](../../assets/net/pdf6682.jpg)
+![图 2.23 · TCPServer 进程有两个套接字 — 客户套接字与服务器的迎接套接字进行三次握手。随后，客户套接字和服务器的连接套接字双向传送字节。](../../assets/net/drawings/fig-2-23-zh.svg)
 
 <a id="b62"></a>
 
@@ -317,7 +317,7 @@ serverSocket.sendto(modifiedMessage.encode(), clientAddress)
 
 <a id="b66"></a>
 
-![Figure 2.24: The client-server application using TCP](../../assets/net/pdf6696.jpg)
+![图 2.24 · 使用 TCP 的客户—服务器应用 — 服务器在端口 x 等待连接。建立 TCP 连接后，客户端发送请求并读取回答。服务器关闭连接套接字，再次等待连接。](../../assets/net/drawings/fig-2-24-zh.svg)
 
 <a id="b65"></a>
 

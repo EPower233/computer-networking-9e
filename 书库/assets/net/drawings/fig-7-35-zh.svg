@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="610" height="461" viewBox="0 0 610 461" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">与 WiFi 网络关联</title>
+<desc id="desc">H1 收到两个 AP 的信标帧，选择 AP 2，向它发出关联请求并收到关联响应。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m16blue" markerWidth="16" markerHeight="16" refX="4" refY="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L16 8L0 16L4 8Z" fill="var(--blue)"/></marker></defs>
+<style>svg{--sky:#e9f1fc;--air:#a9cdf0;--grass:#f0f6e8;--leaf:#b9d8b3;--green:#277247;--violet:#d1c8ef;--yellow:#ffe8a3;--darkgreen:#8eb86b}
+@media(prefers-color-scheme:dark){svg{--sky:#192e45;--air:#355983;--grass:#23372f;--leaf:#345941;--green:#8fd79d;--violet:#4a4675;--yellow:#604b22;--darkgreen:#476537}}</style>
+<ellipse cx="187" cy="184" rx="171" ry="171" fill="var(--azure)" stroke="none" stroke-width="1.5" fill-opacity="0.48"/>
+<ellipse cx="423" cy="184" rx="171" ry="171" fill="var(--azure)" stroke="none" stroke-width="1.5" fill-opacity="0.48"/>
+<text x="187" y="59.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">BSS 1</text>
+<text x="423" y="59.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">BSS 2</text>
+<g transform="translate(104 133) scale(1)">
+<path d="M-19 -14H19L29 8V16H-10L-19 -5Z" fill="var(--azure)" stroke="var(--sub)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-19 -14L-10 8H29M-10 8V16" fill="none" stroke="var(--sub)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-16 -8H-22V-34" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(-22 -34) scale(0.92)">
+<g transform="scale(-1 1)">
+<path d="M6 -4c4.44 1 4.44 7 0 8" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 -6.33c9.62 1 9.62 11.67 0 12.67" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 -8.67c14.8 1 14.8 16.33 0 17.33" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M6 -4c4.44 1 4.44 7 0 8" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 -6.33c9.62 1 9.62 11.67 0 12.67" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 -8.67c14.8 1 14.8 16.33 0 17.33" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<circle cx="15" cy="12" r="1.4" fill="var(--green)" stroke="none" stroke-width="1.45"/>
+<circle cx="20" cy="12" r="1.4" fill="var(--green)" stroke="none" stroke-width="1.45"/>
+<circle cx="25" cy="12" r="1.4" fill="var(--green)" stroke="none" stroke-width="1.45"/>
+</g>
+<text x="108" y="178.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">AP 1</text>
+<g transform="translate(520 133) scale(1)">
+<path d="M-19 -14H19L29 8V16H-10L-19 -5Z" fill="var(--azure)" stroke="var(--sub)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-19 -14L-10 8H29M-10 8V16" fill="none" stroke="var(--sub)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-16 -8H-22V-34" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(-22 -34) scale(0.92)">
+<g transform="scale(-1 1)">
+<path d="M6 -4c4.44 1 4.44 7 0 8" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 -6.33c9.62 1 9.62 11.67 0 12.67" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 -8.67c14.8 1 14.8 16.33 0 17.33" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M6 -4c4.44 1 4.44 7 0 8" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 -6.33c9.62 1 9.62 11.67 0 12.67" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 -8.67c14.8 1 14.8 16.33 0 17.33" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<circle cx="15" cy="12" r="1.4" fill="var(--green)" stroke="none" stroke-width="1.45"/>
+<circle cx="20" cy="12" r="1.4" fill="var(--green)" stroke="none" stroke-width="1.45"/>
+<circle cx="25" cy="12" r="1.4" fill="var(--green)" stroke="none" stroke-width="1.45"/>
+</g>
+<text x="524" y="178.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">AP 2</text>
+<g transform="translate(305 220) scale(1)">
+<path d="M-15 -7H-23V-38" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(-23 -38) scale(0.89)">
+<g transform="scale(-1 1)">
+<path d="M6 -4c4.44 1 4.44 7 0 8" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 -6.33c9.62 1 9.62 11.67 0 12.67" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 -8.67c14.8 1 14.8 16.33 0 17.33" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M6 -4c4.44 1 4.44 7 0 8" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 -6.33c9.62 1 9.62 11.67 0 12.67" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 -8.67c14.8 1 14.8 16.33 0 17.33" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<rect x="-26" y="-24" width="52" height="39" rx="3" fill="var(--gray)" stroke="var(--sub)" stroke-width="1.45"/>
+<rect x="-22" y="-20" width="44" height="31" rx="1" fill="var(--leaf)" stroke="var(--green)" stroke-width="1"/>
+<path d="M-26 15H26L36 30V33H-16L-26 18Z" fill="var(--gray)" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-17 19H21M-14 22H24M0 27H12" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="310" y="284.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">H1</text>
+<path d="M139.9 151.43L262.29 210.36" fill="none" stroke="var(--blue)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<circle cx="199.75" cy="180.25" r="13.5" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="199.75" y="186.03" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">1</text>
+<path d="M476.1 125.43L347.71 187.35" fill="none" stroke="var(--blue)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<circle cx="424.83" cy="150.16" r="13.5" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="424.83" y="155.94" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">1</text>
+<path d="M340.9 220.57L470.28 158.61" fill="none" stroke="var(--blue)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<circle cx="391.12" cy="196.52" r="13.5" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="391.12" y="202.3" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">2</text>
+<path d="M483.1 184.43L358.71 244.36" fill="none" stroke="var(--blue)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<circle cx="429.2" cy="210.4" r="13.5" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="429.2" y="216.18" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">3</text>
+<text x="34" y="385.78" text-anchor="middle" font-size="17" font-weight="650" fill="var(--ink)">1.</text>
+<text x="54" y="385.78" text-anchor="start" font-size="17" font-weight="400" fill="var(--ink)">各 AP 发送信标帧</text>
+<text x="34" y="412.78" text-anchor="middle" font-size="17" font-weight="650" fill="var(--ink)">2.</text>
+<text x="54" y="412.78" text-anchor="start" font-size="17" font-weight="400" fill="var(--ink)">H1 向选定的 AP 发送关联请求帧</text>
+<text x="34" y="439.78" text-anchor="middle" font-size="17" font-weight="650" fill="var(--ink)">3.</text>
+<text x="54" y="439.78" text-anchor="start" font-size="17" font-weight="400" fill="var(--ink)">选定的 AP 向 H1 发送关联响应帧</text>
+</svg>

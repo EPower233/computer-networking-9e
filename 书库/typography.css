@@ -617,27 +617,19 @@ table.transitions td code:first-child + br { display:none }
   margin-top: .4em;
 }
 
+/* Only two source maps and the sampled RTT plot carry the paper class.
+   Match their white paper to the reading surface, including the lightbox. */
 @media screen {
-/* Numbered plates only. The reader's natural-photo treatment remains the default.
-   No changes to original assets, full-page previews, SVG or photograph colours. */
-:root[data-tone=dark] #flow .k-figure:is(
-  [data-a="fig-4-3"], [data-a="fig-5-2"],
-  [data-a="fig-5-6"], [data-a="fig-7-11"], [data-a="fig-7-20"], [data-a="fig-7-21"]
-) .cell img.natural {
-  filter: invert(.93) hue-rotate(180deg);
-  mix-blend-mode: screen;
-}
-
-/* Keep text in dense raster diagrams legible on desktop.
-   Existing width and viewport-height caps still limit each image. */
-#flow .k-figure:is([data-a="fig-4-3"], [data-a="fig-4-28"], [data-a="fig-5-2"]) .cell img.natural { width: 40em !important }
-#flow .k-figure[data-a="fig-5-6"] .cell img.natural { width: 29em !important }
-#flow .k-figure[data-a="fig-7-20"] .cell img.natural { width: 24em !important }
-#flow .k-figure[data-a="fig-7-21"] .cell img.natural { width: 28em !important }
-#flow .k-figure:is(
-  [data-a="fig-1-25"], [data-a="fig-6-32"], [data-a="fig-6-33"],
-  [data-a="fig-7-11"], [data-a="fig-7-24"], [data-a="fig-8-33"]
-) .cell img.natural { width: 43em !important }
+  :is(#flow, .preview-body) img.paper.diagram, #media #viewer-img.paper {
+    background: transparent;
+    box-shadow: none;
+    mix-blend-mode: multiply;
+  }
+  :root[data-tone=dark] :is(#flow, .preview-body) img.paper.diagram,
+  :root[data-tone=dark] #media #viewer-img.paper {
+    filter: invert(1) hue-rotate(180deg) brightness(.94);
+    mix-blend-mode: screen;
+  }
 }
 
 #flow .k-table[data-a="fig-6-20"] .table-view table[data-layout=ethernet] {

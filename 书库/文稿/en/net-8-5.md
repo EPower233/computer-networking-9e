@@ -44,7 +44,7 @@ To overcome the efficiency problem, let’s make use of a session key (discussed
 
 <a id="b10"></a>
 
-![Figure 8.19: Alice used a symmetric session key, Ks, to send a secret e-mail to Bob](../../assets/net/pdf26992.jpg)
+![Figure 8.19 · Sending a secret e-mail with a symmetric session key — Alice used a symmetric session key to send a secret e-mail to Bob.](../../assets/net/drawings/fig-8-19-en.svg)
 
 <a id="b9"></a>
 
@@ -56,7 +56,7 @@ Having designed a secure e-mail system that provides confidentiality, let’s no
 
 <a id="b13"></a>
 
-![Figure 8.20: Using hash functions and digital signatures to provide sender authentication and message integrity](../../assets/net/pdf27011.jpg)
+![Figure 8.20 · Sender authentication and message integrity — Using hash functions and digital signatures to provide sender authentication and message integrity.](../../assets/net/drawings/fig-8-20-en.svg)
 
 <a id="b12"></a>
 
@@ -68,7 +68,7 @@ Now let’s consider designing an e-mail system that provides confidentiality, s
 
 <a id="b16"></a>
 
-![Figure 8.21: Alice uses symmetric key cyptography, public key cryptography, a hash function, and a digital signature to provide secrecy, sender authentication, and message integrity](../../assets/net/pdf27043.jpg)
+![Figure 8.21 · Secrecy, sender authentication, and message integrity — Alice uses symmetric key cryptography, public key cryptography, a hash function, and a digital signature.](../../assets/net/drawings/fig-8-21-en.svg)
 
 <a id="b15"></a>
 

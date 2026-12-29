@@ -6,13 +6,17 @@ let menu,contents,toc,outline,modal,media,outlineHome
 // Separate project sites share their GitHub Pages origin. Keep both HTML
 // entry points in the same directory on one key and preserve offline data.
 const settingsName='epower:cs-library:1'+(location.protocol==='file:'?'':':'+new URL('.',location.href).pathname)
-const defaults={mode:'zh',size:17,leading:1.86,face:'sans',width:'standard',tone:'day',nav:true,margin:true,spots:{},recent:{},marks:{},last:null,zoom:1}
+const defaults={mode:'zh',size:17,leading:1.86,face:'sans',width:'standard',tone:'day',lightTone:'day',nav:true,margin:true,spots:{},recent:{},marks:{},last:null,zoom:1}
 let opts={...defaults}
 try {
  const saved=JSON.parse(localStorage.getItem(settingsName)||'{}')
  if(!saved.tone&&matchMedia('(prefers-color-scheme: dark)').matches)opts.tone='dark'
  Object.assign(opts,saved)
 }catch(e){}
+// A light sheet and the header's day/night switch are independent.
+if(opts.tone==='cream')opts.lightTone='cream'
+if(opts.lightTone!=='cream')opts.lightTone='day'
+if(document.documentElement.dataset.tone)opts.tone=document.documentElement.dataset.tone
 if(!opts.pressVersion){
  if(opts.size===18&&opts.leading===1.85&&opts.face==='serif'){
   opts.size=defaults.size;opts.leading=defaults.leading;opts.face='sans'
@@ -106,9 +110,10 @@ async function fetchSection(sid){
 function toast(s){clearTimeout(toastTime);by('hint').textContent=s;by('hint').classList.add('show');toastTime=setTimeout(()=>by('hint').classList.remove('show'),2400)}
 window.addEventListener('vp-appearance',({detail})=>{
  if((opts.tone==='dark')===detail)return
- opts.tone=detail?'dark':'day'
+ opts.tone=detail?'dark':opts.lightTone
  document.documentElement.dataset.tone=opts.tone
  save()
+ if(booted&&modal.open&&modal.classList.contains('book-type'))showPrefs()
 })
 function apply(){
  if(window.bookAppearance)window.bookAppearance(opts.tone==='dark')
@@ -660,7 +665,7 @@ function renderPageCells(b,i){
   const combined=pairedTable(b.z,b.e)
   if(combined)return combined
  }
- if(k==='figure'&&z&&opts.mode==='bi'&&b===blocks[i]){
+ if(k==='figure'&&z&&!b.sharedDrawing&&opts.mode==='bi'&&b===blocks[i]){
   const src=figureSources(b.z),other=figureSources(b.e)
   if(src&&other&&src!==other){
    const lang=figureLanguages.get(b)||'zh'
@@ -1625,6 +1630,13 @@ function clearProgress(){
  toast(ok?'阅读进度已清除，书签和笔记已保留':'浏览器无法保存，仅在本页清除')
 }
 function externalChange(kind,detail){
+ if(kind==='paper'){
+  opts.lightTone=detail
+  if(opts.tone!=='dark')opts.tone=detail
+  document.documentElement.dataset.tone=opts.tone
+  if(booted&&modal.open&&modal.classList.contains('book-type'))showPrefs()
+  return
+ }
  if(!booted)return
  if(kind==='progress'){
   if(!detail.last&&opts.last){progressPaused=true;positionDirty=false}
@@ -1873,6 +1885,7 @@ function largeImage(t){
   media.showModal()
  }
  installZoom(false)
+ by('viewer-img').classList.toggle('paper',t.classList.contains('paper'))
  by('viewer-img').src=src
  $('[data-act="hide-media"]',media).focus({preventScroll:true})
 }
@@ -2138,10 +2151,11 @@ function act(s,trigger){
    if(focused)$('header button[data-act="mode:'+x+'"]')?.focus({preventScroll:true})
    break
   }
-  case 'tone':opts.tone=opts.tone==='dark'?'day':'dark';redraw('tone');break
+  case 'tone':opts.tone=opts.tone==='dark'?opts.lightTone:'dark';redraw('tone');break
   case 'set':
    if(x==='spotlight'&&window.readerTheme){window.readerTheme.spotlight=y;showPrefs();break}
    if(x==='width')window.readerTheme?.useTextWidth()
+   if(x==='tone'&&y!=='dark')opts.lightTone=y
    opts[x]=x==='leading'?Number(y):x==='margin'?y==='true':y
    redraw(x);showPrefs();break
   case 'size':opts.size=x==='default'?17:Math.max(14,Math.min(27,opts.size+Number(x)));redraw('size');showPrefs();break

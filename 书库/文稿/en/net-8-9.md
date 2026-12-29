@@ -32,7 +32,7 @@ A <strong>firewall</strong> is a combination of hardware and software that isola
 
 <a id="b7"></a>
 
-![Figure 8.34: Firewall placement between the administered network and the outside world](../../assets/net/pdf28277.jpg)
+![Figure 8.34 · Firewall placement between the administered network and the outside world — The firewall sits between the administered network and the public Internet.](../../assets/net/drawings/fig-8-34-en.svg)
 
 <a id="b6"></a>
 
@@ -188,7 +188,7 @@ To get some insight into application gateways, let’s design a firewall that al
 
 <a id="b41"></a>
 
-![Figure 8.35: Firewall consisting of an application gateway and a filter](../../assets/net/pdf28604.jpg)
+![Figure 8.35 · Firewall consisting of an application gateway and a filter — Two SSH sessions meet at the application gateway.](../../assets/net/drawings/fig-8-35-en.svg)
 
 <a id="b40"></a>
 
@@ -212,7 +212,7 @@ To obtain privacy and anonymity, you can instead use a combination of a trusted 
 
 <a id="b47"></a>
 
-![Figure 8.36: Providing anonymity and privacy with a proxy](../../assets/net/pdf28645.jpg)
+![Figure 8.36 · Providing anonymity and privacy with a proxy — The path from Alice to the proxy is marked TLS. The next segment is marked cleartext.](../../assets/net/drawings/fig-8-36-en.svg)
 
 <a id="b46"></a>
 
@@ -248,7 +248,7 @@ An organization may deploy one or more IDS sensors in its organizational network
 
 <a id="b56"></a>
 
-![Figure 8.37: An organization deploying a filter, an application gateway, and IDS sensors](../../assets/net/pdf28707.jpg)
+![Figure 8.37 · An organization deploying a filter, an application gateway, and IDS sensors — Two IDS sensors on the internal network and a third on the link to the demilitarized zone.](../../assets/net/drawings/fig-8-37-en.svg)
 
 <a id="b55"></a>
 

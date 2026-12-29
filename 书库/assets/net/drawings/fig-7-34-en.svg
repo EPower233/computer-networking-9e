@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="390" viewBox="0 0 800 390" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">SD-RAN, a software-defined RAN control plane</title>
+<desc id="desc">The refactored RRC includes a control plane proxy, a RIC with an R-NIB, and xApps for load balancing, handover and QoS.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m8blue" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="var(--blue)"/></marker><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker><marker id="m12green" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--green)"/></marker><marker id="m8green" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="var(--green)"/></marker><marker id="m12sub" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--sub)"/></marker></defs>
+<style>svg{--sky:#e9f1fc;--air:#a9cdf0;--grass:#f0f6e8;--leaf:#b9d8b3;--green:#277247;--violet:#d1c8ef;--yellow:#ffe8a3;--darkgreen:#8eb86b}
+@media(prefers-color-scheme:dark){svg{--sky:#192e45;--air:#355983;--grass:#23372f;--leaf:#345941;--green:#8fd79d;--violet:#4a4675;--yellow:#604b22;--darkgreen:#476537}}</style>
+<rect x="17" y="15" width="765" height="195" rx="2" fill="var(--sky)" stroke="var(--blue)" stroke-width="1.4"/>
+<rect x="17" y="257" width="702" height="117" rx="2" fill="var(--grass)" stroke="var(--green)" stroke-width="1.4"/>
+<rect x="182" y="26" width="590" height="173" rx="3" fill="none" stroke="var(--rust)" stroke-width="1.8" stroke-dasharray="8 5"/>
+<text x="195" y="51.78" text-anchor="start" font-size="17" font-weight="600" fill="var(--ink)">Re-factored RRC</text>
+<ellipse cx="388" cy="75" rx="53" ry="28" fill="var(--air)" stroke="var(--blue)" stroke-width="1.5" fill-opacity="1"/>
+<text x="388" y="70.12" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">Load</text>
+<text x="388" y="90.76" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">balancing</text>
+<path d="M388 111L388 127" fill="none" stroke="var(--blue)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)" marker-start="url(#m8blue)"/>
+<ellipse cx="505" cy="75" rx="53" ry="28" fill="var(--air)" stroke="var(--blue)" stroke-width="1.5" fill-opacity="1"/>
+<text x="505" y="80.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">Handover</text>
+<path d="M505 111L505 127" fill="none" stroke="var(--blue)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)" marker-start="url(#m8blue)"/>
+<ellipse cx="642" cy="75" rx="53" ry="28" fill="var(--air)" stroke="var(--blue)" stroke-width="1.5" fill-opacity="1"/>
+<text x="642" y="80.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">QoS</text>
+<path d="M642 111L642 127" fill="none" stroke="var(--blue)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)" marker-start="url(#m8blue)"/>
+<circle cx="566" cy="75" r="2.8" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="574" cy="75" r="2.8" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="582" cy="75" r="2.8" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M705 50H711V100H705M711 75H718" fill="none" stroke="var(--sub)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="744" y="80.1" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">xApps</text>
+<g data-label="1">
+<rect x="191" y="135" width="118" height="53" rx="2" fill="var(--violet)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="250" y="156.62" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">Control plane</text>
+<text x="250" y="177.26" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">proxy</text>
+</g>
+<rect x="363" y="135" width="382" height="53" rx="2" fill="var(--violet)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="393" y="156.31" text-anchor="start" font-size="17" font-weight="550" fill="var(--ink)">Real-Time Intelligent</text>
+<text x="393" y="178.25" text-anchor="start" font-size="17" font-weight="550" fill="var(--ink)">Controller (RIC)</text>
+<path d="M655 148v27a33 11.22 0 0 0 66 0v-27Z" fill="var(--darkgreen)" stroke="var(--ink)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="688" cy="148" rx="33" ry="11.22" fill="var(--grass)" stroke="var(--ink)" stroke-width="1.45" fill-opacity="1"/>
+<text x="688" y="173.1" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">R-NIB</text>
+<path d="M361 161.5L317 161.5" fill="none" stroke="var(--blue)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m8blue)"/>
+<text x="100.5" y="144.28" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">Control plane</text>
+<path d="M31.5 161.5L169.5 161.5" fill="none" stroke="var(--blue)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)" marker-start="url(#m12blue)"/>
+<text x="206" y="238.44" text-anchor="end" font-size="16" font-weight="400" fill="var(--ink)">Control messages</text>
+<g transform="translate(224 233) scale(1)">
+<g transform="translate(0 0) scale(1)">
+<path d="M-8 -14H-4L8 -4V14H4L-8 4Z" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-8 -14L4 -4V14L-8 4ZM4 -4H8" fill="var(--violet)" stroke="var(--purple)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<path d="M250 199V290q0 8 8 8H290" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)" marker-start="url(#m12blue)"/>
+<g opacity=".84">
+<g transform="translate(43 286) scale(1)">
+<g transform="translate(4 0) scale(1)">
+<path d="M-8 -14H-4L8 -4V14H4L-8 4Z" fill="var(--grass)" stroke="var(--green)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-8 -14L4 -4V14L-8 4ZM4 -4H8" fill="var(--darkgreen)" stroke="var(--green)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(-4 0) scale(1)">
+<path d="M-8 -14H-4L8 -4V14H4L-8 4Z" fill="var(--grass)" stroke="var(--green)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-8 -14L4 -4V14L-8 4ZM4 -4H8" fill="var(--darkgreen)" stroke="var(--green)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="105" y="281.43" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">User</text>
+<text x="105" y="300.77" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">datagrams</text>
+<path d="M31.5 325L150.5 325" fill="none" stroke="var(--green)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12green)" marker-start="url(#m12green)"/>
+<text x="89" y="360.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">User plane</text>
+<path d="M339 161.5L339 188" fill="none" stroke="var(--blue)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M339 189L339 272" fill="none" stroke="var(--blue)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m8blue)"/>
+<path d="M446 189L446 272" fill="none" stroke="var(--blue)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m8blue)"/>
+<path d="M553 189L553 272" fill="none" stroke="var(--blue)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m8blue)"/>
+<path d="M660 189L660 272" fill="none" stroke="var(--blue)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m8blue)"/>
+<g data-label="1">
+<rect x="162" y="279" width="76" height="72" rx="2" fill="var(--leaf)" stroke="var(--green)" stroke-width="1.45"/>
+<text x="200" y="320.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">SDAP</text>
+</g>
+<path d="M246.5 325L292.5 325" fill="none" stroke="var(--green)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8green)" marker-start="url(#m8green)"/>
+<g data-label="1">
+<rect x="301" y="279" width="76" height="72" rx="2" fill="var(--leaf)" stroke="var(--green)" stroke-width="1.45"/>
+<text x="339" y="320.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">PDCP</text>
+</g>
+<path d="M385.5 298L399.5 298" fill="none" stroke="var(--blue)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)" marker-start="url(#m8blue)"/>
+<path d="M385.5 325L399.5 325" fill="none" stroke="var(--green)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8green)" marker-start="url(#m8green)"/>
+<g data-label="1">
+<rect x="408" y="279" width="76" height="72" rx="2" fill="var(--leaf)" stroke="var(--green)" stroke-width="1.45"/>
+<text x="446" y="320.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">RLC</text>
+</g>
+<path d="M492.5 298L506.5 298" fill="none" stroke="var(--blue)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)" marker-start="url(#m8blue)"/>
+<path d="M492.5 325L506.5 325" fill="none" stroke="var(--green)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8green)" marker-start="url(#m8green)"/>
+<g data-label="1">
+<rect x="515" y="279" width="76" height="72" rx="2" fill="var(--leaf)" stroke="var(--green)" stroke-width="1.45"/>
+<text x="553" y="320.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">MAC</text>
+</g>
+<path d="M599.5 298L613.5 298" fill="none" stroke="var(--blue)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)" marker-start="url(#m8blue)"/>
+<path d="M599.5 325L613.5 325" fill="none" stroke="var(--green)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8green)" marker-start="url(#m8green)"/>
+<g data-label="1">
+<rect x="622" y="279" width="76" height="72" rx="2" fill="var(--gray)" stroke="var(--sub)" stroke-width="1.45"/>
+<text x="660" y="320.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">PHY</text>
+</g>
+<path d="M709.5 315L734.5 315" fill="none" stroke="var(--sub)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12sub)" marker-start="url(#m12sub)"/>
+</g>
+<g transform="translate(757 273) scale(0.88)">
+<g transform="translate(0 0) scale(1)">
+<g transform="scale(-1 1)">
+<path d="M6 -4c4.44 1 4.44 7 0 8" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 -6.33c9.62 1 9.62 11.67 0 12.67" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 -8.67c14.8 1 14.8 16.33 0 17.33" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M6 -4c4.44 1 4.44 7 0 8" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 -6.33c9.62 1 9.62 11.67 0 12.67" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 -8.67c14.8 1 14.8 16.33 0 17.33" fill="none" stroke="var(--blue)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<path d="M0 0L-17 72L0 83L17 72ZM0 0V83M-6 27H6M-11 48H11M-17 72H17M-11 48L0 56L11 48" fill="none" stroke="var(--sub)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="0" r="2.5" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+</g>
+</svg>

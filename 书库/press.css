@@ -30,26 +30,6 @@
   --reading: var(--serif);
 }
 
-:root[data-tone=cream] {
-  --vp-c-bg: #f9f4e8;
-  --vp-c-bg-soft: #f2ebdc;
-  --vp-c-bg-mute: #ebe3d2;
-  --vp-c-bg-elv: #fffbf2;
-  --vp-nav-bg-color: rgba(249, 244, 232, 0.95);
-  --vp-c-divider: #e2d8c5;
-  --vp-c-text-1: #32291f;
-  --vp-c-text-2: #665947;
-  --vp-c-text-3: #837562;
-  --page: #f9f4e8;
-  --pane: #f2ebdc;
-  --lift: #fffbf2;
-  --line: #e2d8c5;
-  --lite: #ebe3d2;
-  --body: #362e23;
-  --ink: #2c241b;
-  --code: #efe8d8;
-}
-
 html.dark,
 :root[data-tone=dark] {
   color-scheme: dark;
@@ -393,8 +373,8 @@ body.reading #flow { margin-top: 0; font-kerning: normal }
 /* Primary buttons match VitePress brand */
 .start,
 .primary {
-  background: var(--vp-c-brand-3, #3451b2);
-  color: #fff !important;
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-bg) !important;
 }
 .start:hover,
 .primary:hover {
@@ -595,7 +575,7 @@ body.show-ol #outline .ol-wrap{border:0;padding:0 0 18px}
 .guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(38px,1fr));gap:5px}
 .guide-grid a{background:var(--pane);padding:6px 2px;border-radius:5px;font:12px/1.45 var(--sans);color:var(--dim);text-align:center;overflow-wrap:anywhere}
 .guide-grid a:hover{color:var(--green);background:var(--mint)}
-.guide-grid a[aria-current]{background:var(--vp-c-brand-3,#3451b2);color:white;font-weight:650}
+.guide-grid a[aria-current]{background:var(--vp-c-brand-1);color:var(--vp-c-bg);font-weight:650}
 .guide-pages[hidden]{display:none}
 .guide-pages{margin-top:10px}
 .guide-pages button:disabled{opacity:.35}

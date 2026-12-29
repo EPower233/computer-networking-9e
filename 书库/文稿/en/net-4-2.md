@@ -34,7 +34,7 @@ A high-level view of a generic router architecture is shown in [Figure 4.4](net-
 
 <a id="b7"></a>
 
-![Figure 4.4: Router architecture](../../assets/net/pdf11625.jpg)
+![Figure 4.4 · Router architecture — The control-plane routing processor communicates with the switch fabric and sends tables to each input lookup block over a separate bus. The data plane forwards packets between input and output ports through the fabric.](../../assets/net/drawings/fig-4-4-en.svg)
 
 <a id="b6"></a>
 
@@ -84,7 +84,7 @@ A more detailed view of input processing is shown in [Figure 4.5](net-4-2.md#b19
 
 <a id="b19"></a>
 
-![Figure 4.5: Input port processing](../../assets/net/pdf11699.jpg)
+![Figure 4.5 · Input port processing — Packets pass through line termination, link-layer decapsulation, lookup, forwarding and queuing before reaching the switch fabric.](../../assets/net/drawings/fig-4-5-en.svg)
 
 <a id="b18"></a>
 
@@ -171,7 +171,7 @@ More sophisticated interconnection networks use multiple stages of switching ele
 
 <a id="b37"></a>
 
-![Figure 4.6: Three switching techniques](../../assets/net/pdf11909.jpg)
+![Figure 4.6 · Three switching techniques — In each diagram the blue path leads from input A to output Y via memory, a shared bus or a crossbar interconnection network.](../../assets/net/drawings/fig-4-6-en.svg)
 
 <a id="b36"></a>
 
@@ -187,7 +187,7 @@ Output port processing, shown in [Figure 4.7](net-4-2.md#b41), takes packets tha
 
 <a id="b41"></a>
 
-![Figure 4.7: Output port processing](../../assets/net/pdf11924.jpg)
+![Figure 4.7 · Output port processing — Packets from the switch fabric pass through the queue, link-layer encapsulation and line termination.](../../assets/net/drawings/fig-4-7-en.svg)
 
 <a id="b40"></a>
 
@@ -223,7 +223,7 @@ But what happens if the switch fabric is not fast enough (relative to the input 
 
 <a id="b49"></a>
 
-![Figure 4.8: HOL blocking at and input-queued switch](../../assets/net/pdf11991.jpg)
+![Figure 4.8 · Head-of-line blocking in an input-queued switch — The upper and lower input queues contend for the upper output. The lower green packet blocks the light blue packet behind it even though the middle output is free.](../../assets/net/drawings/fig-4-8-en.svg)
 
 <a id="b48"></a>
 
@@ -251,7 +251,7 @@ Output port queuing is illustrated in [Figure 4.9](net-4-2.md#b55). At time <spa
 
 <a id="b55"></a>
 
-![Figure 4.9: Output port queueing](../../assets/net/pdf12053.jpg)
+![Figure 4.9 · Output port queueing — At time t all three input ports send to the upper output. One packet time later all three packets are queued at that output, and two more packets have arrived at the inputs.](../../assets/net/drawings/fig-4-9-en.svg)
 
 <a id="b54"></a>
 
@@ -283,7 +283,7 @@ In the discussion above, we’ve implicitly assumed that many independent sender
 
 <a id="b62"></a>
 
-![Figure 4.10: Bufferbloat: persistent queues](../../assets/net/pdf12133.jpg)
+![Figure 4.10 · Bufferbloat and persistent queues — The home router sends packets to a remote server. Panel a labels an RTT of 250 ms. In panel b the queue length falls from 25 to 5 over 200 ms, then remains at 5.](../../assets/net/drawings/fig-4-10-en.svg)
 
 <a id="b61"></a>
 
@@ -323,7 +323,7 @@ The FIFO (also known as first-come-first-served, or FCFS) scheduling discipline 
 
 <a id="b72"></a>
 
-![Figure 4.12: The FIFO queue in operation](../../assets/net/pdf12182.jpg)
+![Figure 4.12 · FIFO queue in operation — Packets are served in arrival order. Each packet takes three time units. Departure order is 1, 2, 3, 4, 5. The link is idle from time 12 to 13.](../../assets/net/drawings/fig-4-12-en.svg)
 
 <a id="b71"></a>
 
@@ -351,7 +351,7 @@ Under priority queuing, packets arriving at the output link are classified into 
 
 <a id="b79"></a>
 
-![Figure 4.14: The priority queue in operation](../../assets/net/pdf12228.jpg)
+![Figure 4.14 · The priority queue in operation — Packets 1, 3 and 4 have priority over 2 and 5. Service is nonpreemptive. Each packet takes three time units. Departure order is 1, 3, 2, 4, 5. The link is idle from time 12 to 13.](../../assets/net/drawings/fig-4-14-en.svg)
 
 <a id="b78"></a>
 
@@ -411,7 +411,7 @@ Under the round robin queuing discipline, packets are sorted into classes as wit
 
 <a id="b94"></a>
 
-![Figure 4.15: The two-class robin queue in operation](../../assets/net/pdf12371.jpg)
+![Figure 4.15 · The two-class round-robin queue in operation — Packets 1, 2 and 4 belong to the first class, 3 and 5 to the second. Classes take turns. Each packet takes three time units. Departure order is 1, 3, 2, 4, 5. The link is idle from time 12 to 13.](../../assets/net/drawings/fig-4-15-en.svg)
 
 <a id="b93"></a>
 

@@ -12,7 +12,7 @@
 
 <a id="b2"></a>
 
-![Figure 7.1: Elements of a wireless network](../../assets/net/pdf21214.jpg)
+![图 7.1 · 无线网络的组成要素 — 两个无线接入网各由一台基站接入核心网。核心网的路由器连接服务器、存储设备和通往因特网的网关。](../../assets/net/drawings/fig-7-1-zh.svg)
 
 <a id="b1"></a>
 

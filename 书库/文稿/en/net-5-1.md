@@ -30,7 +30,7 @@ In this chapter, we’ll study how those forwarding and flow tables are computed
 
 <a id="b6"></a>
 
-![Figure 5.1: Per-router control: Individual routing algorithm components interact in the control plane](../../assets/net/pdf14460.jpg)
+![Figure 5.1 · Per-router control: Individual routing algorithm components interact in the control plane — Five routing components exchange information in the control plane and compute their own forwarding tables.](../../assets/net/drawings/fig-5-1-en.svg)
 
 <a id="b5"></a>
 
@@ -38,7 +38,7 @@ In this chapter, we’ll study how those forwarding and flow tables are computed
 
 <a id="b8"></a>
 
-![Figure 5.2: Logically centralized control: A distinct, typically remote, controller interacts with local control agents (CAs)](../../assets/net/pdf14463.jpg)
+![Figure 5.2 · Logically centralized control: A distinct, typically remote, controller interacts with local control agents (CAs) — A logically centralized controller communicates separately with each local control agent. The agents do not communicate with one another.](../../assets/net/drawings/fig-5-2-en.svg)
 
 <a id="b7"></a>
 

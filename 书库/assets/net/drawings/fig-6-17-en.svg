@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="706" height="381" viewBox="0 0 706 381" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">IP and MAC addresses of LAN interfaces</title>
+<desc id="desc">Host C at top, B at center, A at bottom and the router on the right each have an IP and a MAC address.</desc>
+<style>svg{--violet:#c5bde5;--orange:#f9ac70;--screen:#d9eabf;--chip:#b7ace3;--chip2:#87c59b}
+@media(prefers-color-scheme:dark){svg{--violet:#4d4077;--orange:#84411e;--screen:#496552;--chip:#756396;--chip2:#32755c}}svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<path d="M251 69H383V196" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(218 78) rotate(0) scale(1)">
+<path d="M-6 8H6L8 18H-8Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-26" y="-29" width="52" height="39" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4"/>
+<rect x="-22" y="-25" width="44" height="30" rx="1.8" fill="var(--screen)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-19 -21H-7L-19 -9Z" fill="var(--mint)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/>
+<rect x="-13" y="16" width="26" height="3" rx="1" fill="var(--gray)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-23 22H23L29 30H-29Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-20 24.6H20M-22 27.4H22" fill="none" stroke="var(--minor)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(251 69) rotate(0) scale(1)">
+<rect x="-7" y="-4" width="14" height="8" rx="1.5" fill="var(--gray)" stroke="var(--sub)" stroke-width="1.15"/>
+<path d="M5 -3.6L5 3.6" fill="none" stroke="var(--sub)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="268" y="25.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)" class="mono">1A-23-F9-CD-06-9B</text>
+<path d="M267 34L252 62" fill="none" stroke="var(--sub)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="182" y="74.78" text-anchor="end" font-size="17" font-weight="400" fill="var(--ink)" class="mono">IP:222.222.222.220</text>
+<text x="262" y="106.8" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)">C</text>
+<path d="M251 196H383V196" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(218 205) rotate(0) scale(1)">
+<path d="M-6 8H6L8 18H-8Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-26" y="-29" width="52" height="39" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4"/>
+<rect x="-22" y="-25" width="44" height="30" rx="1.8" fill="var(--screen)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-19 -21H-7L-19 -9Z" fill="var(--mint)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/>
+<rect x="-13" y="16" width="26" height="3" rx="1" fill="var(--gray)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-23 22H23L29 30H-29Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-20 24.6H20M-22 27.4H22" fill="none" stroke="var(--minor)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(251 196) rotate(0) scale(1)">
+<rect x="-7" y="-4" width="14" height="8" rx="1.5" fill="var(--gray)" stroke="var(--sub)" stroke-width="1.15"/>
+<path d="M5 -3.6L5 3.6" fill="none" stroke="var(--sub)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="268" y="152.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)" class="mono">5C-66-AB-90-75-B1</text>
+<path d="M267 161L252 189" fill="none" stroke="var(--sub)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="182" y="201.78" text-anchor="end" font-size="17" font-weight="400" fill="var(--ink)" class="mono">IP:222.222.222.223</text>
+<text x="262" y="233.8" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)">B</text>
+<path d="M251 323H383V196" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(218 332) rotate(0) scale(1)">
+<path d="M-6 8H6L8 18H-8Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-26" y="-29" width="52" height="39" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4"/>
+<rect x="-22" y="-25" width="44" height="30" rx="1.8" fill="var(--screen)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-19 -21H-7L-19 -9Z" fill="var(--mint)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/>
+<rect x="-13" y="16" width="26" height="3" rx="1" fill="var(--gray)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-23 22H23L29 30H-29Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-20 24.6H20M-22 27.4H22" fill="none" stroke="var(--minor)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(251 323) rotate(0) scale(1)">
+<rect x="-7" y="-4" width="14" height="8" rx="1.5" fill="var(--gray)" stroke="var(--sub)" stroke-width="1.15"/>
+<path d="M5 -3.6L5 3.6" fill="none" stroke="var(--sub)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="268" y="279.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)" class="mono">49-BD-D2-C7-56-2A</text>
+<path d="M267 288L252 316" fill="none" stroke="var(--sub)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="182" y="328.78" text-anchor="end" font-size="17" font-weight="400" fill="var(--ink)" class="mono">IP:222.222.222.222</text>
+<text x="262" y="360.8" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)">A</text>
+<path d="M383 196L525 196" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(525 196) rotate(0) scale(1)">
+<path d="M-29 -4V5A29 12 0 0 0 29 5V-4Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="-4" rx="29" ry="12" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.3"/>
+<g transform="translate(0 -4) rotate(0) scale(1)">
+<path d="M0 0L15 5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 5L17 5.8L14 1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-15 5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-10 5L-17 5.8L-14 1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L15 -5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 -5L17 -5.8L14 -1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-15 -5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-10 -5L-17 -5.8L-14 -1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<g transform="translate(490 196) rotate(180) scale(1)">
+<rect x="-7" y="-4" width="14" height="8" rx="1.5" fill="var(--gray)" stroke="var(--sub)" stroke-width="1.15"/>
+<path d="M5 -3.6L5 3.6" fill="none" stroke="var(--sub)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="511" y="141.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)" class="mono">88-B2-2F-54-1A-0F</text>
+<path d="M508 149L490 189" fill="none" stroke="var(--sub)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="519" y="168.78" text-anchor="start" font-size="17" font-weight="400" fill="var(--ink)" class="mono">IP:222.222.222.221</text>
+<g transform="translate(383 196) rotate(0) scale(1.28)">
+<g transform="translate(0 0) rotate(0) scale(1)">
+<path d="M-18 -11H18L22 4V12H-22V4Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-18 -11H18L22 4H-22Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(0 -3) rotate(0) scale(1)">
+<path d="M0 0L12 4" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7 4L14 4.8L11 0.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-12 4" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-7 4L-14 4.8L-11 0.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L12 -4" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7 -4L14 -4.8L11 -0.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-12 -4" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-7 -4L-14 -4.8L-11 -0.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</g>
+</svg>

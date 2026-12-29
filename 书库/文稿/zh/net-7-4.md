@@ -34,7 +34,7 @@
 
 <a id="b7"></a>
 
-![Figure 7.40: 5G Core: key network functions](../../assets/net/pdf23954.jpg)
+![图 7.40 · 5G 核心网的关键网络功能 — N1 连接设备和 AMF，N2 连接基站和 AMF，N3 连接基站和 UPF。控制平面服务总线也连接两项数据存储功能。](../../assets/net/drawings/fig-7-40-zh.svg)
 
 **图中表格**
 
@@ -113,7 +113,7 @@
 
 <a id="b22"></a>
 
-![Figure 7.41: 5G protocol stacks, with tunneling](../../assets/net/pdf24096.jpg)
+![图 7.41 · 采用隧道技术的 5G 协议栈 — 来自因特网的分组由 w 发往 z。UPF x 将分组封装后发往基站 y，基站解封装再将原分组交给用户设备 z。](../../assets/net/drawings/fig-7-41-zh.svg)
 
 <a id="b21"></a>
 
@@ -187,7 +187,7 @@
 
 <a id="b39"></a>
 
-![Figure 7.42: Device registration and session establishment: interaction among device, base station and Core Network Functions](../../assets/net/pdf24228.jpg)
+![图 7.42 · 设备注册和会话建立：设备、基站与核心网功能之间的交互 — 设备建立 RRC 连接后进行注册和鉴权。建立 PDU 会话并配置 UPF 隧道及无线接入网数据平面后，设备发送首个上行数据报。](../../assets/net/drawings/fig-7-42-zh.svg)
 
 <a id="b38"></a>
 

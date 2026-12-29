@@ -34,7 +34,7 @@ In this section, we’ll provide an overview of the <span style="border-bottom:1
 
 <a id="b7"></a>
 
-![Figure 7.40: 5G Core: key network functions](../../assets/net/pdf23954.jpg)
+![Figure 7.40 · 5G Core: key network functions — N1 links the device to AMF, N2 links the base station to AMF, and N3 links the base station to UPF. The control-plane service bus also connects both storage functions.](../../assets/net/drawings/fig-7-40-en.svg)
 
 **Data from the figure**
 
@@ -113,7 +113,7 @@ Recall from [Chapters 4](net-4.md) and [6](net-6.md) that tunneling provides the
 
 <a id="b22"></a>
 
-![Figure 7.41: 5G protocol stacks, with tunneling](../../assets/net/pdf24096.jpg)
+![Figure 7.41 · 5G protocol stacks, with tunneling — The downlink packet w → z travels inside a GTP-U tunnel from UPF x to base station y. The base station removes the outer encapsulation before radio delivery to z.](../../assets/net/drawings/fig-7-41-en.svg)
 
 <a id="b21"></a>
 
@@ -187,7 +187,7 @@ Let’s now briefly consider the steps involved in registration and session esta
 
 <a id="b39"></a>
 
-![Figure 7.42: Device registration and session establishment: interaction among device, base station and Core Network Functions](../../assets/net/pdf24228.jpg)
+![Figure 7.42 · Device registration and session establishment: interaction among device, base station and Core Network Functions — RRC setup precedes registration and authentication. A PDU session, UPF tunnel and RAN data plane are configured before the first uplink datagram.](../../assets/net/drawings/fig-7-42-en.svg)
 
 <a id="b38"></a>
 

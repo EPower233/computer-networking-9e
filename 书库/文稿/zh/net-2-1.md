@@ -16,7 +16,7 @@
 
 <a id="b3"></a>
 
-![Figure 2.1: Communication for a network application takes place between end systems at the application layer](../../assets/net/pdf3653.jpg)
+![图 2.1 · 端系统之间的应用层通信 — 五层协议栈分别对应移动电脑、数据中心服务器和企业台式机。两条双向箭头将两个客户机的应用层分别连到服务器的应用层。](../../assets/net/drawings/fig-2-1-zh.svg)
 
 <a id="b2"></a>
 
@@ -36,7 +36,7 @@
 
 <a id="b8"></a>
 
-![Figure 2.2: (a) Client-server architecture; (b) P2P architecture](../../assets/net/pdf3714.jpg)
+![图 2.2 · 客户机–服务器体系结构和对等体系结构 — 左图中，三个客户机分别与同一个数据中心通信。右图中，五条双向箭头表示对等方之间的直接通信。](../../assets/net/drawings/fig-2-2-zh.svg)
 
 <a id="b7"></a>
 
@@ -96,7 +96,7 @@
 
 <a id="b23"></a>
 
-![Figure 2.3: Application processes, sockets, and underlying transport protocol](../../assets/net/pdf3822.jpg)
+![图 2.3 · 应用进程、套接字和底层传输协议 — 两端的应用进程通过套接字与操作系统中的 TCP 交换数据。两端的 TCP 经互联网双向通信。](../../assets/net/drawings/fig-2-3-zh.svg)
 
 <a id="b22"></a>
 

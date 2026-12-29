@@ -30,7 +30,7 @@
 
 <a id="b6"></a>
 
-![Figure 5.1: Per-router control: Individual routing algorithm components interact in the control plane](../../assets/net/pdf14460.jpg)
+![图 5.1 · 逐路由器控制中，各路由选择算法组件在控制平面中相互交互 — 五台路由器中的算法通过控制平面相互交换信息，并分别生成各自的转发表。](../../assets/net/drawings/fig-5-1-zh.svg)
 
 <a id="b5"></a>
 
@@ -38,7 +38,7 @@
 
 <a id="b8"></a>
 
-![Figure 5.2: Logically centralized control: A distinct, typically remote, controller interacts with local control agents (CAs)](../../assets/net/pdf14463.jpg)
+![图 5.2 · 逻辑集中式控制中，独立的控制器（通常位于远端）与本地控制代理（CA）交互 — 逻辑集中式路由控制器与五台路由器的本地控制代理分别通信，代理之间不直接交互。](../../assets/net/drawings/fig-5-2-zh.svg)
 
 <a id="b7"></a>
 

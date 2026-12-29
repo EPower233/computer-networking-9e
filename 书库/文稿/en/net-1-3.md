@@ -12,7 +12,7 @@ Having examined the Internet’s edge, let us now delve more deeply inside the n
 
 <a id="b2"></a>
 
-![Figure 1.10: The network core](../../assets/net/pdf1615.jpg)
+![Figure 1.10 · The network core — Thick blue links highlight the interconnected routers in the network core. Thin lines connect the access devices and end systems.](../../assets/net/drawings/fig-1-10-en.svg)
 
 <a id="b1"></a>
 
@@ -38,7 +38,7 @@ Most packet switches use <strong>store-and-forward transmission</strong> at the 
 
 <a id="b8"></a>
 
-![Figure 1.11: Store-and-forward packet switching](../../assets/net/pdf1696.jpg)
+![Figure 1.11 · Store-and-forward packet switching — The source sends three packets in sequence. The router has stored the front of packet 1 and waits for all remaining bits before forwarding it.](../../assets/net/drawings/fig-1-11-en.svg)
 
 <a id="b7"></a>
 
@@ -80,7 +80,7 @@ Each packet switch has multiple links attached to it. For each attached link, th
 
 <a id="b17"></a>
 
-![Figure 1.12: Packet switching](../../assets/net/pdf1758.jpg)
+![Figure 1.12 · Packet switching — Hosts A and B send packets over 100 Mbps Ethernet links. The two flows queue for the 15 Mbps output link.](../../assets/net/drawings/fig-1-12-en.svg)
 
 <a id="b16"></a>
 
@@ -130,7 +130,7 @@ Traditional telephone networks are examples of circuit-switched networks. Consid
 
 <a id="b29"></a>
 
-![Figure 1.13: A simple circuit-switched network consisting of four switches and four links](../../assets/net/pdf1834.jpg)
+![Figure 1.13 · Four switches and four links in a circuit-switched network — Each link has four circuits. The reserved connection uses the second circuit across the top and the fourth on the right, counted from the right.](../../assets/net/drawings/fig-1-13-en.svg)
 
 <a id="b28"></a>
 

@@ -38,7 +38,7 @@ Having established what we mean by network security, let’s next consider exact
 
 <a id="b9"></a>
 
-![Figure 8.1: Sender, receiver, and intruder (Alice, Bob, and Trudy)](../../assets/net/pdf25229.jpg)
+![Figure 8.1 · Sender, receiver, and intruder (Alice, Bob, and Trudy) — Control and data messages between Alice and Bob, the channel and the intruder Trudy.](../../assets/net/drawings/fig-8-1-en.svg)
 
 <a id="b8"></a>
 

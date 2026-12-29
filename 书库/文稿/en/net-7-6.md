@@ -52,7 +52,7 @@ Bluetooth networks are <strong>ad hoc networks</strong>, as no network infrastru
 
 <a id="b10"></a>
 
-![Figure 7.47: A Bluetooth piconet](../../assets/net/pdf24682.jpg)
+![Figure 7.47 · A Bluetooth piconet — One device with a central role (C) and three with peripheral roles (P) are within coverage. A two-ended arrow marks the diameter.](../../assets/net/drawings/fig-7-47-en.svg)
 
 <a id="b9"></a>
 
@@ -76,7 +76,7 @@ Because Bluetooth was designed for a specific, limited set of services (unlike t
 
 <a id="b15"></a>
 
-![Figure 7.48: Bluetooth protocol stack](../../assets/net/pdf24723.jpg)
+![Figure 7.48 · Bluetooth protocol stack — The central device connects to earbuds and a keyboard through L2CAP, link and physical layers. Red channels carry music and service discovery. Blue channels carry remote keyboard traffic and service discovery.](../../assets/net/drawings/fig-7-48-en.svg)
 
 <a id="b14"></a>
 
@@ -140,7 +140,7 @@ The past 10 years, however, have seen a tremendous increase in interest in a dif
 
 <a id="b31"></a>
 
-![Figure 7.49: Components of a LEO satellite network](../../assets/net/pdf24840.jpg)
+![Figure 7.49 · Components of a LEO satellite network — Four moving LEO satellites have inter-satellite links. They serve aircraft and ships, ground stations connected to the Internet, mobile user terminals and remote communities. Downlinks are broadcast and uplinks are unicast.](../../assets/net/drawings/fig-7-49-en.svg)
 
 <a id="b30"></a>
 
@@ -164,7 +164,7 @@ With LEO satellites whizzing through the air at <span data-gap="792-3">[…]</sp
 
 <a id="b37"></a>
 
-![Figure 7.50: Links in the sky or a network in the sky?](../../assets/net/pdf24876.jpg)
+![Figure 7.50 · Satellite links and a satellite network — In (a) every hop passes through a ground station. In (b) the selected route stays between satellites until the final downlink.](../../assets/net/drawings/fig-7-50-en.svg)
 
 <a id="b36"></a>
 
@@ -188,7 +188,9 @@ With so many different applications with so many different requirements, and suc
 
 <a id="b43"></a>
 
-![Figure 7.51: IoT communication technologies and their emphases](../../assets/net/pdf24914.jpg)
+![Figure 7.51 · IoT communication technologies and their emphases — The triangular diagram emphasizes lower energy consumption, higher data rate and wider area coverage. Its areas represent short-range, low-power wide-area and traditional cellular technologies.](../../assets/net/drawings/fig-7-51-en.svg)
+
+> 校注　原图标为 LT-M/5G。下文把 Long Term Evolution for Machines 缩写为 LTE-M，图中保留原标注。
 
 <a id="b42"></a>
 

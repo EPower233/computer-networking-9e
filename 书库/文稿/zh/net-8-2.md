@@ -16,7 +16,7 @@
 
 <a id="b3"></a>
 
-![Figure 8.2: Cryptographic components](../../assets/net/pdf25308.jpg)
+![图 8.2 · 密码系统的组成部分 — Alice 与 Bob 两端的明文、加密与解密算法、密钥，以及信道上的密文与 Trudy。](../../assets/net/drawings/fig-8-2-zh.svg)
 
 <a id="b2"></a>
 
@@ -134,7 +134,7 @@ The brute-force attack for this cipher is to try to decrypt ciphtertext by using
 
 <a id="b30"></a>
 
-![Figure 8.5: An example of a block cipher](../../assets/net/pdf25608.jpg)
+![图 8.5 · 分组密码的一个例子 — 64 比特输入、八列 8 比特方框和 T₁ 至 T₈、64 比特扰乱器及 64 比特输出。左侧标有循环 n 轮的回路。](../../assets/net/drawings/fig-8-5-zh.svg)
 
 <a id="b29"></a>
 
@@ -206,7 +206,7 @@ CBC 对安全网络协议的设计有一个重要影响：我们需要在协议�
 
 <a id="b48"></a>
 
-![Figure 8.6: Public key cryptography](../../assets/net/pdf25803.jpg)
+![图 8.6 · 公钥密码学 — Alice、Bob、明文报文、密文、Bob 的加密公钥和解密私钥。](../../assets/net/drawings/fig-8-6-zh.svg)
 
 <a id="b47"></a>
 

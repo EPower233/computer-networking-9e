@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="928" height="894" viewBox="0 0 928 894" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Figure 7.42: Device registration and session establishment: interaction among device, base station and Core Network Functions</title>
+<desc id="desc">RRC setup precedes registration and authentication. A PDU session, UPF tunnel and RAN data plane are configured before the first uplink datagram.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker><marker id="m12teal" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--teal)"/></marker></defs>
+<g transform="translate(35 63) scale(0.88)">
+<g transform="translate(0 -39) scale(1.02)">
+<path d="M-6 -2.88 Q0 -8.76 6 -2.88" fill="none" stroke="var(--blue)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12 -5.76 Q0 -17.52 12 -5.76" fill="none" stroke="var(--blue)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-18 -8.64 Q0 -26.28 18 -8.64" fill="none" stroke="var(--blue)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="0" r="2" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+</g>
+<rect x="-18" y="-32" width="36" height="64" rx="6" fill="var(--gray)" stroke="var(--ink)" stroke-width="1.7"/>
+<rect x="-14" y="-24" width="28" height="45" rx="2" fill="var(--mint)" stroke="var(--blue)" stroke-width="1.3"/>
+<path d="M-4 -28L4 -28" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-9" cy="26" r="2" fill="var(--gold)" stroke="none" stroke-width="1.45"/>
+<circle cx="0" cy="26" r="2" fill="var(--gold)" stroke="none" stroke-width="1.45"/>
+<circle cx="9" cy="26" r="2" fill="var(--gold)" stroke="none" stroke-width="1.45"/>
+</g>
+<g transform="translate(212 62) scale(0.88)">
+<path d="M0 -42L-15 14L0 24L15 14ZM0 -42V24M-15 14H15M-9 -7H9M-5 -22H5M-9 -7L0 -2L9 -7" fill="none" stroke="var(--sub)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(0 -42) scale(1.1)">
+<path d="M-6 -2.88 Q0 -8.76 6 -2.88" fill="none" stroke="var(--blue)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12 -5.76 Q0 -17.52 12 -5.76" fill="none" stroke="var(--blue)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-18 -8.64 Q0 -26.28 18 -8.64" fill="none" stroke="var(--blue)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="0" r="2" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+</g>
+<path d="M13 -4.88V16.88C13 24.836 35 24.836 35 16.88V-4.88Z" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="24.0" cy="-4.88" rx="11.0" ry="6.12" fill="var(--panel)" stroke="var(--teal)" stroke-width="1.35"/>
+<rect x="-35" y="-25" width="20" height="47" rx="1" fill="var(--gray)" stroke="var(--sub)" stroke-width="1.45"/>
+<path d="M-31 -20L-19 -20" fill="none" stroke="var(--teal)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-31 -14L-19 -14" fill="none" stroke="var(--teal)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-31 -8L-19 -8" fill="none" stroke="var(--teal)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-31 -2L-19 -2" fill="none" stroke="var(--teal)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-31 4L-19 4" fill="none" stroke="var(--teal)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-31 10L-19 10" fill="none" stroke="var(--teal)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(-1 27) scale(0.71)">
+<path d="M-32 -3V6C-32 24 32 24 32 6V-3Z" fill="var(--shade)" stroke="var(--ink)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="-3" rx="32" ry="14" fill="var(--azure)" stroke="var(--ink)" stroke-width="1.45"/>
+<path d="M-17 -10L17 3M-17 3L17 -10" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-17 -10.0l7 0l-3 5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 3.0l-7 0l3 -5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-17 3.0l7 0l-3 -5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 -10.0l-7 0l3 5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<rect x="321" y="20" width="140" height="79" rx="5" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.35"/>
+<text x="391" y="45.28" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">AMF</text>
+<text x="391" y="65.92" text-anchor="middle" font-size="15" font-weight="450" fill="var(--ink)">Access, Mobility</text>
+<text x="391" y="85.28" text-anchor="middle" font-size="15" font-weight="450" fill="var(--ink)">Management</text>
+<rect x="794" y="20" width="122" height="79" rx="5" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.35"/>
+<text x="855" y="45.28" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">UDM</text>
+<text x="855" y="65.92" text-anchor="middle" font-size="15" font-weight="450" fill="var(--ink)">Unified Data</text>
+<text x="855" y="85.28" text-anchor="middle" font-size="15" font-weight="450" fill="var(--ink)">Management</text>
+<rect x="14" y="203" width="900" height="271" rx="5" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.2" fill-opacity=".47"/>
+<text x="886" y="344.62" text-anchor="middle" font-size="18" font-weight="650" fill="var(--blue)" transform="rotate(90 886 338.5)">Registration</text>
+<rect x="14" y="490" width="900" height="337" rx="5" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.2" fill-opacity=".47"/>
+<text x="886" y="664.62" text-anchor="middle" font-size="18" font-weight="650" fill="var(--blue)" transform="rotate(90 886 658.5)">Session establishment</text>
+<path d="M35 99L35 884" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M212 105L212 272" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M212 305L212 309" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M212 366L212 422" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M212 458L212 521" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M212 551L212 832" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M391 101L391 884" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M855 101L855 884" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M575 294L575 310" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M575 366L575 419" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M575 460L575 482" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M481 687L481 705" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M481 751L481 884" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M674 582L674 791" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M37 121L201 121" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M210 138L46 138" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="123.5" y="163.43" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">RRC connection setup</text>
+<text x="123.5" y="182.78" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">request, response</text>
+<path d="M214 156L380 156" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="301.5" y="182.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">Registration request</text>
+<path d="M389 234L46 234" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M37 253L380 253" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="213" y="294.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">Identity request, response</text>
+<rect x="510" y="214" width="130" height="79" rx="5" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.35"/>
+<text x="575" y="239.28" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">AUSF</text>
+<text x="575" y="259.93" text-anchor="middle" font-size="15" font-weight="450" fill="var(--ink)">Authentication</text>
+<text x="575" y="279.27" text-anchor="middle" font-size="15" font-weight="450" fill="var(--ink)">Server</text>
+<text x="732" y="260.12" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">Remote/home</text>
+<text x="732" y="280.76" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">5G Core</text>
+<rect x="667" y="299" width="130" height="79" rx="5" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.35"/>
+<text x="732" y="324.28" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">AUSF</text>
+<text x="732" y="344.93" text-anchor="middle" font-size="15" font-weight="450" fill="var(--ink)">Authentication</text>
+<text x="732" y="364.27" text-anchor="middle" font-size="15" font-weight="450" fill="var(--ink)">Server</text>
+<path d="M37 338l19 -26v6H370v-6l19 26l-19 26v-6H56v6Z" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="213" y="343.1" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">Authentication, security</text>
+<path d="M393 338l19 -26v6H554v-6l19 26l-19 26v-6H412v6Z" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="483" y="331.93" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">Authentication,</text>
+<text x="483" y="351.27" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">security</text>
+<path d="M577 338l19 -26v6H646v-6l19 26l-19 26v-6H596v6Z" fill="none" stroke="var(--minor)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M402 400L844 400" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)" marker-start="url(#m12blue)"/>
+<text x="623" y="443.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">Update user device connection data</text>
+<path d="M389 416L46 416" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="213" y="445.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">Registration accept</text>
+<path d="M37 510L380 510" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="213" y="541.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">PDU session establishment request</text>
+<rect x="614" y="502" width="120" height="79" rx="5" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.35"/>
+<text x="674" y="527.28" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">SMF</text>
+<text x="674" y="547.92" text-anchor="middle" font-size="15" font-weight="450" fill="var(--ink)">Session</text>
+<text x="674" y="567.27" text-anchor="middle" font-size="15" font-weight="450" fill="var(--ink)">Management</text>
+<path d="M393 520L603 520" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M612 577L402 577" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="502.5" y="543.42" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">Session creation request,</text>
+<text x="502.5" y="562.77" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">response</text>
+<path d="M745 540L844 540" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)" marker-start="url(#m12blue)"/>
+<text x="794.5" y="508.43" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">User device</text>
+<text x="794.5" y="527.77" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">subscription</text>
+<text x="794.5" y="561.42" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">retrieval,</text>
+<text x="794.5" y="580.77" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">update</text>
+<rect x="426" y="607" width="110" height="79" rx="5" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.35"/>
+<text x="481" y="632.28" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">UPF</text>
+<text x="481" y="653.23" text-anchor="middle" font-size="14" font-weight="450" fill="var(--ink)">User Plane</text>
+<text x="481" y="671.29" text-anchor="middle" font-size="14" font-weight="450" fill="var(--ink)">Function</text>
+<path d="M672 612L547 612" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M538 629L663 629" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="605" y="649.75" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">Session</text>
+<text x="605" y="669.1" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">establishment</text>
+<text x="605" y="688.45" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">req./resp.</text>
+<path d="M672 704L402 704" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="532.5" y="724.42" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">Session info (e.g., IPv4 address,</text>
+<text x="532.5" y="743.77" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">tunnel)</text>
+<path d="M389 721L223 721" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="301.5" y="744.42" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">Session req.</text>
+<text x="301.5" y="763.77" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">(with SMF info)</text>
+<path d="M46 764L201 764" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)" marker-start="url(#m12blue)"/>
+<text x="123.5" y="731.42" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">Device, base station</text>
+<text x="123.5" y="750.77" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">RAN</text>
+<text x="123.5" y="786.42" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">data-plane</text>
+<text x="123.5" y="805.77" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">configuration</text>
+<path d="M214 779L380 779" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="301.5" y="806.1" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">Session response</text>
+<path d="M37 859L470 859" fill="none" stroke="var(--teal)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+<path d="M48 840h6l19 14v25h-6l-19 -14Z" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M48 840l19 14h6m-6 0v25" fill="none" stroke="var(--teal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M76 875L97 875" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+<text x="219" y="848.1" text-anchor="middle" font-size="15" font-weight="550" fill="var(--teal)">1st uplink datagram</text>
+<text x="219" y="880.1" text-anchor="middle" font-size="15" font-weight="550" fill="var(--teal)">in data plane</text>
+</svg>

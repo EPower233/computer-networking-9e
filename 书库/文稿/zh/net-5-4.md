@@ -60,7 +60,7 @@ BGP 可以说是因特网所有协议中最重要的一个（唯一能与之争�
 
 <a id="b13"></a>
 
-![Figure 5.8: Network with three autonomous systems. AS3 includes a subnet with prefix x](../../assets/net/pdf15872.jpg)
+![图 5.8 · 一个包含三个自治系统的网络。AS3 中有一个前缀为 x 的子网 — AS1 经 1c 与 2a 接入 AS2，AS2 经 2c 与 3a 接入 AS3。子网前缀 x 接在 3d 上。](../../assets/net/drawings/fig-5-8-zh.svg)
 
 <a id="b12"></a>
 
@@ -78,7 +78,7 @@ BGP 可以说是因特网所有协议中最重要的一个（唯一能与之争�
 
 <a id="b17"></a>
 
-![Figure 5.9: eBGP and iBGP connections](../../assets/net/pdf15920.jpg)
+![图 5.9 · eBGP 连接和 iBGP 连接 — 每个 AS 内的四台路由器两两建立 iBGP 连接。跨 AS 的两条 eBGP 连接是 1c 与 2a、2c 与 3a。](../../assets/net/drawings/fig-5-9-zh.svg)
 
 <a id="b16"></a>
 
@@ -112,7 +112,7 @@ BGP 可以说是因特网所有协议中最重要的一个（唯一能与之争�
 
 <a id="b25"></a>
 
-![Figure 5.10: Network augmented with peering link between AS1 and AS3](../../assets/net/pdf15996.jpg)
+![图 5.10 · 增加了 AS1 与 AS3 之间对等互联链路的网络 — 1d 和 3d 之间增加了对等互联链路。从 AS1 到前缀 x 的两条路由分别以 2a 和 3d 的左侧接口为下一跳。](../../assets/net/drawings/fig-5-10-zh.svg)
 
 <a id="b24"></a>
 
@@ -228,7 +228,7 @@ NEXT-HOP 属性有一个微妙而重要的用途，它是连接 AS 间路由选�
 
 <a id="b52"></a>
 
-![Figure 5.12: Using IP-anycast to bring users to the closest CDN server](../../assets/net/pdf16157.jpg)
+![图 5.12 · 利用 IP 任播将用户引向最近的 CDN 服务器 — CDN 服务器 A 和 B 都通告地址 212.21.21.21，分别连接到 3b 和 1d。AS2 从 AS1 与 AS4 收到路由通告，选用通往较近的服务器 B 的路径。](../../assets/net/drawings/fig-5-12-zh.svg)
 
 <a id="b51"></a>
 
@@ -252,7 +252,7 @@ NEXT-HOP 属性有一个微妙而重要的用途，它是连接 AS 间路由选�
 
 <a id="b58"></a>
 
-![Figure 5.13: A simple BGP policy scenario](../../assets/net/pdf16232.jpg)
+![图 5.13 · 一个简单的 BGP 策略应用场景 — 提供商 A、B、C 两两互联。客户 W 接入 A，客户 X 同时接入 B 与 C，客户 Y 接入 C。](../../assets/net/drawings/fig-5-13-zh.svg)
 
 <a id="b57"></a>
 

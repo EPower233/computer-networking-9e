@@ -44,7 +44,7 @@ The manner in which WiFi authentication is performed depends on the network sett
 
 <a id="b10"></a>
 
-![Figure 8.30: WPA3-Personal security](../../assets/net/pdf27887.jpg)
+![Figure 8.30 · WPA3-Personal security — Discovery, authentication, association and key derivation between the client device and WiFi AP.](../../assets/net/drawings/fig-8-30-en.svg)
 
 <a id="b9"></a>
 
@@ -88,7 +88,7 @@ Following the Association Request/Response phase (discussed earlier in [Section 
 
 <a id="b21"></a>
 
-![Figure 8.31: WPA3 -Enterprise / 802.1x security using EAP-TTLS](../../assets/net/pdf27985.jpg)
+![Figure 8.31 · WPA3-Enterprise / 802.1x security using EAP-TTLS — EAP-TTLS authentication involving the client device, WiFi AP and authentication server.](../../assets/net/drawings/fig-8-31-en.svg)
 
 <a id="b20"></a>
 
@@ -128,7 +128,7 @@ Let’s now consider the EAP-TTLS steps in [Figure 8.31](net-8-8.md#b21) in more
 
 <a id="b31"></a>
 
-![Figure 8.32: EAP is an end-to-end protocol. EAP messages are encapsulated using EAPoL over the wireless link between the mobile device and the access point, and using RADIUS over UDP/IP between the access point and the authentication server](../../assets/net/pdf28046.jpg)
+![Figure 8.32 · EAP as an end-to-end protocol — EAP message encapsulation between the mobile device, access point and authentication server.](../../assets/net/drawings/fig-8-32-en.svg)
 
 <a id="b30"></a>
 
@@ -152,7 +152,7 @@ The goals of mutual authentication and key generation are the same in the <span 
 
 <a id="b37"></a>
 
-![Figure 8.33: 5G Authentication with EAP-AKA’](../../assets/net/pdf28086.jpg)
+![Figure 8.33 · 5G Authentication with EAP-AKA′ — 5G authentication messages between the visited network and home network.](../../assets/net/drawings/fig-8-33-en.svg)
 
 <a id="b36"></a>
 

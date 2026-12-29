@@ -106,7 +106,7 @@ We learned in [Section 7.3.2](net-7-3.md#b46) ([Figure 7.22](net-7-3.md#b59)) th
 
 <a id="b22"></a>
 
-![Figure 7.44: WiFi: handover within the ESS](../../assets/net/pdf24459.jpg)
+![Figure 7.44 · WiFi: handover within the ESS — BSS 2 and BSS 3 share one ESS via switch S2. A device moves from AP2 toward AP3. AP1 reaches router R1 through a different switch S1.](../../assets/net/drawings/fig-7-44-en.svg)
 
 <a id="b21"></a>
 
@@ -138,7 +138,7 @@ Let’s consider an active <span style="border-bottom:1px dotted currentColor" d
 
 <a id="b30"></a>
 
-![Figure 7.45: Device handover: RAN and Core actions](../../assets/net/pdf24515.jpg)
+![Figure 7.45 · Device handover: RAN and Core actions — Device data initially travels through the source base station. During handover the target buffers data from the source. After the path switch and end marker, data travels through the target.](../../assets/net/drawings/fig-7-45-en.svg)
 
 <a id="b29"></a>
 

@@ -129,13 +129,43 @@ async function run(){
    await p.locator('#query').fill('图3.27')
    await p.locator('#search-results a[href="#read/net-3-5/15"]').first().click()
    await visible(p,'#b15.focus-row')
-   const image=p.locator('#b15 img:visible').first()
-   if(await image.count()){
-    await image.click()
-    await visible(p,'#media[open]')
-    await action('hide-media')
-    assert.equal(await p.locator('.tk-image-viewer__mask:visible,dialog[open]').count(),0)
+   // A missing or flattened figure must fail the test. Both language
+   // switches should update the same plate, even in the zoom dialog.
+   await aa()
+   await action('set:mode:bi')
+   await action('set:tone:cream')
+   await close()
+   const image=p.locator('#b15 img.network-art:visible')
+   const checkPlate=async (img,lang)=>{
+    await img.waitFor()
+    await img.evaluate(el=>el.decode())
+    assert((await img.getAttribute('src')).endsWith('/drawings/fig-3-27-'+lang+'.svg'))
+    assert.equal(await img.evaluate(el=>getComputedStyle(el).filter),'none')
+    assert(await img.evaluate(el=>el.naturalWidth>0&&el.naturalHeight>0))
    }
+   await checkPlate(image,'zh')
+   await p.waitForFunction(()=>document.documentElement.dataset.tone==='cream')
+   const surface=await p.evaluate(()=>{
+    const bg=el=>getComputedStyle(document.querySelector(el)).backgroundColor
+    return [bg('body'),bg('.VPSidebar'),bg('#b15 img.network-art')]
+   })
+   assert.equal(surface[0],surface[2])
+   assert.notEqual(surface[1],'rgb(246, 246, 247)')
+   await image.click()
+   await visible(p,'#media[open]')
+   const zoom=p.locator('#viewer-img')
+   await checkPlate(zoom,'zh')
+   await p.locator('#media [data-act="figure-lang:15:en"]').click()
+   await checkPlate(zoom,'en')
+   await action('hide-media')
+   assert.equal(await p.locator('.tk-image-viewer__mask:visible,dialog[open]').count(),0)
+   await checkPlate(image,'en')
+   await action('figure-lang:15:zh')
+   await checkPlate(image,'zh')
+   await aa()
+   await action('set:mode:zh')
+   await action('set:tone:day')
+   await close()
    assert.deepEqual(await measure(p),{width:0,errors:0})
 
    // Exercise the real theme control and leave the pointer still during the wheel.

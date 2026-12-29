@@ -52,7 +52,7 @@
 
 <a id="b10"></a>
 
-![Figure 7.47: A Bluetooth piconet](../../assets/net/pdf24682.jpg)
+![图 7.47 · 蓝牙微微网 — 一个中心设备 C 和三个外围设备 P 位于圆形覆盖范围内。双向箭头标示覆盖直径。](../../assets/net/drawings/fig-7-47-zh.svg)
 
 <a id="b9"></a>
 
@@ -76,7 +76,7 @@
 
 <a id="b15"></a>
 
-![Figure 7.48: Bluetooth protocol stack](../../assets/net/pdf24723.jpg)
+![图 7.48 · 蓝牙协议栈 — 中心设备经 L2CAP、链路层和物理层连接耳机与键盘。红线承载 MP3 音乐及服务发现，蓝线承载远程键盘及服务发现。](../../assets/net/drawings/fig-7-48-zh.svg)
 
 <a id="b14"></a>
 
@@ -140,7 +140,7 @@ GPS 拥有一个由 <span style="border-bottom:1px dotted currentColor" data-gap
 
 <a id="b31"></a>
 
-![Figure 7.49: Components of a LEO satellite network](../../assets/net/pdf24840.jpg)
+![图 7.49 · 低地球轨道卫星网络的组成部分 — 四颗运动中的低轨卫星经星间链路相连，分别覆盖航空与海上交通工具、连接因特网的地面站、移动用户终端以及偏远地区。下行为广播，上行为单播。](../../assets/net/drawings/fig-7-49-zh.svg)
 
 <a id="b30"></a>
 
@@ -164,7 +164,7 @@ LEO 卫星以 <span data-gap="792-3">[…]</span> 的速度从空中飞驰而过
 
 <a id="b37"></a>
 
-![Figure 7.50: Links in the sky or a network in the sky?](../../assets/net/pdf24876.jpg)
+![图 7.50 · 卫星链路与卫星网络 — 图 (a) 中分组每一跳都返回地面站。图 (b) 中途的分组直接从一颗卫星传往另一颗卫星，最后才回到地面。](../../assets/net/drawings/fig-7-50-zh.svg)
 
 <a id="b36"></a>
 
@@ -188,7 +188,9 @@ LEO 卫星以 <span data-gap="792-3">[…]</span> 的速度从空中飞驰而过
 
 <a id="b43"></a>
 
-![Figure 7.51: IoT communication technologies and their emphases](../../assets/net/pdf24914.jpg)
+![图 7.51 · 物联网通信技术及其侧重点 — 三角形的三个方向分别强调降低能耗、提高数据速率和扩大覆盖范围。三个区域代表短距离通信、低功耗广域通信和传统蜂窝通信。](../../assets/net/drawings/fig-7-51-zh.svg)
+
+> 校注　原图标为 LT-M/5G。下文把 Long Term Evolution for Machines 缩写为 LTE-M，图中保留原标注。
 
 <a id="b42"></a>
 

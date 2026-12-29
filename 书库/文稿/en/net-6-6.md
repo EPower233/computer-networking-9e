@@ -34,7 +34,7 @@ The data center network supports two types of traffic: traffic flowing between e
 
 <a id="b7"></a>
 
-![Figure 6.31: A data center network with a hierarchical topology](../../assets/net/pdf20368.jpg)
+![Figure 6.31 · Hierarchical data center network — The border router has two branches. Each has an access router, a load balancer and a tier-1 switch. At left B reaches racks 1–4 via A and racks 5–8 via C. Sixteen TOR switches are shown.](../../assets/net/drawings/fig-6-31-en.svg)
 
 <a id="b6"></a>
 
@@ -86,7 +86,7 @@ There are several possible solutions to this problem:
 
 <a id="b19"></a>
 
-![Figure 6.32: A three-tier, highly interconnected data network topology](../../assets/net/pdf20509.jpg)
+![Figure 6.32 · Highly interconnected three-tier data center — Each of four core switches connects to all four aggregation switches. Every rack has two uplinks. Blue marks two disjoint paths between racks 1 and 11.](../../assets/net/drawings/fig-6-32-en.svg)
 
 <a id="b18"></a>
 
@@ -102,7 +102,7 @@ The three-layer hierarchy shown in [Figures 6.31](net-6-6.md#b7) and [6.32](net-
 
 <a id="b23"></a>
 
-![Figure 6.33: Leaf and spine switch interconnection](../../assets/net/pdf20550.jpg)
+![Figure 6.33 · Leaf and spine switch interconnection — Each of sixteen leaves connects to every spine. Five colors identify links to the five spines shown. Dots stand for additional spines.](../../assets/net/drawings/fig-6-33-en.svg)
 
 <a id="b22"></a>
 

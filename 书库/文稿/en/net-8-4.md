@@ -32,7 +32,7 @@ Perhaps the simplest authentication protocol we can imagine is one where Alice s
 
 <a id="b7"></a>
 
-![Figure 8.15: Protocol ap1.0 and a failure scenario](../../assets/net/pdf26730.jpg)
+![Figure 8.15 · Protocol ap1.0 and a failure scenario — The two panels show the message “I am Alice”.](../../assets/net/drawings/fig-8-15-en.svg)
 
 <a id="b6"></a>
 
@@ -52,7 +52,7 @@ From our study of the network and data link layers, we know that it is not that 
 
 <a id="b12"></a>
 
-![Figure 8.16: Protocol ap2.0 and a failure scenario](../../assets/net/pdf26765.jpg)
+![Figure 8.16 · Protocol ap2.0 and a failure scenario — The two panels show “I am Alice” and Alice’s IP address.](../../assets/net/drawings/fig-8-16-en.svg)
 
 <a id="b11"></a>
 
@@ -68,7 +68,7 @@ One classic approach to authentication is to use a secret password. The password
 
 <a id="b16"></a>
 
-![Figure 8.17: Protocol ap3.0 and a failure scenario](../../assets/net/pdf26783.jpg)
+![Figure 8.17 · Protocol ap3.0 and a failure scenario — The two panels show identity and password messages, OK replies and tape recorders.](../../assets/net/drawings/fig-8-17-en.svg)
 
 <a id="b15"></a>
 
@@ -124,7 +124,7 @@ Protocol <span style="border-bottom:1px dotted currentColor" data-gap="849-5">ap
 
 <a id="b30"></a>
 
-![Figure 8.18: Protocol ap4.0 and a failure scenario](../../assets/net/pdf26865.jpg)
+![Figure 8.18 · Protocol ap4.0 and a failure scenario — The three messages and timelines of Alice and Bob.](../../assets/net/drawings/fig-8-18-en.svg)
 
 <a id="b29"></a>
 

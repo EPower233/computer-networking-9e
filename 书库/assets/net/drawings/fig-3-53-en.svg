@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="694" height="596" viewBox="0 0 694 596" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Figure 3.53　RTT and throughput versus the amount of in-flight data</title>
+<desc id="desc">RTT is plotted above throughput. Vertical dashed guides mark the operating points sought by BBR and by loss-based congestion control.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<path d="M344 88L344 487" fill="none" stroke="var(--minor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+<path d="M567 88L567 487" fill="none" stroke="var(--minor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+<path d="M50 57V228H596" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 307V448H596" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M51 190H344L567 90" fill="none" stroke="var(--rust)" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M51 447L344 343H567" fill="none" stroke="var(--rust)" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="23" y="149.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)" transform="rotate(-90 23 143)">RTT</text>
+<text x="23" y="383.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)" transform="rotate(-90 23 377)">Throughput</text>
+<text x="55" y="255" font-size="17" fill="var(--ink)"><tspan font-size="19" font-style="italic">n</tspan><tspan dy="5" font-size="13.5">inflight</tspan><tspan dy="-5">: amount of in-flight data</tspan></text>
+<text x="55" y="475" font-size="17" fill="var(--ink)"><tspan font-size="19" font-style="italic">n</tspan><tspan dy="5" font-size="13.5">inflight</tspan><tspan dy="-5">: amount of in-flight data</tspan></text>
+<text x="344" y="52.81" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">Bandwidth•delay</text>
+<text x="344" y="74.75" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">product</text>
+<text x="567" y="31.32" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)">Bandwidth•delay</text>
+<text x="567" y="52.61" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)">product + queueing delay</text>
+<text x="567" y="73.89" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)">in full bottleneck buffer</text>
+<text x="458" y="168.68" text-anchor="middle" font-size="16.7" font-weight="500" fill="var(--ink)" transform="rotate(-24.15 458 163)">Bottleneck link congestion</text>
+<text x="344" y="511.81" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">BBR seeks to</text>
+<text x="344" y="533.75" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">operate here</text>
+<text x="567" y="511.36" text-anchor="middle" font-size="16.7" font-weight="500" fill="var(--ink)">Loss-based</text>
+<text x="567" y="532.91" text-anchor="middle" font-size="16.7" font-weight="500" fill="var(--ink)">congestion control</text>
+<text x="567" y="554.45" text-anchor="middle" font-size="16.7" font-weight="500" fill="var(--ink)">seeks to operate</text>
+<text x="567" y="575.99" text-anchor="middle" font-size="16.7" font-weight="500" fill="var(--ink)">here</text>
+</svg>

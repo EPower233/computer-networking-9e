@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="678" viewBox="0 0 780 678" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Figure 5.18: Google’s Orion SDN</title>
+<desc id="desc">Orion apps and core components share a network information base. The flow and topology managers connect to the OpenFlow front end, which exchanges messages with devices in the Orion domain.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m8sub" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="var(--sub)"/></marker><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker></defs>
+<path d="M121 16L145 16" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M121 173L145 173" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M133 24L133 165" fill="none" stroke="var(--sub)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8sub)" marker-start="url(#m8sub)"/>
+<text x="110" y="99.94" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)">Orion apps</text>
+<path d="M121 173L145 173" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M121 540L145 540" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M133 181L133 532" fill="none" stroke="var(--sub)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8sub)" marker-start="url(#m8sub)"/>
+<text x="110" y="361.94" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)">Orion core</text>
+<path d="M121 540L145 540" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M121 656L145 656" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M133 548L133 648" fill="none" stroke="var(--sub)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8sub)" marker-start="url(#m8sub)"/>
+<text x="110" y="582.8" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)">Routers and</text>
+<text x="110" y="603.44" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)">switches in</text>
+<text x="110" y="624.08" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)">Orion domain</text>
+<path d="M18 173L118 173" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M18 540L118 540" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="157" y="173" width="603" height="273" rx="9" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<rect x="157" y="467" width="424" height="73" rx="9" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<path d="M223 151L223 201" fill="none" stroke="var(--sub)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="223" cy="121" rx="65" ry="31" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.5"/>
+<text x="223" y="116.12" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Routing</text>
+<text x="223" y="136.76" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">engine</text>
+<path d="M308 78L308 201" fill="none" stroke="var(--sub)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="308" cy="48" rx="65" ry="31" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.5"/>
+<text x="308" y="43.12" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Raven</text>
+<text x="308" y="63.76" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">(BGP/ISIS)</text>
+<path d="M393 151L393 201" fill="none" stroke="var(--sub)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="393" cy="121" rx="65" ry="31" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.5"/>
+<text x="393" y="126.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">TE app</text>
+<path d="M478 78L478 201" fill="none" stroke="var(--sub)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="478" cy="48" rx="65" ry="31" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.5"/>
+<text x="478" y="43.12" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Path</text>
+<text x="478" y="63.76" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">exporter</text>
+<path d="M563 151L563 201" fill="none" stroke="var(--sub)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="563" cy="121" rx="65" ry="31" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.5"/>
+<text x="563" y="126.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">IBR-C</text>
+<text x="671" y="43.12" text-anchor="middle" font-size="16" font-weight="500" fill="var(--sub)">… other</text>
+<text x="671" y="63.76" text-anchor="middle" font-size="16" font-weight="500" fill="var(--sub)">Orion apps</text>
+<rect x="174" y="201" width="416" height="116" rx="6" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="276" y="240.85" text-anchor="middle" font-size="17" font-weight="650" fill="var(--ink)">Network</text>
+<text x="276" y="262.78" text-anchor="middle" font-size="17" font-weight="650" fill="var(--ink)">information base</text>
+<text x="276" y="284.71" text-anchor="middle" font-size="17" font-weight="650" fill="var(--ink)">(NIB)</text>
+<path d="M417.5 224V294A73.5 7 0 0 0 564.5 294V224Z" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="491" cy="224" rx="73.5" ry="7" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.5"/>
+<text x="491" y="259.12" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Pub/sub</text>
+<text x="491" y="279.76" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">data</text>
+<path d="M590 259L612 259" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<g data-label="1">
+<rect x="612" y="224" width="134" height="70" rx="7" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="679" y="254.12" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">Configuration</text>
+<text x="679" y="274.76" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">manager</text>
+</g>
+<path d="M259 317L259 344" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="171" y="344" width="176" height="86" rx="6" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="259" y="369.44" text-anchor="middle" font-size="16" font-weight="650" fill="var(--ink)">Flow manager</text>
+<text x="259" y="393.12" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">Flow state</text>
+<text x="259" y="413.76" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">reconciliation</text>
+<path d="M259 430L259 483" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M473 317L473 344" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="370" y="344" width="206" height="86" rx="6" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="473" y="369.44" text-anchor="middle" font-size="16" font-weight="650" fill="var(--ink)">Topology manager</text>
+<text x="473" y="393.12" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">Nodes, links, ports,</text>
+<text x="473" y="413.76" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">interfaces</text>
+<path d="M473 430L473 483" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<g data-label="1">
+<rect x="199" y="483" width="333" height="41" rx="7" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="365.5" y="509.28" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">OpenFlow front end</text>
+</g>
+<path d="M302.81 530.61L215.19 582.39" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)" marker-start="url(#m12blue)"/>
+<rect x="179" y="590.5" width="50" height="28.35" rx="3" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="179" y="590.5" width="50" height="21" rx="3" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.45"/>
+<path d="M202.25 599.95L193.75 595.33L196 594.07L187.25 593.34L188.75 597.85L191 596.8L200.25 601.84Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M202.25 602.05L193.75 606.67L196 607.93L187.25 608.66L188.75 604.15L191 605.2L200.25 600.16Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M205.75 599.95L214.25 595.33L212 594.07L220.75 593.34L219.25 597.85L217 596.8L207.75 601.84Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M205.75 602.05L214.25 606.67L212 607.93L220.75 608.66L219.25 604.15L217 605.2L207.75 600.16Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M333.74 535.39L291.26 612.61" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)" marker-start="url(#m12blue)"/>
+<path d="M260 636v7.56a25 10.5 0 0 0 50 0v-7.56Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="285" cy="636" rx="25" ry="10.5" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.4"/>
+<path d="M283.25 634.95L274.75 630.33L277 629.07L268.25 628.34L269.75 632.85L272 631.8L281.25 636.84Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M283.25 637.05L274.75 641.67L277 642.93L268.25 643.66L269.75 639.15L272 640.2L281.25 635.16Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M286.75 634.95L295.25 630.33L293 629.07L301.75 628.34L300.25 632.85L298 631.8L288.75 636.84Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M286.75 637.05L295.25 641.67L293 642.93L301.75 643.66L300.25 639.15L298 640.2L288.75 635.16Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M367.48 536.92L372.52 581.08" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)" marker-start="url(#m12blue)"/>
+<path d="M349 606v7.56a25 10.5 0 0 0 50 0v-7.56Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="374" cy="606" rx="25" ry="10.5" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.4"/>
+<path d="M372.25 604.95L363.75 600.33L366 599.07L357.25 598.34L358.75 602.85L361 601.8L370.25 606.84Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M372.25 607.05L363.75 611.67L366 612.93L357.25 613.66L358.75 609.15L361 610.2L370.25 605.16Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M375.75 604.95L384.25 600.33L382 599.07L390.75 598.34L389.25 602.85L387 601.8L377.75 606.84Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M375.75 607.05L384.25 611.67L382 612.93L390.75 613.66L389.25 609.15L387 610.2L377.75 605.16Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M400.3 534L466.7 614" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)" marker-start="url(#m12blue)"/>
+<rect x="450" y="625.5" width="50" height="28.35" rx="3" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="450" y="625.5" width="50" height="21" rx="3" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.45"/>
+<path d="M473.25 634.95L464.75 630.33L467 629.07L458.25 628.34L459.75 632.85L462 631.8L471.25 636.84Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M473.25 637.05L464.75 641.67L467 642.93L458.25 643.66L459.75 639.15L462 640.2L471.25 635.16Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M476.75 634.95L485.25 630.33L483 629.07L491.75 628.34L490.25 632.85L488 631.8L478.75 636.84Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M476.75 637.05L485.25 641.67L483 642.93L491.75 643.66L490.25 639.15L488 640.2L478.75 635.16Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M429.82 529.4L546.18 582.6" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)" marker-start="url(#m12blue)"/>
+<path d="M533 600v7.56a25 10.5 0 0 0 50 0v-7.56Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="558" cy="600" rx="25" ry="10.5" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.4"/>
+<path d="M556.25 598.95L547.75 594.33L550 593.07L541.25 592.34L542.75 596.85L545 595.8L554.25 600.84Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M556.25 601.05L547.75 605.67L550 606.93L541.25 607.66L542.75 603.15L545 604.2L554.25 599.16Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M559.75 598.95L568.25 594.33L566 593.07L574.75 592.34L573.25 596.85L571 595.8L561.75 600.84Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M559.75 601.05L568.25 605.67L566 606.93L574.75 607.66L573.25 603.15L571 604.2L561.75 599.16Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="400" cy="650" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="410" cy="650" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="420" cy="650" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+</svg>

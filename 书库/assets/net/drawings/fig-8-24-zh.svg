@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="714" height="571" viewBox="0 0 714 571" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">图 8.24　以建立 TCP 连接开始的准 TLS 握手</title>
+<desc id="desc">TCP 连接、TLS 问候与证书、主秘密的生成和传送。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m16minor" markerWidth="16" markerHeight="16" refX="4" refY="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L16 8L0 16L4 8Z" fill="var(--minor)"/></marker><marker id="m16blue" markerWidth="16" markerHeight="16" refX="4" refY="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L16 8L0 16L4 8Z" fill="var(--blue)"/></marker></defs>
+<g transform="translate(145 54) rotate(0) scale(1)">
+<path d="M-8 20L-7 4Q-18 -5 -14 -20Q-8 -37 17 -30Q25 -24 26 -11L32 -4L27 -2Q27 15 17 14L11 12L9 30Z" fill="#f6dbca" stroke="#634839" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-8 7Q-20 -1 -19 -20C-19 -44 16 -44 23 -31L11 -31Q10 -21 1 -16Q-7 -20 -7 -9Z" fill="#787c7b" stroke="#494d50" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-3 -9Q-2 -18 4 -12M4 -14L29 -9M23 -11L24 -6L29 -7L30 -13M20 4L26 5" fill="none" stroke="#372f2d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="20" cy="-14" r="1.25" fill="#372f2d" stroke="none" stroke-width="1.45"/>
+<path d="M-14 13L10 27L16 39L-19 23Z" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(532 54) rotate(0) scale(1)">
+<circle cx="27" cy="-24" r="15" fill="#342a31" stroke="var(--minor)" stroke-width="1.1"/>
+<path d="M2 23L-2 12Q-18 16 -19 3L-20 -1L-25 -3L-20 -10Q-18 -29 -2 -32L17 -20L13 3L18 21Z" fill="#df997e" stroke="#57382e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12 -26Q-9 -44 11 -37C33 -33 32 -1 12 3L9 -9Q4 -11 -2 -22Z" fill="#342a31" stroke="var(--minor)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 -37Q23 -27 23 -16" fill="none" stroke="#ec9120" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 -7Q15 -10 12 -3M-18 4L-14 4M-17 -16L-12 -17" fill="none" stroke="#3e2927" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-15" cy="-12" r="1.25" fill="#33242d" stroke="none" stroke-width="1.45"/>
+<ellipse cx="10" cy="1" rx="3" ry="5" fill="#ffcb51" stroke="#5d3d13" stroke-width="1"/>
+<path d="M-6 25L23 15L29 26L-1 39Z" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M145 106L145 538" fill="none" stroke="var(--minor)" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.2 10" marker-end="url(#m16minor)"/>
+<path d="M532 106L532 538" fill="none" stroke="var(--minor)" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.2 10" marker-end="url(#m16minor)"/>
+<path d="M140 120h-14V208h14M126 164.0h-11" fill="none" stroke="var(--sub)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="91" y="170.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--sub)">(a)</text>
+<path d="M140 306h-14V410h14M126 358.0h-11" fill="none" stroke="var(--sub)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="91" y="364.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--sub)">(b)</text>
+<path d="M140 418h-14V492h14M126 455.0h-11" fill="none" stroke="var(--sub)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="91" y="461.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--sub)">(c)</text>
+<path d="M150.99 120.4L514.04 144.79" fill="none" stroke="var(--blue)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<g transform="translate(338.5 133) rotate(3.84) scale(1)">
+<text x="0" y="-10.88" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">TCP SYN</text>
+</g>
+<path d="M526.04 162.71L162.87 205.88" fill="none" stroke="var(--blue)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<g transform="translate(338.5 185) rotate(-6.78) scale(1)">
+<text x="0" y="-10.88" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">TCP/SYNACK</text>
+</g>
+<path d="M150.99 224.42L514.04 249.75" fill="none" stroke="var(--blue)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<g transform="translate(338.5 237.5) rotate(3.99) scale(1)">
+<text x="0" y="-10.88" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">TCP ACK</text>
+</g>
+<path d="M150.98 306.43L514.05 332.7" fill="none" stroke="var(--blue)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<g transform="translate(338.5 320) rotate(4.14) scale(1)">
+<text x="0" y="-10.88" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">TLS 问候</text>
+</g>
+<path d="M526.07 352.89L162.8 407.33" fill="none" stroke="var(--blue)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<g transform="translate(338.5 381) rotate(-8.52) scale(1)">
+<text x="0" y="-10.88" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">证书</text>
+</g>
+<path d="M150.99 492.4L514.04 516.79" fill="none" stroke="var(--blue)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<g transform="translate(338.5 505) rotate(3.84) scale(1)">
+<text x="0" y="-13.54" fill="var(--ink)" font-size="19" font-weight="400" text-anchor="middle" class="math">EMS = K<tspan font-size="14" dy="5">A</tspan><tspan font-size="15" dx="-9" dy="-14">+</tspan><tspan dy="9">&#8203;</tspan> (MS)</text>
+</g>
+<text x="65" y="491.12" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">生成主秘密</text>
+<text x="65" y="511.76" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">（MS）</text>
+<path d="M540 518L554 518" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="622" y="510.78" fill="var(--ink)" font-size="17" font-weight="400" text-anchor="middle">用 K<tspan font-size="14" dy="5">A</tspan><tspan font-size="15" dx="-9" dy="-14">−</tspan><tspan dy="9">&#8203;</tspan> 解密 EMS，</text>
+<text x="622" y="539.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">得到 MS</text>
+</svg>

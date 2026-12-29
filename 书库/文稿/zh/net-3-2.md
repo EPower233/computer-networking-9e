@@ -20,7 +20,7 @@
 
 <a id="b4"></a>
 
-![Figure 3.2: Transport-layer multiplexing and demultiplexing](../../assets/net/pdf7160.jpg)
+![图 3.2 · 传输层的多路复用和多路分解 — 左侧主机上的 P₃ 与中间主机的 P₁ 通信。右侧主机上的 P₄ 与中间主机的 P₂ 通信。每个进程都通过各自的套接字交换数据。](../../assets/net/drawings/fig-3-2-zh.svg)
 
 <a id="b3"></a>
 
@@ -98,7 +98,7 @@ clientSocket.bind((’’, 19157))
 
 <a id="b21"></a>
 
-![Figure 3.4: The inversion of source and destination port numbers](../../assets/net/pdf7291.jpg)
+![图 3.4 · 源端口号和目的端口号的对调 — 主机 A 从 19157 向服务器 B 的 46428 端口发送报文段。服务器 B 从 46428 向 A 的 19157 端口回送报文段。](../../assets/net/drawings/fig-3-4-zh.svg)
 
 **图中表格**
 
@@ -180,7 +180,7 @@ connectionSocket, addr = serverSocket.accept()
 
 <a id="b38"></a>
 
-![Figure 3.5: Two clients, using the same destination port number (80) to communicate with the same Web server application](../../assets/net/pdf7368.jpg)
+![图 3.5 · 两个客户端使用相同的目的端口号（80）与同一个 Web 服务器应用通信 — C 的 26145、7532 端口和 A 的 26145 端口都连接到服务器 B 的 80 端口。传输层分别把这三条连接交给左、中、右三个 HTTP 进程。](../../assets/net/drawings/fig-3-5-zh.svg)
 
 **图中表格**
 

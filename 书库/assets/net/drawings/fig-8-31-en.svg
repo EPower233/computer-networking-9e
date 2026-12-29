@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="796" height="1046" viewBox="0 0 796 1046" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Figure 8.31 · WPA3-Enterprise / 802.1x security using EAP-TTLS</title>
+<desc id="desc">EAP-TTLS authentication involving the client device, WiFi AP and authentication server.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m16blue" markerWidth="16" markerHeight="16" refX="4" refY="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L16 8L0 16L4 8Z" fill="var(--blue)"/></marker></defs>
+<ellipse cx="215.5" cy="134" rx="204" ry="79" fill="var(--panel)" stroke="none" stroke-width="1.5"/>
+<path d="M414 50Q431 14 515 16Q619 10 641 68Q691 213 585 211Q521 209 527 149Q525 109 468 101Q394 95 414 50Z" fill="var(--panel)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M377 136L481 68" fill="none" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M481 60L513 31" fill="none" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M513 31L534 12" fill="none" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M491 68L565 119" fill="none" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(579 121) rotate(0) scale(0.82)">
+<path d="M-20 -35L-12 -41H25L18 -35ZM18 -35L25 -41V28L18 36Z" fill="var(--shade)" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-20" y="-35" width="38" height="71" rx="2" fill="var(--gray)" stroke="var(--sub)" stroke-width="1.45"/>
+<rect x="-14" y="-28" width="26" height="5" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<circle cx="8" cy="-25.5" r="1.4" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="-14" y="-19" width="26" height="5" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<circle cx="8" cy="-16.5" r="1.4" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="-14" y="-10" width="26" height="5" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<circle cx="8" cy="-7.5" r="1.4" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="-14" y="-1" width="26" height="5" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<circle cx="8" cy="1.5" r="1.4" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="-14" y="8" width="26" height="5" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<circle cx="8" cy="10.5" r="1.4" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="-14" y="20" width="26" height="9" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.1"/>
+</g>
+<text x="579" y="176.81" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">Authentication</text>
+<text x="579" y="198.75" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">server</text>
+<g transform="translate(481 62) rotate(0) scale(0.82)">
+<path d="M-28 -17H28L35 6H-35Z" fill="var(--azure)" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-35" y="6" width="70" height="11" rx="1.5" fill="var(--shade)" stroke="var(--sub)" stroke-width="1.45"/>
+<path d="M-20 -12L20 1M-20 1L20 -12" fill="none" stroke="var(--blue)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 -14L23 -13L17 -7M-21 2L-16 -5L-10 1" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="564" y="55.12" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">To/from</text>
+<text x="564" y="75.76" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">Internet</text>
+<text x="225.5" y="96.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--sub)">WiFi LAN</text>
+<path d="M17 126H38V117L62 133L38 149V140H17Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(99 134) rotate(0) scale(0.79)">
+<path d="M-26 -18L-26 -44" fill="none" stroke="var(--ink)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(-26 -43) rotate(0) scale(0.84)">
+<circle cx="0" cy="0" r="2.7" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M6.4799999999999995 -5.8500000000000005Q12.06 0 6.4799999999999995 5.8500000000000005" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-6.4799999999999995 -5.8500000000000005Q-12.06 0 -6.4799999999999995 5.8500000000000005" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.24 -11.05Q22.78 0 12.24 11.05" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12.24 -11.05Q-22.78 0 -12.24 11.05" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.0 -16.25Q33.5 0 18.0 16.25" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-18.0 -16.25Q-33.5 0 -18.0 16.25" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="-34" y="-26" width="68" height="46" rx="4" fill="var(--gray)" stroke="var(--sub)" stroke-width="1.45"/>
+<rect x="-29" y="-21" width="58" height="36" rx="1.6" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<path d="M-22 7L-9 -10H-1L-14 7Z" fill="var(--panel)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-33 20H33L44 34Q46 39 41 39H-41Q-46 39 -44 34Z" fill="var(--gray)" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-27 25L27 25" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-30 29L30 29" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-8" y="32" width="16" height="4" rx="1" fill="var(--minor)" stroke="none" stroke-width="1.45"/>
+</g>
+<g transform="translate(352 139) rotate(0) scale(0.87)">
+<path d="M-28 -9H27L35 10H-35Z" fill="var(--azure)" stroke="var(--sub)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-35" y="10" width="70" height="11" rx="2" fill="var(--shade)" stroke="var(--sub)" stroke-width="1.45"/>
+<circle cx="13" cy="15.5" r="1.75" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<circle cx="19" cy="15.5" r="1.75" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<circle cx="25" cy="15.5" r="1.75" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<path d="M-23 -3L-23 -36" fill="none" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(-23 -37) rotate(0) scale(0.8)">
+<circle cx="0" cy="0" r="2.7" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M6.4799999999999995 -5.8500000000000005Q12.06 0 6.4799999999999995 5.8500000000000005" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-6.4799999999999995 -5.8500000000000005Q-12.06 0 -6.4799999999999995 5.8500000000000005" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.24 -11.05Q22.78 0 12.24 11.05" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12.24 -11.05Q-22.78 0 -12.24 11.05" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.0 -16.25Q33.5 0 18.0 16.25" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-18.0 -16.25Q-33.5 0 -18.0 16.25" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="99" y="189.61" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)">Client device</text>
+<text x="352" y="189.61" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)">WiFi AP</text>
+<g data-label="1">
+<rect x="37" y="231" width="372" height="44" rx="4" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="223" y="258.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">Discovery: beaconing</text>
+</g>
+<g data-label="1">
+<rect x="37" y="292" width="372" height="44" rx="4" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="223" y="319.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">Association</text>
+</g>
+<rect x="37" y="355" width="565" height="591" rx="5" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<g data-label="1">
+<rect x="53" y="371" width="154" height="41" rx="4" fill="var(--panel)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="130" y="397.11" text-anchor="middle" font-size="16.5" font-weight="600" fill="var(--ink)">Shared secret</text>
+</g>
+<g data-label="1">
+<rect x="416" y="371" width="170" height="64" rx="4" fill="var(--panel)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="501" y="397.81" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">Certificate,</text>
+<text x="501" y="419.75" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">shared secret</text>
+</g>
+<path d="M18 453L339 453" fill="none" stroke="var(--blue)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<circle cx="74" cy="453" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="74" y="458.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">1</text>
+<text x="184.5" y="440.61" fill="var(--ink)" font-size="16.5" font-weight="500" text-anchor="middle">EAPOL start</text>
+<path d="M351 497L30 497" fill="none" stroke="var(--blue)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<circle cx="307" cy="497" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="307" y="502.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">2</text>
+<text x="184.5" y="484.61" fill="var(--ink)" font-size="16.5" font-weight="500" text-anchor="middle">Identity request</text>
+<path d="M18 541L339 541" fill="none" stroke="var(--blue)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<circle cx="74" cy="541" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="74" y="546.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">3</text>
+<text x="184.5" y="528.61" fill="var(--ink)" font-size="16.5" font-weight="500" text-anchor="middle">Identity response</text>
+<path d="M357 541L610 541" fill="none" stroke="var(--blue)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<circle cx="390" cy="541" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="390" y="546.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">4</text>
+<text x="502" y="528.61" fill="var(--ink)" font-size="16.5" font-weight="500" text-anchor="middle">RADIUS access request</text>
+<path d="M28 566H610C624 566 624 602 610 602H28Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="28" cy="584" rx="8" ry="18" fill="var(--shade)" stroke="var(--edge)" stroke-width="1.5"/>
+<text x="320" y="589.78" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">Establish TLS tunnel</text>
+<path d="M622 653L30 653" fill="none" stroke="var(--blue)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<circle cx="562" cy="653" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="562" y="658.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">5</text>
+<text x="320" y="640.61" fill="var(--ink)" font-size="16.5" font-weight="500" text-anchor="middle">EAP-request/Identity</text>
+<path d="M18 698L610 698" fill="none" stroke="var(--blue)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<circle cx="74" cy="698" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="74" y="703.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">6</text>
+<text x="320" y="685.61" fill="var(--ink)" font-size="16.5" font-weight="500" text-anchor="middle">EAP-response/username</text>
+<path d="M622 743L30 743" fill="none" stroke="var(--blue)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<circle cx="562" cy="743" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="562" y="748.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">7</text>
+<text x="320" y="730.61" fill="var(--ink)" font-size="16.5" font-weight="500" text-anchor="middle">EAP-request/password challenge</text>
+<path d="M18 788L610 788" fill="none" stroke="var(--blue)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<circle cx="74" cy="788" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="74" y="793.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">8</text>
+<text x="320" y="775.61" fill="var(--ink)" font-size="16.5" font-weight="500" text-anchor="middle">EAP-response/password hash</text>
+<path d="M28 812H610C624 812 624 848 610 848H28Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="28" cy="830" rx="8" ry="18" fill="var(--shade)" stroke="var(--edge)" stroke-width="1.5"/>
+<text x="320" y="835.78" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">Tear down TLS tunnel</text>
+<path d="M622 885L369 885" fill="none" stroke="var(--blue)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<circle cx="390" cy="885" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="390" y="890.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">9</text>
+<text x="502" y="872.61" fill="var(--ink)" font-size="16.5" font-weight="500" text-anchor="middle">RADIUS access success</text>
+<path d="M351 897L30 897" fill="none" stroke="var(--blue)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<circle cx="307" cy="897" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="307" y="902.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">10</text>
+<text x="184.5" y="884.61" fill="var(--ink)" font-size="16.5" font-weight="500" text-anchor="middle">EAP success</text>
+<text x="85" y="928.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">PMK</text>
+<g transform="translate(138 923) rotate(0) scale(0.82)">
+<path d="M-7 -4A10 10 0 1 0 -7 4H0L4 8L8 4L12 7L16 3H24L29 0L24 -4Z" fill="#f6ce4b" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-19" cy="0" r="3.1" fill="var(--panel)" stroke="var(--gold)" stroke-width="1.1"/>
+<path d="M-4 -1.5L21 -1.5" fill="none" stroke="var(--gold)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(354 923) rotate(0) scale(0.82)">
+<path d="M-7 -4A10 10 0 1 0 -7 4H0L4 8L8 4L12 7L16 3H24L29 0L24 -4Z" fill="#f6ce4b" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-19" cy="0" r="3.1" fill="var(--panel)" stroke="var(--gold)" stroke-width="1.1"/>
+<path d="M-4 -1.5L21 -1.5" fill="none" stroke="var(--gold)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="407" y="928.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">PMK</text>
+<path d="M629 350h14V948h-14M643 649.0h11" fill="none" stroke="var(--sub)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="718" y="640.12" text-anchor="middle" font-size="16" font-weight="600" fill="var(--sub)">EAP-TTLS</text>
+<text x="718" y="660.76" text-anchor="middle" font-size="16" font-weight="600" fill="var(--sub)">authentication</text>
+<g data-label="1">
+<rect x="37" y="960" width="317" height="68" rx="4" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="195.5" y="988.82" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">Symmetric key derivation for</text>
+<text x="195.5" y="1010.75" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">link-layer frame encryption</text>
+</g>
+</svg>

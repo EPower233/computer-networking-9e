@@ -12,7 +12,7 @@
 
 <a id="b2"></a>
 
-![Figure 4.1: The network layer](../../assets/net/pdf11304.jpg)
+![图 4.1 · 网络层 — 端系统 H1 和 H2 通过网络传输数据报。两端具有五层协议栈，而 R1、R2 和其间的路由器只显示网络层、链路层和物理层。](../../assets/net/drawings/fig-4-1-zh.svg)
 
 <a id="b1"></a>
 
@@ -44,7 +44,7 @@
 
 <a id="b10"></a>
 
-![Figure 4.2: Routing algorithms determine values in forward tables](../../assets/net/pdf11384.jpg)
+![图 4.2 · 路由选择算法决定转发表中的值 — 每台路由器的路由选择算法生成本地转发表。首部为 0110 的分组由接口 2 转发。](../../assets/net/drawings/fig-4-2-zh.svg)
 
 **图中表格**
 
@@ -87,7 +87,7 @@
 
 <a id="b18"></a>
 
-![Figure 4.3: A remote controller determines and distributes values in forwarding tables](../../assets/net/pdf11448.jpg)
+![图 4.3 · 远程控制器确定并分发转发表中的各项取值 — 远程控制器与五台路由器交换信息，向它们分发转发表。首部为 0110 的分组从接口 2 转发。](../../assets/net/drawings/fig-4-3-zh.svg)
 
 **图中表格**
 

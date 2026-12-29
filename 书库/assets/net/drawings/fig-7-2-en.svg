@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="398" viewBox="0 0 720 398" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Figure 7.2: Electromagnetic wave: amplitude, wavelength, and phase</title>
+<desc id="desc">Two cycles. The interval between crests represents one wavelength in space or one period in time. Phase is measured from the rising zero crossing.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m8ink" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="var(--ink)"/></marker></defs>
+<path d="M106 201L698 201" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<path d="M143 154L143 249" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M143 250L143 350" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<text x="143" y="379.12" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">0</text>
+<path d="M208 203L208 350" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<text x="208" y="379.12" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">90</text>
+<path d="M273 203L273 350" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<text x="273" y="379.12" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">180</text>
+<path d="M338 203L338 350" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<text x="338" y="379.12" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">270</text>
+<path d="M403 203L403 350" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<text x="403" y="379.12" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">360</text>
+<text x="65" y="357.81" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">Phase</text>
+<text x="65" y="379.75" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">(degrees)</text>
+<path d="M143 201C153.83 174.03 164.67 147.24 175.5 128.17C186.33 109.1 197.17 98 208 98C218.83 98 229.67 109.1 240.5 128.17C251.33 147.24 262.17 174.03 273 201C283.83 227.97 294.67 254.76 305.5 273.83C316.33 292.9 327.17 304 338 304C348.83 304 359.67 292.9 370.5 273.83C381.33 254.76 392.17 227.97 403 201C413.83 174.03 424.67 147.24 435.5 128.17C446.33 109.1 457.17 98 468 98C478.83 98 489.67 109.1 500.5 128.17C511.33 147.24 522.17 174.03 533 201C543.83 227.97 554.67 254.76 565.5 273.83C576.33 292.9 587.17 304 598 304C608.83 304 619.67 292.9 630.5 273.83C641.33 254.76 652.17 227.97 663 201" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25 98L91 98" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25 201L91 201" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M58 132.5L58 107" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<path d="M58 166.5L58 192" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<text x="58" y="155.28" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">Amplitude</text>
+<path d="M208 19L208 39" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M232 29L217 29" fill="none" stroke="var(--ink)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<path d="M468 19L468 39" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M444 29L459 29" fill="none" stroke="var(--ink)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<text x="338" y="34.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">λ: Wavelength (distance)</text>
+<path d="M208 55L208 75" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M261 65L217 65" fill="none" stroke="var(--ink)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<path d="M468 55L468 75" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M415 65L459 65" fill="none" stroke="var(--ink)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<text x="338" y="70.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">Cycle time (time)</text>
+</svg>

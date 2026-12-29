@@ -12,7 +12,7 @@
 
 <a id="b2"></a>
 
-![Figure 1.10: The network core](../../assets/net/pdf1615.jpg)
+![图 1.10 · 网络核心 — 蓝色粗线标出网络核心中路由器之间的链路。细线表示接入设备和端系统的连接。](../../assets/net/drawings/fig-1-10-zh.svg)
 
 <a id="b1"></a>
 
@@ -38,7 +38,7 @@
 
 <a id="b8"></a>
 
-![Figure 1.11: Store-and-forward packet switching](../../assets/net/pdf1696.jpg)
+![图 1.11 · 存储转发分组交换 — 源按顺序发送三个分组。路由器已缓存分组 1 的前端，要等其余比特全部到达才能转发。](../../assets/net/drawings/fig-1-11-zh.svg)
 
 <a id="b7"></a>
 
@@ -80,7 +80,7 @@ $$
 
 <a id="b17"></a>
 
-![Figure 1.12: Packet switching](../../assets/net/pdf1758.jpg)
+![图 1.12 · 分组交换 — 主机 A 和 B 通过 100 Mbps 以太网发送分组。两路分组在速率为 15 Mbps 的出链路前排队。](../../assets/net/drawings/fig-1-12-zh.svg)
 
 <a id="b16"></a>
 
@@ -130,7 +130,7 @@ $$
 
 <a id="b29"></a>
 
-![Figure 1.13: A simple circuit-switched network consisting of four switches and four links](../../assets/net/pdf1834.jpg)
+![图 1.13 · 由四台交换机和四条链路构成的电路交换网络 — 每条链路含四条电路。蓝色表示预留的端到端连接，经过顶部链路的第二条电路和右侧链路的第四条电路。](../../assets/net/drawings/fig-1-13-zh.svg)
 
 <a id="b28"></a>
 

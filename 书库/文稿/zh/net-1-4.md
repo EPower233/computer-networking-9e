@@ -28,7 +28,7 @@
 
 <a id="b6"></a>
 
-![Figure 1.17: The nodal delay at router A](../../assets/net/pdf2178.jpg)
+![图 1.17 · 路由器 A 处的结点时延 — 分组经路由器 A 发往路由器 B。各段分别表示结点处理时延、排队时延、传输时延和传播时延。](../../assets/net/drawings/fig-1-17-zh.svg)
 
 <a id="b5"></a>
 
@@ -100,7 +100,7 @@ $$
 
 <a id="b22"></a>
 
-![Figure 1.18: Caravan analogy](../../assets/net/pdf2262.jpg)
+![图 1.18 · 车队类比 — 一支由 10 辆车组成的车队驶向收费站，相邻收费站相距 100 千米。](../../assets/net/drawings/fig-1-18-zh.svg)
 
 <a id="b21"></a>
 
@@ -277,7 +277,7 @@ $$
 
 <a id="b58"></a>
 
-![Figure 1.20: Throughput for a file transfer from server to client](../../assets/net/pdf2593.jpg)
+![图 1.20 · 从服务器向客户机传送文件时的吞吐量 — 上图的两条链路速率为 R_s 和 R_c。下图显示一条包含 N 条链路的路径，依次标出第 1、第 2 和第 N 条链路的速率。](../../assets/net/drawings/fig-1-20-zh.svg)
 
 <a id="b57"></a>
 
@@ -295,7 +295,7 @@ $$
 
 <a id="b62"></a>
 
-![Figure 1.21: End-to-end throughput: (a) Client downloads a file from server; (b) 10 clients downloading with 10 servers](../../assets/net/pdf2625.jpg)
+![图 1.21 · 端到端吞吐量 — 左图是一台客户机从一台服务器下载。右图中，十对服务器与客户机同时传输文件，共享网络核心中速率为 R 的瓶颈链路。](../../assets/net/drawings/fig-1-21-zh.svg)
 
 <a id="b61"></a>
 

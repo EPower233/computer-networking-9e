@@ -48,7 +48,7 @@
 
 <a id="b11"></a>
 
-![Figure 8.7: Hash functions](../../assets/net/pdf26247.jpg)
+![图 8.7 · 散列函数 — Bob 写给 Alice 的长报文 m、多对一的散列函数和定长散列值 H(m)。](../../assets/net/drawings/fig-8-7-zh.svg)
 
 <a id="b10"></a>
 
@@ -138,7 +138,7 @@ This approach is obviously flawed. Trudy can create a bogus message <span data-g
 
 <a id="b31"></a>
 
-![Figure 8.9: Message authentication code (MAC)](../../assets/net/pdf26376.jpg)
+![图 8.9 · 报文鉴别码（MAC） — 报文 m 和共享秘密 s 的图例。图中标有两处 H(·)、中间的互联网和右端的比较框。](../../assets/net/drawings/fig-8-9-zh.svg)
 
 <a id="b30"></a>
 
@@ -182,7 +182,7 @@ MAC 的一个优点是不需要加密算法。事实上，在许多应用中，�
 
 <a id="b42"></a>
 
-![Figure 8.10: Creating a digital signature for a document](../../assets/net/pdf26430.jpg)
+![图 8.10 · 为文件创建数字签名 — Bob 写给 Alice 的报文 m、加密算法、Bob 的私钥和签名后的报文。](../../assets/net/drawings/fig-8-10-zh.svg)
 
 <a id="b41"></a>
 
@@ -214,7 +214,7 @@ MAC 的一个优点是不需要加密算法。事实上，在许多应用中，�
 
 <a id="b50"></a>
 
-![Figure 8.11: Sending a digitally signed message](../../assets/net/pdf26498.jpg)
+![图 8.11 · 发送带数字签名的报文 — Bob 给 Alice 的长报文、定长散列值和签名后的散列值。报文和签名都指向寄给 Alice 的信箱。](../../assets/net/drawings/fig-8-11-zh.svg)
 
 <a id="b49"></a>
 
@@ -222,7 +222,7 @@ MAC 的一个优点是不需要加密算法。事实上，在许多应用中，�
 
 <a id="b52"></a>
 
-![Figure 8.12: Verifying a signed message](../../assets/net/pdf26509.jpg)
+![图 8.12 · 验证带签名的报文 — Alice 收到长报文和签名后的散列值。图右下角的菱形比较两处定长散列值。](../../assets/net/drawings/fig-8-12-zh.svg)
 
 <a id="b51"></a>
 
@@ -252,7 +252,7 @@ MAC 的一个优点是不需要加密算法。事实上，在许多应用中，�
 
 <a id="b59"></a>
 
-![Figure 8.13: Trudy masquerades as Bob using public key cryptography](../../assets/net/pdf26546.jpg)
+![图 8.13 · Trudy 利用公钥密码技术冒充 Bob — Trudy 的信件署名 Bob。图中有 Alice、信箱、签名后的报文摘要，以及收到比萨饼后感到疑惑的 Bob。](../../assets/net/drawings/fig-8-13-zh.svg)
 
 <a id="b58"></a>
 
@@ -276,7 +276,7 @@ MAC 的一个优点是不需要加密算法。事实上，在许多应用中，�
 
 <a id="b65"></a>
 
-![Figure 8.14: Bob has his public key certified by the CA](../../assets/net/pdf26587.jpg)
+![图 8.14 · Bob 请 CA 认证他的公钥 — Bob、认证机构（CA）、CA 的私钥和含有 Bob 公钥的签名证书。](../../assets/net/drawings/fig-8-14-zh.svg)
 
 <a id="b64"></a>
 

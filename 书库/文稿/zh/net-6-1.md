@@ -12,7 +12,7 @@
 
 <a id="b2"></a>
 
-![Figure 6.1: Six link-layer hops between wireless host and server](../../assets/net/pdf17887.jpg)
+![图 6.1 · 从无线主机到服务器的六个链路层跳 — 下方的公司网络中，蓝色双向箭头依次连接无线主机、WiFi 接入点、交换机、两台路由器、另一台交换机和服务器。](../../assets/net/drawings/fig-6-1-zh.svg)
 
 <a id="b1"></a>
 
@@ -64,7 +64,7 @@
 
 <a id="b14"></a>
 
-![Figure 6.2: Network adapter: Its relationship to other host components and to protocol stack functionality](../../assets/net/pdf17963.jpg)
+![图 6.2 · 网络适配器与主机及协议栈的关系 — CPU 和内存通过主板总线连接到网络适配器。CPU 与适配器分担链路层功能，适配器还负责物理传输。](../../assets/net/drawings/fig-6-2-zh.svg)
 
 <a id="b13"></a>
 

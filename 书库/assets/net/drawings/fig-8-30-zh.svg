@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="654" height="810" viewBox="0 0 654 810" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">图 8.30　WPA3-Personal 安全机制</title>
+<desc id="desc">客户设备和 WiFi 接入点之间的发现、认证、关联及密钥派生。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m16blue" markerWidth="16" markerHeight="16" refX="4" refY="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L16 8L0 16L4 8Z" fill="var(--blue)"/></marker></defs>
+<ellipse cx="234.5" cy="134" rx="223" ry="79" fill="var(--panel)" stroke="none" stroke-width="1.5"/>
+<ellipse cx="533" cy="61" rx="108" ry="48" fill="var(--panel)" stroke="none" stroke-width="1.5"/>
+<path d="M415 136L510 68" fill="none" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M510 60L542 31" fill="none" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M542 31L563 12" fill="none" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<g transform="translate(510 62) rotate(0) scale(0.82)">
+<path d="M-28 -17H28L35 6H-35Z" fill="var(--azure)" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-35" y="6" width="70" height="11" rx="1.5" fill="var(--shade)" stroke="var(--sub)" stroke-width="1.45"/>
+<path d="M-20 -12L20 1M-20 1L20 -12" fill="none" stroke="var(--blue)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 -14L23 -13L17 -7M-21 2L-16 -5L-10 1" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="593" y="55.12" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">往返于</text>
+<text x="593" y="75.76" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">因特网</text>
+<text x="247.5" y="96.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--sub)">WiFi 局域网</text>
+<path d="M17 126H38V117L62 133L38 149V140H17Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(105 134) rotate(0) scale(0.79)">
+<path d="M-26 -18L-26 -44" fill="none" stroke="var(--ink)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(-26 -43) rotate(0) scale(0.84)">
+<circle cx="0" cy="0" r="2.7" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M6.4799999999999995 -5.8500000000000005Q12.06 0 6.4799999999999995 5.8500000000000005" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-6.4799999999999995 -5.8500000000000005Q-12.06 0 -6.4799999999999995 5.8500000000000005" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.24 -11.05Q22.78 0 12.24 11.05" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12.24 -11.05Q-22.78 0 -12.24 11.05" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.0 -16.25Q33.5 0 18.0 16.25" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-18.0 -16.25Q-33.5 0 -18.0 16.25" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="-34" y="-26" width="68" height="46" rx="4" fill="var(--gray)" stroke="var(--sub)" stroke-width="1.45"/>
+<rect x="-29" y="-21" width="58" height="36" rx="1.6" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<path d="M-22 7L-9 -10H-1L-14 7Z" fill="var(--panel)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-33 20H33L44 34Q46 39 41 39H-41Q-46 39 -44 34Z" fill="var(--gray)" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-27 25L27 25" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-30 29L30 29" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-8" y="32" width="16" height="4" rx="1" fill="var(--minor)" stroke="none" stroke-width="1.45"/>
+</g>
+<g transform="translate(390 139) rotate(0) scale(0.87)">
+<path d="M-28 -9H27L35 10H-35Z" fill="var(--azure)" stroke="var(--sub)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-35" y="10" width="70" height="11" rx="2" fill="var(--shade)" stroke="var(--sub)" stroke-width="1.45"/>
+<circle cx="13" cy="15.5" r="1.75" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<circle cx="19" cy="15.5" r="1.75" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<circle cx="25" cy="15.5" r="1.75" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<path d="M-23 -3L-23 -36" fill="none" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(-23 -37) rotate(0) scale(0.8)">
+<circle cx="0" cy="0" r="2.7" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M6.4799999999999995 -5.8500000000000005Q12.06 0 6.4799999999999995 5.8500000000000005" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-6.4799999999999995 -5.8500000000000005Q-12.06 0 -6.4799999999999995 5.8500000000000005" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.24 -11.05Q22.78 0 12.24 11.05" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12.24 -11.05Q-22.78 0 -12.24 11.05" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.0 -16.25Q33.5 0 18.0 16.25" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-18.0 -16.25Q-33.5 0 -18.0 16.25" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="105" y="189.61" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)">客户设备</text>
+<text x="390" y="189.61" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)">WiFi 接入点</text>
+<g data-label="1">
+<rect x="37" y="234" width="410" height="44" rx="4" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="242" y="261.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">发现：发送信标</text>
+</g>
+<rect x="37" y="300" width="410" height="338" rx="5" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<g data-label="1">
+<rect x="53" y="315" width="112" height="40" rx="4" fill="var(--panel)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="109" y="340.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">口令</text>
+</g>
+<g data-label="1">
+<rect x="319" y="315" width="112" height="40" rx="4" fill="var(--panel)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="375" y="340.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">口令</text>
+</g>
+<path d="M17 405L456 405" fill="none" stroke="var(--blue)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<circle cx="73" cy="405" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="73" y="410.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">1</text>
+<text x="242.5" y="392.61" fill="var(--ink)" font-size="16.5" font-weight="500" text-anchor="middle">提交(element<tspan font-size="14" dy="4">1</tspan><tspan dy="-4">&#8203;</tspan>, random<tspan font-size="14" dy="4">1</tspan><tspan dy="-4">&#8203;</tspan>)</text>
+<path d="M468 458L29 458" fill="none" stroke="var(--blue)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<circle cx="411" cy="458" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="411" y="463.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">2</text>
+<text x="242.5" y="445.61" fill="var(--ink)" font-size="16.5" font-weight="500" text-anchor="middle">提交(element<tspan font-size="14" dy="4">2</tspan><tspan dy="-4">&#8203;</tspan>, random<tspan font-size="14" dy="4">2</tspan><tspan dy="-4">&#8203;</tspan>)</text>
+<path d="M17 511L456 511" fill="none" stroke="var(--blue)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<circle cx="73" cy="511" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="73" y="516.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">3</text>
+<text x="242.5" y="498.61" fill="var(--ink)" font-size="16.5" font-weight="500" text-anchor="middle">确认(hash(secret, other))</text>
+<path d="M468 564L29 564" fill="none" stroke="var(--blue)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<circle cx="411" cy="564" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="411" y="569.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">4</text>
+<text x="242.5" y="551.61" fill="var(--ink)" font-size="16.5" font-weight="500" text-anchor="middle">确认(hash(secret, other))</text>
+<g transform="translate(84 605) rotate(0) scale(0.88)">
+<path d="M-7 -4A10 10 0 1 0 -7 4H0L4 8L8 4L12 7L16 3H24L29 0L24 -4Z" fill="#f6ce4b" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-19" cy="0" r="3.1" fill="var(--panel)" stroke="var(--gold)" stroke-width="1.1"/>
+<path d="M-4 -1.5L21 -1.5" fill="none" stroke="var(--gold)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="141" y="610.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">PMK</text>
+<text x="348" y="610.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">PMK</text>
+<g transform="translate(404 605) rotate(0) scale(0.88)">
+<path d="M-7 -4A10 10 0 1 0 -7 4H0L4 8L8 4L12 7L16 3H24L29 0L24 -4Z" fill="#f6ce4b" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-19" cy="0" r="3.1" fill="var(--panel)" stroke="var(--gold)" stroke-width="1.1"/>
+<path d="M-4 -1.5L21 -1.5" fill="none" stroke="var(--gold)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M479 294h14V638h-14M493 466.0h11" fill="none" stroke="var(--sub)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="572" y="471.61" text-anchor="middle" font-size="16.5" font-weight="600" fill="var(--sub)">认证</text>
+<g data-label="1">
+<rect x="37" y="657" width="410" height="44" rx="4" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="242" y="684.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">关联</text>
+</g>
+<g data-label="1">
+<rect x="37" y="721" width="410" height="68" rx="4" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="242" y="749.82" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">为链路层的帧加密</text>
+<text x="242" y="771.75" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">派生对称密钥</text>
+</g>
+</svg>

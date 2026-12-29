@@ -32,7 +32,7 @@ Instead of deploying and maintaining a private network, many institutions today 
 
 <a id="b7"></a>
 
-![Figure 8.27: Virtual private network (VPN)](../../assets/net/pdf27486.jpg)
+![Figure 8.27 · Virtual private network (VPN) — Packets at headquarters, at a branch office and on the way to a salesperson in a hotel.](../../assets/net/drawings/fig-8-27-en.svg)
 
 <a id="b6"></a>
 
@@ -100,7 +100,7 @@ Let’s now take a look “inside” an SA. To make the discussion tangible and 
 
 <a id="b24"></a>
 
-![Figure 8.28: Security association (SA) from R1 to R2](../../assets/net/pdf27586.jpg)
+![Figure 8.28 · Security association (SA) from R1 to R2 — R1 at headquarters and R2 at the branch office are connected through the Internet.](../../assets/net/drawings/fig-8-28-en.svg)
 
 <a id="b23"></a>
 
@@ -152,7 +152,7 @@ The packet format of the IPsec datagram is shown in [Figure 8.29](net-8-7.md#b37
 
 <a id="b37"></a>
 
-![Figure 8.29: IPsec datagram format](../../assets/net/pdf27645.jpg)
+![Figure 8.29 · IPsec datagram format — The ESP header and trailer are expanded below the datagram. Brackets indicate the authenticated and encrypted ranges.](../../assets/net/drawings/fig-8-29-en.svg)
 
 <a id="b36"></a>
 

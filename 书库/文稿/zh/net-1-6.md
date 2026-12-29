@@ -56,7 +56,7 @@
 
 <a id="b13"></a>
 
-![Figure 1.26: A distributed denial-of-service attack](../../assets/net/pdf3063.jpg)
+![图 1.26 · 一次分布式拒绝服务攻击 — 灰色箭头由攻击者指向五台僵尸主机。蓝色箭头表示它们的流量汇聚到受害者的接入路由器。](../../assets/net/drawings/fig-1-26-zh.svg)
 
 <a id="b12"></a>
 

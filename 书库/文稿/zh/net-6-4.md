@@ -12,7 +12,7 @@
 
 <a id="b2"></a>
 
-![Figure 6.15: An institutional network connected together by four switches](../../assets/net/pdf18991.jpg)
+![图 6.15 · 由四台交换机互连的机构网络 — 核心交换机的端口 1、2、3 连接三个系的交换机，端口 4、5 连接邮件和 Web 服务器，端口 6 连接通往外部互联网的路由器。](../../assets/net/drawings/fig-6-15-zh.svg)
 
 <a id="b1"></a>
 
@@ -36,7 +36,7 @@
 
 <a id="b8"></a>
 
-![Figure 6.16: Each interface connected to a LAN has a unique MAC address](../../assets/net/pdf19044.jpg)
+![图 6.16 · 局域网接口的 MAC 地址 — 交换机的上、左、下三个接口连接主机，右侧连接路由器。引线标出各设备接口的 MAC 地址。](../../assets/net/drawings/fig-6-16-zh.svg)
 
 <a id="b7"></a>
 
@@ -76,7 +76,7 @@ MAC 地址有个有趣的性质，任意两个适配器的地址都不相同。�
 
 <a id="b17"></a>
 
-![Figure 6.17: Each interface on a LAN has an IP address and a MAC address](../../assets/net/pdf19102.jpg)
+![图 6.17 · 局域网接口的 IP 地址和 MAC 地址 — 从上至下，主机 C、B、A 以及右侧的路由器各有一个 IP 地址和一个 MAC 地址。](../../assets/net/drawings/fig-6-17-zh.svg)
 
 <a id="b16"></a>
 
@@ -153,7 +153,7 @@ MAC 地址有个有趣的性质，任意两个适配器的地址都不相同。�
 
 <a id="b34"></a>
 
-![Figure 6.19: Two subnets interconnected by a router](../../assets/net/pdf19196.jpg)
+![图 6.19 · 通过路由器互联的两个子网 — 路由器的左接口地址是 111.111.111.110，右接口地址是 222.222.222.220。两边各有一台交换机连接两台主机。](../../assets/net/drawings/fig-6-19-zh.svg)
 
 **图中表格**
 
@@ -503,7 +503,7 @@ Metcalfe 和 Boggs 最初的以太网以 <span style="border-bottom:1px dotted c
 
 <a id="b108"></a>
 
-![Figure 6.24: Packet processing in switches, routers, and hosts](../../assets/net/pdf19736.jpg)
+![图 6.24 · 交换机、路由器和主机中的分组处理 — 两端主机处理五层。蓝线在交换机内上升到链路层，在路由器内上升到网络层。](../../assets/net/drawings/fig-6-24-zh.svg)
 
 <a id="b107"></a>
 
@@ -557,7 +557,7 @@ Metcalfe 和 Boggs 最初的以太网以 <span style="border-bottom:1px dotted c
 
 <a id="b120"></a>
 
-![Figure 6.25: A single switch with two configured VLANs](../../assets/net/pdf19874.jpg)
+![图 6.25 · 一台交换机上的两个 VLAN — 电气工程系使用端口 2 至 8，计算机科学系使用端口 9 至 15。端口 1 和 16 未加入这两个 VLAN。](../../assets/net/drawings/fig-6-25-zh.svg)
 
 <a id="b119"></a>
 
@@ -579,7 +579,7 @@ Metcalfe 和 Boggs 最初的以太网以 <span style="border-bottom:1px dotted c
 
 <a id="b125"></a>
 
-![Figure 6.26: Connecting two VLAN switches with two VLANs: (a) two cables (b) trunked](../../assets/net/pdf19947.jpg)
+![图 6.26 · 互连两台 VLAN 交换机 — 图 a 分别用两根电缆连接端口 1 和 8、端口 16 和 1。图 b 仅用一条干线连接左侧端口 16 和右侧端口 1，同时承载两个 VLAN。右侧端口 2、3、6 属于电气工程系，端口 4、5、7 属于计算机科学系。](../../assets/net/drawings/fig-6-26-zh.svg)
 
 <a id="b124"></a>
 

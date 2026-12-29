@@ -80,7 +80,7 @@ $$
 
 <a id="b18"></a>
 
-![Figure 3.49: TCP slow-start](../../assets/net/pdf10273.jpg)
+![图 3.49 · TCP 慢启动 — 主机 A 先发送 1 个报文段，收到确认后发送 2 个，接着发送 4 个。首轮发送和确认用时一个 RTT。](../../assets/net/drawings/fig-3-49-zh.svg)
 
 <a id="b17"></a>
 
@@ -122,7 +122,7 @@ TCP 最早的版本之一称为 TCP Tahoe。无论是超时还是收到三个重
 
 <a id="b27"></a>
 
-![Figure 3.50: Evolution of TCP’s congestion window (Tahoe and Reno)](../../assets/net/pdf10379.jpg)
+![图 3.50 · TCP 拥塞窗口的演变（Tahoe 和 Reno） — 横轴为传输轮次，纵轴为拥塞窗口。蓝色实线表示 Tahoe，绿色点线表示 Reno，红色虚线标出 ssthresh。](../../assets/net/drawings/fig-3-50-zh.svg)
 
 <a id="b26"></a>
 
@@ -210,7 +210,7 @@ TCP CUBIC 与 TCP Reno 只有细微差别。同样，只有在收到 ACK 时才�
 
 <a id="b47"></a>
 
-![Figure 3.52: TCP congestion avoidance sending rates: TCP Reno and TCP CUBIC](../../assets/net/pdf10523.jpg)
+![图 3.52 · TCP Reno 和 TCP CUBIC 在拥塞避免阶段的发送速率 — 慢启动在 t₀ 结束。丢包后，CUBIC 比 Reno 更快地接近原先的最大发送速率。到 t₄，两个算法的发送速率都能超过原来的最大值。](../../assets/net/drawings/fig-3-52-zh.svg)
 
 <a id="b46"></a>
 
@@ -270,7 +270,7 @@ TCP Vegas 的基本思路是，TCP 发送方应当“让管道恰好充满，多
 
 <a id="b61"></a>
 
-![Figure 3.53: RTT and throughput versus the amount of in-flight data](../../assets/net/pdf10625.jpg)
+![图 3.53 · RTT 和吞吐量随在途数据量的变化 — 上图为 RTT，下图为吞吐量。两条竖直虚线分别标出 BBR 和基于丢包的拥塞控制所寻求的工作点。](../../assets/net/drawings/fig-3-53-zh.svg)
 
 <a id="b60"></a>
 
@@ -330,7 +330,7 @@ BBR 还设有控制发送节奏的机制，防止一大批报文段突发式地�
 
 <a id="b75"></a>
 
-![Figure 3.54: Explicit congestion notification: network-assisted congestion control](../../assets/net/pdf10718.jpg)
+![图 3.54 · 显式拥塞通知与 TCP 回显 — 拥塞路由器将 IP 数据报首部中的 ECN 比特置为 11。接收方 B 在发给 A 的 TCP ACK 报文段中将 ECN Echo 位置为 1。](../../assets/net/drawings/fig-3-54-zh.svg)
 
 <a id="b74"></a>
 
@@ -362,7 +362,7 @@ TCP 的 AIMD 算法公平吗？尤其要考虑到，不同的 TCP 连接可能�
 
 <a id="b82"></a>
 
-![Figure 3.55: Two TCP connections sharing a single bottleneck link](../../assets/net/pdf10773.jpg)
+![图 3.55 · 两条 TCP 连接共享一条瓶颈链路 — 绿色的 TCP 连接 1 和紫色的 TCP 连接 2 在容量为 R 的瓶颈路由器处汇合，共用通往下一台路由器的链路。](../../assets/net/drawings/fig-3-55-zh.svg)
 
 <a id="b81"></a>
 
@@ -374,7 +374,7 @@ TCP 的 AIMD 算法公平吗？尤其要考虑到，不同的 TCP 连接可能�
 
 <a id="b85"></a>
 
-![Figure 3.56: Throughput realized by TCP connections 1 and 2](../../assets/net/pdf10782.jpg)
+![图 3.56 · TCP 连接 1 和 2 的吞吐量 — 横轴和纵轴分别表示连接 1 和连接 2 的吞吐量。两者以相同的增量增长，在 B、D 处同时减半，逐渐接近均分线。](../../assets/net/drawings/fig-3-56-zh.svg)
 
 <a id="b84"></a>
 

@@ -32,7 +32,7 @@
 
 <a id="b7"></a>
 
-![Figure 8.15: Protocol ap1.0 and a failure scenario](../../assets/net/pdf26730.jpg)
+![图 8.15 · 协议 ap1.0 及其失效的一种情形 — 两幅图中的“我是 Alice”报文。](../../assets/net/drawings/fig-8-15-zh.svg)
 
 <a id="b6"></a>
 
@@ -52,7 +52,7 @@
 
 <a id="b12"></a>
 
-![Figure 8.16: Protocol ap2.0 and a failure scenario](../../assets/net/pdf26765.jpg)
+![图 8.16 · 协议 ap2.0 及其失效的一种情形 — 两幅图中的“我是 Alice”报文和 Alice 的 IP 地址。](../../assets/net/drawings/fig-8-16-zh.svg)
 
 <a id="b11"></a>
 
@@ -68,7 +68,7 @@
 
 <a id="b16"></a>
 
-![Figure 8.17: Protocol ap3.0 and a failure scenario](../../assets/net/pdf26783.jpg)
+![图 8.17 · 协议 ap3.0 及其失效的一种情形 — 两幅图中的身份与口令报文、OK 应答和录音机图符。](../../assets/net/drawings/fig-8-17-zh.svg)
 
 <a id="b15"></a>
 
@@ -124,7 +124,7 @@ While it is true that <span data-gap="848-1">[…]</span> prevents Trudy from le
 
 <a id="b30"></a>
 
-![Figure 8.18: Protocol ap4.0 and a failure scenario](../../assets/net/pdf26865.jpg)
+![图 8.18 · 协议 ap4.0 及一种鉴别失败的情形 — Alice 与 Bob 的三条报文和时间线。](../../assets/net/drawings/fig-8-18-zh.svg)
 
 <a id="b29"></a>
 

@@ -12,7 +12,7 @@
 
 <a id="b2"></a>
 
-![Figure 4.1: The network layer](../../assets/net/pdf11304.jpg)
+![Figure 4.1 · The network layer — H1 and H2 communicate across interconnected networks. End systems have all five layers. R1, R2 and the intervening routers show only the network, link and physical layers.](../../assets/net/drawings/fig-4-1-en.svg)
 
 <a id="b1"></a>
 
@@ -44,7 +44,7 @@ A key element in every network router is its <strong>forwarding table</strong>. 
 
 <a id="b10"></a>
 
-![Figure 4.2: Routing algorithms determine values in forward tables](../../assets/net/pdf11384.jpg)
+![Figure 4.2 · Routing algorithms determine values in forward tables — Each router computes a local forwarding table. A packet with header 0110 leaves on output 2.](../../assets/net/drawings/fig-4-2-en.svg)
 
 **Data from the figure**
 
@@ -87,7 +87,7 @@ The approach to implementing routing functionality shown in [Figure 4.2](net-4-1
 
 <a id="b18"></a>
 
-![Figure 4.3: A remote controller determines and distributes values in forwarding tables](../../assets/net/pdf11448.jpg)
+![Figure 4.3 · A remote controller determines and distributes values in forwarding tables — A remote controller exchanges information with five routers and supplies their forwarding tables. Header 0110 selects output 2.](../../assets/net/drawings/fig-4-3-en.svg)
 
 **Data from the figure**
 

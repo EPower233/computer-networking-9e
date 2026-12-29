@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="434" viewBox="0 0 950 434" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">LoRa wake-and-send</title>
+<desc id="desc">The device sends an uplink frame each time it wakes. The gateway sends the waiting downlink control message only after the second wakeup.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}
+svg{--forest:#408455;--greenwash:#dfedce;--lime:#bed981;--sky:#e8effa;--shelf:#d5e1f4;--coral:#cf492e;--fire:#bd2b24;--peach:#ffe5cf;--pearl:#fbfbf6;--device:#547487;--frost:#eff4fa;--glass:#f7fbff;--navy:#0f5a89;--plum:#b7b2d8;--sand:#fff4c7;--soil:#916e47;--water:#7db6d4}
+@media(prefers-color-scheme:dark){svg{--forest:#80c6a1;--greenwash:#283f30;--lime:#859f54;--sky:#243349;--shelf:#293e5a;--coral:#f88769;--fire:#ff8880;--peach:#53382b;--pearl:#324056;--device:#84a4bb;--frost:#222e3b;--glass:#3d4c61;--navy:#89c9f5;--plum:#5d5586;--sand:#554222;--soil:#bf996b;--water:#367899}}
+</style>
+<defs><marker id="m12ink" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--ink)"/></marker><marker id="m12fire" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--fire)"/></marker></defs>
+<text x="127" y="83.78" text-anchor="end" font-size="17" font-weight="550" fill="var(--ink)">LoRa gateway</text>
+<path d="M140 78L514 78" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M508 88L520 68" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M524 88L536 68" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M530 78L925 78" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12ink)"/>
+<text x="127" y="223.78" text-anchor="end" font-size="17" font-weight="550" fill="var(--ink)">IoT device</text>
+<path d="M140 218L514 218" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M508 228L520 208" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M524 228L536 208" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M530 218L925 218" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12ink)"/>
+<text x="906" y="202.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">Time</text>
+<path d="M458 46L458 66" fill="none" stroke="var(--fire)" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12fire)"/>
+<g data-part="packet" transform="translate(458 32) rotate(0) scale(1.03)">
+<path d="M-11 -18H-6L11 -5V19H6L-11 6Z" fill="var(--peach)" stroke="var(--rust)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-11 -18L6 -5V19L-11 6Z" fill="var(--coral)" stroke="var(--rust)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6 -5L11 -5" fill="none" stroke="var(--rust)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M169 218L183.21 167" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M192.66 133.07L205.05 88.6" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12ink)"/>
+<rect x="130" y="135" width="116" height="32" rx="2" fill="var(--shelf)" stroke="var(--blue)" stroke-width="1.3"/>
+<text x="188" y="156.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">LoRa frame</text>
+<path d="M679 218L689.57 178" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M698.54 144.07L713.19 88.63" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12ink)"/>
+<rect x="615" y="146" width="116" height="32" rx="2" fill="var(--shelf)" stroke="var(--blue)" stroke-width="1.3"/>
+<text x="673" y="167.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">LoRa frame</text>
+<path d="M744 78L750.6 100" fill="none" stroke="var(--fire)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M760.77 133.92L782.84 207.46" fill="none" stroke="var(--fire)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12fire)"/>
+<rect x="733" y="100" width="116" height="32" rx="2" fill="var(--shelf)" stroke="var(--blue)" stroke-width="1.3"/>
+<text x="791" y="121.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">LoRa frame</text>
+<text x="169" y="257.46" text-anchor="middle" font-size="19" font-weight="500" fill="var(--ink)" class="math">t₀</text>
+<path d="M169 272L169 300" fill="none" stroke="var(--minor)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="320" y="257.46" text-anchor="middle" font-size="19" font-weight="500" fill="var(--ink)" class="math">t₁</text>
+<path d="M320 272L320 300" fill="none" stroke="var(--minor)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="458" y="257.46" text-anchor="middle" font-size="19" font-weight="500" fill="var(--ink)" class="math">t₂</text>
+<path d="M458 272L458 300" fill="none" stroke="var(--minor)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="679" y="257.46" text-anchor="middle" font-size="19" font-weight="500" fill="var(--ink)" class="math">t₃</text>
+<path d="M679 272L679 300" fill="none" stroke="var(--minor)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="786" y="257.46" text-anchor="middle" font-size="19" font-weight="500" fill="var(--ink)" class="math">t₄</text>
+<path d="M786 272L786 361" fill="none" stroke="var(--minor)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="881" y="257.46" text-anchor="middle" font-size="19" font-weight="500" fill="var(--ink)" class="math">t₅</text>
+<path d="M881 272L881 300" fill="none" stroke="var(--minor)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M458 81L458 234" fill="none" stroke="var(--minor)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M177 228V243H312V228M244.5 243V257" fill="none" stroke="var(--edge)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M244.5 261L244.5 361" fill="none" stroke="var(--minor)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="169" y="324.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">Device wakes,</text>
+<text x="169" y="348.28" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">sends data.</text>
+<text x="679" y="324.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">Device wakes,</text>
+<text x="679" y="348.28" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">sends data.</text>
+<text x="320" y="325.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">Device sleeps.</text>
+<text x="881" y="325.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">Device sleeps.</text>
+<text x="458" y="319.76" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">Gateway has a</text>
+<text x="458" y="343.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">control message</text>
+<text x="458" y="367.12" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">for the device.</text>
+<text x="244.5" y="386.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">Device waits for downlink data.</text>
+<text x="244.5" y="410.28" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">None arrives from the gateway.</text>
+<text x="786" y="386.6" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">Device can now receive</text>
+<text x="786" y="410.28" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">the downlink frame.</text>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="730" height="320" viewBox="0 0 730 320" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">时隙 ALOHA 的发送过程</title>
+<desc id="desc">结点 1、2、3 在首个时隙发生碰撞。结点 2、1、3 分别在第 4、8、9 个时隙发送成功。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12minor" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--minor)"/></marker></defs>
+<text x="77" y="46.78" text-anchor="end" font-size="17" font-weight="400" fill="var(--ink)">结点 1</text>
+<text x="77" y="115.78" text-anchor="end" font-size="17" font-weight="400" fill="var(--ink)">结点 2</text>
+<text x="77" y="184.78" text-anchor="end" font-size="17" font-weight="400" fill="var(--ink)">结点 3</text>
+<g data-label="1">
+<rect x="94" y="20" width="56" height="42" rx="1" fill="none" stroke="var(--ink)" stroke-width="1.45"/>
+<text x="122" y="47.12" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">1</text>
+</g>
+<g data-label="1">
+<rect x="94" y="89" width="56" height="42" rx="1" fill="var(--azure)" stroke="var(--ink)" stroke-width="1.45"/>
+<text x="122" y="116.12" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">2</text>
+</g>
+<g data-label="1">
+<rect x="94" y="158" width="56" height="42" rx="1" fill="var(--lemon)" stroke="var(--ink)" stroke-width="1.45"/>
+<text x="122" y="185.12" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">3</text>
+</g>
+<text x="122" y="258.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">C</text>
+<text x="182" y="258.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">E</text>
+<g data-label="1">
+<rect x="214" y="20" width="56" height="42" rx="1" fill="none" stroke="var(--ink)" stroke-width="1.45"/>
+<text x="242" y="47.12" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">1</text>
+</g>
+<g data-label="1">
+<rect x="214" y="89" width="56" height="42" rx="1" fill="var(--azure)" stroke="var(--ink)" stroke-width="1.45"/>
+<text x="242" y="116.12" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">2</text>
+</g>
+<text x="242" y="258.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">C</text>
+<g data-label="1">
+<rect x="274" y="89" width="56" height="42" rx="1" fill="var(--azure)" stroke="var(--ink)" stroke-width="1.45"/>
+<text x="302" y="116.12" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">2</text>
+</g>
+<text x="302" y="258.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">S</text>
+<text x="362" y="258.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">E</text>
+<g data-label="1">
+<rect x="394" y="20" width="56" height="42" rx="1" fill="none" stroke="var(--ink)" stroke-width="1.45"/>
+<text x="422" y="47.12" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">1</text>
+</g>
+<g data-label="1">
+<rect x="394" y="158" width="56" height="42" rx="1" fill="var(--lemon)" stroke="var(--ink)" stroke-width="1.45"/>
+<text x="422" y="185.12" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">3</text>
+</g>
+<text x="422" y="258.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">C</text>
+<text x="482" y="258.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">E</text>
+<g data-label="1">
+<rect x="514" y="20" width="56" height="42" rx="1" fill="none" stroke="var(--ink)" stroke-width="1.45"/>
+<text x="542" y="47.12" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">1</text>
+</g>
+<text x="542" y="258.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">S</text>
+<g data-label="1">
+<rect x="574" y="158" width="56" height="42" rx="1" fill="var(--lemon)" stroke="var(--ink)" stroke-width="1.45"/>
+<text x="602" y="185.12" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">3</text>
+</g>
+<text x="602" y="258.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">S</text>
+<path d="M92 239L92 263" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M152 239L152 263" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M212 239L212 263" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M272 239L272 263" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M332 239L332 263" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M392 239L392 263" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M452 239L452 263" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M512 239L512 263" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M572 239L572 263" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M632 239L632 263" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M92 226L646 226" fill="none" stroke="var(--minor)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.85 7" marker-end="url(#m12minor)"/>
+<text x="668" y="231.78" text-anchor="start" font-size="17" font-weight="400" fill="var(--ink)">时间</text>
+<text x="42" y="299.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--sub)">图例</text>
+<text x="173" y="299.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">C = 碰撞时隙</text>
+<text x="376" y="299.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">E = 空闲时隙</text>
+<text x="585" y="299.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">S = 成功时隙</text>
+</svg>

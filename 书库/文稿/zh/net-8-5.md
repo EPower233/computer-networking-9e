@@ -44,7 +44,7 @@
 
 <a id="b10"></a>
 
-![Figure 8.19: Alice used a symmetric session key, Ks, to send a secret e-mail to Bob](../../assets/net/pdf26992.jpg)
+![图 8.19 · 使用对称会话密钥发送保密电子邮件 — Alice 使用对称会话密钥给 Bob 发送保密的电子邮件。](../../assets/net/drawings/fig-8-19-zh.svg)
 
 <a id="b9"></a>
 
@@ -56,7 +56,7 @@
 
 <a id="b13"></a>
 
-![Figure 8.20: Using hash functions and digital signatures to provide sender authentication and message integrity](../../assets/net/pdf27011.jpg)
+![图 8.20 · 利用散列函数和数字签名提供发送方认证并保证报文完整性 — Alice 发送电子邮件报文，Bob 接收报文并进行比较。](../../assets/net/drawings/fig-8-20-zh.svg)
 
 <a id="b12"></a>
 
@@ -68,7 +68,7 @@
 
 <a id="b16"></a>
 
-![Figure 8.21: Alice uses symmetric key cyptography, public key cryptography, a hash function, and a digital signature to provide secrecy, sender authentication, and message integrity](../../assets/net/pdf27043.jpg)
+![图 8.21 · 电子邮件的保密性、发送方认证和报文完整性 — Alice 使用对称密钥密码技术、公钥密码技术、散列函数和数字签名。](../../assets/net/drawings/fig-8-21-zh.svg)
 
 <a id="b15"></a>
 

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="238" viewBox="0 0 970 238" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">图 7.11： 物理层发送与接收的主要步骤</title>
+<desc id="desc">数据比特依次经过编码、调制、射频发射、含噪信道、射频接收、解调和解码。虚线表示反馈给发射端的信道信息。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m8ink" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="var(--ink)"/></marker><marker id="m8sub" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="var(--sub)"/></marker></defs>
+<path d="M13 116L64 116" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<g data-label="1">
+<rect x="73" y="78" width="65" height="76" rx="4" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="105.5" y="111.42" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">编码</text>
+<text x="105.5" y="130.78" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">（比特）</text>
+</g>
+<path d="M141 116L176 116" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<g data-label="1">
+<rect x="185" y="78" width="96" height="76" rx="4" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="233" y="100.8" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">调制</text>
+<text x="233" y="121.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">（符号、</text>
+<text x="233" y="142.08" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">波形）</text>
+</g>
+<path d="M284 116L335 116" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<g data-label="1">
+<rect x="344" y="78" width="104" height="76" rx="4" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="396" y="121.1" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">射频发射</text>
+</g>
+<path d="M451 116L465 116" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<rect x="474" y="72" width="84" height="88" rx="4" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<path d="M477 122L555 122" fill="none" stroke="var(--sub)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M477 139L479 135L481 141L483 136L485 99L487 102L489 97L491 109L493 89L495 107L497 96L499 133L501 111L503 116L505 115L507 135L509 133L511 145L513 135L516 136L518 106L520 104L522 105L524 95L526 113L528 100L530 105L532 103L535 106L538 103L540 105L543 104L546 106L547 137L550 132L552 138L555 135" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="516" y="186.27" text-anchor="middle" font-size="15.5" font-weight="400" fill="var(--ink)">含噪信道</text>
+<path d="M561 116L575 116" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<g data-label="1">
+<rect x="584" y="78" width="84" height="76" rx="4" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="626" y="121.1" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">射频接收</text>
+</g>
+<path d="M671 116L685 116" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<g data-label="1">
+<rect x="694" y="78" width="103" height="76" rx="4" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="745.5" y="121.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">解调</text>
+</g>
+<path d="M800 116L814 116" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<g data-label="1">
+<rect x="823" y="78" width="81" height="76" rx="4" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="863.5" y="121.1" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">解码</text>
+</g>
+<path d="M907 116L952 116" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<text x="39" y="84.42" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">原始</text>
+<text x="39" y="103.78" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">数据比特</text>
+<text x="161" y="145.1" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">比特</text>
+<text x="312" y="91.1" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">波形</text>
+<text x="935" y="84.42" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">数据</text>
+<text x="935" y="103.78" text-anchor="middle" font-size="15" font-weight="400" fill="var(--ink)">比特</text>
+<text x="106" y="27.44" text-anchor="start" font-size="16" font-weight="550" fill="var(--sub)">信道信息</text>
+<path d="M106 45L864 45" fill="none" stroke="var(--sub)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M106 47L106 70" fill="none" stroke="var(--sub)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#m8sub)"/>
+<path d="M233 47L233 70" fill="none" stroke="var(--sub)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#m8sub)"/>
+<path d="M745 76L745 53" fill="none" stroke="var(--sub)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#m8sub)"/>
+<path d="M864 45L864 78" fill="none" stroke="var(--sub)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M73 171V181H448V171M260.5 181v7" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="260.5" y="216.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">发射机</text>
+<path d="M584 171V181H904V171M744 181v7" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="744" y="216.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">接收机</text>
+</svg>

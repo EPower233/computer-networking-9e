@@ -38,7 +38,7 @@
 
 <a id="b9"></a>
 
-![Figure 8.1: Sender, receiver, and intruder (Alice, Bob, and Trudy)](../../assets/net/pdf25229.jpg)
+![图 8.1 · 发送方、接收方和入侵者（Alice、Bob 和 Trudy） — Alice 与 Bob 之间的信道、控制报文、数据报文及入侵者 Trudy。](../../assets/net/drawings/fig-8-1-zh.svg)
 
 <a id="b8"></a>
 

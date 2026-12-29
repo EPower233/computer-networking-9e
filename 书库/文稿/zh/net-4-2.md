@@ -34,7 +34,7 @@
 
 <a id="b7"></a>
 
-![Figure 4.4: Router architecture](../../assets/net/pdf11625.jpg)
+![图 4.4 · 路由器体系结构 — 控制平面的路由选择处理器连接交换结构，并经独立总线连接各输入端口的查找模块。数据平面经交换结构从输入端口转发至输出端口。](../../assets/net/drawings/fig-4-4-zh.svg)
 
 <a id="b6"></a>
 
@@ -84,7 +84,7 @@
 
 <a id="b19"></a>
 
-![Figure 4.5: Input port processing](../../assets/net/pdf11699.jpg)
+![图 4.5 · 输入端口处理 — 分组经线路端接和链路层解封装，再经查找、转发和排队，进入交换结构。](../../assets/net/drawings/fig-4-5-zh.svg)
 
 <a id="b18"></a>
 
@@ -171,7 +171,7 @@
 
 <a id="b37"></a>
 
-![Figure 4.6: Three switching techniques](../../assets/net/pdf11909.jpg)
+![图 4.6 · 3 种交换技术 — 蓝线显示分组从输入端口 A 到输出端口 Y 的路径，分别经过内存、共享总线或纵横式互联网络。](../../assets/net/drawings/fig-4-6-zh.svg)
 
 <a id="b36"></a>
 
@@ -187,7 +187,7 @@
 
 <a id="b41"></a>
 
-![Figure 4.7: Output port processing](../../assets/net/pdf11924.jpg)
+![图 4.7 · 输出端口处理 — 分组从交换结构进入队列，经链路层封装和线路端接发送出去。](../../assets/net/drawings/fig-4-7-zh.svg)
 
 <a id="b40"></a>
 
@@ -223,7 +223,7 @@
 
 <a id="b49"></a>
 
-![Figure 4.8: HOL blocking at and input-queued switch](../../assets/net/pdf11991.jpg)
+![图 4.8 · 输入排队交换机中的队首阻塞 — 上、下输入队列的队首分组争用上方输出端口。下方队列的绿色分组等待时，后面的浅蓝色分组也被阻塞，即使中间输出端口空闲。](../../assets/net/drawings/fig-4-8-zh.svg)
 
 <a id="b48"></a>
 
@@ -251,7 +251,7 @@
 
 <a id="b55"></a>
 
-![Figure 4.9: Output port queueing](../../assets/net/pdf12053.jpg)
+![图 4.9 · 输出端口排队 — 时刻 t，三个输入端口的分组都要发往上方输出端口。经过一个分组传输时间，这三个分组已在该输出端口排队，另有两个分组到达输入侧。](../../assets/net/drawings/fig-4-9-zh.svg)
 
 <a id="b54"></a>
 
@@ -283,7 +283,7 @@
 
 <a id="b62"></a>
 
-![Figure 4.10: Bufferbloat: persistent queues](../../assets/net/pdf12133.jpg)
+![图 4.10 · 缓冲膨胀现象——持续存在的队列 — 家庭路由器向远程服务器发送分组。图 a 标注往返时间为 250 ms。图 b 中，队列长度从 25 降到 5，用时 200 ms，随后维持在 5。](../../assets/net/drawings/fig-4-10-zh.svg)
 
 <a id="b61"></a>
 
@@ -323,7 +323,7 @@ FIFO（也称先来先服务，即 FCFS）调度规则按照分组到达输出�
 
 <a id="b72"></a>
 
-![Figure 4.12: The FIFO queue in operation](../../assets/net/pdf12182.jpg)
+![图 4.12 · FIFO 队列的工作过程 — 分组按到达顺序接受服务。每个分组的传输耗时 3 个时间单位。离开顺序为 1、2、3、4、5。链路从时刻 12 至 13 空闲。](../../assets/net/drawings/fig-4-12-zh.svg)
 
 <a id="b71"></a>
 
@@ -351,7 +351,7 @@ FIFO（也称先来先服务，即 FCFS）调度规则按照分组到达输出�
 
 <a id="b79"></a>
 
-![Figure 4.14: The priority queue in operation](../../assets/net/pdf12228.jpg)
+![图 4.14 · 优先级队列的工作过程 — 分组 1、3、4 的优先级高于 2、5，正在进行的传输不会被抢占。每个分组的传输耗时 3 个时间单位。离开顺序为 1、3、2、4、5。链路从时刻 12 至 13 空闲。](../../assets/net/drawings/fig-4-14-zh.svg)
 
 <a id="b78"></a>
 
@@ -411,7 +411,7 @@ FCC 于 2015 年发布的《保护和促进开放因特网令》禁止 ISP 实�
 
 <a id="b94"></a>
 
-![Figure 4.15: The two-class robin queue in operation](../../assets/net/pdf12371.jpg)
+![图 4.15 · 两类分组的轮转队列的运行过程 — 分组 1、2、4 属于第一类，3、5 属于第二类。两类分组轮流接受服务。每个分组的传输耗时 3 个时间单位。离开顺序为 1、3、2、4、5。链路从时刻 12 至 13 空闲。](../../assets/net/drawings/fig-4-15-zh.svg)
 
 <a id="b93"></a>
 

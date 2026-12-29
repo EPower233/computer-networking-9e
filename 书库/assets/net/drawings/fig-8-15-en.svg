@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="734" height="296" viewBox="0 0 734 296" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Figure 8.15: Protocol ap1.0 and a failure scenario</title>
+<desc id="desc">The two panels show the message “I am Alice”.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker></defs>
+<g transform="translate(60 75) scale(1.03333)">
+<circle cx="0" cy="0" r="29" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.7"/>
+<path d="M-19 19 Q-17 13 -6 11 L-5 5 H5 L6 11 Q17 13 19 19 Q0 36 -19 19Z" fill="#6754a8" stroke="#29364a" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-6 11 L-5 5 H5 L6 11 Q0 22 -6 11Z" fill="#dd946f" stroke="#29364a" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-13" cy="-15" r="8.7" fill="#29364a" stroke="none" stroke-width="1.45"/>
+<path d="M-15 -7 Q-16 -15 -8 -19" fill="none" stroke="#f6b647" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12 -4 C-20 -4 -16 4 -12 4 Q-9 12 0 12 Q9 12 12 4 C16 4 20 -4 12 -4 C12 -23 -12 -23 -12 -4Z" fill="#dd946f" stroke="#29364a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12 -1 C-18 -14 -7 -22 2 -21 C11 -21 16 -14 13 -5 Q7 -9 5 -14 Q0 -7 -10 -6Z" fill="#29364a" stroke="#29364a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-14" cy="5" r="2.3" fill="#ffc44a" stroke="#29364a" stroke-width="1"/>
+<circle cx="-5.3" cy="-1.1" r="1.36" fill="#29364a" stroke="none" stroke-width="1.45"/>
+<circle cx="5.3" cy="-1.1" r="1.36" fill="#29364a" stroke="none" stroke-width="1.45"/>
+<path d="M-3 5 Q0 8 4 4" fill="none" stroke="#29364a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="60" y="32.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">Alice</text>
+<g transform="translate(292 75) scale(1.03333)">
+<circle cx="0" cy="0" r="29" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.7"/>
+<path d="M-19 19 Q-17 13 -6 11 L-5 5 H5 L6 11 Q17 13 19 19 Q0 36 -19 19Z" fill="#2f8473" stroke="#29364a" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-6 11 L-5 5 H5 L6 11 Q0 22 -6 11Z" fill="#f2caa8" stroke="#29364a" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12 -4 C-20 -4 -16 4 -12 4 Q-9 12 0 12 Q9 12 12 4 C16 4 20 -4 12 -4 C12 -23 -12 -23 -12 -4Z" fill="#f2caa8" stroke="#29364a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-13 -4 Q-15 -9 -12 -13 L-14 -15 Q-6 -24 7 -20 Q17 -17 13 -3 L10 -6 L8 -14 Q-1 -11 -9 -14Z" fill="#737372" stroke="#29364a" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-10.9" y="-4.6" width="9.8" height="7.6" rx="2.7" fill="none" stroke="#29364a" stroke-width="1.7"/>
+<rect x="1.1" y="-4.6" width="9.8" height="7.6" rx="2.7" fill="none" stroke="#29364a" stroke-width="1.7"/>
+<path d="M-1 -2L1 -2" fill="none" stroke="#29364a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-5.3" cy="-1.1" r="1.36" fill="#29364a" stroke="none" stroke-width="1.45"/>
+<circle cx="5.3" cy="-1.1" r="1.36" fill="#29364a" stroke="none" stroke-width="1.45"/>
+<path d="M-3 5 Q0 8 4 4" fill="none" stroke="#29364a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="292" y="32.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">Bob</text>
+<g transform="translate(442 75) scale(1.03333)">
+<circle cx="0" cy="0" r="29" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.7"/>
+<path d="M-19 19 Q-17 13 -6 11 L-5 5 H5 L6 11 Q17 13 19 19 Q0 36 -19 19Z" fill="#6754a8" stroke="#29364a" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-6 11 L-5 5 H5 L6 11 Q0 22 -6 11Z" fill="#dd946f" stroke="#29364a" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-13" cy="-15" r="8.7" fill="#29364a" stroke="none" stroke-width="1.45"/>
+<path d="M-15 -7 Q-16 -15 -8 -19" fill="none" stroke="#f6b647" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12 -4 C-20 -4 -16 4 -12 4 Q-9 12 0 12 Q9 12 12 4 C16 4 20 -4 12 -4 C12 -23 -12 -23 -12 -4Z" fill="#dd946f" stroke="#29364a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12 -1 C-18 -14 -7 -22 2 -21 C11 -21 16 -14 13 -5 Q7 -9 5 -14 Q0 -7 -10 -6Z" fill="#29364a" stroke="#29364a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-14" cy="5" r="2.3" fill="#ffc44a" stroke="#29364a" stroke-width="1"/>
+<circle cx="-5.3" cy="-1.1" r="1.36" fill="#29364a" stroke="none" stroke-width="1.45"/>
+<circle cx="5.3" cy="-1.1" r="1.36" fill="#29364a" stroke="none" stroke-width="1.45"/>
+<path d="M-3 5 Q0 8 4 4" fill="none" stroke="#29364a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="442" y="32.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">Alice</text>
+<g transform="translate(674 75) scale(1.03333)">
+<circle cx="0" cy="0" r="29" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.7"/>
+<path d="M-19 19 Q-17 13 -6 11 L-5 5 H5 L6 11 Q17 13 19 19 Q0 36 -19 19Z" fill="#2f8473" stroke="#29364a" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-6 11 L-5 5 H5 L6 11 Q0 22 -6 11Z" fill="#f2caa8" stroke="#29364a" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12 -4 C-20 -4 -16 4 -12 4 Q-9 12 0 12 Q9 12 12 4 C16 4 20 -4 12 -4 C12 -23 -12 -23 -12 -4Z" fill="#f2caa8" stroke="#29364a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-13 -4 Q-15 -9 -12 -13 L-14 -15 Q-6 -24 7 -20 Q17 -17 13 -3 L10 -6 L8 -14 Q-1 -11 -9 -14Z" fill="#737372" stroke="#29364a" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-10.9" y="-4.6" width="9.8" height="7.6" rx="2.7" fill="none" stroke="#29364a" stroke-width="1.7"/>
+<rect x="1.1" y="-4.6" width="9.8" height="7.6" rx="2.7" fill="none" stroke="#29364a" stroke-width="1.7"/>
+<path d="M-1 -2L1 -2" fill="none" stroke="#29364a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-5.3" cy="-1.1" r="1.36" fill="#29364a" stroke="none" stroke-width="1.45"/>
+<circle cx="5.3" cy="-1.1" r="1.36" fill="#29364a" stroke="none" stroke-width="1.45"/>
+<path d="M-3 5 Q0 8 4 4" fill="none" stroke="#29364a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="674" y="32.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">Bob</text>
+<path d="M367 27L367 268" fill="none" stroke="var(--edge)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(176 216) scale(1.03333)">
+<circle cx="0" cy="0" r="29" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.7"/>
+<path d="M-19 19 Q-17 13 -6 11 L-5 5 H5 L6 11 Q17 13 19 19 Q0 36 -19 19Z" fill="#a5463e" stroke="#29364a" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-6 11 L-5 5 H5 L6 11 Q0 22 -6 11Z" fill="#efae7d" stroke="#29364a" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12 -4 C-20 -4 -16 4 -12 4 Q-9 12 0 12 Q9 12 12 4 C16 4 20 -4 12 -4 C12 -23 -12 -23 -12 -4Z" fill="#efae7d" stroke="#29364a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-13 -3 Q-22 -9 -14 -14 L-15 -19 L-8 -17 L-4 -23 L0 -19 L8 -24 L7 -19 L16 -20 L12 -15 Q17 -9 13 -4 L9 -12 Q-1 -8 -7 -13Z" fill="#d6dbde" stroke="#29364a" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-8 -6L-3 -4.3" fill="none" stroke="#29364a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3 -4.5L8 -6.8" fill="none" stroke="#29364a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-14" cy="5" r="2.1" fill="#ffcf55" stroke="#29364a" stroke-width="1"/>
+<circle cx="-5.3" cy="-1.1" r="1.36" fill="#29364a" stroke="none" stroke-width="1.45"/>
+<circle cx="5.3" cy="-1.1" r="1.36" fill="#29364a" stroke="none" stroke-width="1.45"/>
+<path d="M-3 5 Q2 7 6 3" fill="none" stroke="#29364a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="176" y="271.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">Trudy</text>
+<g transform="translate(442 216) scale(1.03333)">
+<circle cx="0" cy="0" r="29" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.7"/>
+<path d="M-19 19 Q-17 13 -6 11 L-5 5 H5 L6 11 Q17 13 19 19 Q0 36 -19 19Z" fill="#a5463e" stroke="#29364a" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-6 11 L-5 5 H5 L6 11 Q0 22 -6 11Z" fill="#efae7d" stroke="#29364a" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12 -4 C-20 -4 -16 4 -12 4 Q-9 12 0 12 Q9 12 12 4 C16 4 20 -4 12 -4 C12 -23 -12 -23 -12 -4Z" fill="#efae7d" stroke="#29364a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-13 -3 Q-22 -9 -14 -14 L-15 -19 L-8 -17 L-4 -23 L0 -19 L8 -24 L7 -19 L16 -20 L12 -15 Q17 -9 13 -4 L9 -12 Q-1 -8 -7 -13Z" fill="#d6dbde" stroke="#29364a" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-8 -6L-3 -4.3" fill="none" stroke="#29364a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3 -4.5L8 -6.8" fill="none" stroke="#29364a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-14" cy="5" r="2.1" fill="#ffcf55" stroke="#29364a" stroke-width="1"/>
+<circle cx="-5.3" cy="-1.1" r="1.36" fill="#29364a" stroke="none" stroke-width="1.45"/>
+<circle cx="5.3" cy="-1.1" r="1.36" fill="#29364a" stroke="none" stroke-width="1.45"/>
+<path d="M-3 5 Q2 7 6 3" fill="none" stroke="#29364a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="442" y="271.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">Trudy</text>
+<path d="M60 126L283 126" fill="none" stroke="var(--blue)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g transform="translate(176 126) rotate(0)">
+<text x="0" y="-13.88" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)" class="mono">I am Alice</text>
+</g>
+<path d="M481.49 209.79L661.44 121.18" fill="none" stroke="var(--blue)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g transform="translate(575.5 163.5) rotate(-26.21)">
+<text x="0" y="-13.88" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)" class="mono">I am Alice</text>
+</g>
+</svg>

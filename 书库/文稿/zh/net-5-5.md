@@ -34,7 +34,7 @@ SDN 体系结构有 4 个关键特征 \[Kreutz 2015\]。
 
 <a id="b7"></a>
 
-![Figure 5.14: Components of the SDN architecture: SDN-controlled switches, the SDN controller, network-control applications](../../assets/net/pdf16458.jpg)
+![图 5.14 · SDN 体系结构的组成部分：受 SDN 控制的交换机、SDN 控制器和网络控制应用 — 路由选择、访问控制和负载均衡应用使用北向 API，控制器通过南向 API 与五台交换机通信。](../../assets/net/drawings/fig-5-14-zh.svg)
 
 <a id="b6"></a>
 
@@ -74,7 +74,7 @@ SDN 体系结构有 4 个关键特征 \[Kreutz 2015\]。
 
 <a id="b17"></a>
 
-![Figure 5.15: Components of an SDN controller](../../assets/net/pdf16522.jpg)
+![图 5.15 · SDN 控制器的组成部分 — SDN 控制器的三层分别提供应用接口和抽象、全网状态管理以及与设备的通信。](../../assets/net/drawings/fig-5-15-zh.svg)
 
 <a id="b16"></a>
 
@@ -152,7 +152,7 @@ OpenFlow 协议 \[OpenFlow 2025\] 在 SDN 控制器与受 SDN 控制的交换机
 
 <a id="b36"></a>
 
-![Figure 5.16: SDN controller scenario: Link-state change](../../assets/net/pdf16621.jpg)
+![图 5.16 · SDN 控制器处理链路状态变化的场景 — s1 将链路变化报告给控制器。Dijkstra 路由应用获取最新状态，更新规则由 OpenFlow 发往 s1、s2 和 s4，s3 不变。](../../assets/net/drawings/fig-5-16-zh.svg)
 
 <a id="b35"></a>
 
@@ -232,7 +232,7 @@ OpenFlow 协议 \[OpenFlow 2025\] 在 SDN 控制器与受 SDN 控制的交换机
 
 <a id="b55"></a>
 
-![Figure 5.17: ONOS controller architecture](../../assets/net/pdf16735.jpg)
+![图 5.17 · ONOS 控制器体系结构 — ONOS 分布式核心上接北向抽象和协议，下接南向设备与协议抽象，管理底层交换机。](../../assets/net/drawings/fig-5-17-zh.svg)
 
 <a id="b54"></a>
 
@@ -252,7 +252,7 @@ Orion \[Ferguson 2021\] 是第二代 SDN 平台，用来控制 Google 的 Jupite
 
 <a id="b59"></a>
 
-![Figure 5.18: Google’s Orion SDN](../../assets/net/pdf16767.jpg)
+![图 5.18 · Google 的 Orion SDN — Orion 应用与核心通过网络信息库交换状态。流管理器和拓扑管理器连接 OpenFlow 前端，前端与域内设备双向通信。](../../assets/net/drawings/fig-5-18-zh.svg)
 
 <a id="b58"></a>
 

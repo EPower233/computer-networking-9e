@@ -48,7 +48,7 @@
 
 <a id="b11"></a>
 
-![Figure 7.2: Electromagnetic wave: amplitude, wavelength, and phase](../../assets/net/pdf21379.jpg)
+![图 7.2 · 电磁波的振幅、波长和相位 — 波峰间距在空间中为一个波长，在时间上为一个周期。相位从向上通过零点时算起。](../../assets/net/drawings/fig-7-2-zh.svg)
 
 <a id="b10"></a>
 
@@ -76,7 +76,7 @@
 
 <a id="b18"></a>
 
-![Figure 7.3: (a) Signal power spectral density, (b) signal bandwidth (idealized)](../../assets/net/pdf21415.jpg)
+![图 7.3 · （a）信号的功率谱密度；（b）信号带宽（理想化情形） — 左图的功率谱密度在 1.00 GHz 处达到峰值。右图以 2.438 GHz 为中心，带宽为 22 MHz。](../../assets/net/drawings/fig-7-3-zh.svg)
 
 <a id="b17"></a>
 
@@ -114,7 +114,7 @@
 
 <a id="b26"></a>
 
-![Figure 7.4: Original signal, noise, and noisy received signal](../../assets/net/pdf21487.jpg)
+![图 7.4 · 原始信号、噪声和带噪接收信号 — 原始正弦信号包含十二个周期。中段的强噪声使接收信号明显失真。](../../assets/net/drawings/fig-7-4-zh.svg)
 
 <a id="b25"></a>
 
@@ -188,7 +188,7 @@ $$
 
 <a id="b42"></a>
 
-![Figure 7.5: Free space path loss decreases according to the square of the distance between transmitter and receiver](../../assets/net/pdf21557.jpg)
+![图 7.5 · 在自由空间中，路径损耗按发射机与接收机之间距离的平方关系衰减 — 同一束射线在距离 d、2d 和 3d 处穿过的面积之比为 1∶4∶9。](../../assets/net/drawings/fig-7-5-zh.svg)
 
 <a id="b41"></a>
 
@@ -206,7 +206,7 @@ $$
 
 <a id="b46"></a>
 
-![Figure 7.6: Hidden terminals: A and B can hear each other, B and C can hear each other, but A and C cannot hear each other](../../assets/net/pdf21581.jpg)
+![图 7.6 · 隐藏终端：A 和 B 能互相听见，B 和 C 能互相听见，但 A 和 C 互相听不见 — A、C 相距较远，接收对方信号时功率低于检测阈值。另一种情形是山体阻隔。两种情形中 B 均能与 A 和 C 通信。](../../assets/net/drawings/fig-7-6-zh.svg)
 
 <a id="b45"></a>
 
@@ -222,7 +222,7 @@ $$
 
 <a id="b50"></a>
 
-![Figure 7.7: (a) Line-of-sight (LoS) signal; (b) LoS and reflected signal reception](../../assets/net/pdf21613.jpg)
+![图 7.7 · （a）视距（LoS）信号（b）视距信号和反射信号的接收 — 视距路径的绿色脉冲最先到达汽车。图（b）中，高楼与厂房反射的红色、紫色脉冲随后依次到达。](../../assets/net/drawings/fig-7-7-zh.svg)
 
 <a id="b49"></a>
 
@@ -234,7 +234,7 @@ $$
 
 <a id="b53"></a>
 
-![Figure 7.8: Multipath reflections determine coherence time](../../assets/net/pdf21628.jpg)
+![图 7.8 · 多径反射决定相干时间 — 每个发射脉冲对应一个直达脉冲和两个较晚的反射脉冲。相干时间标在接收端的第一组脉冲下方。](../../assets/net/drawings/fig-7-8-zh.svg)
 
 <a id="b52"></a>
 
@@ -262,7 +262,7 @@ MIMO 系统采用以下两种有根本区别的方式之一，利用发射天线
 
 <a id="b60"></a>
 
-![Figure 7.9: Simple MIMO (a) spatial diversity, (b) spatial multiplexing](../../assets/net/pdf21679.jpg)
+![图 7.9 · 简单的 MIMO 示例。（a）空间分集（b）空间复用 — （a）一根天线发出 x，两根天线分别接收。（b）两根天线分别发出两路信号，每根接收天线得到两路信号的叠加。H 的第一下标代表发射天线，第二下标代表接收天线。](../../assets/net/drawings/fig-7-9-zh.svg)
 
 <a id="b59"></a>
 
@@ -326,7 +326,7 @@ MIMO 信号处理技术的理论和实践远远超出了这里所能涵盖的范
 
 <a id="b76"></a>
 
-![Figure 7.10: Beamforming in MU-MIMO](../../assets/net/pdf21794.jpg)
+![图 7.10 · MU-MIMO 中的波束成形 — 左图中三路传输到达同一部手机。右图中天线阵列将多束信号同时指向楼宇、汽车和手机。](../../assets/net/drawings/fig-7-10-zh.svg)
 
 <a id="b75"></a>
 
@@ -400,7 +400,7 @@ MIMO 信号处理技术的理论和实践远远超出了这里所能涵盖的范
 
 <a id="b92"></a>
 
-![Figure 7.11: Major steps in physical-layer transmission and reception](../../assets/net/pdf21956.jpg)
+![图 7.11 · 物理层发送与接收的主要步骤 — 数据比特依次经过编码、调制、射频发射、含噪信道、射频接收、解调和解码。虚线表示反馈给发射端的信道信息。](../../assets/net/drawings/fig-7-11-zh.svg)
 
 <a id="b91"></a>
 
@@ -480,7 +480,7 @@ $$
 
 <a id="b111"></a>
 
-![Figure 7.12: Amplitude, frequency, and phase modulation](../../assets/net/pdf22022.jpg)
+![图 7.12 · 振幅、频率和相位调制 — 相同的比特序列 0 0 1 0 1 1 分别调制载波的振幅、频率和相位。红色表示 0，蓝色表示 1。](../../assets/net/drawings/fig-7-12-zh.svg)
 
 <a id="b110"></a>
 
@@ -516,7 +516,7 @@ $$
 
 <a id="b120"></a>
 
-![Figure 7.13: Quadrature Phase Shift Keying (QPSK)](../../assets/net/pdf22115.jpg)
+![图 7.13 · 正交相移键控（QPSK） — 四种等幅信号分别表示 00、01、10、11。右图按 00、01、10、01、11、11 的顺序发送。](../../assets/net/drawings/fig-7-13-zh.svg)
 
 <a id="b119"></a>
 
@@ -532,7 +532,7 @@ QPSK 中的 4 个符号可以用一种称为星座图的图简洁地表示出来
 
 <a id="b124"></a>
 
-![Figure 7.14: QPSK constellation diagram—four symbols represented by four signal waveforms that have four different phases and identical amplitudes](../../assets/net/pdf22145.jpg)
+![图 7.14 · QPSK 星座图 — 四个等幅符号相对于水平正轴的逆时针相位是 45°、135°、225° 和 315°。](../../assets/net/drawings/fig-7-14-zh.svg)
 
 <a id="b123"></a>
 
@@ -548,7 +548,9 @@ QPSK 中的 4 个符号可以用一种称为星座图的图简洁地表示出来
 
 <a id="b128"></a>
 
-![Figure 7.15: Bit encodings for 4-QAM, 16-QAM, 64-QAM, constellations (for WiFi)](../../assets/net/pdf22184.jpg)
+![图 7.15 · WiFi 的 4-QAM、16-QAM 和 64-QAM 星座编码 — 三个星座图中的红点表示符号，点上方标有对应比特。各图的横纵轴均通过星座中心。](../../assets/net/drawings/fig-7-15-zh.svg)
+
+> 校注　图 7.15 的 64-QAM 星座图中，第五列八个标签在原图里都只有 5 位。按图中的格雷码顺序，前一组应为 110，图中保留原标注 10。
 
 <a id="b127"></a>
 
@@ -560,7 +562,7 @@ QPSK 中的 4 个符号可以用一种称为星座图的图简洁地表示出来
 
 <a id="b131"></a>
 
-![Figure 7.16: Transmitted versus received 16-QAM-modulated signals](../../assets/net/pdf22208.jpg)
+![图 7.16 · 16-QAM 的发送与接收信号 — 红点是发送符号 1111，黄色点是接收信号。最右侧的一个黄色点更靠近 1011。](../../assets/net/drawings/fig-7-16-zh.svg)
 
 <a id="b130"></a>
 
@@ -582,7 +584,7 @@ QPSK 中的 4 个符号可以用一种称为星座图的图简洁地表示出来
 
 <a id="b136"></a>
 
-![Figure 7.17: SNR versus BER for 4-QAM, 16-QAM, and 64-QAM](../../assets/net/pdf22241.jpg)
+![图 7.17 · 4-QAM、16-QAM 和 64-QAM 的信噪比与比特差错率 — 横轴是信噪比，单位为 dB。纵轴按对数刻度表示比特差错率。蓝色实线、红色点线、绿色虚线依次表示 4-QAM、16-QAM、64-QAM。](../../assets/net/drawings/fig-7-17-zh.svg)
 
 <a id="b135"></a>
 

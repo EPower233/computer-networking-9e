@@ -32,7 +32,7 @@ We begin by considering perhaps the simplest congestion scenario possible: Two h
 
 <a id="b7"></a>
 
-![Figure 3.41: Congestion scenario 1: Two connections sharing a single hop with infinite buffers](../../assets/net/pdf9704.jpg)
+![Figure 3.41 · Two connections sharing a single hop with unlimited buffers — The connections from A to D and B to C share one output link. The router has unlimited buffer space.](../../assets/net/drawings/fig-3-41-en.svg)
 
 <a id="b6"></a>
 
@@ -72,7 +72,7 @@ Let’s now slightly modify scenario <span style="border-bottom:1px dotted curre
 
 <a id="b16"></a>
 
-![Figure 3.43: Scenario 2: Two hosts (with retransmissions) and a router with finite buffers](../../assets/net/pdf9784.jpg)
+![Figure 3.43 · Two connections sharing a single hop with finite buffers — The connections from A to D and B to C share one output link. The offered load includes both original and retransmitted data.](../../assets/net/drawings/fig-3-43-en.svg)
 
 <a id="b15"></a>
 
@@ -114,7 +114,7 @@ In our final congestion scenario, four hosts transmit packets, each over overlap
 
 <a id="b25"></a>
 
-![Figure 3.45: Four senders, routers with finite buffers, and multihop paths](../../assets/net/pdf9841.jpg)
+![Figure 3.45 · Four two-hop connections with finite shared buffers — A to C traverses R1 and R2, B to D traverses R2 and R3, C to A traverses R3 and R4, and D to B traverses R4 and R1.](../../assets/net/drawings/fig-3-45-en.svg)
 
 <a id="b24"></a>
 
@@ -152,7 +152,7 @@ Before taking a look at approaches toward solving the congestion control problem
 
 <a id="b34"></a>
 
-![Figure 3.47: N connections sharing a bottleneck link of capacity R](../../assets/net/pdf9957.jpg)
+![Figure 3.47 · N connections sharing a bottleneck link of capacity R — Connections 1, 2 through N pass through the same router. The arrows along the bottom denote the round-trip time.](../../assets/net/drawings/fig-3-47-en.svg)
 
 <a id="b33"></a>
 
@@ -216,7 +216,7 @@ For network-assisted congestion control, congestion information is typically fed
 
 <a id="b47"></a>
 
-![Figure 3.48: Two feedback pathways for network-indicated congestion information](../../assets/net/pdf10060.jpg)
+![Figure 3.48 · Two feedback pathways for network-indicated congestion — Host A sends data to B. Congestion feedback can travel from a router directly to A or return through receiver B.](../../assets/net/drawings/fig-3-48-en.svg)
 
 <a id="b46"></a>
 

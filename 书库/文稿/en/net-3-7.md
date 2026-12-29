@@ -80,7 +80,7 @@ When a TCP connection begins, the value of `cwnd` is typically initialized to a 
 
 <a id="b18"></a>
 
-![Figure 3.49: TCP slow-start](../../assets/net/pdf10273.jpg)
+![Figure 3.49 · TCP slow-start — Host A sends one segment to host B, then two, then four as acknowledgments arrive. The bracket marks the first round-trip time.](../../assets/net/drawings/fig-3-49-en.svg)
 
 <a id="b17"></a>
 
@@ -122,7 +122,7 @@ One of the earliest versions of TCP, known as <strong>TCP Tahoe</strong>, always
 
 <a id="b27"></a>
 
-![Figure 3.50: Evolution of TCP’s congestion window (Tahoe and Reno)](../../assets/net/pdf10379.jpg)
+![Figure 3.50 · Evolution of TCP’s congestion window (Tahoe and Reno) — Congestion window by transmission round. The solid blue line is TCP Tahoe, the dotted green line is TCP Reno, and the red dashed lines mark ssthresh.](../../assets/net/drawings/fig-3-50-en.svg)
 
 <a id="b26"></a>
 
@@ -210,7 +210,7 @@ Under these rules, the idealized performance of TCP Reno and TCP CUBIC are compa
 
 <a id="b47"></a>
 
-![Figure 3.52: TCP congestion avoidance sending rates: TCP Reno and TCP CUBIC](../../assets/net/pdf10523.jpg)
+![Figure 3.52 · TCP congestion avoidance sending rates for Reno and CUBIC — Slow-start ends at t₀. After each loss, CUBIC approaches the previous maximum rate faster than Reno. At t₄, both rates can rise above that maximum.](../../assets/net/drawings/fig-3-52-en.svg)
 
 <a id="b46"></a>
 
@@ -270,7 +270,7 @@ To gain insight into BBR, let’s recall our discussion of a bottleneck link fro
 
 <a id="b61"></a>
 
-![Figure 3.53: RTT and throughput versus the amount of in-flight data](../../assets/net/pdf10625.jpg)
+![Figure 3.53 · RTT and throughput versus the amount of in-flight data — RTT is plotted above throughput. Vertical dashed guides mark the operating points sought by BBR and by loss-based congestion control.](../../assets/net/drawings/fig-3-53-en.svg)
 
 <a id="b60"></a>
 
@@ -330,7 +330,7 @@ As shown in [Figure 3.54](net-3-7.md#b75), when the TCP in the receiving host re
 
 <a id="b75"></a>
 
-![Figure 3.54: Explicit congestion notification: network-assisted congestion control](../../assets/net/pdf10718.jpg)
+![Figure 3.54 · Explicit congestion notification and TCP feedback — A congested router sets ECN to 11 in the IP datagram header. Receiver B sets ECN Echo to 1 in the TCP acknowledgment sent back to A.](../../assets/net/drawings/fig-3-54-en.svg)
 
 <a id="b74"></a>
 
@@ -362,7 +362,7 @@ Let’s consider the simple case of two TCP connections sharing a single link wi
 
 <a id="b82"></a>
 
-![Figure 3.55: Two TCP connections sharing a single bottleneck link](../../assets/net/pdf10773.jpg)
+![Figure 3.55 · Two TCP connections sharing a bottleneck link — TCP connection 1 in green and connection 2 in purple share the outgoing link of the bottleneck router, which has capacity R.](../../assets/net/drawings/fig-3-55-en.svg)
 
 <a id="b81"></a>
 
@@ -374,7 +374,7 @@ Let’s consider the simple case of two TCP connections sharing a single link wi
 
 <a id="b85"></a>
 
-![Figure 3.56: Throughput realized by TCP connections 1 and 2](../../assets/net/pdf10782.jpg)
+![Figure 3.56 · Throughput of TCP connections 1 and 2 — Both connections increase throughput by the same amount. At B and D both throughputs halve, moving the operating point closer to equal sharing.](../../assets/net/drawings/fig-3-56-en.svg)
 
 <a id="b84"></a>
 

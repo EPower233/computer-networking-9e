@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="706" height="874" viewBox="0 0 706 874" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Figure 4.24 — DHCP client-server interaction</title>
+<desc id="desc">The arriving client and server 223.1.2.5 use transaction ID 654 for discovery and offer, then 655 for request and acknowledgment. The lease for 223.1.2.4 lasts 3600 seconds.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12edge" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--edge)"/></marker><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker></defs>
+<text x="74" y="28.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">DHCP server</text>
+<text x="74" y="52.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--sub)" class="mono">223.1.2.5</text>
+<text x="632" y="28.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">Arriving client</text>
+<g transform="translate(74 91) scale(0.89)">
+<path d="M-21 -32H9L21 -25V32H-9L-21 24Z" fill="var(--shade)" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-21 -32H9L21 -25H-9Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-9" y="-25" width="30" height="57" rx="1.5" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="-4" y="-20" width="20" height="7" rx="1.3" fill="var(--azure)" stroke="var(--blue)" stroke-width="1"/>
+<path d="M-1 -18L-1 -15" fill="none" stroke="var(--blue)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2 -18L2 -15" fill="none" stroke="var(--blue)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5 -18L5 -15" fill="none" stroke="var(--blue)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 -18L8 -15" fill="none" stroke="var(--blue)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="12.5" cy="-16.5" r="1.3" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<rect x="-4" y="-10" width="20" height="7" rx="1.3" fill="var(--azure)" stroke="var(--blue)" stroke-width="1"/>
+<path d="M-1 -8L-1 -5" fill="none" stroke="var(--blue)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2 -8L2 -5" fill="none" stroke="var(--blue)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5 -8L5 -5" fill="none" stroke="var(--blue)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 -8L8 -5" fill="none" stroke="var(--blue)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="12.5" cy="-6.5" r="1.3" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<rect x="-4" y="0" width="20" height="7" rx="1.3" fill="var(--azure)" stroke="var(--blue)" stroke-width="1"/>
+<path d="M-1 2L-1 5" fill="none" stroke="var(--blue)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2 2L2 5" fill="none" stroke="var(--blue)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5 2L5 5" fill="none" stroke="var(--blue)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 2L8 5" fill="none" stroke="var(--blue)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="12.5" cy="3.5" r="1.3" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<rect x="-4" y="14" width="20" height="11" rx="1.2" fill="var(--azure)" stroke="var(--blue)" stroke-width="1"/>
+</g>
+<g transform="translate(632 91) scale(1.05)">
+<rect x="-25" y="-22" width="50" height="35" rx="3" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.55"/>
+<rect x="-21" y="-18" width="42" height="26" rx="1.4" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<path d="M-25 13H25L30 25Q30 27 28 27H-28Q-30 27 -30 25Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-21 17L21 17" fill="none" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 2"/>
+<path d="M-22 20L22 20" fill="none" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 2"/>
+<path d="M-7 24L7 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M74 133L74 829" fill="none" stroke="var(--edge)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.5 7" marker-end="url(#m12edge)"/>
+<text x="74" y="858.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--sub)">Time</text>
+<path d="M632 133L632 829" fill="none" stroke="var(--edge)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.5 7" marker-end="url(#m12edge)"/>
+<text x="632" y="858.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--sub)">Time</text>
+<path d="M628.15 146.09L86.51 299.46" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M77.85 315.09L619.49 468.46" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M628.15 484.09L86.51 637.46" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M77.85 653.09L619.49 806.46" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<rect x="105" y="129" width="232" height="157" rx="6" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.35"/>
+<text x="118" y="153.78" text-anchor="start" font-size="17" font-weight="600" fill="var(--purple)">DHCP discover</text>
+<path d="M117 164L325 164" fill="none" stroke="var(--purple)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="118" y="184.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">src: 0.0.0.0, 68</text>
+<text x="118" y="206.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">dest: 255.255.255.255, 67</text>
+<text x="118" y="228.1" text-anchor="start" font-size="15" font-weight="600" fill="var(--ink)" class="mono">DHCPDISCOVER</text>
+<text x="118" y="250.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">yiaddr: 0.0.0.0</text>
+<text x="118" y="272.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">transaction ID: 654</text>
+<rect x="369" y="246" width="232" height="201" rx="6" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.35"/>
+<text x="382" y="270.78" text-anchor="start" font-size="17" font-weight="600" fill="var(--purple)">DHCP offer</text>
+<path d="M381 281L589 281" fill="none" stroke="var(--purple)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="382" y="301.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">src: 223.1.2.5, 67</text>
+<text x="382" y="323.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">dest: 255.255.255.255, 68</text>
+<text x="382" y="345.1" text-anchor="start" font-size="15" font-weight="600" fill="var(--ink)" class="mono">DHCPOFFER</text>
+<text x="382" y="367.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">yiaddr: 223.1.2.4</text>
+<text x="382" y="389.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">transaction ID: 654</text>
+<text x="382" y="411.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">DHCP server ID: 223.1.2.5</text>
+<text x="382" y="433.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">Lifetime: 3600 secs</text>
+<rect x="105" y="417" width="232" height="201" rx="6" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.35"/>
+<text x="118" y="441.78" text-anchor="start" font-size="17" font-weight="600" fill="var(--purple)">DHCP request</text>
+<path d="M117 452L325 452" fill="none" stroke="var(--purple)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="118" y="472.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">src: 0.0.0.0, 68</text>
+<text x="118" y="494.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">dest: 255.255.255.255, 67</text>
+<text x="118" y="516.1" text-anchor="start" font-size="15" font-weight="600" fill="var(--ink)" class="mono">DHCPREQUEST</text>
+<text x="118" y="538.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">yiaddr: 223.1.2.4</text>
+<text x="118" y="560.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">transaction ID: 655</text>
+<text x="118" y="582.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">DHCP server ID: 223.1.2.5</text>
+<text x="118" y="604.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">Lifetime: 3600 secs</text>
+<rect x="369" y="586" width="232" height="201" rx="6" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.35"/>
+<text x="382" y="610.78" text-anchor="start" font-size="17" font-weight="600" fill="var(--purple)">DHCP ACK</text>
+<path d="M381 621L589 621" fill="none" stroke="var(--purple)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="382" y="641.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">src: 223.1.2.5, 67</text>
+<text x="382" y="663.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">dest: 255.255.255.255, 68</text>
+<text x="382" y="685.1" text-anchor="start" font-size="15" font-weight="600" fill="var(--ink)" class="mono">DHCPACK</text>
+<text x="382" y="707.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">yiaddr: 223.1.2.4</text>
+<text x="382" y="729.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">transaction ID: 655</text>
+<text x="382" y="751.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">DHCP server ID: 223.1.2.5</text>
+<text x="382" y="773.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">Lifetime: 3600 secs</text>
+</svg>

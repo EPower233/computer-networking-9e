@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="268" viewBox="0 0 630 268" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">频段、信道和子载波</title>
+<desc id="desc">一个频段分成多个信道，每个信道又分成多个子载波。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<style>svg{--sky:#e9f1fc;--air:#a9cdf0;--grass:#f0f6e8;--leaf:#b9d8b3;--green:#277247;--violet:#d1c8ef;--yellow:#ffe8a3;--darkgreen:#8eb86b}
+@media(prefers-color-scheme:dark){svg{--sky:#192e45;--air:#355983;--grass:#23372f;--leaf:#345941;--green:#8fd79d;--violet:#4a4675;--yellow:#604b22;--darkgreen:#476537}}</style>
+<rect x="17" y="16" width="126" height="180" rx="2" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.8"/>
+<g data-label="1">
+<rect x="151" y="16" width="126" height="70" rx="2" fill="var(--grass)" stroke="var(--green)" stroke-width="1.45"/>
+<text x="214" y="57.12" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">信道 1</text>
+</g>
+<rect x="285" y="16" width="126" height="5" rx="0" fill="var(--yellow)" stroke="var(--sub)" stroke-width="1.05"/>
+<rect x="285" y="21.6" width="126" height="5" rx="0" fill="var(--yellow)" stroke="var(--sub)" stroke-width="1.05"/>
+<rect x="285" y="27.2" width="126" height="5" rx="0" fill="var(--yellow)" stroke="var(--sub)" stroke-width="1.05"/>
+<rect x="285" y="32.8" width="126" height="5" rx="0" fill="var(--yellow)" stroke="var(--sub)" stroke-width="1.05"/>
+<rect x="285" y="38.4" width="126" height="5" rx="0" fill="var(--yellow)" stroke="var(--sub)" stroke-width="1.05"/>
+<rect x="285" y="44" width="126" height="5" rx="0" fill="var(--yellow)" stroke="var(--sub)" stroke-width="1.05"/>
+<rect x="285" y="74.8" width="126" height="5" rx="0" fill="var(--yellow)" stroke="var(--sub)" stroke-width="1.05"/>
+<rect x="285" y="80.4" width="126" height="5" rx="0" fill="var(--yellow)" stroke="var(--sub)" stroke-width="1.05"/>
+<circle cx="348" cy="55" r="1.95" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="348" cy="62" r="1.95" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="348" cy="69" r="1.95" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<g data-label="1">
+<rect x="151" y="126" width="126" height="70" rx="2" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="214" y="167.12" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">信道 N</text>
+</g>
+<rect x="285" y="126" width="126" height="5" rx="0" fill="var(--yellow)" stroke="var(--sub)" stroke-width="1.05"/>
+<rect x="285" y="131.6" width="126" height="5" rx="0" fill="var(--yellow)" stroke="var(--sub)" stroke-width="1.05"/>
+<rect x="285" y="137.2" width="126" height="5" rx="0" fill="var(--yellow)" stroke="var(--sub)" stroke-width="1.05"/>
+<rect x="285" y="142.8" width="126" height="5" rx="0" fill="var(--yellow)" stroke="var(--sub)" stroke-width="1.05"/>
+<rect x="285" y="148.4" width="126" height="5" rx="0" fill="var(--yellow)" stroke="var(--sub)" stroke-width="1.05"/>
+<rect x="285" y="154" width="126" height="5" rx="0" fill="var(--yellow)" stroke="var(--sub)" stroke-width="1.05"/>
+<rect x="285" y="184.8" width="126" height="5" rx="0" fill="var(--yellow)" stroke="var(--sub)" stroke-width="1.05"/>
+<rect x="285" y="190.4" width="126" height="5" rx="0" fill="var(--yellow)" stroke="var(--sub)" stroke-width="1.05"/>
+<circle cx="348" cy="165" r="1.95" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="348" cy="172" r="1.95" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="348" cy="179" r="1.95" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="214" cy="96" r="2.9" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="214" cy="106" r="2.9" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="214" cy="116" r="2.9" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="348" cy="98" r="2.3" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="348" cy="106" r="2.3" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="348" cy="114" r="2.3" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M420 126H428V196H420M428 161H438" fill="none" stroke="var(--sub)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="449" y="155.81" text-anchor="start" font-size="17" font-weight="400" fill="var(--ink)">每个信道含</text>
+<text x="449" y="177.75" text-anchor="start" font-size="17" font-weight="400" fill="var(--ink)">多个子载波</text>
+<text x="80" y="225.12" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">一个频段</text>
+<text x="214" y="225.12" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">多个信道</text>
+</svg>

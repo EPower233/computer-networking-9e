@@ -8,7 +8,7 @@ function readingState(key,book,sections,opts,changed){
  const done=prefix+'migrated'
  const volatile=new Set()
  const marks={}
- const preferences=['mode','size','leading','face','width','tone','nav','margin','pressVersion','zoom']
+ const preferences=['mode','size','leading','face','width','tone','lightTone','nav','margin','pressVersion','zoom']
  const known={}
  const locate=m=>m.sid+':'+(m.section?'s':'')+m.i
  const valid=m=>m&&typeof m.sid==='string'&&sections.has(m.sid)&&Number.isSafeInteger(m.i)&&m.i>=0&&m.i<sections.get(m.sid).n
@@ -124,6 +124,14 @@ function readingState(key,book,sections,opts,changed){
   if(event.key===key||event.key===null){
    try{
     const state=JSON.parse(localStorage.getItem(key)||'{}')
+    // The light sheet is shared even if both VitePress switches are
+    // already in day mode. Receiving a change must not write it back.
+    const light=state.lightTone||(state.tone==='cream'?'cream':'day')
+    if((light==='cream'||light==='day')&&known.lightTone!==light){
+     known.lightTone=light
+     if(known.tone!=='dark')known.tone=light
+     changed('paper',light)
+    }
     changed('progress',{last:valid(state.last)?state.last:null,spots:state.spots||{},recent:state.recent||{}})
    }catch{}
   }

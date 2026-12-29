@@ -12,7 +12,7 @@
 
 <a id="b2"></a>
 
-![Figure 1.1: Some pieces of the Internet](../../assets/net/pdf955.jpg)
+![图 1.1 · 因特网的部分组成要素 — 移动网络、家庭网络和企业网络通过服务提供商与数据中心互连。图例标明主机、网络设备和其他联网设备。](../../assets/net/drawings/fig-1-1-zh.svg)
 
 <a id="b1"></a>
 
@@ -94,7 +94,7 @@
 
 <a id="b22"></a>
 
-![Figure 1.2: A human protocol and a computer network protocol](../../assets/net/pdf1125.jpg)
+![图 1.2 · 一种人际交往协议和一种计算机网络协议 — 左边两个人先相互问好，再询问和回答时间。右边客户机和服务器先交换 TCP 连接请求与应答，随后客户机发出 GET 请求，服务器返回文件。](../../assets/net/drawings/fig-1-2-zh.svg)
 
 <a id="b21"></a>
 

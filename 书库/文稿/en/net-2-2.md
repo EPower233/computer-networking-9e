@@ -48,7 +48,7 @@ HTTP defines how Web clients request Web pages from Web servers and how servers 
 
 <a id="b10"></a>
 
-![Figure 2.6: HTTP request-response behavior](../../assets/net/pdf4166.jpg)
+![Figure 2.6 · HTTP request-response behavior — A PC running Microsoft Edge and an Android phone running Google Chrome each send an HTTP request to the Apache Web server and receive a response.](../../assets/net/drawings/fig-2-6-en.svg)
 
 <a id="b9"></a>
 
@@ -132,7 +132,7 @@ Before continuing, let’s do a back-of-the-envelope calculation to estimate the
 
 <a id="b30"></a>
 
-![Figure 2.7: Back-of-the-envelope calculation for the time needed to request and receive an HTML file](../../assets/net/pdf4298.jpg)
+![Figure 2.7 · Time to request and receive an HTML file — One RTT initiates the TCP connection and one RTT elapses between the file request and the arrival of its first bit. Receiving the entire file takes the additional file transmission time.](../../assets/net/drawings/fig-2-7-en.svg)
 
 <a id="b29"></a>
 
@@ -317,7 +317,7 @@ Set-cookie: 1678
 
 <a id="b69"></a>
 
-![Figure 2.10: Keeping user state with cookies](../../assets/net/pdf4577.jpg)
+![Figure 2.10 · Keeping user state with cookies — The browser already has ebay ID 8734. The server creates the amazon record with ID 1678, sends the ID to the browser and accesses the record on subsequent requests, including a request one week later.](../../assets/net/drawings/fig-2-10-en.svg)
 
 <a id="b68"></a>
 

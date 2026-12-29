@@ -52,7 +52,7 @@ Given this broad definition, we’ll cover only the rudiments of network managem
 
 <a id="b12"></a>
 
-![Figure 5.20: Elements of network management](../../assets/net/pdf17101.jpg)
+![Figure 5.20 · Elements of network management — A managing server or controller exchanges messages with five device agents. Each agent accesses data on its managed device.](../../assets/net/drawings/fig-5-20-en.svg)
 
 <a id="b11"></a>
 
@@ -177,7 +177,7 @@ The NETCONF protocol operates between the managing server and the managed networ
 
 <a id="b38"></a>
 
-![Figure 5.21: NETCONF session between managing server/controller and managed device](../../assets/net/pdf17392.jpg)
+![Figure 5.21 · NETCONF session between managing server/controller and managed device — Peers exchange capabilities with hello. The manager sends RPCs and receives replies and an asynchronous notification. A close-session exchange terminates the session.](../../assets/net/drawings/fig-5-21-en.svg)
 
 <a id="b37"></a>
 

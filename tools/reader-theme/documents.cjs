@@ -42,6 +42,7 @@ async function main(){
     }
    }
   }
+  await require('./figures.cjs')(p,library)
   assert.deepEqual(errors,[])
   const search=path.join(library,'search','net.js')
   const data='Reader.index("net",'+JSON.stringify(result)+');'

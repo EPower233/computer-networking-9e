@@ -10,7 +10,7 @@
 
 <a id="b2"></a>
 
-![Four-node network — Nodes 0 and 2 are joined by a diagonal edge of cost 3.](../../assets/net/drawings/exercise-network.svg)
+![四节点网络 — 节点 0 和节点 2 之间有一条费用为 3 的对角边。](../../assets/net/drawings/exercise-network.svg)
 
 <a id="b1"></a>
 

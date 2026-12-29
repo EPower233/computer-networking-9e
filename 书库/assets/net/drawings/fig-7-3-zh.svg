@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="333" viewBox="0 0 750 333" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">图 7.3： （a）信号的功率谱密度；（b）信号带宽（理想化情形）</title>
+<desc id="desc">左图的功率谱密度在 1.00 GHz 处达到峰值。右图以 2.438 GHz 为中心，带宽为 22 MHz。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m8ink" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="var(--ink)"/></marker></defs>
+<path d="M78.5 222L80.56 221.95L82.62 221.79L84.67 221.57L86.73 221.34L88.79 221.14L90.85 221.05L92.91 221.08L94.97 221.23L97.03 221.47L99.08 221.72L101.14 221.92L103.2 222L105.26 221.92L107.32 221.67L109.38 221.32L111.43 220.93L113.49 220.6L115.55 220.43L117.61 220.46L119.67 220.7L121.73 221.09L123.78 221.52L125.84 221.86L127.9 222L129.96 221.85L132.02 221.4L134.07 220.73L136.13 219.97L138.19 219.31L140.25 218.92L142.31 218.92L144.37 219.35L146.43 220.1L148.48 220.97L150.54 221.7L152.6 222L154.66 221.65L156.72 220.57L158.78 218.86L160.83 216.8L162.89 214.84L164.95 213.44L167.01 213.05L169.07 213.88L171.12 215.84L173.18 218.46L175.24 220.9L177.3 222L179.36 220.47L181.42 215.07L183.47 204.89L185.53 189.51L187.59 169.22L189.65 145L191.71 118.54L193.77 92.06L195.82 67.99L197.88 48.74L199.94 36.3L202 32L204.06 36.3L206.12 48.74L208.18 67.99L210.23 92.06L212.29 118.54L214.35 145L216.41 169.22L218.47 189.51L220.53 204.89L222.58 215.07L224.64 220.47L226.7 222L228.76 220.9L230.82 218.46L232.88 215.84L234.93 213.88L236.99 213.05L239.05 213.44L241.11 214.84L243.17 216.8L245.22 218.86L247.28 220.57L249.34 221.65L251.4 222L253.46 221.7L255.52 220.97L257.57 220.1L259.63 219.35L261.69 218.92L263.75 218.92L265.81 219.31L267.87 219.97L269.93 220.73L271.98 221.4L274.04 221.85L276.1 222L278.16 221.86L280.22 221.52L282.27 221.09L284.33 220.7L286.39 220.46L288.45 220.43L290.51 220.6L292.57 220.93L294.62 221.32L296.68 221.67L298.74 221.92L300.8 222L302.86 221.92L304.92 221.72L306.98 221.47L309.03 221.23L311.09 221.08L313.15 221.05L315.21 221.14L317.27 221.34L319.32 221.57L321.38 221.79L323.44 221.95L325.5 222" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M202 35L202 222" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M57 18V222H347" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="125.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)" transform="rotate(-90 30 120)">功率谱密度</text>
+<path d="M116 222L116 232" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="116" y="254.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">0.9975</text>
+<path d="M202 222L202 232" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="202" y="254.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">1.00</text>
+<path d="M288 222L288 232" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="288" y="254.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">1.0025</text>
+<text x="202" y="283.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--sub)">频率（GHz）</text>
+<text x="202" y="312.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">(a)  载波（中心）频率</text>
+<rect x="488" y="30" width="172" height="192" rx="0" fill="var(--azure)" stroke="none" stroke-width="1.45"/>
+<path d="M488 222V30H660V222" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M574 31L574 52" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M574 119L574 222" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="574" y="79.81" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">22 MHz</text>
+<text x="574" y="101.75" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">带宽</text>
+<path d="M522 85L497 85" fill="none" stroke="var(--ink)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<path d="M626 85L651 85" fill="none" stroke="var(--ink)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<path d="M429 18V222H719" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="402" y="125.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)" transform="rotate(-90 402 120)">功率谱密度</text>
+<path d="M488 222L488 232" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="488" y="254.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">2.427</text>
+<path d="M574 222L574 232" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="574" y="254.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">2.438</text>
+<path d="M660 222L660 232" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="660" y="254.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">2.449</text>
+<text x="574" y="283.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--sub)">频率（GHz）</text>
+<text x="574" y="312.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">(b)  载波（中心）频率</text>
+</svg>

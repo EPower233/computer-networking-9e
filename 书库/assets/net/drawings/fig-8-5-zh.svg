@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="454" viewBox="0 0 800 454" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">图 8.5：分组密码的一个例子</title>
+<desc id="desc">64 比特输入、八列 8 比特方框和 T₁ 至 T₈、64 比特扰乱器及 64 比特输出。左侧标有循环 n 轮的回路。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker></defs>
+<g data-label="1">
+<rect x="140" y="18" width="600" height="40" rx="5" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="440" y="43.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">64 比特输入</text>
+</g>
+<g data-label="1">
+<rect x="140" y="286" width="600" height="40" rx="5" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="440" y="311.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">64 比特扰乱器</text>
+</g>
+<g data-label="1">
+<rect x="140" y="396" width="600" height="40" rx="5" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="440" y="421.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">64 比特输出</text>
+</g>
+<path d="M159.52 61.14L140.06 85.8" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g data-label="1">
+<rect x="99" y="96" width="66" height="35" rx="4" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="132" y="118.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">8 比特</text>
+</g>
+<path d="M132 134L132 145" fill="none" stroke="var(--blue)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<circle cx="132" cy="178" r="21" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="132" y="183" font-size="17" font-weight="550" fill="var(--ink)" text-anchor="middle">T<tspan dy="5" font-size="13">1</tspan></text>
+<path d="M132 202L132 213" fill="none" stroke="var(--blue)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g data-label="1">
+<rect x="99" y="225" width="66" height="35" rx="4" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="132" y="247.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">8 比特</text>
+</g>
+<path d="M134.27 261.96L152.93 278.14" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M247.52 61.14L228.06 85.8" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g data-label="1">
+<rect x="187" y="96" width="66" height="35" rx="4" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="220" y="118.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">8 比特</text>
+</g>
+<path d="M220 134L220 145" fill="none" stroke="var(--blue)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<circle cx="220" cy="178" r="21" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="220" y="183" font-size="17" font-weight="550" fill="var(--ink)" text-anchor="middle">T<tspan dy="5" font-size="13">2</tspan></text>
+<path d="M220 202L220 213" fill="none" stroke="var(--blue)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g data-label="1">
+<rect x="187" y="225" width="66" height="35" rx="4" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="220" y="247.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">8 比特</text>
+</g>
+<path d="M222.27 261.96L240.93 278.14" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M335.52 61.14L316.06 85.8" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g data-label="1">
+<rect x="275" y="96" width="66" height="35" rx="4" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="308" y="118.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">8 比特</text>
+</g>
+<path d="M308 134L308 145" fill="none" stroke="var(--blue)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<circle cx="308" cy="178" r="21" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="308" y="183" font-size="17" font-weight="550" fill="var(--ink)" text-anchor="middle">T<tspan dy="5" font-size="13">3</tspan></text>
+<path d="M308 202L308 213" fill="none" stroke="var(--blue)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g data-label="1">
+<rect x="275" y="225" width="66" height="35" rx="4" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="308" y="247.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">8 比特</text>
+</g>
+<path d="M310.27 261.96L328.93 278.14" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M423.52 61.14L404.06 85.8" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g data-label="1">
+<rect x="363" y="96" width="66" height="35" rx="4" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="396" y="118.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">8 比特</text>
+</g>
+<path d="M396 134L396 145" fill="none" stroke="var(--blue)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<circle cx="396" cy="178" r="21" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="396" y="183" font-size="17" font-weight="550" fill="var(--ink)" text-anchor="middle">T<tspan dy="5" font-size="13">4</tspan></text>
+<path d="M396 202L396 213" fill="none" stroke="var(--blue)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g data-label="1">
+<rect x="363" y="225" width="66" height="35" rx="4" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="396" y="247.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">8 比特</text>
+</g>
+<path d="M398.27 261.96L416.93 278.14" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M456.48 61.14L475.94 85.8" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g data-label="1">
+<rect x="451" y="96" width="66" height="35" rx="4" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="484" y="118.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">8 比特</text>
+</g>
+<path d="M484 134L484 145" fill="none" stroke="var(--blue)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<circle cx="484" cy="178" r="21" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="484" y="183" font-size="17" font-weight="550" fill="var(--ink)" text-anchor="middle">T<tspan dy="5" font-size="13">5</tspan></text>
+<path d="M484 202L484 213" fill="none" stroke="var(--blue)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g data-label="1">
+<rect x="451" y="225" width="66" height="35" rx="4" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="484" y="247.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">8 比特</text>
+</g>
+<path d="M481.73 261.96L463.07 278.14" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M544.48 61.14L563.94 85.8" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g data-label="1">
+<rect x="539" y="96" width="66" height="35" rx="4" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="572" y="118.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">8 比特</text>
+</g>
+<path d="M572 134L572 145" fill="none" stroke="var(--blue)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<circle cx="572" cy="178" r="21" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="572" y="183" font-size="17" font-weight="550" fill="var(--ink)" text-anchor="middle">T<tspan dy="5" font-size="13">6</tspan></text>
+<path d="M572 202L572 213" fill="none" stroke="var(--blue)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g data-label="1">
+<rect x="539" y="225" width="66" height="35" rx="4" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="572" y="247.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">8 比特</text>
+</g>
+<path d="M569.73 261.96L551.07 278.14" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M632.48 61.14L651.94 85.8" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g data-label="1">
+<rect x="627" y="96" width="66" height="35" rx="4" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="660" y="118.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">8 比特</text>
+</g>
+<path d="M660 134L660 145" fill="none" stroke="var(--blue)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<circle cx="660" cy="178" r="21" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="660" y="183" font-size="17" font-weight="550" fill="var(--ink)" text-anchor="middle">T<tspan dy="5" font-size="13">7</tspan></text>
+<path d="M660 202L660 213" fill="none" stroke="var(--blue)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g data-label="1">
+<rect x="627" y="225" width="66" height="35" rx="4" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="660" y="247.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">8 比特</text>
+</g>
+<path d="M657.73 261.96L639.07 278.14" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M720.48 61.14L739.94 85.8" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g data-label="1">
+<rect x="715" y="96" width="66" height="35" rx="4" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="748" y="118.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">8 比特</text>
+</g>
+<path d="M748 134L748 145" fill="none" stroke="var(--blue)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<circle cx="748" cy="178" r="21" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="748" y="183" font-size="17" font-weight="550" fill="var(--ink)" text-anchor="middle">T<tspan dy="5" font-size="13">8</tspan></text>
+<path d="M748 202L748 213" fill="none" stroke="var(--blue)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g data-label="1">
+<rect x="715" y="225" width="66" height="35" rx="4" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="748" y="247.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">8 比特</text>
+</g>
+<path d="M745.73 261.96L727.07 278.14" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M173.8 328.32L258.51 388.47" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M271.12 328.85L213.95 386.75" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M346.57 329.5L376.94 384.61" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M372.54 328.44L294.95 388.08" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M415.09 327.97L524.04 389.6" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M543.13 327.96L652.6 389.62" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M581.23 328.09L481.62 389.2" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M677.03 329.92L687.64 383.25" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M136 416H94Q79 416 79 401V53Q79 38 94 38H127" fill="none" stroke="var(--blue)" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="40" y="217.12" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">循环</text>
+<text x="40" y="237.76" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">n 轮</text>
+</svg>

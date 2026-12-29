@@ -126,7 +126,7 @@ CDN 在部署服务器时通常采用以下两种不同思路之一 \[Huang 2008
 
 <a id="b29"></a>
 
-![Figure 2.20: DNS redirects a user’s request to a CDN server](../../assets/net/pdf6096.jpg)
+![图 2.20 · DNS 将用户的请求重定向到 CDN 服务器 — 用户访问 NetCinema。本地 DNS 服务器先后与 NetCinema 和 KingCDN 的权威服务器交互，将内容服务器的地址交给用户。用户从 KingCDN 内容分发服务器接收内容。](../../assets/net/drawings/fig-2-20-zh.svg)
 
 <a id="b28"></a>
 
@@ -242,7 +242,7 @@ Netflix 的网站承担了许多功能，包括用户注册和登录、计费、
 
 <a id="b58"></a>
 
-![Figure 2.21: Netflix video streaming platform](../../assets/net/pdf6279.jpg)
+![图 2.21 · Netflix 视频流平台 — Amazon 云将不同版本上传至三个 CDN 服务器，并把清单文件发给客户。客户从其中一台 CDN 服务器接收 DASH 视频块。](../../assets/net/drawings/fig-2-21-zh.svg)
 
 <a id="b57"></a>
 

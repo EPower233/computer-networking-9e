@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="689" height="581" viewBox="0 0 689 581" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">SNR and bit error rate for 4-QAM, 16-QAM and 64-QAM</title>
+<desc id="desc">SNR in dB is shown horizontally, with bit error rate on a logarithmic vertical axis. Blue solid, red dotted and green dashed curves indicate 4-QAM, 16-QAM and 64-QAM.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}
+svg{--red:#c31e20;--green:#108246;--wave:#0966ab;--violet:#6352a8;--stripe0:#efefed;--stripe1:#d2d2ce;--divider:#8c8e90;--plane:#e9eef9;--faint:#777773;--amber:#ffd300;--slots:#636465}
+@media(prefers-color-scheme:dark){svg{--red:#ff8581;--green:#65d99c;--wave:#76befe;--violet:#b8a8ff;--stripe0:#27292e;--stripe1:#393d42;--divider:#797f89;--plane:#232e40;--faint:#a9afb7;--amber:#ffdd47;--slots:#90959c}}
+</style>
+<path d="M116.02 60.5C200.7 61.66 287.12 109.22 332.94 174.18C358.46 209.56 372.96 237.4 382.82 264.66C404.86 326.14 451.26 462.44 453.58 506.52" fill="none" stroke="var(--wave)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M116.02 56.44C236.08 52.96 341.64 95.3 404.86 166.64C428.64 193.9 447.2 226.38 458.22 261.76C486.06 345.28 525.5 445.04 530.14 506.52" fill="none" stroke="var(--red)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 7.9"/>
+<path d="M116.02 55.86C241.88 46 406.02 72.68 493.6 174.18C513.32 197.38 531.3 229.28 542.9 261.18C573.06 335.42 611.92 460.7 613.66 506.52" fill="none" stroke="var(--green)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="11 8"/>
+<path d="M105 17L105 515.8" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94.56 506.52L659.48 506.52" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94.56 71.39L105 71.39" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84.12" y="77.85" text-anchor="end" font-size="19" font-weight="400" fill="var(--ink)">10⁻¹</text>
+<path d="M94.56 125.78L105 125.78" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84.12" y="132.24" text-anchor="end" font-size="19" font-weight="400" fill="var(--ink)">10⁻²</text>
+<path d="M94.56 180.17L105 180.17" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84.12" y="186.63" text-anchor="end" font-size="19" font-weight="400" fill="var(--ink)">10⁻³</text>
+<path d="M94.56 234.56L105 234.56" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84.12" y="241.02" text-anchor="end" font-size="19" font-weight="400" fill="var(--ink)">10⁻⁴</text>
+<path d="M94.56 288.96L105 288.96" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84.12" y="295.42" text-anchor="end" font-size="19" font-weight="400" fill="var(--ink)">10⁻⁵</text>
+<path d="M94.56 343.35L105 343.35" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84.12" y="349.81" text-anchor="end" font-size="19" font-weight="400" fill="var(--ink)">10⁻⁶</text>
+<path d="M94.56 397.74L105 397.74" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84.12" y="404.2" text-anchor="end" font-size="19" font-weight="400" fill="var(--ink)">10⁻⁷</text>
+<path d="M94.56 452.13L105 452.13" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84.12" y="458.59" text-anchor="end" font-size="19" font-weight="400" fill="var(--ink)">10⁻⁸</text>
+<path d="M94.56 506.52L105 506.52" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84.12" y="512.98" text-anchor="end" font-size="19" font-weight="400" fill="var(--ink)">10⁻⁹</text>
+<path d="M204.18 506.52L204.18 516.38" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="204.18" y="540.3" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">0</text>
+<path d="M303.48 506.52L303.48 516.38" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="303.48" y="540.3" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">5</text>
+<path d="M402.77 506.52L402.77 516.38" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="402.77" y="540.3" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">10</text>
+<path d="M502.07 506.52L502.07 516.38" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="502.07" y="540.3" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">15</text>
+<path d="M601.36 506.52L601.36 516.38" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="601.36" y="540.3" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">20</text>
+<text x="23" y="266.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)" transform="rotate(-90 23 260)">Bit error rate (BER)</text>
+<text x="376" y="567.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">SNR (dB)</text>
+<path d="M332.94 174.18L306.26 174.18" fill="none" stroke="var(--sub)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="297.26" y="180.3" text-anchor="end" font-size="18" font-weight="550" fill="var(--ink)">4-QAM</text>
+<path d="M493.6 174.18L520.86 174.18" fill="none" stroke="var(--sub)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="529.86" y="180.3" text-anchor="start" font-size="18" font-weight="550" fill="var(--ink)">64-QAM</text>
+<path d="M458.22 261.76L559.72 261.76" fill="none" stroke="var(--sub)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="568.72" y="267.88" text-anchor="start" font-size="18" font-weight="550" fill="var(--ink)">16-QAM</text>
+</svg>

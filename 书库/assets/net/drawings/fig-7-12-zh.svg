@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="424" viewBox="0 0 660 424" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">振幅、频率和相位调制</title>
+<desc id="desc">相同的比特序列 0 0 1 0 1 1 分别调制载波的振幅、频率和相位。红色表示 0，蓝色表示 1。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}
+svg{--red:#c31e20;--green:#108246;--wave:#0966ab;--violet:#6352a8;--stripe0:#efefed;--stripe1:#d2d2ce;--divider:#8c8e90;--plane:#e9eef9;--faint:#777773;--amber:#ffd300;--slots:#636465}
+@media(prefers-color-scheme:dark){svg{--red:#ff8581;--green:#65d99c;--wave:#76befe;--violet:#b8a8ff;--stripe0:#27292e;--stripe1:#393d42;--divider:#797f89;--plane:#232e40;--faint:#a9afb7;--amber:#ffdd47;--slots:#90959c}}
+</style>
+<defs><marker id="m8ink" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="var(--ink)"/></marker></defs>
+<rect x="147" y="12" width="71" height="400" rx="0" fill="var(--stripe0)" stroke="none" stroke-width="0"/>
+<text x="182.5" y="41.14" text-anchor="middle" font-size="21" font-weight="600" fill="var(--ink)">0</text>
+<rect x="218" y="12" width="71" height="400" rx="0" fill="var(--stripe1)" stroke="none" stroke-width="0"/>
+<text x="253.5" y="41.14" text-anchor="middle" font-size="21" font-weight="600" fill="var(--ink)">0</text>
+<rect x="289" y="12" width="71" height="400" rx="0" fill="var(--stripe0)" stroke="none" stroke-width="0"/>
+<text x="324.5" y="41.14" text-anchor="middle" font-size="21" font-weight="600" fill="var(--ink)">1</text>
+<rect x="360" y="12" width="71" height="400" rx="0" fill="var(--stripe1)" stroke="none" stroke-width="0"/>
+<text x="395.5" y="41.14" text-anchor="middle" font-size="21" font-weight="600" fill="var(--ink)">0</text>
+<rect x="431" y="12" width="71" height="400" rx="0" fill="var(--stripe0)" stroke="none" stroke-width="0"/>
+<text x="466.5" y="41.14" text-anchor="middle" font-size="21" font-weight="600" fill="var(--ink)">1</text>
+<rect x="502" y="12" width="71" height="400" rx="0" fill="var(--stripe1)" stroke="none" stroke-width="0"/>
+<text x="537.5" y="41.14" text-anchor="middle" font-size="21" font-weight="600" fill="var(--ink)">1</text>
+<text x="129" y="40.12" text-anchor="end" font-size="18" font-weight="550" fill="var(--ink)">比特值</text>
+<path d="M147 55L632 55" fill="none" stroke="var(--ink)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<text x="609" y="81.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">时间</text>
+<text x="129" y="149.12" text-anchor="end" font-size="18" font-weight="550" fill="var(--ink)">振幅调制</text>
+<path d="M147 143L632 143" fill="none" stroke="var(--ink)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<text x="609" y="169.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">时间</text>
+<text x="129" y="255.12" text-anchor="end" font-size="18" font-weight="550" fill="var(--ink)">频率调制</text>
+<path d="M147 249L632 249" fill="none" stroke="var(--ink)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<text x="609" y="275.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">时间</text>
+<text x="129" y="361.12" text-anchor="end" font-size="18" font-weight="550" fill="var(--ink)">相位调制</text>
+<path d="M147 355L632 355" fill="none" stroke="var(--ink)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<text x="609" y="381.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">时间</text>
+<path d="M147 143L218 143" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M147 249C152.92 267.85 158.83 285 164.75 285C170.67 285 176.58 267.85 182.5 249C188.42 230.15 194.33 213 200.25 213C206.17 213 212.08 230.15 218 249" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M147 355C149.96 336.15 152.92 319 155.88 319C158.83 319 161.79 336.15 164.75 355C167.71 373.85 170.67 391 173.62 391C176.58 391 179.54 373.85 182.5 355C185.46 336.15 188.42 319 191.38 319C194.33 319 197.29 336.15 200.25 355C203.21 373.85 206.17 391 209.12 391C212.08 391 215.04 373.85 218 355" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M218 143L289 143" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M218 249C223.92 267.85 229.83 285 235.75 285C241.67 285 247.58 267.85 253.5 249C259.42 230.15 265.33 213 271.25 213C277.17 213 283.08 230.15 289 249" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M218 355C220.96 336.15 223.92 319 226.88 319C229.83 319 232.79 336.15 235.75 355C238.71 373.85 241.67 391 244.62 391C247.58 391 250.54 373.85 253.5 355C256.46 336.15 259.42 319 262.38 319C265.33 319 268.29 336.15 271.25 355C274.21 373.85 277.17 391 280.12 391C283.08 391 286.04 373.85 289 355" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M289 143C291.96 161.85 294.92 179 297.88 179C300.83 179 303.79 161.85 306.75 143C309.71 124.15 312.67 107 315.62 107C318.58 107 321.54 124.15 324.5 143C327.46 161.85 330.42 179 333.38 179C336.33 179 339.29 161.85 342.25 143C345.21 124.15 348.17 107 351.12 107C354.08 107 357.04 124.15 360 143" fill="none" stroke="var(--wave)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M289 249C291.96 267.85 294.92 285 297.88 285C300.83 285 303.79 267.85 306.75 249C309.71 230.15 312.67 213 315.62 213C318.58 213 321.54 230.15 324.5 249C327.46 267.85 330.42 285 333.38 285C336.33 285 339.29 267.85 342.25 249C345.21 230.15 348.17 213 351.12 213C354.08 213 357.04 230.15 360 249" fill="none" stroke="var(--wave)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M289 355C291.96 373.85 294.92 391 297.88 391C300.83 391 303.79 373.85 306.75 355C309.71 336.15 312.67 319 315.62 319C318.58 319 321.54 336.15 324.5 355C327.46 373.85 330.42 391 333.38 391C336.33 391 339.29 373.85 342.25 355C345.21 336.15 348.17 319 351.12 319C354.08 319 357.04 336.15 360 355" fill="none" stroke="var(--wave)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360 143L431 143" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360 249C365.92 267.85 371.83 285 377.75 285C383.67 285 389.58 267.85 395.5 249C401.42 230.15 407.33 213 413.25 213C419.17 213 425.08 230.15 431 249" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360 355C362.96 336.15 365.92 319 368.88 319C371.83 319 374.79 336.15 377.75 355C380.71 373.85 383.67 391 386.62 391C389.58 391 392.54 373.85 395.5 355C398.46 336.15 401.42 319 404.38 319C407.33 319 410.29 336.15 413.25 355C416.21 373.85 419.17 391 422.12 391C425.08 391 428.04 373.85 431 355" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M431 143C433.96 161.85 436.92 179 439.88 179C442.83 179 445.79 161.85 448.75 143C451.71 124.15 454.67 107 457.62 107C460.58 107 463.54 124.15 466.5 143C469.46 161.85 472.42 179 475.38 179C478.33 179 481.29 161.85 484.25 143C487.21 124.15 490.17 107 493.12 107C496.08 107 499.04 124.15 502 143" fill="none" stroke="var(--wave)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M431 249C433.96 267.85 436.92 285 439.88 285C442.83 285 445.79 267.85 448.75 249C451.71 230.15 454.67 213 457.62 213C460.58 213 463.54 230.15 466.5 249C469.46 267.85 472.42 285 475.38 285C478.33 285 481.29 267.85 484.25 249C487.21 230.15 490.17 213 493.12 213C496.08 213 499.04 230.15 502 249" fill="none" stroke="var(--wave)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M431 355C433.96 373.85 436.92 391 439.88 391C442.83 391 445.79 373.85 448.75 355C451.71 336.15 454.67 319 457.62 319C460.58 319 463.54 336.15 466.5 355C469.46 373.85 472.42 391 475.38 391C478.33 391 481.29 373.85 484.25 355C487.21 336.15 490.17 319 493.12 319C496.08 319 499.04 336.15 502 355" fill="none" stroke="var(--wave)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M502 143C504.96 161.85 507.92 179 510.88 179C513.83 179 516.79 161.85 519.75 143C522.71 124.15 525.67 107 528.62 107C531.58 107 534.54 124.15 537.5 143C540.46 161.85 543.42 179 546.38 179C549.33 179 552.29 161.85 555.25 143C558.21 124.15 561.17 107 564.12 107C567.08 107 570.04 124.15 573 143" fill="none" stroke="var(--wave)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M502 249C504.96 267.85 507.92 285 510.88 285C513.83 285 516.79 267.85 519.75 249C522.71 230.15 525.67 213 528.62 213C531.58 213 534.54 230.15 537.5 249C540.46 267.85 543.42 285 546.38 285C549.33 285 552.29 267.85 555.25 249C558.21 230.15 561.17 213 564.12 213C567.08 213 570.04 230.15 573 249" fill="none" stroke="var(--wave)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M502 355C504.96 373.85 507.92 391 510.88 391C513.83 391 516.79 373.85 519.75 355C522.71 336.15 525.67 319 528.62 319C531.58 319 534.54 336.15 537.5 355C540.46 373.85 543.42 391 546.38 391C549.33 391 552.29 373.85 555.25 355C558.21 336.15 561.17 319 564.12 319C567.08 319 570.04 336.15 573 355" fill="none" stroke="var(--wave)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

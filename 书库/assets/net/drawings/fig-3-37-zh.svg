@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="726" height="634" viewBox="0 0 726 634" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">图 3.37　TCP 三次握手中的报文段交换</title>
+<desc id="desc">客户主机以 client_isn 为初始序号请求连接。服务器主机用 server_isn 和确认号 client_isn+1 准许连接。客户主机将 SYN 置为 0，以 server_isn+1 确认。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",monospace}</style>
+<defs><marker id="m12edge" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--edge)"/></marker><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker></defs>
+<text x="156" y="32.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">客户主机</text>
+<g transform="translate(156 49)" aria-hidden="true">
+<path d="M-6 32H6L8 42H-8Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-29" y="0" width="58" height="35" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.6"/>
+<rect x="-24" y="5" width="48" height="24" rx="1.8" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.2"/>
+<path d="M-18 12L-13 16L-18 20M-9 20H-1" fill="none" stroke="var(--teal)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-24 42H24L31 52H-31Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-19 47L-11 47" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-7 47L7 47" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11 47L19 47" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M156 113L156 575" fill="none" stroke="var(--edge)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" marker-end="url(#m12edge)"/>
+<text x="156" y="615.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--sub)">时间</text>
+<text x="570" y="32.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">服务器主机</text>
+<g transform="translate(570 49)" aria-hidden="true">
+<rect x="-19" y="-2" width="38" height="56" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.6"/>
+<rect x="-14" y="3" width="28" height="9" rx="2" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<circle cx="9" cy="7.5" r="1.7" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<path d="M-10 7.5L3 7.5" fill="none" stroke="var(--teal)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-14" y="15" width="28" height="9" rx="2" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<circle cx="9" cy="19.5" r="1.7" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<path d="M-10 19.5L3 19.5" fill="none" stroke="var(--teal)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-14" y="27" width="28" height="9" rx="2" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<circle cx="9" cy="31.5" r="1.7" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<path d="M-10 31.5L3 31.5" fill="none" stroke="var(--teal)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-10 45L10 45" fill="none" stroke="var(--edge)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M570 113L570 575" fill="none" stroke="var(--edge)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" marker-end="url(#m12edge)"/>
+<text x="570" y="615.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--sub)">时间</text>
+<path d="M149 149L128 149" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="114" y="154.61" text-anchor="end" font-size="16.5" font-weight="500" fill="var(--ink)">请求连接</text>
+<g data-direction="AB">
+<path d="M160.89 150.03L556.3 233.12" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="366.91" y="180.03" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)" class="mono" transform="rotate(11.868 366.91 173.91)">SYN=1, seq=client_isn</text>
+</g>
+<path d="M577 257L598 257" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="612" y="262.61" text-anchor="start" font-size="16.5" font-weight="500" fill="var(--ink)">准许连接</text>
+<g data-direction="BA">
+<path d="M565.25 258.57L169.29 389.6" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="319.83" y="300.59" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)" class="mono" transform="rotate(-18.31 319.83 306.08)">SYN=1, seq=server_isn,</text>
+<text x="319.83" y="323.81" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)" class="mono" transform="rotate(-18.31 319.83 306.08)">ack=client_isn+1</text>
+</g>
+<path d="M149 414L78 414" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="419.61" text-anchor="end" font-size="16.5" font-weight="500" fill="var(--ink)">ACK</text>
+<g data-direction="AB">
+<path d="M160.75 415.57L556.71 546.6" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="406.17" y="457.59" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)" class="mono" transform="rotate(18.31 406.17 463.08)">SYN=0, seq=client_isn+1,</text>
+<text x="406.17" y="480.81" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)" class="mono" transform="rotate(18.31 406.17 463.08)">ack=server_isn+1</text>
+</g>
+</svg>

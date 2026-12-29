@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="560" viewBox="0 0 660 560" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">图 3.30　简单 Telnet 应用中的 TCP 序号和确认号</title>
+<desc id="desc">主机 A 发送字符 C，序号为 42，确认号为 79。主机 B 回显 C，序号为 79，确认号为 43。主机 A 发送序号为 43、确认号为 80 的纯确认报文段。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",monospace}</style>
+<defs><marker id="m12edge" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--edge)"/></marker><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker></defs>
+<text x="145" y="32.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">主机 A</text>
+<g transform="translate(145 49)" aria-hidden="true">
+<path d="M-6 32H6L8 42H-8Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-29" y="0" width="58" height="35" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.6"/>
+<rect x="-24" y="5" width="48" height="24" rx="1.8" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.2"/>
+<path d="M-18 12L-13 16L-18 20M-9 20H-1" fill="none" stroke="var(--teal)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-24 42H24L31 52H-31Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-19 47L-11 47" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-7 47L7 47" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11 47L19 47" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M145 113L145 501" fill="none" stroke="var(--edge)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" marker-end="url(#m12edge)"/>
+<text x="145" y="541.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--sub)">时间</text>
+<text x="513" y="32.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">主机 B</text>
+<g transform="translate(513 49)" aria-hidden="true">
+<path d="M-6 32H6L8 42H-8Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-29" y="0" width="58" height="35" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.6"/>
+<rect x="-24" y="5" width="48" height="24" rx="1.8" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.2"/>
+<path d="M-18 12L-13 16L-18 20M-9 20H-1" fill="none" stroke="var(--teal)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-24 42H24L31 52H-31Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-19 47L-11 47" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-7 47L7 47" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11 47L19 47" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M513 113L513 501" fill="none" stroke="var(--edge)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" marker-end="url(#m12edge)"/>
+<text x="513" y="541.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--sub)">时间</text>
+<text x="131" y="145.61" text-anchor="end" font-size="16.5" font-weight="500" fill="var(--ink)">用户键入 &#x27;C&#x27;</text>
+<g data-direction="AB">
+<path d="M149.89 141.05L499.31 216.06" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="332.99" y="167.04" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)" class="mono" transform="rotate(12.116 332.99 160.92)">Seq=42, ACK=79, data=&#x27;C&#x27;</text>
+</g>
+<text x="527" y="237.61" text-anchor="start" font-size="16.5" font-weight="500" fill="var(--ink)">确认收到 &#x27;C&#x27;</text>
+<text x="527" y="261.61" text-anchor="start" font-size="16.5" font-weight="500" fill="var(--ink)">并回显 &#x27;C&#x27;</text>
+<g data-direction="BA">
+<path d="M508.11 270.05L158.69 345.06" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="325.01" y="296.04" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)" class="mono" transform="rotate(-12.116 325.01 289.92)">Seq=79, ACK=43, data=&#x27;C&#x27;</text>
+</g>
+<text x="131" y="366.61" text-anchor="end" font-size="16.5" font-weight="500" fill="var(--ink)">确认收到</text>
+<text x="131" y="390.61" text-anchor="end" font-size="16.5" font-weight="500" fill="var(--ink)">回显的 &#x27;C&#x27;</text>
+<g data-direction="AB">
+<path d="M149.89 399.05L499.31 474.06" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="332.99" y="425.04" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)" class="mono" transform="rotate(12.116 332.99 418.92)">Seq=43, ACK=80</text>
+</g>
+</svg>

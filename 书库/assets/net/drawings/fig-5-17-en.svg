@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="666" viewBox="0 0 750 666" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Figure 5.17: ONOS controller architecture</title>
+<desc id="desc">The ONOS distributed core sits between northbound application abstractions and southbound abstractions and protocols for switches.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m8sub" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="var(--sub)"/></marker></defs>
+<path d="M129 16L153 16" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M129 103L153 103" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M141 24L141 95" fill="none" stroke="var(--sub)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8sub)" marker-start="url(#m8sub)"/>
+<text x="118" y="54.62" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)">Network</text>
+<text x="118" y="75.26" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)">control apps</text>
+<path d="M129 103L153 103" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M129 209L153 209" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M141 111L141 201" fill="none" stroke="var(--sub)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8sub)" marker-start="url(#m8sub)"/>
+<text x="118" y="140.8" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)">Northbound</text>
+<text x="118" y="161.44" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)">abstractions,</text>
+<text x="118" y="182.08" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)">protocols</text>
+<path d="M129 209L153 209" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M129 395L153 395" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M141 217L141 387" fill="none" stroke="var(--sub)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8sub)" marker-start="url(#m8sub)"/>
+<text x="118" y="286.8" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)">ONOS</text>
+<text x="118" y="307.44" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)">distributed</text>
+<text x="118" y="328.08" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)">core</text>
+<path d="M129 395L153 395" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M129 545L153 545" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M141 403L141 537" fill="none" stroke="var(--sub)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8sub)" marker-start="url(#m8sub)"/>
+<text x="118" y="454.8" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)">Southbound</text>
+<text x="118" y="475.44" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)">abstractions,</text>
+<text x="118" y="496.08" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)">protocols</text>
+<ellipse cx="332" cy="55" rx="75" ry="31" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.5"/>
+<ellipse cx="559" cy="55" rx="75" ry="31" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.5"/>
+<circle cx="436" cy="55" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="446" cy="55" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="456" cy="55" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M165 103L731 103" fill="none" stroke="var(--sub)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M165 395L731 395" fill="none" stroke="var(--sub)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="171" y="120" width="562" height="73" rx="8" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<rect x="171" y="225" width="562" height="152" rx="8" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<rect x="171" y="411" width="562" height="134" rx="8" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<g data-label="1">
+<rect x="304.5" y="136" width="133" height="41" rx="5" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="371" y="161.94" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">REST API</text>
+</g>
+<g data-label="1">
+<rect x="466.5" y="136" width="133" height="41" rx="5" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="533" y="161.94" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Intent</text>
+</g>
+<g data-label="1">
+<rect x="187" y="242" width="114" height="50" rx="5" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="244" y="272.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Hosts</text>
+</g>
+<g data-label="1">
+<rect x="324" y="242" width="114" height="50" rx="5" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="381" y="272.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Paths</text>
+</g>
+<g data-label="1">
+<rect x="461" y="242" width="114" height="50" rx="5" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="518" y="272.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Flow rules</text>
+</g>
+<g data-label="1">
+<rect x="187" y="310" width="114" height="50" rx="5" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="244" y="340.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Devices</text>
+</g>
+<g data-label="1">
+<rect x="324" y="310" width="114" height="50" rx="5" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="381" y="340.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Links</text>
+</g>
+<g data-label="1">
+<rect x="461" y="310" width="114" height="50" rx="5" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="518" y="340.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Statistics</text>
+</g>
+<g data-label="1">
+<rect x="592" y="276" width="122" height="50" rx="5" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="653" y="306.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Topology</text>
+</g>
+<g data-label="1">
+<rect x="186.5" y="427" width="89" height="41" rx="5" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="231" y="452.94" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Device</text>
+</g>
+<g data-label="1">
+<rect x="296.5" y="427" width="89" height="41" rx="5" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="341" y="452.94" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Link</text>
+</g>
+<g data-label="1">
+<rect x="406.5" y="427" width="89" height="41" rx="5" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="451" y="452.94" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Host</text>
+</g>
+<g data-label="1">
+<rect x="516.5" y="427" width="89" height="41" rx="5" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="561" y="452.94" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Flow</text>
+</g>
+<g data-label="1">
+<rect x="626.5" y="427" width="89" height="41" rx="5" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="671" y="452.94" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Packet</text>
+</g>
+<g data-label="1">
+<rect x="233.5" y="487" width="131" height="41" rx="5" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="299" y="512.94" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">OpenFlow</text>
+</g>
+<g data-label="1">
+<rect x="386.5" y="487" width="131" height="41" rx="5" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="452" y="512.94" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">NETCONF</text>
+</g>
+<g data-label="1">
+<rect x="539.5" y="487" width="131" height="41" rx="5" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="605" y="512.94" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">OVSDB</text>
+</g>
+<path d="M282 599L362 631" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M282 599L453 573" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M282 599L535 631" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M362 631L535 631" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M362 631L621 599" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M453 573L535 631" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M453 573L621 599" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M535 631L621 599" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M259 599v6.96a23 9.66 0 0 0 46 0v-6.96Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="282" cy="599" rx="23" ry="9.66" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.4"/>
+<path d="M280.39 598.03L272.57 593.78L274.64 592.62L266.59 591.95L267.97 596.1L270.04 595.14L278.55 599.77Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M280.39 599.97L272.57 604.22L274.64 605.38L266.59 606.05L267.97 601.9L270.04 602.86L278.55 598.23Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M283.61 598.03L291.43 593.78L289.36 592.62L297.41 591.95L296.03 596.1L293.96 595.14L285.45 599.77Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M283.61 599.97L291.43 604.22L289.36 605.38L297.41 606.05L296.03 601.9L293.96 602.86L285.45 598.23Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M339 631v6.96a23 9.66 0 0 0 46 0v-6.96Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="362" cy="631" rx="23" ry="9.66" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.4"/>
+<path d="M360.39 630.03L352.57 625.78L354.64 624.62L346.59 623.95L347.97 628.1L350.04 627.14L358.55 631.77Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360.39 631.97L352.57 636.22L354.64 637.38L346.59 638.05L347.97 633.9L350.04 634.86L358.55 630.23Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M363.61 630.03L371.43 625.78L369.36 624.62L377.41 623.95L376.03 628.1L373.96 627.14L365.45 631.77Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M363.61 631.97L371.43 636.22L369.36 637.38L377.41 638.05L376.03 633.9L373.96 634.86L365.45 630.23Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M430 573v6.96a23 9.66 0 0 0 46 0v-6.96Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="453" cy="573" rx="23" ry="9.66" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.4"/>
+<path d="M451.39 572.03L443.57 567.78L445.64 566.62L437.59 565.95L438.97 570.1L441.04 569.14L449.55 573.77Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M451.39 573.97L443.57 578.22L445.64 579.38L437.59 580.05L438.97 575.9L441.04 576.86L449.55 572.23Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M454.61 572.03L462.43 567.78L460.36 566.62L468.41 565.95L467.03 570.1L464.96 569.14L456.45 573.77Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M454.61 573.97L462.43 578.22L460.36 579.38L468.41 580.05L467.03 575.9L464.96 576.86L456.45 572.23Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M512 631v6.96a23 9.66 0 0 0 46 0v-6.96Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="535" cy="631" rx="23" ry="9.66" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.4"/>
+<path d="M533.39 630.03L525.57 625.78L527.64 624.62L519.59 623.95L520.97 628.1L523.04 627.14L531.55 631.77Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M533.39 631.97L525.57 636.22L527.64 637.38L519.59 638.05L520.97 633.9L523.04 634.86L531.55 630.23Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M536.61 630.03L544.43 625.78L542.36 624.62L550.41 623.95L549.03 628.1L546.96 627.14L538.45 631.77Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M536.61 631.97L544.43 636.22L542.36 637.38L550.41 638.05L549.03 633.9L546.96 634.86L538.45 630.23Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M598 599v6.96a23 9.66 0 0 0 46 0v-6.96Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="621" cy="599" rx="23" ry="9.66" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.4"/>
+<path d="M619.39 598.03L611.57 593.78L613.64 592.62L605.59 591.95L606.97 596.1L609.04 595.14L617.55 599.77Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M619.39 599.97L611.57 604.22L613.64 605.38L605.59 606.05L606.97 601.9L609.04 602.86L617.55 598.23Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M622.61 598.03L630.43 593.78L628.36 592.62L636.41 591.95L635.03 596.1L632.96 595.14L624.45 599.77Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M622.61 599.97L630.43 604.22L628.36 605.38L636.41 606.05L635.03 601.9L632.96 602.86L624.45 598.23Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

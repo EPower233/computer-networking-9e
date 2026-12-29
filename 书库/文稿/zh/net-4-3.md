@@ -124,7 +124,7 @@
 
 <a id="b26"></a>
 
-![Figure 4.18: Interface addresses and subnets](../../assets/net/pdf12662.jpg)
+![图 4.18 · 接口地址与子网 — 路由器的三个接口 223.1.1.4、223.1.2.9 和 223.1.3.27 分别连接左、右、下方的三个子网。](../../assets/net/drawings/fig-4-18-zh.svg)
 
 <a id="b25"></a>
 
@@ -138,7 +138,7 @@
 
 <a id="b29"></a>
 
-![Figure 4.19: Subnet addresses](../../assets/net/pdf12697.jpg)
+![图 4.19 · 子网地址 — 左侧子网为 223.1.1.0/24，右侧为 223.1.2.0/24，下方为 223.1.3.0/24。](../../assets/net/drawings/fig-4-19-zh.svg)
 
 <a id="b28"></a>
 
@@ -156,7 +156,7 @@ IP 对子网的定义并不限于将多台主机与一个路由器接口相连�
 
 <a id="b33"></a>
 
-![Figure 4.20: Three routers interconnecting six subnets](../../assets/net/pdf12738.jpg)
+![图 4.20 · 三台路由器将六个子网互连起来 — R1、R2 和 R3 各有一个接口连接两台主机，另外两个接口连接其他路由器。三条点对点链路各自也是一个子网。](../../assets/net/drawings/fig-4-20-zh.svg)
 
 <a id="b32"></a>
 
@@ -269,7 +269,7 @@ DHCP 是一种客户机–服务器协议。客户端通常是一台刚刚接入
 
 <a id="b58"></a>
 
-![Figure 4.23: DHCP client and server](../../assets/net/pdf13009.jpg)
+![图 4.23 · DHCP 客户端和服务器 — 新接入的 DHCP 客户端加入右侧子网，该子网的 DHCP 服务器地址是 223.1.2.5，路由器接口地址是 223.1.2.9。](../../assets/net/drawings/fig-4-23-zh.svg)
 
 <a id="b57"></a>
 
@@ -289,7 +289,7 @@ DHCP 是一种客户机–服务器协议。客户端通常是一台刚刚接入
 
 <a id="b63"></a>
 
-![Figure 4.24: DHCP client-server interaction](../../assets/net/pdf13053.jpg)
+![图 4.24 · DHCP 客户端与服务器的交互 — 客户端与服务器 223.1.2.5 先交换发现和提供报文，事务 ID 为 654。随后的请求和确认报文使用事务 ID 655，地址 223.1.2.4 的租用期为 3600 秒。](../../assets/net/drawings/fig-4-24-zh.svg)
 
 **图中表格**
 
@@ -332,7 +332,7 @@ DHCP 报文
 
 <a id="b70"></a>
 
-![Figure 4.25: Network address translation](../../assets/net/pdf13117.jpg)
+![图 4.25 · 网络地址转换 — NAT 路由器把内网 10.0.0.1 的端口 3345 映射到外网 138.76.29.7 的端口 5001。请求发往 128.119.40.186 的端口 80，返回报文的目的地址和端口按表项转换。](../../assets/net/drawings/fig-4-25-zh.svg)
 
 **图中表格**
 
@@ -517,7 +517,7 @@ IDS 可以提供进一步的保护。IDS 通常部署在网络边界处，执行
 
 <a id="b112"></a>
 
-![Figure 4.27: Tunneling](../../assets/net/pdf13535.jpg)
+![图 4.27 · 隧道技术 — 从 A 到 F 的 IPv6 数据报在 B 到 E 之间封装进 IPv4 数据报。物理路径上，C 和 D 只处理外层 IPv4 首部。](../../assets/net/drawings/fig-4-27-zh.svg)
 
 <a id="b111"></a>
 

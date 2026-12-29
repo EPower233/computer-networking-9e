@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="558" height="515" viewBox="0 0 558 515" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">物联网通信技术及其侧重点</title>
+<desc id="desc">三角形的三个方向分别强调降低能耗、提高数据速率和扩大覆盖范围。三个区域代表短距离通信、低功耗广域通信和传统蜂窝通信。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}
+svg{--forest:#408455;--greenwash:#dfedce;--lime:#bed981;--sky:#e8effa;--shelf:#d5e1f4;--coral:#cf492e;--fire:#bd2b24;--peach:#ffe5cf;--pearl:#fbfbf6;--device:#547487;--frost:#eff4fa;--glass:#f7fbff;--navy:#0f5a89;--plum:#b7b2d8;--sand:#fff4c7;--soil:#916e47;--water:#7db6d4}
+@media(prefers-color-scheme:dark){svg{--forest:#80c6a1;--greenwash:#283f30;--lime:#859f54;--sky:#243349;--shelf:#293e5a;--coral:#f88769;--fire:#ff8880;--peach:#53382b;--pearl:#324056;--device:#84a4bb;--frost:#222e3b;--glass:#3d4c61;--navy:#89c9f5;--plum:#5d5586;--sand:#554222;--soil:#bf996b;--water:#367899}}
+</style>
+<path d="M279 21L403 240L279 300L155 240Z" fill="var(--shelf)" stroke="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M155 240L279 300V458H32Z" fill="var(--greenwash)" stroke="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M403 240L279 300V458H526Z" fill="var(--sand)" stroke="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M279 21L526 458H32Z" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M155 240L279 300L403 240M279 300V458" fill="none" stroke="var(--ink)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
+<text x="279" y="179.8" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">短距离</text>
+<text x="279" y="206.44" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">WiFi、BLE、Zigbee</text>
+<text x="185" y="351.62" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">低功耗广域</text>
+<text x="185" y="376.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">LoRaWAN、</text>
+<text x="185" y="401.94" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">LTE NB-IoT</text>
+<text x="373" y="365.2" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">传统蜂窝</text>
+<text x="373" y="390.36" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">LT-M/5G</text>
+<text x="133" y="234.12" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)" transform="rotate(-60.5 133 228)">侧重降低能耗</text>
+<text x="425" y="234.12" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)" transform="rotate(60.5 425 228)">侧重提高数据速率</text>
+<text x="279" y="493.12" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">侧重扩大覆盖范围</text>
+</svg>

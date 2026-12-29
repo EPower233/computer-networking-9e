@@ -20,7 +20,7 @@
 
 <a id="b4"></a>
 
-![Figure 1.22: Taking an airplane trip: actions](../../assets/net/pdf2720.jpg)
+![图 1.22 · 乘飞机旅行的各个步骤 — 由左向下依次完成购票、托运、登机和起飞，沿航线飞行后，右侧由下向上依次着陆、下机、领取行李和投诉。](../../assets/net/drawings/fig-1-22-zh.svg)
 
 <a id="b3"></a>
 
@@ -152,7 +152,7 @@
 
 <a id="b33"></a>
 
-![Figure 1.25: Hosts, routers, and link-layer switches; each contains a different set of layers, reflecting their differences in functionality](../../assets/net/pdf2896.jpg)
+![图 1.25 · 主机、链路层交换机和路由器中的协议层 — 蓝线从源主机的应用层向下，经交换机的链路层和路由器的网络层，最后向上到达目的主机的应用层。左右方格显示报文 M 以及传输途中添加和移除的首部。](../../assets/net/drawings/fig-1-25-zh.svg)
 
 <a id="b32"></a>
 

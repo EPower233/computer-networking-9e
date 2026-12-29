@@ -1,0 +1,353 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="812" height="297" viewBox="0 0 812 297" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Satellite links and a satellite network</title>
+<desc id="desc">In (a) every hop passes through a ground station. In (b) the selected route stays between satellites until the final downlink.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><linearGradient id="earth" x2="0" y2="1"><stop stop-color="#67add0"/><stop offset=".62" stop-color="#27699b"/><stop offset="1" stop-color="#1e436d"/></linearGradient><radialGradient id="reflector" cy=".82" r=".88"><stop stop-color="var(--blue)"/><stop offset=".7" stop-color="var(--azure)"/><stop offset="1" stop-color="var(--panel)"/></radialGradient></defs>
+<g transform="translate(5 0)">
+<path d="M3 230Q196 78 389 230V255H3Z" fill="url(#earth)"/>
+<path d="M3 230Q196 78 389 230" fill="none" stroke="var(--blue)" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="none" stroke="#bbe0ef" stroke-width="1" opacity=".44"><path d="M196 154V255M147 159Q100 188 96 255M245 159Q292 188 296 255M95 175Q48 206 40 255M297 175Q344 206 352 255M41 204Q196 155 351 204M12 224Q196 196 380 224M3 245Q196 232 389 245"/></g>
+<path d="M27 179L38 115" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M38 115L105 149" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M105 149L129 84" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M129 84L196 119" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M196 119L260 74" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M260 74L285 149" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M285 149L353 115" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M353 115L365 179" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<g transform="translate(38 115) rotate(-37)">
+<path d="M-27 0L27 0" fill="none" stroke="var(--edge)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="scale(-1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="scale(1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-9 -4L1 -9 9 -4 9 6 -1 9 -9 4Z" fill="var(--lilac)" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -4L-1 0 9 -4M-1 0V9" fill="none" stroke="var(--edge)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -10Q0 1 9 -10Q0 -5 -9 -10Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -6L0 -15" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="-15" r="1.6" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M0 -18l-2 -5 3 1 -1 -6" fill="none" stroke="var(--blue)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(66 63) rotate(-9)">
+<path d="M-27 0L27 0" fill="none" stroke="var(--edge)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="scale(-1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="scale(1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-9 -4L1 -9 9 -4 9 6 -1 9 -9 4Z" fill="var(--lilac)" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -4L-1 0 9 -4M-1 0V9" fill="none" stroke="var(--edge)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -10Q0 1 9 -10Q0 -5 -9 -10Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -6L0 -15" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="-15" r="1.6" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M0 -18l-2 -5 3 1 -1 -6" fill="none" stroke="var(--blue)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(129 84) rotate(-10)">
+<path d="M-27 0L27 0" fill="none" stroke="var(--edge)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="scale(-1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="scale(1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-9 -4L1 -9 9 -4 9 6 -1 9 -9 4Z" fill="var(--lilac)" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -4L-1 0 9 -4M-1 0V9" fill="none" stroke="var(--edge)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -10Q0 1 9 -10Q0 -5 -9 -10Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -6L0 -15" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="-15" r="1.6" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M0 -18l-2 -5 3 1 -1 -6" fill="none" stroke="var(--blue)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(187 43) rotate(-10)">
+<path d="M-27 0L27 0" fill="none" stroke="var(--edge)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="scale(-1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="scale(1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-9 -4L1 -9 9 -4 9 6 -1 9 -9 4Z" fill="var(--lilac)" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -4L-1 0 9 -4M-1 0V9" fill="none" stroke="var(--edge)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -10Q0 1 9 -10Q0 -5 -9 -10Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -6L0 -15" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="-15" r="1.6" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M0 -18l-2 -5 3 1 -1 -6" fill="none" stroke="var(--blue)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(260 74) rotate(14)">
+<path d="M-27 0L27 0" fill="none" stroke="var(--edge)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="scale(-1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="scale(1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-9 -4L1 -9 9 -4 9 6 -1 9 -9 4Z" fill="var(--lilac)" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -4L-1 0 9 -4M-1 0V9" fill="none" stroke="var(--edge)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -10Q0 1 9 -10Q0 -5 -9 -10Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -6L0 -15" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="-15" r="1.6" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M0 -18l-2 -5 3 1 -1 -6" fill="none" stroke="var(--blue)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(337 62) rotate(-10)">
+<path d="M-27 0L27 0" fill="none" stroke="var(--edge)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="scale(-1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="scale(1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-9 -4L1 -9 9 -4 9 6 -1 9 -9 4Z" fill="var(--lilac)" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -4L-1 0 9 -4M-1 0V9" fill="none" stroke="var(--edge)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -10Q0 1 9 -10Q0 -5 -9 -10Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -6L0 -15" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="-15" r="1.6" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M0 -18l-2 -5 3 1 -1 -6" fill="none" stroke="var(--blue)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(353 115) rotate(33)">
+<path d="M-27 0L27 0" fill="none" stroke="var(--edge)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="scale(-1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="scale(1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-9 -4L1 -9 9 -4 9 6 -1 9 -9 4Z" fill="var(--lilac)" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -4L-1 0 9 -4M-1 0V9" fill="none" stroke="var(--edge)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -10Q0 1 9 -10Q0 -5 -9 -10Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -6L0 -15" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="-15" r="1.6" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M0 -18l-2 -5 3 1 -1 -6" fill="none" stroke="var(--blue)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M19 191l-4 37h8Z" fill="var(--sub)" stroke="var(--edge)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(27 179) rotate(34)">
+<path d="M-24 14Q0 38 24 14" fill="var(--gray)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="14" rx="24" ry="8" fill="url(#reflector)" stroke="var(--edge)" stroke-width="1.2"/>
+<path d="M-10 16L0 1 10 16M0 1V17" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-2.5" y="-2" width="5" height="6" rx="1" fill="var(--rose)" stroke="var(--rust)" stroke-width="0.9"/>
+</g>
+<path d="M100 161l-4 37h8Z" fill="var(--sub)" stroke="var(--edge)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(105 149) rotate(21)">
+<path d="M-24 14Q0 38 24 14" fill="var(--gray)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="14" rx="24" ry="8" fill="url(#reflector)" stroke="var(--edge)" stroke-width="1.2"/>
+<path d="M-10 16L0 1 10 16M0 1V17" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-2.5" y="-2" width="5" height="6" rx="1" fill="var(--rose)" stroke="var(--rust)" stroke-width="0.9"/>
+</g>
+<path d="M196 131l-4 37h8Z" fill="var(--sub)" stroke="var(--edge)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(196 119) rotate(0)">
+<path d="M-24 14Q0 38 24 14" fill="var(--gray)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="14" rx="24" ry="8" fill="url(#reflector)" stroke="var(--edge)" stroke-width="1.2"/>
+<path d="M-10 16L0 1 10 16M0 1V17" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-2.5" y="-2" width="5" height="6" rx="1" fill="var(--rose)" stroke="var(--rust)" stroke-width="0.9"/>
+</g>
+<path d="M290 161l-4 37h8Z" fill="var(--sub)" stroke="var(--edge)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(285 149) rotate(-21)">
+<path d="M-24 14Q0 38 24 14" fill="var(--gray)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="14" rx="24" ry="8" fill="url(#reflector)" stroke="var(--edge)" stroke-width="1.2"/>
+<path d="M-10 16L0 1 10 16M0 1V17" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-2.5" y="-2" width="5" height="6" rx="1" fill="var(--rose)" stroke="var(--rust)" stroke-width="0.9"/>
+</g>
+<path d="M373 191l-4 37h8Z" fill="var(--sub)" stroke="var(--edge)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(365 179) rotate(-34)">
+<path d="M-24 14Q0 38 24 14" fill="var(--gray)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="14" rx="24" ry="8" fill="url(#reflector)" stroke="var(--edge)" stroke-width="1.2"/>
+<path d="M-10 16L0 1 10 16M0 1V17" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-2.5" y="-2" width="5" height="6" rx="1" fill="var(--rose)" stroke="var(--rust)" stroke-width="0.9"/>
+</g>
+<text x="196" y="282.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">(a) “Bent pipe” links in the sky</text>
+</g>
+<g transform="translate(415 0)">
+<path d="M3 230Q196 78 389 230V255H3Z" fill="url(#earth)"/>
+<path d="M3 230Q196 78 389 230" fill="none" stroke="var(--blue)" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="none" stroke="#bbe0ef" stroke-width="1" opacity=".44"><path d="M196 154V255M147 159Q100 188 96 255M245 159Q292 188 296 255M95 175Q48 206 40 255M297 175Q344 206 352 255M41 204Q196 155 351 204M12 224Q196 196 380 224M3 245Q196 232 389 245"/></g>
+<path d="M43 120L71 68" fill="none" stroke="var(--blue)" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M38 115L129 84" fill="none" stroke="var(--blue)" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M66 63L129 84" fill="none" stroke="var(--blue)" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M71 68L192 48" fill="none" stroke="var(--blue)" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M129 84L187 43" fill="none" stroke="var(--blue)" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M129 84L260 74" fill="none" stroke="var(--blue)" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M192 48L265 79" fill="none" stroke="var(--blue)" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M187 43L337 62" fill="none" stroke="var(--blue)" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M260 74L337 62" fill="none" stroke="var(--blue)" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M265 79L358 120" fill="none" stroke="var(--blue)" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M337 62L353 115" fill="none" stroke="var(--blue)" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M27 179L38 115" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M38 115L66 63" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M66 63L187 43" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M187 43L260 74" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M260 74L353 115" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M353 115L365 179" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<g transform="translate(38 115) rotate(-37)">
+<path d="M-27 0L27 0" fill="none" stroke="var(--edge)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="scale(-1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="scale(1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-9 -4L1 -9 9 -4 9 6 -1 9 -9 4Z" fill="var(--lilac)" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -4L-1 0 9 -4M-1 0V9" fill="none" stroke="var(--edge)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -10Q0 1 9 -10Q0 -5 -9 -10Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -6L0 -15" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="-15" r="1.6" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M0 -18l-2 -5 3 1 -1 -6" fill="none" stroke="var(--blue)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(66 63) rotate(-9)">
+<path d="M-27 0L27 0" fill="none" stroke="var(--edge)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="scale(-1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="scale(1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-9 -4L1 -9 9 -4 9 6 -1 9 -9 4Z" fill="var(--lilac)" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -4L-1 0 9 -4M-1 0V9" fill="none" stroke="var(--edge)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -10Q0 1 9 -10Q0 -5 -9 -10Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -6L0 -15" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="-15" r="1.6" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M0 -18l-2 -5 3 1 -1 -6" fill="none" stroke="var(--blue)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(129 84) rotate(-10)">
+<path d="M-27 0L27 0" fill="none" stroke="var(--edge)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="scale(-1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="scale(1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-9 -4L1 -9 9 -4 9 6 -1 9 -9 4Z" fill="var(--lilac)" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -4L-1 0 9 -4M-1 0V9" fill="none" stroke="var(--edge)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -10Q0 1 9 -10Q0 -5 -9 -10Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -6L0 -15" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="-15" r="1.6" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M0 -18l-2 -5 3 1 -1 -6" fill="none" stroke="var(--blue)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(187 43) rotate(-10)">
+<path d="M-27 0L27 0" fill="none" stroke="var(--edge)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="scale(-1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="scale(1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-9 -4L1 -9 9 -4 9 6 -1 9 -9 4Z" fill="var(--lilac)" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -4L-1 0 9 -4M-1 0V9" fill="none" stroke="var(--edge)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -10Q0 1 9 -10Q0 -5 -9 -10Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -6L0 -15" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="-15" r="1.6" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M0 -18l-2 -5 3 1 -1 -6" fill="none" stroke="var(--blue)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(260 74) rotate(14)">
+<path d="M-27 0L27 0" fill="none" stroke="var(--edge)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="scale(-1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="scale(1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-9 -4L1 -9 9 -4 9 6 -1 9 -9 4Z" fill="var(--lilac)" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -4L-1 0 9 -4M-1 0V9" fill="none" stroke="var(--edge)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -10Q0 1 9 -10Q0 -5 -9 -10Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -6L0 -15" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="-15" r="1.6" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M0 -18l-2 -5 3 1 -1 -6" fill="none" stroke="var(--blue)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(337 62) rotate(-10)">
+<path d="M-27 0L27 0" fill="none" stroke="var(--edge)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="scale(-1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="scale(1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-9 -4L1 -9 9 -4 9 6 -1 9 -9 4Z" fill="var(--lilac)" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -4L-1 0 9 -4M-1 0V9" fill="none" stroke="var(--edge)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -10Q0 1 9 -10Q0 -5 -9 -10Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -6L0 -15" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="-15" r="1.6" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M0 -18l-2 -5 3 1 -1 -6" fill="none" stroke="var(--blue)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(353 115) rotate(33)">
+<path d="M-27 0L27 0" fill="none" stroke="var(--edge)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="scale(-1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="scale(1 1)">
+<rect x="11" y="-4" width="20" height="8" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="0.95"/>
+<path d="M17.5 -4v8M24.5 -4v8M11 0h20" fill="none" stroke="var(--gold)" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-9 -4L1 -9 9 -4 9 6 -1 9 -9 4Z" fill="var(--lilac)" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -4L-1 0 9 -4M-1 0V9" fill="none" stroke="var(--edge)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -10Q0 1 9 -10Q0 -5 -9 -10Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -6L0 -15" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="-15" r="1.6" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M0 -18l-2 -5 3 1 -1 -6" fill="none" stroke="var(--blue)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M19 191l-4 37h8Z" fill="var(--sub)" stroke="var(--edge)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(27 179) rotate(34)">
+<path d="M-24 14Q0 38 24 14" fill="var(--gray)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="14" rx="24" ry="8" fill="url(#reflector)" stroke="var(--edge)" stroke-width="1.2"/>
+<path d="M-10 16L0 1 10 16M0 1V17" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-2.5" y="-2" width="5" height="6" rx="1" fill="var(--rose)" stroke="var(--rust)" stroke-width="0.9"/>
+</g>
+<path d="M100 161l-4 37h8Z" fill="var(--sub)" stroke="var(--edge)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(105 149) rotate(21)">
+<path d="M-24 14Q0 38 24 14" fill="var(--gray)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="14" rx="24" ry="8" fill="url(#reflector)" stroke="var(--edge)" stroke-width="1.2"/>
+<path d="M-10 16L0 1 10 16M0 1V17" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-2.5" y="-2" width="5" height="6" rx="1" fill="var(--rose)" stroke="var(--rust)" stroke-width="0.9"/>
+</g>
+<path d="M196 131l-4 37h8Z" fill="var(--sub)" stroke="var(--edge)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(196 119) rotate(0)">
+<path d="M-24 14Q0 38 24 14" fill="var(--gray)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="14" rx="24" ry="8" fill="url(#reflector)" stroke="var(--edge)" stroke-width="1.2"/>
+<path d="M-10 16L0 1 10 16M0 1V17" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-2.5" y="-2" width="5" height="6" rx="1" fill="var(--rose)" stroke="var(--rust)" stroke-width="0.9"/>
+</g>
+<path d="M290 161l-4 37h8Z" fill="var(--sub)" stroke="var(--edge)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(285 149) rotate(-21)">
+<path d="M-24 14Q0 38 24 14" fill="var(--gray)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="14" rx="24" ry="8" fill="url(#reflector)" stroke="var(--edge)" stroke-width="1.2"/>
+<path d="M-10 16L0 1 10 16M0 1V17" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-2.5" y="-2" width="5" height="6" rx="1" fill="var(--rose)" stroke="var(--rust)" stroke-width="0.9"/>
+</g>
+<path d="M373 191l-4 37h8Z" fill="var(--sub)" stroke="var(--edge)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(365 179) rotate(-34)">
+<path d="M-24 14Q0 38 24 14" fill="var(--gray)" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="14" rx="24" ry="8" fill="url(#reflector)" stroke="var(--edge)" stroke-width="1.2"/>
+<path d="M-10 16L0 1 10 16M0 1V17" fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-2.5" y="-2" width="5" height="6" rx="1" fill="var(--rose)" stroke="var(--rust)" stroke-width="0.9"/>
+</g>
+<text x="196" y="282.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">(b) A network in the sky</text>
+</g>
+</svg>

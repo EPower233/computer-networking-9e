@@ -16,7 +16,7 @@ Recall from the previous section that in computer networking jargon, the compute
 
 <a id="b3"></a>
 
-![Figure 1.3: End-system interaction](../../assets/net/pdf1192.jpg)
+![Figure 1.3 · End-system interaction — A two-way arrow connects the highlighted mobile computer and a server in the enterprise network.](../../assets/net/drawings/fig-1-3-en.svg)
 
 <a id="b2"></a>
 
@@ -60,7 +60,7 @@ Having considered the applications and end systems at the “edge of the network
 
 <a id="b13"></a>
 
-![Figure 1.4: Access networks](../../assets/net/pdf1279.jpg)
+![Figure 1.4 · Access networks — Thick blue lines highlight access in mobile, home and enterprise networks. The local or regional ISP connects to the national or global ISP and the content provider network.](../../assets/net/drawings/fig-1-4-en.svg)
 
 <a id="b12"></a>
 
@@ -80,7 +80,7 @@ Today, the three most prevalent types of broadband residential access are <stron
 
 <a id="b18"></a>
 
-![Figure 1.5: DSL Internet access](../../assets/net/pdf1311.jpg)
+![Figure 1.5 · DSL Internet access — A splitter joins the home phone and DSL modem to the existing phone line. At the central office the DSLAM separates Internet traffic from telephone calls.](../../assets/net/drawings/fig-1-5-en.svg)
 
 <a id="b17"></a>
 
@@ -120,7 +120,7 @@ While DSL makes use of the telco’s existing local telephone infrastructure, <s
 
 <a id="b27"></a>
 
-![Figure 1.6: A hybrid fiber-coaxial access network](../../assets/net/pdf1353.jpg)
+![Figure 1.6 · A hybrid fiber-coaxial access network — Two fiber nodes each serve hundreds of homes over coaxial cable. Fiber links connect both nodes to the CMTS at the cable head end.](../../assets/net/drawings/fig-1-6-en.svg)
 
 <a id="b26"></a>
 
@@ -148,7 +148,7 @@ Here, we briefly discuss PON, which is used in Verizon’s FiOS service. [Figure
 
 <a id="b34"></a>
 
-![Figure 1.7: FTTH Internet access](../../assets/net/pdf1413.jpg)
+![Figure 1.7 · FTTH Internet access — Three ONTs each have a dedicated fiber to an optical splitter. A shared fiber links the splitter to an OLT in the central office, which connects through a router to the Internet.](../../assets/net/drawings/fig-1-7-en.svg)
 
 <a id="b33"></a>
 
@@ -168,7 +168,7 @@ On corporate and university campuses, and increasingly in home settings, a local
 
 <a id="b39"></a>
 
-![Figure 1.8: Ethernet Internet access](../../assets/net/pdf1442.jpg)
+![Figure 1.8 · Ethernet Internet access — Three 1 Gbps desktop links and a server feed the Ethernet switch. The institutional router links this network to the institution’s ISP.](../../assets/net/drawings/fig-1-8-en.svg)
 
 <a id="b38"></a>
 
@@ -184,7 +184,7 @@ Even though Ethernet and WiFi access networks were initially deployed in enterpr
 
 <a id="b43"></a>
 
-![Figure 1.9: A typical home network](../../assets/net/pdf1462.jpg)
+![Figure 1.9 · A typical home network — A wireless access point connects to the home router. The router reaches the Internet through a cable head end. Arrows show communication in both directions.](../../assets/net/drawings/fig-1-9-en.svg)
 
 <a id="b42"></a>
 

@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="954" height="577" viewBox="0 0 954 577" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Figure 7.23 · WiFi channels in the 2.4 and 5 GHz bands</title>
+<desc id="desc">The upper plot shows 11 US channels in the 2.4 GHz band, highlighting 1, 6 and 11. Below, 5 GHz channel numbers are grouped by 20, 40, 80 and 160 MHz bandwidth.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m8rust" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="var(--rust)"/></marker></defs>
+<path d="M205 108C235 25 351 25 381 108" fill="none" stroke="var(--minor)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<text x="293" y="31.78" text-anchor="middle" font-size="17" font-weight="450" fill="var(--ink)">2</text>
+<path d="M245 108C275 25 391 25 421 108" fill="none" stroke="var(--minor)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<text x="333" y="31.78" text-anchor="middle" font-size="17" font-weight="450" fill="var(--ink)">3</text>
+<path d="M285 108C315 25 431 25 461 108" fill="none" stroke="var(--minor)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<text x="373" y="31.78" text-anchor="middle" font-size="17" font-weight="450" fill="var(--ink)">4</text>
+<path d="M325 108C355 25 471 25 501 108" fill="none" stroke="var(--minor)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<text x="413" y="31.78" text-anchor="middle" font-size="17" font-weight="450" fill="var(--ink)">5</text>
+<path d="M405 108C435 25 551 25 581 108" fill="none" stroke="var(--minor)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<text x="493" y="31.78" text-anchor="middle" font-size="17" font-weight="450" fill="var(--ink)">7</text>
+<path d="M445 108C475 25 591 25 621 108" fill="none" stroke="var(--minor)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<text x="533" y="31.78" text-anchor="middle" font-size="17" font-weight="450" fill="var(--ink)">8</text>
+<path d="M485 108C515 25 631 25 661 108" fill="none" stroke="var(--minor)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<text x="573" y="31.78" text-anchor="middle" font-size="17" font-weight="450" fill="var(--ink)">9</text>
+<path d="M525 108C555 25 671 25 701 108" fill="none" stroke="var(--minor)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<text x="613" y="31.78" text-anchor="middle" font-size="17" font-weight="450" fill="var(--ink)">10</text>
+<path d="M165 108C195 25 311 25 341 108" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="253" y="31.78" text-anchor="middle" font-size="17" font-weight="700" fill="var(--blue)">1</text>
+<path d="M365 108C395 25 511 25 541 108" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="453" y="31.78" text-anchor="middle" font-size="17" font-weight="700" fill="var(--blue)">6</text>
+<path d="M565 108C595 25 711 25 741 108" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="653" y="31.78" text-anchor="middle" font-size="17" font-weight="700" fill="var(--blue)">11</text>
+<path d="M157 108L797 108" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M157 108L157 119" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="157" y="143.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">2.40</text>
+<path d="M237 108L237 119" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="237" y="143.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">2.41</text>
+<path d="M317 108L317 119" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="317" y="143.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">2.42</text>
+<path d="M397 108L397 119" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="397" y="143.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">2.43</text>
+<path d="M477 108L477 119" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="477" y="143.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">2.44</text>
+<path d="M557 108L557 119" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="557" y="143.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">2.45</text>
+<path d="M637 108L637 119" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="637" y="143.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">2.46</text>
+<path d="M717 108L717 119" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="717" y="143.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">2.47</text>
+<path d="M797 108L797 119" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="797" y="143.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">2.48</text>
+<path d="M211 170L179 170" fill="none" stroke="var(--rust)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8rust)"/>
+<path d="M295 170L327 170" fill="none" stroke="var(--rust)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8rust)"/>
+<text x="253" y="175.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--rust)">20 MHz</text>
+<text x="477" y="203.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">a. WiFi channels in the 2.4 GHz band (USA)</text>
+<text x="89" y="225.03" text-anchor="end" font-size="15.5" font-weight="500" fill="var(--ink)">Channel</text>
+<text x="89" y="247.51" text-anchor="end" font-size="15.5" font-weight="500" fill="var(--ink)">bandwidth</text>
+<path d="M102 247L102 497" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="102" y="521.1" text-anchor="start" font-size="15" font-weight="500" fill="var(--ink)">5.17 GHz</text>
+<path d="M342 247L342 497" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="342" y="521.1" text-anchor="end" font-size="15" font-weight="500" fill="var(--ink)">5.33 GHz</text>
+<path d="M366 247L366 497" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="366" y="521.1" text-anchor="start" font-size="15" font-weight="500" fill="var(--ink)">5.49 GHz</text>
+<path d="M726 247L726 497" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="726" y="521.1" text-anchor="end" font-size="15" font-weight="500" fill="var(--ink)">5.71 GHz</text>
+<path d="M750 247L750 497" fill="none" stroke="var(--edge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="750" y="521.1" text-anchor="start" font-size="15" font-weight="500" fill="var(--ink)">5.735 GHz</text>
+<text x="89" y="290.44" text-anchor="end" font-size="16" font-weight="500" fill="var(--ink)">20 MHz</text>
+<path d="M103 302V276Q103 262 117 262H117Q131 262 131 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="117" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">36</text>
+<path d="M133 302V276Q133 262 147 262H147Q161 262 161 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="147" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">40</text>
+<path d="M163 302V276Q163 262 177 262H177Q191 262 191 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="177" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">44</text>
+<path d="M193 302V276Q193 262 207 262H207Q221 262 221 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="207" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">48</text>
+<path d="M223 302V276Q223 262 237 262H237Q251 262 251 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="237" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">52</text>
+<path d="M253 302V276Q253 262 267 262H267Q281 262 281 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="267" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">56</text>
+<path d="M283 302V276Q283 262 297 262H297Q311 262 311 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="297" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">60</text>
+<path d="M313 302V276Q313 262 327 262H327Q341 262 341 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="327" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">64</text>
+<path d="M102 302L342 302" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M367 302V276Q367 262 381 262H381Q395 262 395 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text textLength="20" lengthAdjust="spacingAndGlyphs" x="381" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">100</text>
+<path d="M397 302V276Q397 262 411 262H411Q425 262 425 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text textLength="20" lengthAdjust="spacingAndGlyphs" x="411" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">104</text>
+<path d="M427 302V276Q427 262 441 262H441Q455 262 455 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text textLength="20" lengthAdjust="spacingAndGlyphs" x="441" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">108</text>
+<path d="M457 302V276Q457 262 471 262H471Q485 262 485 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text textLength="20" lengthAdjust="spacingAndGlyphs" x="471" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">112</text>
+<path d="M487 302V276Q487 262 501 262H501Q515 262 515 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text textLength="20" lengthAdjust="spacingAndGlyphs" x="501" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">116</text>
+<path d="M517 302V276Q517 262 531 262H531Q545 262 545 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text textLength="20" lengthAdjust="spacingAndGlyphs" x="531" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">120</text>
+<path d="M547 302V276Q547 262 561 262H561Q575 262 575 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text textLength="20" lengthAdjust="spacingAndGlyphs" x="561" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">124</text>
+<path d="M577 302V276Q577 262 591 262H591Q605 262 605 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text textLength="20" lengthAdjust="spacingAndGlyphs" x="591" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">128</text>
+<path d="M607 302V276Q607 262 621 262H621Q635 262 635 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text textLength="20" lengthAdjust="spacingAndGlyphs" x="621" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">132</text>
+<path d="M637 302V276Q637 262 651 262H651Q665 262 665 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text textLength="20" lengthAdjust="spacingAndGlyphs" x="651" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">136</text>
+<path d="M667 302V276Q667 262 681 262H681Q695 262 695 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text textLength="20" lengthAdjust="spacingAndGlyphs" x="681" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">140</text>
+<path d="M697 302V276Q697 262 711 262H711Q725 262 725 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text textLength="20" lengthAdjust="spacingAndGlyphs" x="711" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">144</text>
+<path d="M366 302L726 302" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M751 302V276Q751 262 765 262H765Q779 262 779 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text textLength="20" lengthAdjust="spacingAndGlyphs" x="765" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">149</text>
+<path d="M781 302V276Q781 262 795 262H795Q809 262 809 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text textLength="20" lengthAdjust="spacingAndGlyphs" x="795" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">153</text>
+<path d="M811 302V276Q811 262 825 262H825Q839 262 839 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text textLength="20" lengthAdjust="spacingAndGlyphs" x="825" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">157</text>
+<path d="M841 302V276Q841 262 855 262H855Q869 262 869 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text textLength="20" lengthAdjust="spacingAndGlyphs" x="855" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">161</text>
+<path d="M871 302V276Q871 262 885 262H885Q899 262 899 276V302" fill="none" stroke="var(--blue)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text textLength="20" lengthAdjust="spacingAndGlyphs" x="885" y="290.76" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">165</text>
+<path d="M750 302L900 302" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="89" y="348.44" text-anchor="end" font-size="16" font-weight="500" fill="var(--ink)">40 MHz</text>
+<path d="M103 360V349Q103 320 132 320H132Q161 320 161 349V360" fill="none" stroke="var(--teal)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="132" y="349.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">38</text>
+<path d="M163 360V349Q163 320 192 320H192Q221 320 221 349V360" fill="none" stroke="var(--teal)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="192" y="349.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">46</text>
+<path d="M223 360V349Q223 320 252 320H252Q281 320 281 349V360" fill="none" stroke="var(--teal)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="252" y="349.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">54</text>
+<path d="M283 360V349Q283 320 312 320H312Q341 320 341 349V360" fill="none" stroke="var(--teal)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="312" y="349.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">62</text>
+<path d="M102 360L342 360" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M367 360V349Q367 320 396 320H396Q425 320 425 349V360" fill="none" stroke="var(--teal)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="396" y="349.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">102</text>
+<path d="M427 360V349Q427 320 456 320H456Q485 320 485 349V360" fill="none" stroke="var(--teal)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="456" y="349.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">110</text>
+<path d="M487 360V349Q487 320 516 320H516Q545 320 545 349V360" fill="none" stroke="var(--teal)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="516" y="349.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">118</text>
+<path d="M547 360V349Q547 320 576 320H576Q605 320 605 349V360" fill="none" stroke="var(--teal)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="576" y="349.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">126</text>
+<path d="M607 360V349Q607 320 636 320H636Q665 320 665 349V360" fill="none" stroke="var(--teal)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="636" y="349.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">134</text>
+<path d="M667 360V349Q667 320 696 320H696Q725 320 725 349V360" fill="none" stroke="var(--teal)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="696" y="349.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">142</text>
+<path d="M366 360L726 360" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M751 360V349Q751 320 780 320H780Q809 320 809 349V360" fill="none" stroke="var(--teal)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="780" y="349.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">151</text>
+<path d="M811 360V349Q811 320 840 320H840Q869 320 869 349V360" fill="none" stroke="var(--teal)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="840" y="349.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">159</text>
+<path d="M871 360V349Q871 320 900 320H900Q929 320 929 349V360" fill="none" stroke="var(--teal)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="900" y="349.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">167</text>
+<path d="M750 360L930 360" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="89" y="406.44" text-anchor="end" font-size="16" font-weight="500" fill="var(--ink)">80 MHz</text>
+<path d="M103 418V407Q103 378 132 378H192Q221 378 221 407V418" fill="none" stroke="var(--rust)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="162" y="407.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">42</text>
+<path d="M223 418V407Q223 378 252 378H312Q341 378 341 407V418" fill="none" stroke="var(--rust)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="282" y="407.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">58</text>
+<path d="M102 418L342 418" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M367 418V407Q367 378 396 378H456Q485 378 485 407V418" fill="none" stroke="var(--rust)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="426" y="407.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">106</text>
+<path d="M487 418V407Q487 378 516 378H576Q605 378 605 407V418" fill="none" stroke="var(--rust)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="546" y="407.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">122</text>
+<path d="M607 418V407Q607 378 636 378H696Q725 378 725 407V418" fill="none" stroke="var(--rust)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="666" y="407.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">138</text>
+<path d="M366 418L726 418" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M751 418V407Q751 378 780 378H840Q869 378 869 407V418" fill="none" stroke="var(--rust)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="810" y="407.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">155</text>
+<path d="M750 418L870 418" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="89" y="464.44" text-anchor="end" font-size="16" font-weight="500" fill="var(--ink)">160 MHz</text>
+<path d="M103 476V465Q103 436 132 436H312Q341 436 341 465V476" fill="none" stroke="var(--purple)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="222" y="465.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">50</text>
+<path d="M102 476L342 476" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M367 476V465Q367 436 396 436H576Q605 436 605 465V476" fill="none" stroke="var(--purple)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="486" y="465.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">114</text>
+<path d="M366 476L606 476" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="477" y="558.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">b. WiFi channels in the 5 GHz band</text>
+</svg>

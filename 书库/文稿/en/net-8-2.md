@@ -16,7 +16,7 @@ Cryptographic techniques allow a sender to disguise data so that an intruder can
 
 <a id="b3"></a>
 
-![Figure 8.2: Cryptographic components](../../assets/net/pdf25308.jpg)
+![Figure 8.2 · Cryptographic components — Plaintext, keys, encryption and decryption at Alice and Bob, ciphertext on the channel and Trudy.](../../assets/net/drawings/fig-8-2-en.svg)
 
 <a id="b2"></a>
 
@@ -134,7 +134,7 @@ Instead, block ciphers typically use functions that simulate randomly permuted t
 
 <a id="b30"></a>
 
-![Figure 8.5: An example of a block cipher](../../assets/net/pdf25608.jpg)
+![Figure 8.5 · An example of a block cipher — A 64-bit input, eight columns of 8-bit boxes with T1 through T8, a 64-bit scrambler and a 64-bit output. A return arrow is marked for n rounds.](../../assets/net/drawings/fig-8-5-en.svg)
 
 <a id="b29"></a>
 
@@ -206,7 +206,7 @@ The use of public key cryptography is conceptually quite simple. Suppose Alice w
 
 <a id="b48"></a>
 
-![Figure 8.6: Public key cryptography](../../assets/net/pdf25803.jpg)
+![Figure 8.6 · Public key cryptography — Alice, Bob, plaintext, ciphertext and Bob’s public encryption and private decryption keys.](../../assets/net/drawings/fig-8-6-en.svg)
 
 <a id="b47"></a>
 

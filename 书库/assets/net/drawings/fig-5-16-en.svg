@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="730" height="830" viewBox="0 0 730 830" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Figure 5.16: SDN controller scenario: Link-state change</title>
+<desc id="desc">After s1 reports a link change, the Dijkstra application obtains updated state. OpenFlow distributes new flow rules to s1, s2 and s4, leaving s3 unchanged.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker></defs>
+<rect x="20" y="126" width="690" height="103" rx="9" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="20" y="263" width="690" height="206" rx="9" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="20" y="508" width="690" height="99" rx="9" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.45"/>
+<path d="M19 106L711 106" fill="none" stroke="var(--sub)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<path d="M19 622L711 622" fill="none" stroke="var(--sub)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<ellipse cx="226" cy="50" rx="178" ry="34" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.5"/>
+<text x="226" y="55.78" text-anchor="middle" font-size="17" font-weight="650" fill="var(--ink)">Dijkstra’s link-state routing</text>
+<g data-label="1">
+<rect x="42" y="148" width="139" height="58" rx="7" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="111.5" y="172.12" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Network</text>
+<text x="111.5" y="192.76" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">graph</text>
+</g>
+<g data-label="1">
+<rect x="288" y="148" width="137" height="58" rx="7" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="356.5" y="182.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">RESTful API</text>
+</g>
+<circle cx="448" cy="177" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="458" cy="177" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="468" cy="177" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<g data-label="1">
+<rect x="549" y="148" width="135" height="58" rx="7" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="616.5" y="182.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Intent</text>
+</g>
+<g data-label="1">
+<rect x="214" y="282" width="142" height="58" rx="7" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="285" y="316.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Statistics</text>
+</g>
+<circle cx="386" cy="311" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="396" cy="311" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="406" cy="311" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<g data-label="1">
+<rect x="436" y="282" width="144" height="58" rx="7" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="508" y="316.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Flow tables</text>
+</g>
+<g data-label="1">
+<rect x="42" y="390" width="139" height="58" rx="7" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="111.5" y="414.12" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Link-state</text>
+<text x="111.5" y="434.76" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">info</text>
+</g>
+<g data-label="1">
+<rect x="214" y="390" width="142" height="58" rx="7" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="285" y="424.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Host info</text>
+</g>
+<circle cx="401" cy="419" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="411" cy="419" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="421" cy="419" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<g data-label="1">
+<rect x="549" y="390" width="135" height="58" rx="7" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="616.5" y="424.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Switch info</text>
+</g>
+<g data-label="1">
+<rect x="172" y="528" width="158" height="58" rx="7" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="251" y="562.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">OpenFlow</text>
+</g>
+<circle cx="397" cy="557" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="407" cy="557" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="417" cy="557" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<g data-label="1">
+<rect x="485" y="528" width="143" height="58" rx="7" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="556.5" y="562.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">SNMP</text>
+</g>
+<path d="M132 704Q132 676 164 656T210 599" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M167 557H105Q81 557 81 533V462" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M81 385L81 220" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M81 143L81 86" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M232 98V221Q232 246 207 246H163Q143 246 143 266V376" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)" marker-start="url(#m12blue)"/>
+<path d="M358 78C436 90 508 68 508 138V268" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M508 345V466Q508 487 487 487H304Q282 487 282 514" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M132 727L371 694" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M132 727L352 784" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M132 727L558 731" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M371 694L558 731" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M352 784L558 731" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M101 727v9.37a31 13.02 0 0 0 62 0v-9.37Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="132" cy="727" rx="31" ry="13.02" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.4"/>
+<path d="M129.83 725.7L119.29 719.97L122.08 718.41L111.23 717.5L113.09 723.09L115.88 721.79L127.35 728.04Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M129.83 728.3L119.29 734.03L122.08 735.59L111.23 736.5L113.09 730.91L115.88 732.21L127.35 725.96Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M134.17 725.7L144.71 719.97L141.92 718.41L152.77 717.5L150.91 723.09L148.12 721.79L136.65 728.04Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M134.17 728.3L144.71 734.03L141.92 735.59L152.77 736.5L150.91 730.91L148.12 732.21L136.65 725.96Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="132" y="767.78" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">s1</text>
+<path d="M340 694v9.37a31 13.02 0 0 0 62 0v-9.37Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="371" cy="694" rx="31" ry="13.02" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.4"/>
+<path d="M368.83 692.7L358.29 686.97L361.08 685.41L350.23 684.5L352.09 690.09L354.88 688.79L366.35 695.04Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M368.83 695.3L358.29 701.03L361.08 702.59L350.23 703.5L352.09 697.91L354.88 699.21L366.35 692.96Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M373.17 692.7L383.71 686.97L380.92 685.41L391.77 684.5L389.91 690.09L387.12 688.79L375.65 695.04Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M373.17 695.3L383.71 701.03L380.92 702.59L391.77 703.5L389.91 697.91L387.12 699.21L375.65 692.96Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="418" y="690.78" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">s2</text>
+<path d="M321 784v9.37a31 13.02 0 0 0 62 0v-9.37Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="352" cy="784" rx="31" ry="13.02" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.4"/>
+<path d="M349.83 782.7L339.29 776.97L342.08 775.41L331.23 774.5L333.09 780.09L335.88 778.79L347.35 785.04Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M349.83 785.3L339.29 791.03L342.08 792.59L331.23 793.5L333.09 787.91L335.88 789.21L347.35 782.96Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M354.17 782.7L364.71 776.97L361.92 775.41L372.77 774.5L370.91 780.09L368.12 778.79L356.65 785.04Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M354.17 785.3L364.71 791.03L361.92 792.59L372.77 793.5L370.91 787.91L368.12 789.21L356.65 782.96Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="352" y="820.78" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">s3</text>
+<path d="M527 731v9.37a31 13.02 0 0 0 62 0v-9.37Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="558" cy="731" rx="31" ry="13.02" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.4"/>
+<path d="M555.83 729.7L545.29 723.97L548.08 722.41L537.23 721.5L539.09 727.09L541.88 725.79L553.35 732.04Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M555.83 732.3L545.29 738.03L548.08 739.59L537.23 740.5L539.09 734.91L541.88 736.21L553.35 729.96Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560.17 729.7L570.71 723.97L567.92 722.41L578.77 721.5L576.91 727.09L574.12 725.79L562.65 732.04Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560.17 732.3L570.71 738.03L567.92 739.59L578.77 740.5L576.91 734.91L574.12 736.21L562.65 729.96Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="558" y="771.78" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">s4</text>
+<path d="M282 590V645" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M282 645Q203 660 161 709" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M282 645Q326 648 356 669" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M282 645H514Q558 645 558 704" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<circle cx="164" cy="656" r="14" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.5"/>
+<text x="164" y="661.44" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">1</text>
+<circle cx="81" cy="557" r="14" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.5"/>
+<text x="81" y="562.44" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">2</text>
+<circle cx="81" cy="246" r="14" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.5"/>
+<text x="81" y="251.44" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">3</text>
+<circle cx="232" cy="126" r="14" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.5"/>
+<text x="232" y="131.44" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">4</text>
+<circle cx="508" cy="127" r="14" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.5"/>
+<text x="508" y="132.44" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">5</text>
+<circle cx="282" cy="645" r="14" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.5"/>
+<text x="282" y="650.44" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">6</text>
+</svg>

@@ -76,7 +76,7 @@ We’ll use the following simple client-server application to demonstrate socket
 
 <a id="b18"></a>
 
-![Figure 2.22: The client-server application using UDP](../../assets/net/pdf6507.jpg)
+![Figure 2.22 · The client-server application using UDP — The client sends a datagram to port x at serverIP. The server replies to the client address and port. The client reads the reply and closes its socket.](../../assets/net/drawings/fig-2-22-en.svg)
 
 <a id="b17"></a>
 
@@ -305,7 +305,7 @@ From the application’s perspective, the client’s socket and the server’s c
 
 <a id="b63"></a>
 
-![Figure 2.23: The TCPServer process has two sockets](../../assets/net/pdf6682.jpg)
+![Figure 2.23 · The TCPServer process has two sockets — The client socket performs a three-way handshake with the welcoming socket. Bytes flow in both directions between the client socket and the connection socket.](../../assets/net/drawings/fig-2-23-en.svg)
 
 <a id="b62"></a>
 
@@ -317,7 +317,7 @@ We use the same simple client-server application to demonstrate socket programmi
 
 <a id="b66"></a>
 
-![Figure 2.24: The client-server application using TCP](../../assets/net/pdf6696.jpg)
+![Figure 2.24 · The client-server application using TCP — The server waits for connections on port x. After TCP setup the client sends a request and reads a reply. The server closes the connection socket and waits again.](../../assets/net/drawings/fig-2-24-en.svg)
 
 <a id="b65"></a>
 

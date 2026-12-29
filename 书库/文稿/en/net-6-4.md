@@ -12,7 +12,7 @@ Having covered broadcast networks and multiple access protocols in the previous 
 
 <a id="b2"></a>
 
-![Figure 6.15: An institutional network connected together by four switches](../../assets/net/pdf18991.jpg)
+![Figure 6.15 · An institutional network with four switches — Ports 1, 2 and 3 connect the departmental switches. Ports 4 and 5 serve the mail and Web servers. Port 6 reaches the router leading to the external internet.](../../assets/net/drawings/fig-6-15-en.svg)
 
 <a id="b1"></a>
 
@@ -36,7 +36,7 @@ In truth, it is not hosts and routers that have link-layer addresses but rather 
 
 <a id="b8"></a>
 
-![Figure 6.16: Each interface connected to a LAN has a unique MAC address](../../assets/net/pdf19044.jpg)
+![Figure 6.16 · MAC addresses of LAN interfaces — The switch connects three hosts via its upper, left and lower sides and a router on the right. Leaders identify the MAC addresses of these four interfaces.](../../assets/net/drawings/fig-6-16-en.svg)
 
 <a id="b7"></a>
 
@@ -76,7 +76,7 @@ To understand the need for a protocol such as ARP, consider the network shown in
 
 <a id="b17"></a>
 
-![Figure 6.17: Each interface on a LAN has an IP address and a MAC address](../../assets/net/pdf19102.jpg)
+![Figure 6.17 · IP and MAC addresses of LAN interfaces — Host C at top, B at center, A at bottom and the router on the right each have an IP and a MAC address.](../../assets/net/drawings/fig-6-17-en.svg)
 
 <a id="b16"></a>
 
@@ -153,7 +153,7 @@ It should now be clear how ARP operates when a host wants to send a datagram to 
 
 <a id="b34"></a>
 
-![Figure 6.19: Two subnets interconnected by a router](../../assets/net/pdf19196.jpg)
+![Figure 6.19 · Two subnets interconnected by a router — The router has IP address 111.111.111.110 on its left and 222.222.222.220 on its right. Each interface connects to two hosts via a switch.](../../assets/net/drawings/fig-6-19-en.svg)
 
 **Data from the figure**
 
@@ -503,7 +503,7 @@ First consider the pros and cons of switches. As mentioned above, switches are p
 
 <a id="b108"></a>
 
-![Figure 6.24: Packet processing in switches, routers, and hosts](../../assets/net/pdf19736.jpg)
+![Figure 6.24 · Packet processing in switches, routers, and hosts — The two hosts use all five layers. Processing reaches the link layer at the switch and the network layer at the router.](../../assets/net/drawings/fig-6-24-en.svg)
 
 <a id="b107"></a>
 
@@ -557,7 +557,7 @@ Fortunately, each of these difficulties can be handled by a switch that supports
 
 <a id="b120"></a>
 
-![Figure 6.25: A single switch with two configured VLANs](../../assets/net/pdf19874.jpg)
+![Figure 6.25 · Two VLANs on one switch — Electrical Engineering uses ports 2 through 8. Computer Science uses ports 9 through 15. Ports 1 and 16 remain separate.](../../assets/net/drawings/fig-6-25-en.svg)
 
 <a id="b119"></a>
 
@@ -579,7 +579,7 @@ A more scalable approach to interconnecting VLAN switches is known as <strong>VL
 
 <a id="b125"></a>
 
-![Figure 6.26: Connecting two VLAN switches with two VLANs: (a) two cables (b) trunked](../../assets/net/pdf19947.jpg)
+![Figure 6.26 · Interconnecting two VLAN switches — In a, two cables connect ports 1 and 8, and ports 16 and 1. In b, a trunk between port 16 on the left and port 1 on the right carries both VLANs. The smaller switch assigns ports 2, 3, 6 to Electrical Engineering and 4, 5, 7 to Computer Science.](../../assets/net/drawings/fig-6-26-en.svg)
 
 <a id="b124"></a>
 

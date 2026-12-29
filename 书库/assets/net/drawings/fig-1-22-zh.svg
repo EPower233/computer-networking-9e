@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="607" height="399" viewBox="0 0 607 399" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">图 1.22 · 乘飞机旅行的各个步骤</title>
+<desc id="desc">由左向下依次完成购票、托运、登机和起飞，沿航线飞行后，右侧由下向上依次着陆、下机、领取行李和投诉。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><linearGradient id="journey" x1="0%" x2="100%" y1="0%" y2="0%"><stop offset="0" stop-color="var(--rust)" stop-opacity="0.15"/><stop offset="0.4" stop-color="var(--rust)" stop-opacity="0.26"/><stop offset="1" stop-color="var(--rust)" stop-opacity="0.53"/></linearGradient><linearGradient id="border" x1="0%" x2="100%" y1="0%" y2="0%"><stop offset="0" stop-color="var(--rust)" stop-opacity="0.25"/><stop offset="0.4" stop-color="var(--rust)" stop-opacity="0.56"/><stop offset="1" stop-color="var(--rust)" stop-opacity="1"/></linearGradient></defs>
+<path d="M178 35H212V247C212 334 395 334 395 247V74H380L412 19L444 74H429V247C429 380 178 380 178 247Z" fill="url(#journey)" stroke="url(#border)" stroke-width="1.45" stroke-linejoin="round"/>
+<text x="161" y="100.61" text-anchor="end" font-size="16.5" font-weight="500" fill="var(--ink)">机票（购买）</text>
+<text x="446" y="100.61" text-anchor="start" font-size="16.5" font-weight="500" fill="var(--ink)">机票（投诉）</text>
+<text x="161" y="148.61" text-anchor="end" font-size="16.5" font-weight="500" fill="var(--ink)">行李（托运）</text>
+<text x="446" y="148.61" text-anchor="start" font-size="16.5" font-weight="500" fill="var(--ink)">行李（领取）</text>
+<text x="161" y="196.61" text-anchor="end" font-size="16.5" font-weight="500" fill="var(--ink)">登机口（登机）</text>
+<text x="446" y="196.61" text-anchor="start" font-size="16.5" font-weight="500" fill="var(--ink)">登机口（下机）</text>
+<text x="161" y="244.61" text-anchor="end" font-size="16.5" font-weight="500" fill="var(--ink)">跑道起飞</text>
+<text x="446" y="244.61" text-anchor="start" font-size="16.5" font-weight="500" fill="var(--ink)">跑道着陆</text>
+<text x="108" y="304.61" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)">航线选择</text>
+<text x="303.5" y="375.61" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)">航线选择</text>
+<text x="499" y="304.61" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)">航线选择</text>
+</svg>

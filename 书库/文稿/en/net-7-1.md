@@ -12,7 +12,7 @@
 
 <a id="b2"></a>
 
-![Figure 7.1: Elements of a wireless network](../../assets/net/pdf21214.jpg)
+![Figure 7.1 · Elements of a wireless network — The two access networks enter the core through their base stations. Core routers connect to servers, storage and an Internet gateway.](../../assets/net/drawings/fig-7-1-en.svg)
 
 <a id="b1"></a>
 

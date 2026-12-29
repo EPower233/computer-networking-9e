@@ -170,7 +170,7 @@ Let’s take a look at a simple example. Suppose the host `cse.nyu.edu` desires 
 
 <a id="b41"></a>
 
-![Figure 2.17: Interaction of the various DNS servers](../../assets/net/pdf5511.jpg)
+![Figure 2.17 · Interaction of the various DNS servers — The local DNS server receives the host’s query, separately queries the root, TLD and authoritative DNS servers, and returns the result to the host.](../../assets/net/drawings/fig-2-17-en.svg)
 
 <a id="b40"></a>
 
@@ -186,7 +186,7 @@ The example shown in [Figure 2.17](net-2-4.md#b41) makes use of both <strong>rec
 
 <a id="b45"></a>
 
-![Figure 2.18: Recursive queries in DNS](../../assets/net/pdf5556.jpg)
+![Figure 2.18 · Recursive queries in DNS — The requesting host passes the query to the local DNS server. The root and TLD servers forward it to the authoritative server. The answer retraces the chain.](../../assets/net/drawings/fig-2-18-en.svg)
 
 <a id="b44"></a>
 

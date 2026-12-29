@@ -52,7 +52,7 @@
 
 <a id="b12"></a>
 
-![Figure 5.20: Elements of network management](../../assets/net/pdf17101.jpg)
+![图 5.20 · 网络管理的组成要素 — 管理服务器或控制器以控制器到设备协议与五个设备代理交换信息。每个代理访问本地设备数据。](../../assets/net/drawings/fig-5-20-zh.svg)
 
 <a id="b11"></a>
 
@@ -177,7 +177,7 @@ NETCONF 协议在管理服务器与受管网络设备之间运行，通过交换
 
 <a id="b38"></a>
 
-![Figure 5.21: NETCONF session between managing server/controller and managed device](../../assets/net/pdf17392.jpg)
+![图 5.21 · 管理服务器或控制器与受管设备之间的 NETCONF 会话 — 两端用 hello 交换能力。管理端发起 RPC，设备返回 rpc-reply，也能主动发送 notification。会话由 close-session 结束。](../../assets/net/drawings/fig-5-21-zh.svg)
 
 <a id="b37"></a>
 

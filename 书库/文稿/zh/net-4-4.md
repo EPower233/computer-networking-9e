@@ -16,7 +16,7 @@
 
 <a id="b3"></a>
 
-![Figure 4.28: Generalized forwarding: Each packet switch contains a match-plus-action table that is computed and distributed by a remote controller](../../assets/net/pdf13610.jpg)
+![图 4.28 · 通用转发和本地流表 — 远程控制器与五台分组交换机通信。每张本地流表包含首部、计数器和动作。首部值为 0100 和 1101 的分组从第一台交换机的 2 号端口转发。](../../assets/net/drawings/fig-4-28-zh.svg)
 
 <a id="b2"></a>
 
@@ -129,7 +129,7 @@
 
 <a id="b29"></a>
 
-![Figure 4.30: OpenFlow match-plus-action network with three packet switches, 6 hosts, and an OpenFlow controller](../../assets/net/pdf13852.jpg)
+![图 4.30 · OpenFlow 匹配加动作网络 — 控制器通过虚线连接三台交换机，交换机间用实线互联。各交换机有四个端口，连接另外两台交换机和两台主机。](../../assets/net/drawings/fig-4-30-zh.svg)
 
 <a id="b28"></a>
 

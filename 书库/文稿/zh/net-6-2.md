@@ -16,7 +16,7 @@
 
 <a id="b3"></a>
 
-![Figure 6.3: Error-detection and -correction scenario](../../assets/net/pdf18028.jpg)
+![图 6.3 · 差错检测与纠正的应用场景 — 链路层首部和数据报组成数据 D，与 EDC 一起经过易出错的链路。接收方检查 D′ 和 EDC′，决定是否向上交付数据报。](../../assets/net/drawings/fig-6-3-zh.svg)
 
 <a id="b2"></a>
 

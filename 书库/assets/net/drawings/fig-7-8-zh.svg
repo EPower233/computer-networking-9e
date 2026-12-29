@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="736" height="398" viewBox="0 0 736 398" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">图 7.8： 多径反射决定相干时间</title>
+<desc id="desc">每个发射脉冲对应一个直达脉冲和两个较晚的反射脉冲。相干时间标在接收端的第一组脉冲下方。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" fill="var(--rose)"/><path d="M0 6L6 0" stroke="var(--rust)" stroke-width="1.15"/></pattern><marker id="m8ink" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="var(--ink)"/></marker></defs>
+<path d="M135 110H165L385 309H235Z" fill="var(--gray)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".58"/>
+<path d="M135 110C139.5 89.53 130.5 21 150 21C169.5 21 160.5 89.53 165 110Z" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M235 309C239.5 292.21 230.5 236 250 236C269.5 236 260.5 292.21 265 309Z" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M293.5 309C297.25 300.72 289.75 273 306 273C322.25 273 314.75 300.72 318.5 309Z" fill="url(#hatch)" stroke="var(--rust)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M351 309C355.5 296.58 346.5 255 366 255C385.5 255 376.5 296.58 381 309Z" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="242" y="199.12" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">收到的</text>
+<text x="242" y="219.76" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">视距脉冲</text>
+<text x="338" y="176.12" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">收到的</text>
+<text x="338" y="196.76" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">多径脉冲</text>
+<path d="M289 239V229H385V239M337 229v-7" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M378 110H408L628 309H478Z" fill="var(--gray)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".58"/>
+<path d="M378 110C382.5 89.53 373.5 21 393 21C412.5 21 403.5 89.53 408 110Z" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M478 309C482.5 292.21 473.5 236 493 236C512.5 236 503.5 292.21 508 309Z" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M536.5 309C540.25 300.72 532.75 273 549 273C565.25 273 557.75 300.72 561.5 309Z" fill="url(#hatch)" stroke="var(--rust)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M594 309C598.5 296.58 589.5 255 609 255C628.5 255 619.5 296.58 624 309Z" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="485" y="199.12" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">收到的</text>
+<text x="485" y="219.76" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">视距脉冲</text>
+<text x="581" y="176.12" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">收到的</text>
+<text x="581" y="196.76" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">多径脉冲</text>
+<path d="M532 239V229H628V239M580 229v-7" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M119 110L712 110" fill="none" stroke="var(--ink)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<text x="691" y="139.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">时间</text>
+<path d="M119 309L712 309" fill="none" stroke="var(--ink)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<text x="691" y="338.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">时间</text>
+<text x="65" y="69.61" text-anchor="middle" font-size="16.5" font-weight="550" fill="var(--ink)">发射脉冲</text>
+<text x="65" y="274.61" text-anchor="middle" font-size="16.5" font-weight="550" fill="var(--ink)">接收脉冲</text>
+<path d="M241 337L375 337" fill="none" stroke="var(--ink)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)" marker-start="url(#m8ink)"/>
+<text x="308" y="372" text-anchor="middle" fill="var(--ink)" font-size="17"><tspan font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="14">c</tspan>：相干时间</text>
+</svg>

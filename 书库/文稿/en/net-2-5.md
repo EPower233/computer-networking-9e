@@ -126,7 +126,7 @@ Most CDNs take advantage of DNS to intercept and redirect requests; an interesti
 
 <a id="b29"></a>
 
-![Figure 2.20: DNS redirects a user’s request to a CDN server](../../assets/net/pdf6096.jpg)
+![Figure 2.20 · DNS redirects a user’s request to a CDN server — The user visits NetCinema. The local DNS server consults NetCinema and KingCDN authoritative servers, then reports the selected address. The user receives content from the KingCDN distribution server.](../../assets/net/drawings/fig-2-20-en.svg)
 
 <a id="b28"></a>
 
@@ -242,7 +242,7 @@ Netflix has a Web site that handles numerous functions, including user registrat
 
 <a id="b58"></a>
 
-![Figure 2.21: Netflix video streaming platform](../../assets/net/pdf6279.jpg)
+![Figure 2.21 · Netflix video streaming platform — The Amazon cloud uploads versions to three CDN servers and sends a manifest to the client. One CDN server sends DASH video chunks to the client.](../../assets/net/drawings/fig-2-21-en.svg)
 
 <a id="b57"></a>
 

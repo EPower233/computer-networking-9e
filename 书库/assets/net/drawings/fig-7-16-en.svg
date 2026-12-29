@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="735" height="480" viewBox="0 0 735 480" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Transmitted and received 16-QAM signals</title>
+<desc id="desc">The red point represents transmitted symbol 1111. The rightmost yellow received sample is closer to 1011.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}
+svg{--red:#c31e20;--green:#108246;--wave:#0966ab;--violet:#6352a8;--stripe0:#efefed;--stripe1:#d2d2ce;--divider:#8c8e90;--plane:#e9eef9;--faint:#777773;--amber:#ffd300;--slots:#636465}
+@media(prefers-color-scheme:dark){svg{--red:#ff8581;--green:#65d99c;--wave:#76befe;--violet:#b8a8ff;--stripe0:#27292e;--stripe1:#393d42;--divider:#797f89;--plane:#232e40;--faint:#a9afb7;--amber:#ffdd47;--slots:#90959c}}
+</style>
+<text x="23" y="34.12" text-anchor="start" font-size="18" font-weight="650" fill="var(--ink)">16-QAM</text>
+<text x="438" y="34.12" text-anchor="end" font-size="18" font-weight="400" fill="var(--ink)" class="math">b₀b₁b₂b₃</text>
+<path d="M25 258L439 258" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M232 51L232 465" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M177 253L177 263" fill="none" stroke="var(--ink)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M227 203L237 203" fill="none" stroke="var(--ink)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M287 253L287 263" fill="none" stroke="var(--ink)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M227 313L237 313" fill="none" stroke="var(--ink)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M122 253L122 263" fill="none" stroke="var(--ink)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M227 148L237 148" fill="none" stroke="var(--ink)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M342 253L342 263" fill="none" stroke="var(--ink)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M227 368L237 368" fill="none" stroke="var(--ink)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M67 253L67 263" fill="none" stroke="var(--ink)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M227 93L237 93" fill="none" stroke="var(--ink)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M397 253L397 263" fill="none" stroke="var(--ink)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M227 423L237 423" fill="none" stroke="var(--ink)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="67" cy="93" r="8.7" fill="var(--faint)" stroke="none" stroke-width="1.45"/>
+<text x="67" y="76.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)" class="mono">00 10</text>
+<circle cx="67" cy="203" r="8.7" fill="var(--faint)" stroke="none" stroke-width="1.45"/>
+<text x="67" y="186.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)" class="mono">00 11</text>
+<circle cx="67" cy="313" r="8.7" fill="var(--faint)" stroke="none" stroke-width="1.45"/>
+<text x="67" y="296.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)" class="mono">00 01</text>
+<circle cx="67" cy="423" r="8.7" fill="var(--faint)" stroke="none" stroke-width="1.45"/>
+<text x="67" y="406.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)" class="mono">00 00</text>
+<circle cx="177" cy="93" r="8.7" fill="var(--faint)" stroke="none" stroke-width="1.45"/>
+<text x="177" y="76.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)" class="mono">01 10</text>
+<circle cx="177" cy="203" r="8.7" fill="var(--faint)" stroke="none" stroke-width="1.45"/>
+<text x="177" y="186.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)" class="mono">01 11</text>
+<circle cx="177" cy="313" r="8.7" fill="var(--faint)" stroke="none" stroke-width="1.45"/>
+<text x="177" y="296.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)" class="mono">01 01</text>
+<circle cx="177" cy="423" r="8.7" fill="var(--faint)" stroke="none" stroke-width="1.45"/>
+<text x="177" y="406.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)" class="mono">01 00</text>
+<circle cx="287" cy="93" r="8.7" fill="var(--faint)" stroke="none" stroke-width="1.45"/>
+<text x="287" y="76.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)" class="mono">11 10</text>
+<text x="287" y="148.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)" class="mono">11 11</text>
+<circle cx="287" cy="313" r="8.7" fill="var(--faint)" stroke="none" stroke-width="1.45"/>
+<text x="287" y="296.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)" class="mono">11 01</text>
+<circle cx="287" cy="423" r="8.7" fill="var(--faint)" stroke="none" stroke-width="1.45"/>
+<text x="287" y="406.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)" class="mono">11 00</text>
+<circle cx="397" cy="93" r="8.7" fill="var(--faint)" stroke="none" stroke-width="1.45"/>
+<text x="397" y="76.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)" class="mono">10 10</text>
+<circle cx="397" cy="203" r="8.7" fill="var(--faint)" stroke="none" stroke-width="1.45"/>
+<text x="397" y="176.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)" class="mono">10 11</text>
+<circle cx="397" cy="313" r="8.7" fill="var(--faint)" stroke="none" stroke-width="1.45"/>
+<text x="397" y="296.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)" class="mono">10 01</text>
+<circle cx="397" cy="423" r="8.7" fill="var(--faint)" stroke="none" stroke-width="1.45"/>
+<text x="397" y="406.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)" class="mono">10 00</text>
+<circle cx="279.99" cy="165.17" r="8.65" fill="var(--amber)" stroke="#433619" stroke-width="1.15"/>
+<circle cx="275.09" cy="188.99" r="8.65" fill="var(--amber)" stroke="#433619" stroke-width="1.15"/>
+<circle cx="259.68" cy="200.2" r="8.65" fill="var(--amber)" stroke="#433619" stroke-width="1.15"/>
+<circle cx="281.39" cy="205.1" r="8.65" fill="var(--amber)" stroke="#433619" stroke-width="1.15"/>
+<circle cx="269.48" cy="216.31" r="8.65" fill="var(--amber)" stroke="#433619" stroke-width="1.15"/>
+<circle cx="268.08" cy="236.63" r="8.65" fill="var(--amber)" stroke="#433619" stroke-width="1.15"/>
+<circle cx="289.1" cy="226.82" r="8.65" fill="var(--amber)" stroke="#433619" stroke-width="1.15"/>
+<circle cx="298.21" cy="209.31" r="8.65" fill="var(--amber)" stroke="#433619" stroke-width="1.15"/>
+<circle cx="308.02" cy="191.79" r="8.65" fill="var(--amber)" stroke="#433619" stroke-width="1.15"/>
+<circle cx="319.93" cy="207.9" r="8.65" fill="var(--amber)" stroke="#433619" stroke-width="1.15"/>
+<circle cx="361.27" cy="187.59" r="8.65" fill="var(--amber)" stroke="#433619" stroke-width="1.15"/>
+<circle cx="287" cy="203" r="8.7" fill="var(--red)" stroke="none" stroke-width="1.45"/>
+<circle cx="487" cy="212" r="8.7" fill="var(--red)" stroke="none" stroke-width="1.15"/>
+<text x="510" y="204.78" text-anchor="start" font-size="17" font-weight="500" fill="var(--ink)">Phase/amplitude of the</text>
+<text x="510" y="230.78" text-anchor="start" font-size="17" font-weight="500" fill="var(--ink)">transmitted signal</text>
+<circle cx="487" cy="292" r="8.7" fill="var(--amber)" stroke="#433619" stroke-width="1.15"/>
+<text x="510" y="284.78" text-anchor="start" font-size="17" font-weight="500" fill="var(--ink)">Phase/amplitude of the</text>
+<text x="510" y="310.78" text-anchor="start" font-size="17" font-weight="500" fill="var(--ink)">received signals</text>
+</svg>

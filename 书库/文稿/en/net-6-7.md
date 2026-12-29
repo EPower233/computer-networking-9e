@@ -20,7 +20,9 @@ Let’s suppose that Bob boots up his laptop and then connects it to an Ethernet
 
 <a id="b4"></a>
 
-![Figure 6.34: A day in the life of a Web page request: Network setting and actions](../../assets/net/pdf20732.jpg)
+![Figure 6.34 · A day in the life of a Web page request — The school laptop reaches Comcast’s DNS server and Google’s Web server through its Ethernet switch and gateway. Numbers refer to the steps in the text. The illustration labels the school network 68.80.2.0/24, while steps 5 and 7 give 68.85.2.0/24.](../../assets/net/drawings/fig-6-34-en.svg)
+
+> 校注　图 6.34 把学校网段标为 68.80.2.0/24，第 5、7 步写的是 68.85.2.0/24。后者与笔记本的地址 68.85.2.101 一致。图中保留原标注。
 
 <a id="b3"></a>
 

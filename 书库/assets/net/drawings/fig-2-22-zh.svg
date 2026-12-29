@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="563" viewBox="0 0 740 563" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">图 2.22：使用 UDP 的客户机–服务器应用</title>
+<desc id="desc">客户端向 serverIP 的端口 x 发送 UDP 数据报。服务器根据客户地址和端口号发回回答，客户端读取回答后关闭套接字。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12ink" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--ink)"/></marker><marker id="m16blue" markerWidth="16" markerHeight="16" refX="4" refY="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L16 8L0 16L4 8Z" fill="var(--blue)"/></marker></defs>
+<text x="166" y="30.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--teal)">服务器</text>
+<text x="166" y="53.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--sub)">（运行在 serverIP 上）</text>
+<text x="574" y="30.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--purple)">客户端</text>
+<g data-label="1">
+<rect x="19" y="76" width="294" height="97" rx="7" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="166" y="108.11" text-anchor="middle" font-size="16.5" font-weight="450" fill="var(--ink)">创建套接字，端口为 x</text>
+<text x="166" y="130.11" text-anchor="middle" font-size="16.5" font-weight="650" fill="var(--blue)" class="mono">serverSocket =</text>
+<text x="166" y="152.11" text-anchor="middle" font-size="16.5" font-weight="650" fill="var(--blue)" class="mono">socket(AF_INET,SOCK_DGRAM)</text>
+</g>
+<g data-label="1">
+<rect x="427" y="76" width="294" height="97" rx="7" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="574" y="108.11" text-anchor="middle" font-size="16.5" font-weight="450" fill="var(--ink)">创建套接字</text>
+<text x="574" y="130.11" text-anchor="middle" font-size="16.5" font-weight="650" fill="var(--blue)" class="mono">clientSocket =</text>
+<text x="574" y="152.11" text-anchor="middle" font-size="16.5" font-weight="650" fill="var(--blue)" class="mono">socket(AF_INET,SOCK_DGRAM)</text>
+</g>
+<path d="M166 177L166 224" fill="none" stroke="var(--ink)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12ink)"/>
+<g data-label="1">
+<rect x="19" y="237" width="294" height="79" rx="7" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="166" y="271.11" text-anchor="middle" font-size="16.5" font-weight="450" fill="var(--ink)">从以下套接字读取 UDP 报文段</text>
+<text x="166" y="293.11" text-anchor="middle" font-size="16.5" font-weight="650" fill="var(--blue)" class="mono">serverSocket</text>
+</g>
+<path d="M574 177L574 194" fill="none" stroke="var(--ink)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12ink)"/>
+<g data-label="1">
+<rect x="427" y="207" width="294" height="109" rx="7" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="574" y="234.11" text-anchor="middle" font-size="16.5" font-weight="450" fill="var(--ink)">创建数据报，目的地址为 serverIP</text>
+<text x="574" y="256.11" text-anchor="middle" font-size="16.5" font-weight="450" fill="var(--ink)">目的端口为 x</text>
+<text x="574" y="278.11" text-anchor="middle" font-size="16.5" font-weight="450" fill="var(--ink)">通过以下套接字发送数据报</text>
+<text x="574" y="300.11" text-anchor="middle" font-size="16.5" font-weight="650" fill="var(--blue)" class="mono">clientSocket</text>
+</g>
+<path d="M166 320L166 337" fill="none" stroke="var(--ink)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12ink)"/>
+<g data-label="1">
+<rect x="19" y="350" width="294" height="113" rx="7" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="166" y="379.11" text-anchor="middle" font-size="16.5" font-weight="450" fill="var(--ink)">把回答写入</text>
+<text x="166" y="401.11" text-anchor="middle" font-size="16.5" font-weight="650" fill="var(--blue)" class="mono">serverSocket</text>
+<text x="166" y="423.11" text-anchor="middle" font-size="16.5" font-weight="450" fill="var(--ink)">指定客户端的地址</text>
+<text x="166" y="445.11" text-anchor="middle" font-size="16.5" font-weight="450" fill="var(--ink)">和端口号</text>
+</g>
+<path d="M574 320L574 370" fill="none" stroke="var(--ink)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12ink)"/>
+<g data-label="1">
+<rect x="427" y="383" width="294" height="75" rx="7" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="574" y="415.11" text-anchor="middle" font-size="16.5" font-weight="450" fill="var(--ink)">从以下套接字读取数据报</text>
+<text x="574" y="437.11" text-anchor="middle" font-size="16.5" font-weight="650" fill="var(--blue)" class="mono">clientSocket</text>
+</g>
+<path d="M574 462L574 478" fill="none" stroke="var(--ink)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12ink)"/>
+<g data-label="1">
+<rect x="427" y="491" width="294" height="55" rx="7" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.45"/>
+<text x="574" y="513.11" text-anchor="middle" font-size="16.5" font-weight="450" fill="var(--ink)">关闭</text>
+<text x="574" y="535.11" text-anchor="middle" font-size="16.5" font-weight="650" fill="var(--blue)" class="mono">clientSocket</text>
+</g>
+<path d="M423.04 258.59L328.83 272.64" fill="none" stroke="var(--blue)" stroke-width="2.85" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<path d="M316.95 400.66L411.22 416.37" fill="none" stroke="var(--blue)" stroke-width="2.85" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+</svg>

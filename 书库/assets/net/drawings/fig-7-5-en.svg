@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="404" viewBox="0 0 590 404" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Figure 7.5: Free space path loss decreases according to the square of the distance between transmitter and receiver</title>
+<desc id="desc">At distances d, 2d, and 3d, the same bundle of rays crosses areas in the ratio 1 : 4 : 9.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><radialGradient id="glow"><stop stop-color="var(--blue)"/><stop offset="1" stop-color="var(--azure)"/></radialGradient></defs>
+<path d="M32 33L389 105" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 33L404 360" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 33L548 66" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 33L563 282" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M151 57Q177.5 52.5 204 44Q207.5 80 209 116Q182.5 131 156 142Q154.5 99.5 151 57Z" fill="var(--azure)" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".8"/>
+<text x="147" y="169.8" text-anchor="middle" font-size="20" font-weight="500" fill="var(--ink)" class="math">d</text>
+<path d="M270 81Q323 72 376 55Q383 127 386 199Q333 229 280 251Q277 166 270 81Z" fill="var(--azure)" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".8"/>
+<path d="M323 70Q330 148.5 333 227" fill="none" stroke="var(--ink)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M276 166Q329 150.5 382 127" fill="none" stroke="var(--ink)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="271" y="278.8" text-anchor="middle" font-size="20" font-weight="500" fill="var(--ink)" class="math">2d</text>
+<path d="M389 105Q468.5 91.5 548 66Q558.5 174 563 282Q483.5 327 404 360Q399.5 232.5 389 105Z" fill="var(--azure)" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".8"/>
+<path d="M442 94.67Q452.5 215.67 457 336.67" fill="none" stroke="var(--ink)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M395.33 190Q474.83 170 554.33 138" fill="none" stroke="var(--ink)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M495 81.67Q505.5 196.17 510 310.67" fill="none" stroke="var(--ink)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M400.33 275Q479.83 248.5 559.33 210" fill="none" stroke="var(--ink)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="395" y="387.8" text-anchor="middle" font-size="20" font-weight="500" fill="var(--ink)" class="math">3d</text>
+<ellipse cx="32" cy="33" rx="17" ry="14" stroke="var(--ink)" stroke-width="1.6" fill="url(#glow)"/>
+</svg>

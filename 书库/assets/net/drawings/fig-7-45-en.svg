@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="924" height="892" viewBox="0 0 924 892" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Figure 7.45: Device handover: RAN and Core actions</title>
+<desc id="desc">Device data initially travels through the source base station. During handover the target buffers data from the source. After the path switch and end marker, data travels through the target.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12teal" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--teal)"/></marker><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker></defs>
+<text x="96" y="38.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">User</text>
+<text x="232" y="23.12" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">Source base</text>
+<text x="232" y="43.76" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">station</text>
+<text x="378" y="23.12" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">Target base</text>
+<text x="378" y="43.76" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">station</text>
+<g transform="translate(96 106) scale(0.87)">
+<g transform="translate(0 -39) scale(1.02)">
+<path d="M-6 -2.88 Q0 -8.76 6 -2.88" fill="none" stroke="var(--blue)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12 -5.76 Q0 -17.52 12 -5.76" fill="none" stroke="var(--blue)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-18 -8.64 Q0 -26.28 18 -8.64" fill="none" stroke="var(--blue)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="0" r="2" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+</g>
+<rect x="-18" y="-32" width="36" height="64" rx="6" fill="var(--gray)" stroke="var(--ink)" stroke-width="1.7"/>
+<rect x="-14" y="-24" width="28" height="45" rx="2" fill="var(--mint)" stroke="var(--blue)" stroke-width="1.3"/>
+<path d="M-4 -28L4 -28" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-9" cy="26" r="2" fill="var(--gold)" stroke="none" stroke-width="1.45"/>
+<circle cx="0" cy="26" r="2" fill="var(--gold)" stroke="none" stroke-width="1.45"/>
+<circle cx="9" cy="26" r="2" fill="var(--gold)" stroke="none" stroke-width="1.45"/>
+</g>
+<g transform="translate(232 102) scale(0.79)">
+<path d="M0 -42L-15 14L0 24L15 14ZM0 -42V24M-15 14H15M-9 -7H9M-5 -22H5M-9 -7L0 -2L9 -7" fill="none" stroke="var(--sub)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(0 -42) scale(1.1)">
+<path d="M-6 -2.88 Q0 -8.76 6 -2.88" fill="none" stroke="var(--blue)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12 -5.76 Q0 -17.52 12 -5.76" fill="none" stroke="var(--blue)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-18 -8.64 Q0 -26.28 18 -8.64" fill="none" stroke="var(--blue)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="0" r="2" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+</g>
+<path d="M13 -4.88V16.88C13 24.836 35 24.836 35 16.88V-4.88Z" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="24.0" cy="-4.88" rx="11.0" ry="6.12" fill="var(--panel)" stroke="var(--teal)" stroke-width="1.35"/>
+<rect x="-35" y="-25" width="20" height="47" rx="1" fill="var(--gray)" stroke="var(--sub)" stroke-width="1.45"/>
+<path d="M-31 -20L-19 -20" fill="none" stroke="var(--teal)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-31 -14L-19 -14" fill="none" stroke="var(--teal)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-31 -8L-19 -8" fill="none" stroke="var(--teal)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-31 -2L-19 -2" fill="none" stroke="var(--teal)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-31 4L-19 4" fill="none" stroke="var(--teal)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-31 10L-19 10" fill="none" stroke="var(--teal)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(-1 27) scale(0.71)">
+<path d="M-32 -3V6C-32 24 32 24 32 6V-3Z" fill="var(--shade)" stroke="var(--ink)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="-3" rx="32" ry="14" fill="var(--azure)" stroke="var(--ink)" stroke-width="1.45"/>
+<path d="M-17 -10L17 3M-17 3L17 -10" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-17 -10.0l7 0l-3 5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 3.0l-7 0l3 -5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-17 3.0l7 0l-3 -5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 -10.0l-7 0l3 5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<g transform="translate(378 102) scale(0.79)">
+<path d="M0 -42L-15 14L0 24L15 14ZM0 -42V24M-15 14H15M-9 -7H9M-5 -22H5M-9 -7L0 -2L9 -7" fill="none" stroke="var(--sub)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(0 -42) scale(1.1)">
+<path d="M-6 -2.88 Q0 -8.76 6 -2.88" fill="none" stroke="var(--blue)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12 -5.76 Q0 -17.52 12 -5.76" fill="none" stroke="var(--blue)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-18 -8.64 Q0 -26.28 18 -8.64" fill="none" stroke="var(--blue)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="0" r="2" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+</g>
+<path d="M13 -4.88V16.88C13 24.836 35 24.836 35 16.88V-4.88Z" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="24.0" cy="-4.88" rx="11.0" ry="6.12" fill="var(--panel)" stroke="var(--teal)" stroke-width="1.35"/>
+<rect x="-35" y="-25" width="20" height="47" rx="1" fill="var(--gray)" stroke="var(--sub)" stroke-width="1.45"/>
+<path d="M-31 -20L-19 -20" fill="none" stroke="var(--teal)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-31 -14L-19 -14" fill="none" stroke="var(--teal)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-31 -8L-19 -8" fill="none" stroke="var(--teal)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-31 -2L-19 -2" fill="none" stroke="var(--teal)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-31 4L-19 4" fill="none" stroke="var(--teal)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-31 10L-19 10" fill="none" stroke="var(--teal)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(-1 27) scale(0.71)">
+<path d="M-32 -3V6C-32 24 32 24 32 6V-3Z" fill="var(--shade)" stroke="var(--ink)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="-3" rx="32" ry="14" fill="var(--azure)" stroke="var(--ink)" stroke-width="1.45"/>
+<path d="M-17 -10L17 3M-17 3L17 -10" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-17 -10.0l7 0l-3 5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 3.0l-7 0l3 -5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-17 3.0l7 0l-3 -5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 -10.0l-7 0l3 5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<rect x="484" y="60" width="138" height="79" rx="5" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.35"/>
+<text x="553" y="85.28" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">AMF</text>
+<text x="553" y="105.92" text-anchor="middle" font-size="15" font-weight="450" fill="var(--ink)">Access, Mobility</text>
+<text x="553" y="125.28" text-anchor="middle" font-size="15" font-weight="450" fill="var(--ink)">Management</text>
+<rect x="635" y="60" width="120" height="79" rx="5" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.35"/>
+<text x="695" y="85.28" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">SMF</text>
+<text x="695" y="105.92" text-anchor="middle" font-size="15" font-weight="450" fill="var(--ink)">Session</text>
+<text x="695" y="125.28" text-anchor="middle" font-size="15" font-weight="450" fill="var(--ink)">Management</text>
+<rect x="776" y="60" width="114" height="79" rx="5" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.35"/>
+<text x="833" y="85.28" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">UPF</text>
+<text x="833" y="106.23" text-anchor="middle" font-size="14" font-weight="450" fill="var(--ink)">User Plane</text>
+<text x="833" y="124.29" text-anchor="middle" font-size="14" font-weight="450" fill="var(--ink)">Function</text>
+<path d="M846 155H859V349H846M859 252.0h10" fill="none" stroke="var(--edge)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="893" y="257.1" text-anchor="middle" font-size="15" font-weight="600" fill="var(--blue)" transform="rotate(90 893 252)">Making handover decision</text>
+<path d="M846 358H859V596H846M859 477.0h10" fill="none" stroke="var(--edge)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="893" y="482.1" text-anchor="middle" font-size="15" font-weight="600" fill="var(--blue)" transform="rotate(90 893 477)">Handover in the RAN</text>
+<path d="M846 605H859V875H846M859 740.0h10" fill="none" stroke="var(--edge)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="893" y="745.1" text-anchor="middle" font-size="15" font-weight="600" fill="var(--blue)" transform="rotate(90 893 740)">Handover in the Core</text>
+<path d="M107 177H221" fill="none" stroke="var(--teal)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)" marker-start="url(#m12teal)"/>
+<path d="M243 177H368a10 10 0 0 1 20 0H543a10 10 0 0 1 20 0H685a10 10 0 0 1 20 0H822" fill="none" stroke="var(--teal)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)" marker-start="url(#m12teal)"/>
+<text x="164" y="166.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--teal)">Device data</text>
+<text x="305" y="166.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--teal)">Device data</text>
+<g data-label="1">
+<rect x="80" y="190" width="168" height="36" rx="7" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="164" y="213.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">Measurement</text>
+</g>
+<path d="M234 253H367" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="305" y="243.1" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">Handover request</text>
+<g data-label="1">
+<rect x="341" y="264" width="104" height="35" rx="7" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="393" y="286.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">Accept?</text>
+</g>
+<path d="M376 325H243" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="305" y="316.1" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">Handover</text>
+<text x="305" y="344.1" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">request ACK</text>
+<path d="M230 381H107" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="164" y="370.1" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">RRC reconfig.</text>
+<path d="M234 404H367" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="305" y="393.1" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">Transfer status</text>
+<g data-label="1">
+<rect x="10" y="417" width="172" height="80" rx="7" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="96" y="442.75" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">Detach from source</text>
+<text x="96" y="462.1" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">base station, attach to</text>
+<text x="96" y="481.45" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">target base station</text>
+</g>
+<path d="M234 446H368a10 10 0 0 1 20 0H543a10 10 0 0 1 20 0H685a10 10 0 0 1 20 0H822" fill="none" stroke="var(--teal)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+<text x="305" y="435.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--teal)">Device data</text>
+<path d="M234 446h-8a13 13 0 0 0 0 26H367" fill="none" stroke="var(--teal)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+<g data-label="1">
+<rect x="261" y="489" width="234" height="55" rx="7" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="378" y="511.93" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">Buffer device data from</text>
+<text x="378" y="531.27" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">source base station</text>
+</g>
+<path d="M98 558H222a10 10 0 0 1 20 0H367" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="164" y="526.42" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">RRC reconfig.</text>
+<text x="164" y="545.77" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">complete</text>
+<path d="M376 588H243" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="305" y="578.1" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">Handover success</text>
+<path d="M234 629H367" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="305" y="619.1" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">Transfer status</text>
+<path d="M380 644H542" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="465.5" y="634.1" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">Path switch req.</text>
+<path d="M555 665H684" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="624" y="634.42" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">PDU session</text>
+<text x="624" y="653.77" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">update</text>
+<path d="M706 682H822" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)" marker-start="url(#m12blue)"/>
+<text x="764" y="652.42" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">Session mod.</text>
+<text x="764" y="671.77" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">req./response</text>
+<path d="M831 712H705a10 10 0 0 0 -20 0H563a10 10 0 0 0 -20 0H388a10 10 0 0 0 -20 0H243" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M232 712V742H367" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="465.5" y="736.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">Data end marker</text>
+<path d="M107 789H222a10 10 0 0 1 20 0H367" fill="none" stroke="var(--teal)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)" marker-start="url(#m12teal)"/>
+<path d="M389 789H543a10 10 0 0 1 20 0H685a10 10 0 0 1 20 0H822" fill="none" stroke="var(--teal)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)" marker-start="url(#m12teal)"/>
+<text x="164" y="778.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--teal)">Device data</text>
+<text x="624" y="778.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--teal)">Device data</text>
+<path d="M693 841H564" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="624" y="811.42" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">PDU session</text>
+<text x="624" y="830.77" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">update resp.</text>
+<path d="M551 853H389" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="465.5" y="842.1" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">Path switch req. ACK</text>
+<path d="M376 871H243" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="305" y="840.42" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">Device context</text>
+<text x="305" y="859.77" text-anchor="middle" font-size="15" font-weight="500" fill="var(--ink)">release</text>
+<path d="M96 141L96 189" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M96 227L96 416" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M96 498L96 883" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M232 141L232 189" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M232 227L232 541" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M232 562L232 772" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M232 793L232 883" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M378 141L378 160" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M378 181L378 263" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M378 300L378 429" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M378 450L378 488" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M378 545L378 695" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M378 716L378 883" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M553 141L553 160" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M553 181L553 429" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M553 450L553 695" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M553 716L553 772" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M553 793L553 883" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M695 141L695 160" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M695 181L695 429" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M695 450L695 695" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M695 716L695 772" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M695 793L695 883" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M833 141L833 883" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+</svg>

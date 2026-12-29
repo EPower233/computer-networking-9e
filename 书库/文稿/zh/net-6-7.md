@@ -20,7 +20,9 @@
 
 <a id="b4"></a>
 
-![Figure 6.34: A day in the life of a Web page request: Network setting and actions](../../assets/net/pdf20732.jpg)
+![图 6.34 · 一次 Web 页面请求的历程 — 学校网络中的笔记本经交换机和网关访问 Comcast 的 DNS 服务器以及 Google 的 Web 服务器。箭头旁的编号对应正文中的操作步骤。原图学校网段标作 68.80.2.0/24，正文第 5 和第 7 步写作 68.85.2.0/24。](../../assets/net/drawings/fig-6-34-zh.svg)
+
+> 校注　图 6.34 把学校网段标为 68.80.2.0/24，第 5、7 步写的是 68.85.2.0/24。后者与笔记本的地址 68.85.2.101 一致。图中保留原标注。
 
 <a id="b3"></a>
 

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="694" height="536" viewBox="0 0 694 536" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">The network adapter, host and protocol stack</title>
+<desc id="desc">The motherboard bus connects the CPU and memory to the adapter. The CPU and adapter share link-layer work. The adapter also performs physical transmission.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker></defs>
+<rect x="194" y="46" width="308" height="444" rx="4" fill="var(--panel)" stroke="var(--sub)" stroke-width="1.45"/>
+<text x="348" y="31.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">Host</text>
+<rect x="225" y="222" width="174" height="244" rx="4" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<path d="M150 62L225 93V161L150 206Z" fill="var(--shade)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".72"/>
+<path d="M150 324L246 246V440L150 396Z" fill="var(--shade)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".72"/>
+<circle cx="25" cy="214" r="1.9" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="145" cy="214" r="1.9" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="25" cy="225" r="1.9" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="145" cy="225" r="1.9" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="25" cy="236" r="1.9" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="145" cy="236" r="1.9" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="25" cy="294" r="1.9" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="145" cy="294" r="1.9" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="25" cy="305" r="1.9" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="145" cy="305" r="1.9" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="25" cy="316" r="1.9" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="145" cy="316" r="1.9" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<g data-label="1">
+<rect x="20" y="62" width="130" height="36" rx="0" fill="var(--mint)" stroke="var(--sub)" stroke-width="1.45"/>
+<text x="85" y="85.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">Application</text>
+</g>
+<g data-label="1">
+<rect x="20" y="98" width="130" height="36" rx="0" fill="var(--mint)" stroke="var(--sub)" stroke-width="1.45"/>
+<text x="85" y="121.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">Transport</text>
+</g>
+<g data-label="1">
+<rect x="20" y="134" width="130" height="36" rx="0" fill="var(--azure)" stroke="var(--sub)" stroke-width="1.45"/>
+<text x="85" y="157.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">Network</text>
+</g>
+<g data-label="1">
+<rect x="20" y="170" width="130" height="36" rx="0" fill="var(--azure)" stroke="var(--sub)" stroke-width="1.45"/>
+<text x="85" y="193.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">Link</text>
+</g>
+<g data-label="1">
+<rect x="20" y="324" width="130" height="36" rx="0" fill="var(--azure)" stroke="var(--sub)" stroke-width="1.45"/>
+<text x="85" y="347.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">Link</text>
+</g>
+<g data-label="1">
+<rect x="20" y="360" width="130" height="36" rx="0" fill="var(--azure)" stroke="var(--sub)" stroke-width="1.45"/>
+<text x="85" y="383.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">Physical</text>
+</g>
+<g data-label="1">
+<rect x="225" y="93" width="106" height="68" rx="3" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.45"/>
+<text x="278" y="132.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">CPU</text>
+</g>
+<path d="M278 161L278 192" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<g data-label="1">
+<rect x="370" y="93" width="106" height="68" rx="3" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.45"/>
+<text x="423" y="132.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">Memory</text>
+</g>
+<path d="M423 161L423 192" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M238 192L460 192" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g data-label="1">
+<rect x="246" y="246" width="132" height="74" rx="3" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="312" y="288.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">Controller</text>
+</g>
+<g data-label="1">
+<rect x="246" y="366" width="132" height="74" rx="3" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="312" y="397.81" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">Physical</text>
+<text x="312" y="419.75" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">transmission</text>
+</g>
+<path d="M312 192L312 246" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M312 320L312 366" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M312 440L312 517" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M265 175V193Q265 205 277 205H288Q300 205 300 217V232" fill="none" stroke="var(--blue)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)" marker-start="url(#m12blue)"/>
+<path d="M300 334L300 352" fill="none" stroke="var(--blue)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)" marker-start="url(#m12blue)"/>
+<path d="M300 454L300 504" fill="none" stroke="var(--blue)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)" marker-start="url(#m12blue)"/>
+<path d="M446 196L515 213" fill="none" stroke="var(--sub)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M405 342L515 331" fill="none" stroke="var(--sub)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="522" y="220.78" text-anchor="start" font-size="17" font-weight="400" fill="var(--ink)">Motherboard bus</text>
+<text x="522" y="335.78" text-anchor="start" font-size="17" font-weight="400" fill="var(--ink)">Network adapter</text>
+</svg>

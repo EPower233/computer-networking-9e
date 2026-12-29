@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="828" height="1034" viewBox="0 0 828 1034" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Figure 3.16 · Operation of the alternating-bit protocol rdt3.0</title>
+<desc id="desc">The four traces show normal operation, loss of packet 1, loss of ACK1, and a premature timeout. Duplicate packets are detected and redundant acknowledgments ignored.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12minor" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--minor)"/></marker><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker><marker id="m12teal" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--teal)"/></marker></defs>
+<text x="207" y="28.78" text-anchor="middle" font-size="17" font-weight="650" fill="var(--ink)">(a) Operation with no loss</text>
+<text x="136" y="60.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">Sender</text>
+<path d="M136 78L136 398" fill="none" stroke="var(--minor)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" marker-end="url(#m12minor)"/>
+<text x="270" y="60.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">Receiver</text>
+<path d="M270 78L270 398" fill="none" stroke="var(--minor)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" marker-end="url(#m12minor)"/>
+<text x="125" y="98.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--ink)" class="mono">send pkt0</text>
+<path d="M139.88 93.98L257.4 123.8" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="196.3" y="98.23" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--blue)" transform="rotate(14.237280465761085 196.3 93.3)">pkt0</text>
+<text x="281" y="128.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">rcv pkt0</text>
+<text x="281" y="149.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--teal)" class="mono">send ACK0</text>
+<path d="M266.19 139.22L148.38 177.03" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+<text x="201.66" y="149.86" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--teal)" transform="rotate(-17.79120310874663 201.66 144.93)">ACK0</text>
+<text x="125" y="181.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--teal)" class="mono">rcv ACK0</text>
+<text x="125" y="199.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--ink)" class="mono">send pkt1</text>
+<path d="M139.88 194.98L257.4 224.8" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="196.3" y="199.23" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--blue)" transform="rotate(14.237280465761085 196.3 194.3)">pkt1</text>
+<text x="281" y="229.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">rcv pkt1</text>
+<text x="281" y="250.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--teal)" class="mono">send ACK1</text>
+<path d="M266.19 240.22L148.38 278.03" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+<text x="201.66" y="250.86" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--teal)" transform="rotate(-17.79120310874663 201.66 245.93)">ACK1</text>
+<text x="125" y="282.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--teal)" class="mono">rcv ACK1</text>
+<text x="125" y="300.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--ink)" class="mono">send pkt0</text>
+<path d="M139.88 295.98L257.4 325.8" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="196.3" y="300.23" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--blue)" transform="rotate(14.237280465761085 196.3 295.3)">pkt0</text>
+<text x="281" y="330.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">rcv pkt0</text>
+<text x="281" y="351.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--teal)" class="mono">send ACK0</text>
+<path d="M266.19 341.22L148.38 379.03" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+<text x="201.66" y="351.86" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--teal)" transform="rotate(-17.79120310874663 201.66 346.93)">ACK0</text>
+<text x="621" y="28.78" text-anchor="middle" font-size="17" font-weight="650" fill="var(--ink)">(b) Lost packet</text>
+<text x="550" y="60.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">Sender</text>
+<path d="M550 78L550 492" fill="none" stroke="var(--minor)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" marker-end="url(#m12minor)"/>
+<text x="684" y="60.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">Receiver</text>
+<path d="M684 78L684 492" fill="none" stroke="var(--minor)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" marker-end="url(#m12minor)"/>
+<text x="539" y="98.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--ink)" class="mono">send pkt0</text>
+<path d="M553.88 93.98L671.4 123.8" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="610.3" y="98.23" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--blue)" transform="rotate(14.237280465761085 610.3 93.3)">pkt0</text>
+<text x="695" y="128.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">rcv pkt0</text>
+<text x="695" y="149.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--teal)" class="mono">send ACK0</text>
+<path d="M680.19 139.22L562.38 177.03" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+<text x="615.66" y="149.86" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--teal)" transform="rotate(-17.79120310874663 615.66 144.93)">ACK0</text>
+<text x="520" y="181.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--teal)" class="mono">rcv ACK0</text>
+<path d="M543 194H535q-6 0 -6 6V289q0 6 6 6H543" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="520" y="203.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--ink)" class="mono">send pkt1</text>
+<text x="520" y="277.1" text-anchor="end" font-size="15" font-weight="550" fill="var(--rust)" class="mono">timeout</text>
+<text x="520" y="300.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--ink)" class="mono">resend pkt1</text>
+<path d="M554 195L614.38 210.34" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M621.38 218.38L631.38 208.38" fill="none" stroke="var(--rust)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M621.38 208.38L631.38 218.38" fill="none" stroke="var(--rust)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="655.38" y="218.14" text-anchor="middle" font-size="14" font-weight="650" fill="var(--rust)">loss</text>
+<text x="587.52" y="193.45" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--blue)" transform="rotate(14.237280465761085 587.52 188.52)">pkt1</text>
+<path d="M553.88 295.98L671.4 325.8" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="610.3" y="300.23" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--blue)" transform="rotate(14.237280465761085 610.3 295.3)">pkt1</text>
+<text x="695" y="329.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">rcv pkt1</text>
+<text x="695" y="350.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--teal)" class="mono">send ACK1</text>
+<path d="M680.19 341.22L562.38 379.03" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+<text x="615.66" y="351.86" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--teal)" transform="rotate(-17.79120310874663 615.66 346.93)">ACK1</text>
+<text x="539" y="383.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--teal)" class="mono">rcv ACK1</text>
+<text x="539" y="401.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--ink)" class="mono">send pkt0</text>
+<path d="M553.88 396.98L671.4 426.8" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="610.3" y="401.23" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--blue)" transform="rotate(14.237280465761085 610.3 396.3)">pkt0</text>
+<text x="695" y="431.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">rcv pkt0</text>
+<text x="695" y="452.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--teal)" class="mono">send ACK0</text>
+<path d="M680.19 442.22L562.38 480.03" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+<text x="615.66" y="452.86" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--teal)" transform="rotate(-17.79120310874663 615.66 447.93)">ACK0</text>
+<text x="207" y="539.78" text-anchor="middle" font-size="17" font-weight="650" fill="var(--ink)">(c) Lost ACK</text>
+<text x="136" y="571.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">Sender</text>
+<path d="M136 589L136 1003" fill="none" stroke="var(--minor)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" marker-end="url(#m12minor)"/>
+<text x="270" y="571.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">Receiver</text>
+<path d="M270 589L270 1003" fill="none" stroke="var(--minor)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" marker-end="url(#m12minor)"/>
+<text x="125" y="609.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--ink)" class="mono">send pkt0</text>
+<path d="M139.88 604.98L257.4 634.8" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="196.3" y="609.23" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--blue)" transform="rotate(14.237280465761085 196.3 604.3)">pkt0</text>
+<text x="281" y="639.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">rcv pkt0</text>
+<text x="281" y="660.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--teal)" class="mono">send ACK0</text>
+<path d="M266.19 650.22L148.38 688.03" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+<text x="201.66" y="660.86" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--teal)" transform="rotate(-17.79120310874663 201.66 655.93)">ACK0</text>
+<text x="106" y="692.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--teal)" class="mono">rcv ACK0</text>
+<path d="M129 705H121q-6 0 -6 6V800q0 6 6 6H129" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="106" y="714.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--ink)" class="mono">send pkt1</text>
+<text x="106" y="788.1" text-anchor="end" font-size="15" font-weight="550" fill="var(--rust)" class="mono">timeout</text>
+<text x="106" y="811.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--ink)" class="mono">resend pkt1</text>
+<path d="M139.88 705.98L257.4 735.8" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="196.3" y="710.23" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--blue)" transform="rotate(14.237280465761085 196.3 705.3)">pkt1</text>
+<text x="281" y="740.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">rcv pkt1</text>
+<text x="281" y="762.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--teal)" class="mono">send ACK1</text>
+<path d="M266 755L205.62 774.66" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M188.62 783.51L198.62 773.51" fill="none" stroke="var(--rust)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M188.62 773.51L198.62 783.51" fill="none" stroke="var(--rust)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="164.62" y="783.27" text-anchor="middle" font-size="14" font-weight="650" fill="var(--rust)">loss</text>
+<text x="231.14" y="756.4" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--teal)" transform="rotate(-17.79120310874663 231.14 751.47)">ACK1</text>
+<path d="M139.88 806.98L257.4 836.8" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="196.3" y="811.23" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--blue)" transform="rotate(14.237280465761085 196.3 806.3)">pkt1</text>
+<text x="281" y="840.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">rcv pkt1</text>
+<text x="281" y="861" text-anchor="start" font-size="14.7" font-weight="400" fill="var(--ink)">(detect duplicate)</text>
+<text x="281" y="880.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--teal)" class="mono">send ACK1</text>
+<path d="M266.12 861.96L148.62 890.89" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+<text x="201.66" y="867.76" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--teal)" transform="rotate(-13.834853156658731 201.66 862.83)">ACK1</text>
+<text x="125" y="894.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--teal)" class="mono">rcv ACK1</text>
+<text x="125" y="912.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--ink)" class="mono">send pkt0</text>
+<path d="M139.88 907.98L257.4 937.8" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="196.3" y="912.23" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--blue)" transform="rotate(14.237280465761085 196.3 907.3)">pkt0</text>
+<text x="281" y="942.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">rcv pkt0</text>
+<text x="281" y="963.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--teal)" class="mono">send ACK0</text>
+<path d="M266.19 953.22L148.38 991.03" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+<text x="201.66" y="963.86" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--teal)" transform="rotate(-17.79120310874663 201.66 958.93)">ACK0</text>
+<text x="621" y="539.78" text-anchor="middle" font-size="17" font-weight="650" fill="var(--ink)">(d) Premature timeout</text>
+<text x="550" y="571.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">Sender</text>
+<path d="M550 589L550 1003" fill="none" stroke="var(--minor)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" marker-end="url(#m12minor)"/>
+<text x="684" y="571.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">Receiver</text>
+<path d="M684 589L684 1003" fill="none" stroke="var(--minor)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" marker-end="url(#m12minor)"/>
+<text x="539" y="609.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--ink)" class="mono">send pkt0</text>
+<path d="M553.88 604.98L671.4 634.8" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="610.3" y="609.23" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--blue)" transform="rotate(14.237280465761085 610.3 604.3)">pkt0</text>
+<text x="695" y="639.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">rcv pkt0</text>
+<text x="695" y="660.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--teal)" class="mono">send ACK0</text>
+<path d="M680.19 650.22L562.38 688.03" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+<text x="615.66" y="660.86" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--teal)" transform="rotate(-17.79120310874663 615.66 655.93)">ACK0</text>
+<text x="539" y="692.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--teal)" class="mono">rcv ACK0</text>
+<path d="M543 705H535q-6 0 -6 6V776q0 6 6 6H543" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="520" y="714.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--ink)" class="mono">send pkt1</text>
+<text x="520" y="764.1" text-anchor="end" font-size="15" font-weight="550" fill="var(--rust)" class="mono">timeout</text>
+<text x="520" y="787.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--ink)" class="mono">resend pkt1</text>
+<path d="M553.88 705.98L671.4 735.8" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="610.3" y="710.23" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--blue)" transform="rotate(14.237280465761085 610.3 705.3)">pkt1</text>
+<text x="695" y="740.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">rcv pkt1</text>
+<text x="695" y="762.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--teal)" class="mono">send ACK1</text>
+<path d="M680.37 769.68L561.8 824.54" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+<text x="646.48" y="775.29" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--teal)" transform="rotate(-24.8293465881496 646.48 770.36)">ACK1</text>
+<path d="M553.88 782.98L671.4 812.8" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="582.16" y="780.09" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--blue)" transform="rotate(14.237280465761085 582.16 775.16)">pkt1</text>
+<text x="695" y="812.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">rcv pkt1</text>
+<text x="695" y="833" text-anchor="start" font-size="14.7" font-weight="400" fill="var(--ink)">(detect duplicate)</text>
+<text x="695" y="854.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--teal)" class="mono">send ACK1</text>
+<path d="M680.4 846.75L561.7 904.33" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+<text x="650.5" y="851.18" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--teal)" transform="rotate(-25.876846684038295 650.5 846.25)">ACK1</text>
+<text x="539" y="835.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--teal)" class="mono">rcv ACK1</text>
+<text x="539" y="866.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--ink)" class="mono">send pkt0</text>
+<path d="M553.88 861.98L671.4 891.8" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="583.5" y="859.43" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--blue)" transform="rotate(14.237280465761085 583.5 854.5)">pkt0</text>
+<text x="539" y="915.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--teal)" class="mono">rcv ACK1</text>
+<text x="539" y="937.1" text-anchor="end" font-size="15" font-weight="400" fill="var(--ink)" class="mono">do nothing</text>
+<text x="695" y="897.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--ink)" class="mono">rcv pkt0</text>
+<text x="695" y="919.1" text-anchor="start" font-size="15" font-weight="400" fill="var(--teal)" class="mono">send ACK0</text>
+<path d="M680.42 910.79L561.63 970.19" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+<text x="621.02" y="930.42" text-anchor="middle" font-size="14.5" font-weight="600" fill="var(--teal)" transform="rotate(-26.56505117707799 621.02 925.49)">ACK0</text>
+</svg>

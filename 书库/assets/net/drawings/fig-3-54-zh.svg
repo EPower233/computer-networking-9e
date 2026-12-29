@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="408" viewBox="0 0 744 408" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">显式拥塞通知与 TCP 回显</title>
+<desc id="desc">拥塞路由器将 IP 数据报首部中的 ECN 比特置为 11。接收方 B 在发给 A 的 TCP ACK 报文段中将 ECN Echo 位置为 1。</desc>
+<style>svg{--ocean:#004971;--sky:#058dc0;--red:#bb342e;--violet:#6a4aa6;--screen:#d9eabf;--chip:#b7ace3;--chip2:#87c59b}
+@media(prefers-color-scheme:dark){svg{--ocean:#a2d2ff;--sky:#37bac9;--red:#ff9283;--violet:#c0a7ff;--screen:#496552;--chip:#756396;--chip2:#32755c}}svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m16red" markerWidth="16" markerHeight="16" refX="4" refY="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L16 8L0 16L4 8Z" fill="var(--red)"/></marker><marker id="m16ocean" markerWidth="16" markerHeight="16" refX="4" refY="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L16 8L0 16L4 8Z" fill="var(--ocean)"/></marker><marker id="m16blue" markerWidth="16" markerHeight="16" refX="4" refY="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L16 8L0 16L4 8Z" fill="var(--blue)"/></marker></defs>
+<path d="M49 131L105 121V206L49 178Z" fill="var(--shade)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".43"/>
+<g transform="translate(49 154) rotate(0) scale(1)">
+<path d="M-6 8H6L8 18H-8Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-26" y="-29" width="52" height="39" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4"/>
+<rect x="-22" y="-25" width="44" height="30" rx="1.8" fill="var(--screen)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-19 -21H-7L-19 -9Z" fill="var(--mint)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/>
+<rect x="-13" y="16" width="26" height="3" rx="1" fill="var(--gray)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-23 22H23L29 30H-29Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-20 24.6H20M-22 27.4H22" fill="none" stroke="var(--minor)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="49" y="114.61" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)">主机 A</text>
+<rect x="105" y="121" width="56" height="17" rx="0" fill="var(--mint)" stroke="var(--edge)" stroke-width="1.15"/>
+<rect x="105" y="138" width="56" height="17" rx="0" fill="var(--mint)" stroke="var(--edge)" stroke-width="1.15"/>
+<rect x="105" y="155" width="56" height="17" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.15"/>
+<rect x="105" y="172" width="56" height="17" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.15"/>
+<rect x="105" y="189" width="56" height="17" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.15"/>
+<path d="M695 131L639 121V206L695 178Z" fill="var(--shade)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".43"/>
+<g transform="translate(695 154) rotate(0) scale(1)">
+<path d="M-6 8H6L8 18H-8Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-26" y="-29" width="52" height="39" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4"/>
+<rect x="-22" y="-25" width="44" height="30" rx="1.8" fill="var(--screen)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-19 -21H-7L-19 -9Z" fill="var(--mint)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/>
+<rect x="-13" y="16" width="26" height="3" rx="1" fill="var(--gray)" stroke="var(--edge)" stroke-width="0.9"/>
+<path d="M-23 22H23L29 30H-29Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-20 24.6H20M-22 27.4H22" fill="none" stroke="var(--minor)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="695" y="114.61" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)">主机 B</text>
+<rect x="583" y="121" width="56" height="17" rx="0" fill="var(--mint)" stroke="var(--edge)" stroke-width="1.15"/>
+<rect x="583" y="138" width="56" height="17" rx="0" fill="var(--mint)" stroke="var(--edge)" stroke-width="1.15"/>
+<rect x="583" y="155" width="56" height="17" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.15"/>
+<rect x="583" y="172" width="56" height="17" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.15"/>
+<rect x="583" y="189" width="56" height="17" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.15"/>
+<path d="M133 311C145 232 258 268 331 243C395 223 439 268 527 267C608 263 644 332 594 366C532 396 166 393 141 361Q128 341 133 311Z" fill="var(--shade)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".32"/>
+<path d="M611 146.5C580 141 568 141 536 141H178" fill="none" stroke="var(--red)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16red)"/>
+<g transform="translate(214 321) rotate(0) scale(1)">
+<path d="M-29 -5V4C-29 19 29 19 29 4V-5Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="-5" rx="29" ry="11" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.3"/>
+<g transform="translate(0 -5) rotate(0) scale(1)">
+<path d="M0 0L14 5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 5L16 5.8L13 1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-14 5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 5L-16 5.8L-13 1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L14 -5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 -5L16 -5.8L13 -1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-14 -5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -5L-16 -5.8L-13 -1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(-25 9) rotate(-24) scale(1)">
+<rect x="-6" y="-3.2" width="12" height="6.4" rx="2.6" fill="var(--gray)" stroke="var(--edge)" stroke-width="1"/>
+<ellipse cx="-6" cy="0" rx="1.8" ry="3.2" fill="var(--shade)" stroke="var(--edge)" stroke-width="0.9"/>
+</g>
+<g transform="translate(25 9) rotate(24) scale(1)">
+<rect x="-6" y="-3.2" width="12" height="6.4" rx="2.6" fill="var(--gray)" stroke="var(--edge)" stroke-width="1"/>
+<ellipse cx="6" cy="0" rx="1.8" ry="3.2" fill="var(--shade)" stroke="var(--edge)" stroke-width="0.9"/>
+</g>
+</g>
+<g transform="translate(364 321) rotate(0) scale(1)">
+<path d="M-29 -5V4C-29 19 29 19 29 4V-5Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="-5" rx="29" ry="11" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.3"/>
+<g transform="translate(0 -5) rotate(0) scale(1)">
+<path d="M0 0L14 5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 5L16 5.8L13 1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-14 5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 5L-16 5.8L-13 1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L14 -5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 -5L16 -5.8L13 -1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-14 -5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -5L-16 -5.8L-13 -1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(-25 9) rotate(-24) scale(1)">
+<rect x="-6" y="-3.2" width="12" height="6.4" rx="2.6" fill="var(--gray)" stroke="var(--edge)" stroke-width="1"/>
+<ellipse cx="-6" cy="0" rx="1.8" ry="3.2" fill="var(--shade)" stroke="var(--edge)" stroke-width="0.9"/>
+</g>
+<g transform="translate(25 9) rotate(24) scale(1)">
+<rect x="-6" y="-3.2" width="12" height="6.4" rx="2.6" fill="var(--gray)" stroke="var(--edge)" stroke-width="1"/>
+<ellipse cx="6" cy="0" rx="1.8" ry="3.2" fill="var(--shade)" stroke="var(--edge)" stroke-width="0.9"/>
+</g>
+</g>
+<g transform="translate(514 321) rotate(0) scale(1)">
+<path d="M-29 -5V4C-29 19 29 19 29 4V-5Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="-5" rx="29" ry="11" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.3"/>
+<g transform="translate(0 -5) rotate(0) scale(1)">
+<path d="M0 0L14 5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 5L16 5.8L13 1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-14 5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 5L-16 5.8L-13 1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L14 -5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 -5L16 -5.8L13 -1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-14 -5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-9 -5L-16 -5.8L-13 -1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(-25 9) rotate(-24) scale(1)">
+<rect x="-6" y="-3.2" width="12" height="6.4" rx="2.6" fill="var(--gray)" stroke="var(--edge)" stroke-width="1"/>
+<ellipse cx="-6" cy="0" rx="1.8" ry="3.2" fill="var(--shade)" stroke="var(--edge)" stroke-width="0.9"/>
+</g>
+<g transform="translate(25 9) rotate(24) scale(1)">
+<rect x="-6" y="-3.2" width="12" height="6.4" rx="2.6" fill="var(--gray)" stroke="var(--edge)" stroke-width="1"/>
+<ellipse cx="6" cy="0" rx="1.8" ry="3.2" fill="var(--shade)" stroke="var(--edge)" stroke-width="0.9"/>
+</g>
+</g>
+<path d="M133 128V242C133 275 150 285 183 302" fill="none" stroke="var(--ocean)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16ocean)"/>
+<g transform="translate(0 321) rotate(0) scale(1)">
+<path d="M246 12L259.27 18.63" fill="none" stroke="var(--ocean)" stroke-width="3.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16ocean)"/>
+<path d="M270 24L281 30Q285 32 289 30L321.0 16" fill="none" stroke="var(--ocean)" stroke-width="3.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16ocean)"/>
+<path d="M386 -10L399.86 -15.54" fill="none" stroke="var(--ocean)" stroke-width="3.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16ocean)"/>
+<path d="M411.0 -20L431.0 -29Q435.0 -31 439.0 -29L476 -14" fill="none" stroke="var(--ocean)" stroke-width="3.75" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16ocean)"/>
+<path d="M546 12L558.92 17.38" fill="none" stroke="var(--ocean)" stroke-width="3.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16ocean)"/>
+</g>
+<path d="M570 343C607 359 611 288 611 218V136" fill="none" stroke="var(--ocean)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16ocean)"/>
+<circle cx="133" cy="146.5" r="6" fill="var(--ocean)" stroke="none" stroke-width="1.45"/>
+<circle cx="611" cy="146.5" r="6" fill="var(--ocean)" stroke="none" stroke-width="1.45"/>
+<text x="448" y="28.97" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)">接收方在发回发送方的 TCP ACK</text>
+<text x="448" y="50.25" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)">报文段中设置 ECN 回显位</text>
+<path d="M448 62L438 82" fill="none" stroke="var(--sub)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(435 103) rotate(0) scale(1)">
+<path d="M-69.0 -17H59.0L64.0 -13V13H-64.0L-69.0 9Z" fill="var(--lemon)" stroke="var(--rust)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-69.0 -17L-64.0 -13V13" fill="var(--rose)" stroke="var(--rust)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-64" y="-13" width="128" height="26" rx="0" fill="var(--rose)" stroke="var(--rust)" stroke-width="1"/>
+<text x="0" y="5.61" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)">ECN Echo = 1</text>
+<path d="M-71 0L-97 0" fill="none" stroke="var(--blue)" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+</g>
+<text x="304" y="184.97" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)">拥塞路由器设置 IP 数据报</text>
+<text x="304" y="206.25" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)">首部中的 ECN 比特</text>
+<path d="M304 216L309 251" fill="none" stroke="var(--sub)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(320 275) rotate(-23) scale(1)">
+<path d="M-50.0 -17H40.0L45.0 -13V13H-45.0L-50.0 9Z" fill="var(--lemon)" stroke="var(--rust)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-50.0 -17L-45.0 -13V13" fill="var(--rose)" stroke="var(--rust)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-45" y="-13" width="90" height="26" rx="0" fill="var(--rose)" stroke="var(--rust)" stroke-width="1"/>
+<text x="0" y="5.61" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)">ECN = 11</text>
+<path d="M48 0L72 0" fill="none" stroke="var(--blue)" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+</g>
+</svg>

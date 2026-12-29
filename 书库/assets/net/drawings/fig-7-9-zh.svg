@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="502" viewBox="0 0 744 502" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">图 7.9： 简单的 MIMO 示例。（a）空间分集（b）空间复用</title>
+<desc id="desc">（a）一根天线发出 x，两根天线分别接收。（b）两根天线分别发出两路信号，每根接收天线得到两路信号的叠加。H 的第一下标代表发射天线，第二下标代表接收天线。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m8ink" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="var(--ink)"/></marker><marker id="m12ink" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--ink)"/></marker><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker><marker id="m12purple" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--purple)"/></marker></defs>
+<g transform="translate(0 2) scale(1)">
+<text x="34" y="36.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">(a)</text>
+<rect x="101" y="38" width="52" height="193" rx="5" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.75"/>
+<text x="127" y="117.4" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">发</text>
+<text x="127" y="140.62" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">射</text>
+<text x="127" y="163.84" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">机</text>
+<rect x="463" y="38" width="52" height="193" rx="5" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.75"/>
+<text x="489" y="117.4" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">接</text>
+<text x="489" y="140.62" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">收</text>
+<text x="489" y="163.84" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">机</text>
+<path d="M24 134.5L90 134.5" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<text x="57" y="121.9" class="math" font-size="20" fill="var(--ink)" text-anchor="middle">x</text>
+<path d="M193 40H217L205 63ZM205 63V86H153" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M399 40H423L411 63ZM411 63V86H463" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="174" y="71.08" class="math" font-size="19" fill="var(--ink)" text-anchor="middle">x</text>
+<text x="533" y="70.76" class="math" font-size="18" fill="var(--ink)" text-anchor="start">y<tspan baseline-shift="sub" font-size="14">1</tspan> = H<tspan baseline-shift="sub" font-size="14">1,1</tspan>(x)</text>
+<path d="M193 175H217L205 198ZM205 198V221H153" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M399 175H423L411 198ZM411 198V221H463" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="174" y="206.08" class="math" font-size="19" fill="var(--ink)" text-anchor="middle">x</text>
+<text x="533" y="205.76" class="math" font-size="18" fill="var(--ink)" text-anchor="start">y<tspan baseline-shift="sub" font-size="14">2</tspan> = H<tspan baseline-shift="sub" font-size="14">1,2</tspan>(x)</text>
+<path d="M223 52L384 52" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12ink)"/>
+<text x="308" y="34.76" class="math" font-size="18" fill="var(--ink)" text-anchor="middle">H<tspan baseline-shift="sub" font-size="14">1,1</tspan> ( )</text>
+<path d="M223.19 70.01L386.03 164.47" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="273" y="149.76" class="math" font-size="18" fill="var(--blue)" text-anchor="middle">H<tspan baseline-shift="sub" font-size="14">1,2</tspan> ( )</text>
+</g>
+<g transform="translate(0 244) scale(1)">
+<text x="34" y="36.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">(b)</text>
+<rect x="101" y="38" width="52" height="193" rx="5" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.75"/>
+<text x="127" y="117.4" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">发</text>
+<text x="127" y="140.62" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">射</text>
+<text x="127" y="163.84" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">机</text>
+<rect x="463" y="38" width="52" height="193" rx="5" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.75"/>
+<text x="489" y="117.4" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">接</text>
+<text x="489" y="140.62" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">收</text>
+<text x="489" y="163.84" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)">机</text>
+<path d="M24 86L90 86" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<text x="57" y="73.4" class="math" font-size="20" fill="var(--ink)" text-anchor="middle">x<tspan baseline-shift="sub" font-size="14">1</tspan></text>
+<path d="M193 40H217L205 63ZM205 63V86H153" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M399 40H423L411 63ZM411 63V86H463" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="174" y="71.08" class="math" font-size="19" fill="var(--ink)" text-anchor="middle">x<tspan baseline-shift="sub" font-size="14">1</tspan></text>
+<text x="533" y="70.76" class="math" font-size="18" fill="var(--ink)" text-anchor="start">y<tspan baseline-shift="sub" font-size="14">1</tspan> = H<tspan baseline-shift="sub" font-size="14">1,1</tspan>(x<tspan baseline-shift="sub" font-size="14">1</tspan>) + H<tspan baseline-shift="sub" font-size="14">2,1</tspan>(x<tspan baseline-shift="sub" font-size="14">2</tspan>)</text>
+<path d="M24 221L90 221" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<text x="57" y="208.4" class="math" font-size="20" fill="var(--ink)" text-anchor="middle">x<tspan baseline-shift="sub" font-size="14">2</tspan></text>
+<path d="M193 175H217L205 198ZM205 198V221H153" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M399 175H423L411 198ZM411 198V221H463" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="174" y="206.08" class="math" font-size="19" fill="var(--ink)" text-anchor="middle">x<tspan baseline-shift="sub" font-size="14">2</tspan></text>
+<text x="533" y="205.76" class="math" font-size="18" fill="var(--ink)" text-anchor="start">y<tspan baseline-shift="sub" font-size="14">2</tspan> = H<tspan baseline-shift="sub" font-size="14">1,2</tspan>(x<tspan baseline-shift="sub" font-size="14">1</tspan>) + H<tspan baseline-shift="sub" font-size="14">2,2</tspan>(x<tspan baseline-shift="sub" font-size="14">2</tspan>)</text>
+<path d="M223 52L384 52" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12ink)"/>
+<text x="308" y="34.76" class="math" font-size="18" fill="var(--ink)" text-anchor="middle">H<tspan baseline-shift="sub" font-size="14">1,1</tspan> ( )</text>
+<path d="M223.19 70.01L386.03 164.47" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M223.19 168.99L386.03 74.53" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12purple)"/>
+<path d="M223 187L384 187" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12ink)"/>
+<text x="308" y="217.76" class="math" font-size="18" fill="var(--ink)" text-anchor="middle">H<tspan baseline-shift="sub" font-size="14">2,2</tspan> ( )</text>
+<text x="229" y="109.76" class="math" font-size="18" fill="var(--blue)" text-anchor="middle">H<tspan baseline-shift="sub" font-size="14">1,2</tspan> ( )</text>
+<text x="229" y="137.76" class="math" font-size="18" fill="var(--purple)" text-anchor="middle">H<tspan baseline-shift="sub" font-size="14">2,1</tspan> ( )</text>
+</g>
+</svg>

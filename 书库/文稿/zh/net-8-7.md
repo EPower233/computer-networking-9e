@@ -32,7 +32,7 @@ IP 安全协议通常称为 IPsec，它在网络层提供安全保障。IPsec �
 
 <a id="b7"></a>
 
-![Figure 8.27: Virtual private network (VPN)](../../assets/net/pdf27486.jpg)
+![图 8.27 · 虚拟专用网（VPN） — 总部、分支机构和旅馆中销售人员之间传送的数据报。](../../assets/net/drawings/fig-8-27-zh.svg)
 
 <a id="b6"></a>
 
@@ -100,7 +100,7 @@ IPsec 数据报在成对的网络实体之间传送，例如两台主机之间�
 
 <a id="b24"></a>
 
-![Figure 8.28: Security association (SA) from R1 to R2](../../assets/net/pdf27586.jpg)
+![图 8.28 · 从 R1 到 R2 的安全关联（SA） — 总部的 R1 和分支机构的 R2 通过因特网相连。](../../assets/net/drawings/fig-8-28-zh.svg)
 
 <a id="b23"></a>
 
@@ -152,7 +152,7 @@ IPsec 数据报的分组格式如[图 8.29](net-8-7.md#b37)所示。你也许觉
 
 <a id="b37"></a>
 
-![Figure 8.29: IPsec datagram format](../../assets/net/pdf27645.jpg)
+![图 8.29 · IPsec 数据报格式 — 数据报下方展开 ESP 首部和尾部，括线标出认证与加密范围。](../../assets/net/drawings/fig-8-29-zh.svg)
 
 <a id="b36"></a>
 

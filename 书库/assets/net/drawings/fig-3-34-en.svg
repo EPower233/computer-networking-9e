@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="702" height="746" viewBox="0 0 702 746" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Figure 3.34 · Segment 100 is not retransmitted</title>
+<desc id="desc">A sends 8 bytes at sequence 92 and 20 at sequence 100. Both acknowledgments are delayed. A retransmits only segment 92. ACK=100 and ACK=120 arrive before the second timeout. B sends another ACK=120 for the duplicate.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",monospace}</style>
+<defs><marker id="m12edge" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--edge)"/></marker><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker></defs>
+<text x="191" y="32.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">Host A</text>
+<g transform="translate(191 49)" aria-hidden="true">
+<path d="M-6 32H6L8 42H-8Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-29" y="0" width="58" height="35" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.6"/>
+<rect x="-24" y="5" width="48" height="24" rx="1.8" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.2"/>
+<path d="M-18 12L-13 16L-18 20M-9 20H-1" fill="none" stroke="var(--teal)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-24 42H24L31 52H-31Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-19 47L-11 47" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-7 47L7 47" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11 47L19 47" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M191 113L191 687" fill="none" stroke="var(--edge)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" marker-end="url(#m12edge)"/>
+<text x="191" y="727.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--sub)">Time</text>
+<text x="642" y="32.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">Host B</text>
+<g transform="translate(642 49)" aria-hidden="true">
+<path d="M-6 32H6L8 42H-8Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-29" y="0" width="58" height="35" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.6"/>
+<rect x="-24" y="5" width="48" height="24" rx="1.8" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.2"/>
+<path d="M-18 12L-13 16L-18 20M-9 20H-1" fill="none" stroke="var(--teal)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-24 42H24L31 52H-31Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-19 47L-11 47" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-7 47L7 47" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11 47L19 47" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M642 113L642 687" fill="none" stroke="var(--edge)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" marker-end="url(#m12edge)"/>
+<text x="642" y="727.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--sub)">Time</text>
+<path d="M184 142H169V396H184M169 269h-12" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="146" y="262.61" text-anchor="end" font-size="16.5" font-weight="500" fill="var(--sub)">seq=92</text>
+<text x="146" y="286.61" text-anchor="end" font-size="16.5" font-weight="500" fill="var(--sub)">timeout interval</text>
+<path d="M184 404H169V626H184M169 515h-12" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="146" y="508.61" text-anchor="end" font-size="16.5" font-weight="500" fill="var(--sub)">seq=92</text>
+<text x="146" y="532.61" text-anchor="end" font-size="16.5" font-weight="500" fill="var(--sub)">timeout interval</text>
+<g data-direction="AB">
+<path d="M195.92 142.92L628.24 223.44" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="419.98" y="171.44" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)" class="mono" transform="rotate(10.551 419.98 165.32)">Seq=92, 8 bytes data</text>
+</g>
+<g data-direction="AB">
+<path d="M195.92 205.92L628.24 286.44" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="388.41" y="228.56" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)" class="mono" transform="rotate(10.551 388.41 222.44)">Seq=100, 20 bytes data</text>
+</g>
+<g data-direction="BA">
+<path d="M637.67 254.5L203.12 505.99" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="452.08" y="346.08" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)" class="mono" transform="rotate(-30.059 452.08 339.96)">ACK=100</text>
+</g>
+<g data-direction="BA">
+<path d="M637.67 318.5L203.12 569.99" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="492.67" y="386.59" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)" class="mono" transform="rotate(-30.059 492.67 380.47)">ACK=120</text>
+</g>
+<g data-direction="AB">
+<path d="M195.8 401.41L628.57 529.04" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="496.53" y="517.07" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)" class="mono" transform="rotate(16.431 496.53 510.95)">Seq=92, 8 bytes data</text>
+</g>
+<g data-direction="BA">
+<path d="M637.16 556.24L204.57 666.54" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="389.26" y="605.96" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)" class="mono" transform="rotate(-14.305 389.26 599.84)">ACK=120</text>
+</g>
+</svg>

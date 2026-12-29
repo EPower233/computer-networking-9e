@@ -12,7 +12,7 @@ Let’s begin with some important terminology. We’ll find it convenient in thi
 
 <a id="b2"></a>
 
-![Figure 6.1: Six link-layer hops between wireless host and server](../../assets/net/pdf17887.jpg)
+![Figure 6.1 · Six link-layer hops from a wireless host to a server — At the bottom, six blue double arrows connect a wireless laptop, WiFi access point, switch, two routers, another switch and server in the corporate network.](../../assets/net/drawings/fig-6-1-en.svg)
 
 <a id="b1"></a>
 
@@ -64,7 +64,7 @@ Before diving into our detailed study of the link layer, let’s conclude this i
 
 <a id="b14"></a>
 
-![Figure 6.2: Network adapter: Its relationship to other host components and to protocol stack functionality](../../assets/net/pdf17963.jpg)
+![Figure 6.2 · The network adapter, host and protocol stack — The motherboard bus connects the CPU and memory to the adapter. The CPU and adapter share link-layer work. The adapter also performs physical transmission.](../../assets/net/drawings/fig-6-2-en.svg)
 
 <a id="b13"></a>
 

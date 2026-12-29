@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="756" height="238" viewBox="0 0 756 238" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">图 5.13：一个简单的 BGP 策略应用场景</title>
+<desc id="desc">提供商 A、B、C 两两互联。客户 W 接入 A，客户 X 同时接入 B 与 C，客户 Y 接入 C。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<path d="M46 120L164 120" fill="none" stroke="var(--ink)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M164 120L312 59" fill="none" stroke="var(--ink)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M164 120L312 178" fill="none" stroke="var(--ink)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M312 59L312 178" fill="none" stroke="var(--ink)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M312 59L448 96" fill="none" stroke="var(--ink)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M312 178L448 96" fill="none" stroke="var(--ink)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M312 178L448 198" fill="none" stroke="var(--ink)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(46 120) scale(0.483333 0.52381)">
+<path d="M-49 5C-68 -9 -48 -31 -30 -29Q-18 -48 4 -38C21 -48 46 -33 47 -20C69 -12 56 17 46 18Q36 43 13 39C3 49 -22 42 -28 34Q-57 34 -49 5Z" fill="var(--azure)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="46" y="126.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">W</text>
+<g transform="translate(164 120) scale(1.01667 1.02381)">
+<path d="M-49 5C-68 -9 -48 -31 -30 -29Q-18 -48 4 -38C21 -48 46 -33 47 -20C69 -12 56 17 46 18Q36 43 13 39C3 49 -22 42 -28 34Q-57 34 -49 5Z" fill="var(--azure)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="164" y="126.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">A</text>
+<g transform="translate(312 59) scale(1.01667 1.02381)">
+<path d="M-49 5C-68 -9 -48 -31 -30 -29Q-18 -48 4 -38C21 -48 46 -33 47 -20C69 -12 56 17 46 18Q36 43 13 39C3 49 -22 42 -28 34Q-57 34 -49 5Z" fill="var(--azure)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="312" y="65.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">B</text>
+<g transform="translate(312 178) scale(1.01667 1.02381)">
+<path d="M-49 5C-68 -9 -48 -31 -30 -29Q-18 -48 4 -38C21 -48 46 -33 47 -20C69 -12 56 17 46 18Q36 43 13 39C3 49 -22 42 -28 34Q-57 34 -49 5Z" fill="var(--azure)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="312" y="184.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">C</text>
+<g transform="translate(448 96) scale(0.483333 0.52381)">
+<path d="M-49 5C-68 -9 -48 -31 -30 -29Q-18 -48 4 -38C21 -48 46 -33 47 -20C69 -12 56 17 46 18Q36 43 13 39C3 49 -22 42 -28 34Q-57 34 -49 5Z" fill="var(--azure)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="448" y="102.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">X</text>
+<g transform="translate(448 198) scale(0.483333 0.52381)">
+<path d="M-49 5C-68 -9 -48 -31 -30 -29Q-18 -48 4 -38C21 -48 46 -33 47 -20C69 -12 56 17 46 18Q36 43 13 39C3 49 -22 42 -28 34Q-57 34 -49 5Z" fill="var(--azure)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="448" y="204.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">Y</text>
+<text x="533" y="31.61" text-anchor="middle" font-size="16.5" font-weight="600" fill="var(--sub)">图例</text>
+<g transform="translate(578 94) scale(1.01667 1.02381)">
+<path d="M-49 5C-68 -9 -48 -31 -30 -29Q-18 -48 4 -38C21 -48 46 -33 47 -20C69 -12 56 17 46 18Q36 43 13 39C3 49 -22 42 -28 34Q-57 34 -49 5Z" fill="var(--azure)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="654" y="99.61" text-anchor="start" font-size="16.5" font-weight="500" fill="var(--ink)">提供商网络</text>
+<g transform="translate(578 183) scale(0.483333 0.52381)">
+<path d="M-49 5C-68 -9 -48 -31 -30 -29Q-18 -48 4 -38C21 -48 46 -33 47 -20C69 -12 56 17 46 18Q36 43 13 39C3 49 -22 42 -28 34Q-57 34 -49 5Z" fill="var(--azure)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="654" y="188.61" text-anchor="start" font-size="16.5" font-weight="500" fill="var(--ink)">客户网络</text>
+</svg>

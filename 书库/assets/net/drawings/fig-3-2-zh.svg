@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="384" viewBox="0 0 768 384" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">图 3.2：传输层的多路复用和多路分解</title>
+<desc id="desc">左侧主机上的 P₃ 与中间主机的 P₁ 通信。右侧主机上的 P₄ 与中间主机的 P₂ 通信。每个进程都通过各自的套接字交换数据。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m16blue" markerWidth="16" markerHeight="16" refX="4" refY="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L16 8L0 16L4 8Z" fill="var(--blue)"/></marker></defs>
+<path d="M42 145V238Q42 255 59 255H171M281 145V230M560 145V249" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(108 202) scale(3.05556 1.51111)">
+<path d="M31 80C3 80 0 40 24 34C23 14 50 3 67 17C87 -4 123 5 129 24C149 15 173 31 169 49C187 63 166 86 147 81C141 91 117 91 105 82C87 92 65 90 55 81Q46 88 31 80Z" fill="var(--panel)" stroke="var(--shade)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="19" y="93" width="46" height="31" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="23" y="97" width="38" height="22" rx="2" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<path d="M37 124v6h-10l-3 3h36l-3 -3h-10v-6Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23 137h38l4 6h-46Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M29 140L55 140" fill="none" stroke="var(--edge)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="77" y="18" width="151" height="51" rx="0" fill="var(--mint)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="128" y="49.11" text-anchor="middle" font-size="16.5" font-weight="450" fill="var(--ink)">应用层</text>
+<rect x="77" y="69" width="151" height="38" rx="0" fill="var(--mint)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="128" y="93.61" text-anchor="middle" font-size="16.5" font-weight="650" fill="var(--blue)">传输层</text>
+<rect x="77" y="107" width="151" height="38" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="128" y="131.61" text-anchor="middle" font-size="16.5" font-weight="450" fill="var(--ink)">网络层</text>
+<rect x="77" y="145" width="151" height="38" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="128" y="169.61" text-anchor="middle" font-size="16.5" font-weight="450" fill="var(--ink)">数据链路层</text>
+<rect x="77" y="183" width="151" height="38" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="128" y="207.61" text-anchor="middle" font-size="16.5" font-weight="450" fill="var(--ink)">物理层</text>
+<rect x="77" y="69" width="151" height="38" rx="0" fill="none" stroke="var(--teal)" stroke-width="2.45"/>
+<ellipse cx="201" cy="42" rx="23" ry="14" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="201" y="47" font-size="17" fill="var(--ink)" text-anchor="middle">P<tspan dy="4" font-size="14">3</tspan></text>
+<rect x="185" y="60" width="32" height="18" rx="1" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.6"/>
+<rect x="258" y="93" width="46" height="31" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="262" y="97" width="38" height="22" rx="2" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<path d="M276 124v6h-10l-3 3h36l-3 -3h-10v-6Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M262 137h38l4 6h-46Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M268 140L294 140" fill="none" stroke="var(--edge)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="316" y="18" width="210" height="51" rx="0" fill="var(--mint)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="421" y="49.11" text-anchor="middle" font-size="16.5" font-weight="450" fill="var(--ink)">应用层</text>
+<rect x="316" y="69" width="210" height="38" rx="0" fill="var(--mint)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="421" y="93.61" text-anchor="middle" font-size="16.5" font-weight="650" fill="var(--blue)">传输层</text>
+<rect x="316" y="107" width="210" height="38" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="421" y="131.61" text-anchor="middle" font-size="16.5" font-weight="450" fill="var(--ink)">网络层</text>
+<rect x="316" y="145" width="210" height="38" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="421" y="169.61" text-anchor="middle" font-size="16.5" font-weight="450" fill="var(--ink)">数据链路层</text>
+<rect x="316" y="183" width="210" height="38" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="421" y="207.61" text-anchor="middle" font-size="16.5" font-weight="450" fill="var(--ink)">物理层</text>
+<rect x="316" y="69" width="210" height="38" rx="0" fill="none" stroke="var(--teal)" stroke-width="2.45"/>
+<ellipse cx="342" cy="42" rx="23" ry="14" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="342" y="47" font-size="17" fill="var(--ink)" text-anchor="middle">P<tspan dy="4" font-size="14">1</tspan></text>
+<rect x="326" y="60" width="32" height="18" rx="1" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.6"/>
+<ellipse cx="500" cy="42" rx="23" ry="14" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="500" y="47" font-size="17" fill="var(--ink)" text-anchor="middle">P<tspan dy="4" font-size="14">2</tspan></text>
+<rect x="484" y="60" width="32" height="18" rx="1" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.6"/>
+<rect x="538" y="93" width="46" height="31" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="542" y="97" width="38" height="22" rx="2" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<path d="M556 124v6h-10l-3 3h36l-3 -3h-10v-6Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M542 137h38l4 6h-46Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M548 140L574 140" fill="none" stroke="var(--edge)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="596" y="18" width="151" height="51" rx="0" fill="var(--mint)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="696" y="49.11" text-anchor="middle" font-size="16.5" font-weight="450" fill="var(--ink)">应用层</text>
+<rect x="596" y="69" width="151" height="38" rx="0" fill="var(--mint)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="696" y="93.61" text-anchor="middle" font-size="16.5" font-weight="650" fill="var(--blue)">传输层</text>
+<rect x="596" y="107" width="151" height="38" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="696" y="131.61" text-anchor="middle" font-size="16.5" font-weight="450" fill="var(--ink)">网络层</text>
+<rect x="596" y="145" width="151" height="38" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="696" y="169.61" text-anchor="middle" font-size="16.5" font-weight="450" fill="var(--ink)">数据链路层</text>
+<rect x="596" y="183" width="151" height="38" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="696" y="207.61" text-anchor="middle" font-size="16.5" font-weight="450" fill="var(--ink)">物理层</text>
+<rect x="596" y="69" width="151" height="38" rx="0" fill="none" stroke="var(--teal)" stroke-width="2.45"/>
+<ellipse cx="623" cy="42" rx="23" ry="14" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="623" y="47" font-size="17" fill="var(--ink)" text-anchor="middle">P<tspan dy="4" font-size="14">4</tspan></text>
+<rect x="607" y="60" width="32" height="18" rx="1" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.6"/>
+<path d="M201 75V275Q201 303 229 303H314Q342 303 342 275V75" fill="none" stroke="var(--blue)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)" marker-start="url(#m16blue)"/>
+<path d="M500 75V275Q500 303 528 303H595Q623 303 623 275V75" fill="none" stroke="var(--blue)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)" marker-start="url(#m16blue)"/>
+<text x="240" y="360.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--sub)">图例</text>
+<ellipse cx="307" cy="355" rx="23" ry="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="344" y="360.44" text-anchor="start" font-size="16" font-weight="450" fill="var(--ink)">进程</text>
+<rect x="441" y="346" width="32" height="18" rx="1" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="487" y="360.44" text-anchor="start" font-size="16" font-weight="450" fill="var(--ink)">套接字</text>
+</svg>

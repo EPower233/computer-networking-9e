@@ -16,7 +16,7 @@ A transport-layer protocol provides for <strong>logical communication</strong> b
 
 <a id="b3"></a>
 
-![Figure 3.1: The transport layer provides logical rather than physical communication between application processes](../../assets/net/pdf6989.jpg)
+![Figure 3.1 · Logical communication at the transport layer — The home laptop and the enterprise server communicate logically through their transport layers. Each of the five routers on the path has only the network, link and physical layers.](../../assets/net/drawings/fig-3-1-en.svg)
 
 <a id="b2"></a>
 

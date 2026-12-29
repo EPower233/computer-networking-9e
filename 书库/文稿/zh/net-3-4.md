@@ -24,7 +24,7 @@
 
 <a id="b5"></a>
 
-![Figure 3.8: Reliable data transfer: Service model and service implementation](../../assets/net/pdf7679.jpg)
+![图 3.8 · 可靠数据传输的服务模型与服务实现 — 左图的可靠信道把数据从发送进程送到接收进程。右图展示传输层两端的可靠数据传输协议如何通过不可靠信道交换分组并向上交付数据。](../../assets/net/drawings/fig-3-8-zh.svg)
 
 <a id="b4"></a>
 
@@ -316,7 +316,7 @@ rdt3.0 · 状态转移
 
 <a id="b55"></a>
 
-![Figure 3.16: Operation of rdt3.0, the alternating-bit protocol](../../assets/net/pdf8119.jpg)
+![图 3.16 · 交替比特协议 rdt3.0 的运行过程 — 依次显示无丢失、分组 1 丢失、ACK1 丢失和过早超时。接收方识别重复分组，发送方忽略重复确认。](../../assets/net/drawings/fig-3-16-zh.svg)
 
 <a id="b54"></a>
 
@@ -348,7 +348,7 @@ $$
 
 <a id="b62"></a>
 
-![Figure 3.17: Stop-and-wait versus pipelined protocol](../../assets/net/pdf8156.jpg)
+![图 3.17 · 停等协议与流水线协议的比较 — 美国东西海岸的两台主机之间，停等协议同一时间只有一个数据分组在途。流水线协议允许多个数据分组和反向传输的确认分组同时在途。](../../assets/net/drawings/fig-3-17-zh.svg)
 
 <a id="b61"></a>
 
@@ -368,7 +368,7 @@ $$
 
 <a id="b66"></a>
 
-![Figure 3.18: Stop-and-wait and pipelined sending](../../assets/net/pdf8181.jpg)
+![图 3.18 · 停等发送和流水线发送 — 一个分组的发送时间是 L/R。首个 ACK 在 RTT + L/R 时到达发送方。在此之前，流水线方式已连续发送三个分组，停等方式只发了一个。](../../assets/net/drawings/fig-3-18-zh.svg)
 
 <a id="b65"></a>
 
@@ -410,7 +410,7 @@ $$
 
 <a id="b76"></a>
 
-![Figure 3.19: Sender’s view of sequence numbers in Go-Back-N](../../assets/net/pdf8244.jpg)
+![图 3.19 · 回退 N 步协议中发送方所看到的序号 — 发送窗口从 base 开始，覆盖 N 个序号。nextseqnum 是窗口内下一个可用的序号。](../../assets/net/drawings/fig-3-19-zh.svg)
 
 <a id="b75"></a>
 
@@ -502,7 +502,7 @@ GBN 接收方的操作也很简单。如果正确收到序号为 $n$ 的分组�
 
 <a id="b92"></a>
 
-![Figure 3.22: Go-Back-N in operation](../../assets/net/pdf8381.jpg)
+![图 3.22 · 回退 N 步协议的运行过程 — 分组 2 丢失。接收方丢弃失序到达的分组 3、4 和 5，并重复发送 ACK1。分组 2 超时，发送方重传分组 2 至 5。](../../assets/net/drawings/fig-3-22-zh.svg)
 
 <a id="b91"></a>
 
@@ -530,7 +530,7 @@ GBN 接收方的操作也很简单。如果正确收到序号为 $n$ 的分组�
 
 <a id="b99"></a>
 
-![Figure 3.23: Selective-repeat (SR) sender and receiver views of sequence-number space](../../assets/net/pdf8427.jpg)
+![图 3.23 · 选择重传的发送窗口和接收窗口 — 两个窗口的大小都是 N。虚线对应接收窗口的起点。接收方仍在等待这个分组，后续三个分组已缓存并确认。](../../assets/net/drawings/fig-3-23-zh.svg)
 
 <a id="b98"></a>
 
@@ -574,7 +574,7 @@ GBN 接收方的操作也很简单。如果正确收到序号为 $n$ 的分组�
 
 <a id="b110"></a>
 
-![Figure 3.26: SR operation](../../assets/net/pdf8465.jpg)
+![图 3.26 · 选择重传协议的运行过程 — 阴影表示大小为 4 的窗口。分组 2 丢失后，接收方缓存并确认分组 3、4 和 5。发送方只重传分组 2，接收方随后按序交付分组 2 至 5。](../../assets/net/drawings/fig-3-26-zh.svg)
 
 <a id="b109"></a>
 

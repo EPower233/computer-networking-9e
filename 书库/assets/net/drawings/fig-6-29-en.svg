@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="487" viewBox="0 0 768 487" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">MPLS-enhanced forwarding</title>
+<desc id="desc">Four tables give the incoming label, outgoing label, destination and outgoing interface. R4 reaches R3 on interface 0 and R2 on interface 1. R3 reaches D on interface 0 and R1 on interface 1.</desc>
+<style>svg{--violet:#c5bde5;--orange:#f9ac70;--screen:#d9eabf;--chip:#b7ace3;--chip2:#87c59b}
+@media(prefers-color-scheme:dark){svg{--violet:#4d4077;--orange:#84411e;--screen:#496552;--chip:#756396;--chip2:#32755c}}svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<path d="M91 151h296L247 239Z" fill="var(--shade)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".72"/>
+<rect x="91" y="13" width="296" height="55" rx="0" fill="var(--lemon)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="91" y="68" width="296" height="83" rx="0" fill="var(--rose)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="125" y="35.31" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">in</text>
+<text x="125" y="57.25" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">label</text>
+<path d="M159 13L159 151" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="193" y="35.31" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">out</text>
+<text x="193" y="57.25" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">label</text>
+<text x="193" y="91.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">10</text>
+<text x="193" y="115.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">12</text>
+<text x="193" y="139.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">8</text>
+<path d="M227 13L227 151" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="261" y="46.28" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">dest</text>
+<text x="261" y="91.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">A</text>
+<text x="261" y="115.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">D</text>
+<text x="261" y="139.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">A</text>
+<path d="M295 13L295 151" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="341" y="35.31" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">out</text>
+<text x="341" y="57.25" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">interface</text>
+<text x="341" y="91.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">0</text>
+<text x="341" y="115.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">0</text>
+<text x="341" y="139.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">1</text>
+<path d="M427 127h296L400 228Z" fill="var(--shade)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".72"/>
+<rect x="427" y="13" width="296" height="55" rx="0" fill="var(--lemon)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="427" y="68" width="296" height="59" rx="0" fill="var(--rose)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="461" y="35.31" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">in</text>
+<text x="461" y="57.25" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">label</text>
+<text x="461" y="91.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">10</text>
+<text x="461" y="115.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">12</text>
+<path d="M495 13L495 127" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="529" y="35.31" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">out</text>
+<text x="529" y="57.25" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">label</text>
+<text x="529" y="91.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">6</text>
+<text x="529" y="115.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">9</text>
+<path d="M563 13L563 127" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="597" y="46.28" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">dest</text>
+<text x="597" y="91.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">A</text>
+<text x="597" y="115.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">D</text>
+<path d="M631 13L631 127" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="677" y="35.31" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">out</text>
+<text x="677" y="57.25" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">interface</text>
+<text x="677" y="91.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">1</text>
+<text x="677" y="115.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">0</text>
+<path d="M13 383h296L323 331Z" fill="var(--shade)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".72"/>
+<rect x="13" y="383" width="296" height="55" rx="0" fill="var(--lemon)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="13" y="438" width="296" height="35" rx="0" fill="var(--rose)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="47" y="405.31" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">in</text>
+<text x="47" y="427.25" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">label</text>
+<text x="47" y="461.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">8</text>
+<path d="M81 383L81 473" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="115" y="405.31" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">out</text>
+<text x="115" y="427.25" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">label</text>
+<text x="115" y="461.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">6</text>
+<path d="M149 383L149 473" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="183" y="416.28" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">dest</text>
+<text x="183" y="461.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">A</text>
+<path d="M217 383L217 473" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="263" y="405.31" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">out</text>
+<text x="263" y="427.25" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">interface</text>
+<text x="263" y="461.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">0</text>
+<path d="M459 383h296L486 331Z" fill="var(--shade)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity=".72"/>
+<rect x="459" y="383" width="296" height="55" rx="0" fill="var(--lemon)" stroke="var(--sub)" stroke-width="1.4"/>
+<rect x="459" y="438" width="296" height="35" rx="0" fill="var(--rose)" stroke="var(--sub)" stroke-width="1.4"/>
+<text x="493" y="405.31" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">in</text>
+<text x="493" y="427.25" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">label</text>
+<text x="493" y="461.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">6</text>
+<path d="M527 383L527 473" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="561" y="405.31" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">out</text>
+<text x="561" y="427.25" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">label</text>
+<text x="561" y="461.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">–</text>
+<path d="M595 383L595 473" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="629" y="416.28" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">dest</text>
+<text x="629" y="461.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">A</text>
+<path d="M663 383L663 473" fill="none" stroke="var(--sub)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="709" y="405.31" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">out</text>
+<text x="709" y="427.25" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">interface</text>
+<text x="709" y="461.78" text-anchor="middle" font-size="17" font-weight="400" fill="var(--ink)">0</text>
+<path d="M96 197L247 239" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M96 286L247 239" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M247 239L410 239" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M247 239L323 331" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M410 239L486 331" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M323 331L486 331" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M410 239L517 239" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="530" y="245.46" text-anchor="middle" font-size="19" font-weight="400" fill="var(--ink)">D</text>
+<path d="M486 331L584 331" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="597" y="337.46" text-anchor="middle" font-size="19" font-weight="400" fill="var(--ink)">A</text>
+<g transform="translate(96 197) rotate(0) scale(1)">
+<path d="M-29 -4V5A29 12 0 0 0 29 5V-4Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="-4" rx="29" ry="12" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.3"/>
+<g transform="translate(0 -4) rotate(0) scale(1)">
+<g opacity=".6">
+<path d="M0 0L15 5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 5L17 5.8L14 1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-15 5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-10 5L-17 5.8L-14 1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L15 -5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 -5L17 -5.8L14 -1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-15 -5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-10 -5L-17 -5.8L-14 -1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</g>
+<text x="96" y="236.12" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">R6</text>
+<g transform="translate(96 286) rotate(0) scale(1)">
+<path d="M-29 -4V5A29 12 0 0 0 29 5V-4Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="-4" rx="29" ry="12" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.3"/>
+<g transform="translate(0 -4) rotate(0) scale(1)">
+<g opacity=".6">
+<path d="M0 0L15 5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 5L17 5.8L14 1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-15 5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-10 5L-17 5.8L-14 1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L15 -5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 -5L17 -5.8L14 -1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-15 -5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-10 -5L-17 -5.8L-14 -1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</g>
+<text x="96" y="325.12" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">R5</text>
+<g transform="translate(247 239) rotate(0) scale(1)">
+<path d="M-29 -4V5A29 12 0 0 0 29 5V-4Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="-4" rx="29" ry="12" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.3"/>
+<g transform="translate(0 -4) rotate(0) scale(1)">
+<path d="M0 0L15 5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 5L17 5.8L14 1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-15 5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-10 5L-17 5.8L-14 1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L15 -5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 -5L17 -5.8L14 -1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-15 -5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-10 -5L-17 -5.8L-14 -1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="247" y="278.12" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">R4</text>
+<text x="287" y="231.12" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">0</text>
+<text x="284" y="265.12" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">1</text>
+<g transform="translate(410 239) rotate(0) scale(1)">
+<path d="M-29 -4V5A29 12 0 0 0 29 5V-4Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="-4" rx="29" ry="12" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.3"/>
+<g transform="translate(0 -4) rotate(0) scale(1)">
+<path d="M0 0L15 5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 5L17 5.8L14 1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-15 5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-10 5L-17 5.8L-14 1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L15 -5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 -5L17 -5.8L14 -1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-15 -5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-10 -5L-17 -5.8L-14 -1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="410" y="278.12" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">R3</text>
+<text x="450" y="231.12" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">0</text>
+<text x="447" y="265.12" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">1</text>
+<g transform="translate(323 331) rotate(0) scale(1)">
+<path d="M-29 -4V5A29 12 0 0 0 29 5V-4Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="-4" rx="29" ry="12" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.3"/>
+<g transform="translate(0 -4) rotate(0) scale(1)">
+<path d="M0 0L15 5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 5L17 5.8L14 1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-15 5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-10 5L-17 5.8L-14 1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L15 -5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 -5L17 -5.8L14 -1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-15 -5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-10 -5L-17 -5.8L-14 -1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="336" y="370.12" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">R2</text>
+<text x="363" y="323.12" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">0</text>
+<g transform="translate(486 331) rotate(0) scale(1)">
+<path d="M-29 -4V5A29 12 0 0 0 29 5V-4Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="-4" rx="29" ry="12" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.3"/>
+<g transform="translate(0 -4) rotate(0) scale(1)">
+<path d="M0 0L15 5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 5L17 5.8L14 1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-15 5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-10 5L-17 5.8L-14 1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L15 -5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 -5L17 -5.8L14 -1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0L-15 -5" fill="none" stroke="var(--blue)" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-10 -5L-17 -5.8L-14 -1.5Z" fill="var(--blue)" stroke="var(--blue)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="450" y="370.12" text-anchor="middle" font-size="18" font-weight="500" fill="var(--ink)">R1</text>
+<text x="526" y="323.12" text-anchor="middle" font-size="18" font-weight="400" fill="var(--ink)">0</text>
+</svg>

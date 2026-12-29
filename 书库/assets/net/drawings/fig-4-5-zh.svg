@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="202" viewBox="0 0 760 202" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">输入端口处理</title>
+<desc id="desc">分组经线路端接和链路层解封装，再经查找、转发和排队，进入交换结构。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker></defs>
+<rect x="40" y="18" width="590" height="166" rx="7" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<path d="M652 18H742L731 48L740 82L734 101L738 121L734 161L742 184H652Z" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="692" y="95.81" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">交换</text>
+<text x="692" y="117.75" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">结构</text>
+<g data-label="1">
+<rect x="62" y="62" width="118" height="78" rx="7" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="121" y="106.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">线路端接</text>
+</g>
+<g data-label="1">
+<rect x="214" y="42" width="180" height="118" rx="7" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="304" y="95.81" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">数据链路处理</text>
+<text x="304" y="117.75" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">（协议、解封装）</text>
+</g>
+<rect x="428" y="42" width="180" height="118" rx="6" fill="var(--lemon)" stroke="var(--edge)" stroke-width="1.45"/>
+<text x="518" y="82.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">查找、转发、排队</text>
+<path d="M461 109h4l11 9v20h-4l-11 -9Z" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M461 109l11 9v20l-11 -9Z" fill="var(--purple)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".72"/>
+<path d="M472 118L476 118" fill="none" stroke="var(--purple)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M470 109h4l11 9v20h-4l-11 -9Z" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M470 109l11 9v20l-11 -9Z" fill="var(--purple)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".72"/>
+<path d="M481 118L485 118" fill="none" stroke="var(--purple)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M479 109h4l11 9v20h-4l-11 -9Z" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M479 109l11 9v20l-11 -9Z" fill="var(--purple)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".72"/>
+<path d="M490 118L494 118" fill="none" stroke="var(--purple)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M488 109h4l11 9v20h-4l-11 -9Z" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M488 109l11 9v20l-11 -9Z" fill="var(--purple)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".72"/>
+<path d="M499 118L503 118" fill="none" stroke="var(--purple)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M497 109h4l11 9v20h-4l-11 -9Z" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M497 109l11 9v20l-11 -9Z" fill="var(--purple)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".72"/>
+<path d="M508 118L512 118" fill="none" stroke="var(--purple)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M506 109h4l11 9v20h-4l-11 -9Z" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M506 109l11 9v20l-11 -9Z" fill="var(--purple)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".72"/>
+<path d="M517 118L521 118" fill="none" stroke="var(--purple)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M515 109h4l11 9v20h-4l-11 -9Z" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M515 109l11 9v20l-11 -9Z" fill="var(--purple)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".72"/>
+<path d="M526 118L530 118" fill="none" stroke="var(--purple)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M524 109h4l11 9v20h-4l-11 -9Z" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M524 109l11 9v20l-11 -9Z" fill="var(--purple)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".72"/>
+<path d="M535 118L539 118" fill="none" stroke="var(--purple)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M533 109h4l11 9v20h-4l-11 -9Z" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M533 109l11 9v20l-11 -9Z" fill="var(--purple)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".72"/>
+<path d="M544 118L548 118" fill="none" stroke="var(--purple)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M542 109h4l11 9v20h-4l-11 -9Z" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M542 109l11 9v20l-11 -9Z" fill="var(--purple)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".72"/>
+<path d="M553 118L557 118" fill="none" stroke="var(--purple)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M551 109h4l11 9v20h-4l-11 -9Z" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M551 109l11 9v20l-11 -9Z" fill="var(--purple)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".72"/>
+<path d="M562 118L566 118" fill="none" stroke="var(--purple)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560 109h4l11 9v20h-4l-11 -9Z" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560 109l11 9v20l-11 -9Z" fill="var(--purple)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".72"/>
+<path d="M571 118L575 118" fill="none" stroke="var(--purple)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 101L48 101" fill="none" stroke="var(--blue)" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M185 101L200 101" fill="none" stroke="var(--blue)" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M399 101L414 101" fill="none" stroke="var(--blue)" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M613 101L638 101" fill="none" stroke="var(--blue)" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+</svg>

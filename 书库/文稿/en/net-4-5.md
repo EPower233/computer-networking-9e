@@ -28,7 +28,7 @@ By now, we’re well acquainted with the five-layer Internet protocol stack that
 
 <a id="b6"></a>
 
-![Figure 4.31: The narrow-waisted Internet hourglass](../../assets/net/pdf14202.jpg)
+![Figure 4.31 · The narrow-waisted Internet hourglass — IP at the waist connects many applications and transports to diverse link protocols and physical media.](../../assets/net/drawings/fig-4-31-en.svg)
 
 <a id="b5"></a>
 

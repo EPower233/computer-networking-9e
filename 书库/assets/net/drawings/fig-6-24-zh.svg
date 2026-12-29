@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="832" height="370" viewBox="0 0 832 370" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">交换机、路由器和主机中的分组处理</title>
+<desc id="desc">两端主机处理五层。蓝线在交换机内上升到链路层，在路由器内上升到网络层。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<path d="M100 80L311 169H521L732 80" fill="none" stroke="var(--ink)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M77 108L18 150H182L123 108Z" fill="var(--shade)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".72"/>
+<rect x="18" y="150" width="164" height="40" rx="0" fill="var(--mint)" stroke="var(--edge)" stroke-width="1.3"/>
+<text x="92" y="175.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">应用层</text>
+<rect x="18" y="190" width="164" height="40" rx="0" fill="var(--mint)" stroke="var(--edge)" stroke-width="1.3"/>
+<text x="92" y="215.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">运输层</text>
+<rect x="18" y="230" width="164" height="40" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.3"/>
+<text x="92" y="255.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">网络层</text>
+<rect x="18" y="270" width="164" height="40" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.3"/>
+<text x="92" y="295.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">链路层</text>
+<rect x="18" y="310" width="164" height="40" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.3"/>
+<text x="92" y="335.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">物理层</text>
+<g transform="translate(100 80) scale(0.86)">
+<path d="M-10 14h20l3 10h-26Z" fill="var(--shade)" stroke="var(--edge)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-30" y="-37" width="60" height="53" rx="5" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.6"/>
+<rect x="-26" y="-33" width="52" height="44" rx="2" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.2"/>
+<path d="M-27 24H27L34 37H-34Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-23 28L23 28" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-23 32L23 32" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="100" y="31.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">主机</text>
+<path d="M288 182L229 270H393L334 182Z" fill="var(--shade)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".72"/>
+<rect x="229" y="270" width="164" height="40" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.3"/>
+<text x="311" y="299.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">链路层</text>
+<rect x="229" y="310" width="164" height="40" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.3"/>
+<text x="311" y="335.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">物理层</text>
+<path d="M280 173L284 151H338L342 173Z" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="280" y="173" width="62" height="13" rx="0" fill="var(--shade)" stroke="var(--edge)" stroke-width="1.4"/>
+<path d="M295 156L327 168" fill="none" stroke="var(--blue)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M295 168L327 156" fill="none" stroke="var(--blue)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="311" y="133.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">交换机</text>
+<path d="M498 182L439 230H603L544 182Z" fill="var(--shade)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".72"/>
+<rect x="439" y="230" width="164" height="40" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.3"/>
+<text x="521" y="259.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">网络层</text>
+<rect x="439" y="270" width="164" height="40" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.3"/>
+<text x="521" y="295.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">链路层</text>
+<rect x="439" y="310" width="164" height="40" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.3"/>
+<text x="521" y="335.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">物理层</text>
+<g transform="translate(521 169) scale(1)">
+<path d="M-30 -4v9a30 12 0 0 0 60 0V-4Z" fill="var(--shade)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="-4" rx="30" ry="12" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.4"/>
+<path d="M-14 -10L14 2" fill="none" stroke="var(--blue)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-14 2L14 -10" fill="none" stroke="var(--blue)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="521" y="133.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">路由器</text>
+<path d="M709 108L650 150H814L755 108Z" fill="var(--shade)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill-opacity=".72"/>
+<rect x="650" y="150" width="164" height="40" rx="0" fill="var(--mint)" stroke="var(--edge)" stroke-width="1.3"/>
+<text x="740" y="175.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">应用层</text>
+<rect x="650" y="190" width="164" height="40" rx="0" fill="var(--mint)" stroke="var(--edge)" stroke-width="1.3"/>
+<text x="740" y="215.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">运输层</text>
+<rect x="650" y="230" width="164" height="40" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.3"/>
+<text x="740" y="255.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">网络层</text>
+<rect x="650" y="270" width="164" height="40" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.3"/>
+<text x="740" y="295.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">链路层</text>
+<rect x="650" y="310" width="164" height="40" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.3"/>
+<text x="740" y="335.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">物理层</text>
+<g transform="translate(732 80) scale(0.86)">
+<path d="M-10 14h20l3 10h-26Z" fill="var(--shade)" stroke="var(--edge)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-30" y="-37" width="60" height="53" rx="5" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.6"/>
+<rect x="-26" y="-33" width="52" height="44" rx="2" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.2"/>
+<path d="M-27 24H27L34 37H-34Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-23 28L23 28" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-23 32L23 32" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="732" y="31.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">主机</text>
+<path d="M163 170V315Q163 330 178 330H233Q248 330 248 315V291Q248 276 263 276H359Q374 276 374 291V315Q374 330 389 330H443Q458 330 458 315V251Q458 236 473 236H569Q584 236 584 251V315Q584 330 599 330H654Q669 330 669 315V170" fill="none" stroke="var(--blue)" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

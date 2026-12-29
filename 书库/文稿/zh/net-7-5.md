@@ -106,7 +106,7 @@
 
 <a id="b22"></a>
 
-![Figure 7.44: WiFi: handover within the ESS](../../assets/net/pdf24459.jpg)
+![图 7.44 · WiFi：ESS 内的切换 — BSS₂ 和 BSS₃ 通过交换机 S₂ 构成一个 ESS，设备从 AP₂ 移向 AP₃。AP₁ 通过另一台交换机 S₁ 连接路由器 R₁。](../../assets/net/drawings/fig-7-44-zh.svg)
 
 <a id="b21"></a>
 
@@ -138,7 +138,7 @@
 
 <a id="b30"></a>
 
-![Figure 7.45: Device handover: RAN and Core actions](../../assets/net/pdf24515.jpg)
+![图 7.45 · 设备切换过程中 RAN 和核心网的操作 — 设备数据起初经过源基站。切换期间，目标基站缓存源基站转发的数据。路径切换并传送结束标记后，设备经目标基站收发数据。](../../assets/net/drawings/fig-7-45-zh.svg)
 
 <a id="b29"></a>
 

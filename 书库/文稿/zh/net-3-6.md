@@ -32,7 +32,7 @@
 
 <a id="b7"></a>
 
-![Figure 3.41: Congestion scenario 1: Two connections sharing a single hop with infinite buffers](../../assets/net/pdf9704.jpg)
+![图 3.41 · 两条连接共享一跳，缓冲区容量无限 — 从主机 A 到 D 和从主机 B 到 C 的两条连接共享一条输出链路。路由器的缓冲区容量无限。](../../assets/net/drawings/fig-3-41-zh.svg)
 
 <a id="b6"></a>
 
@@ -72,7 +72,7 @@
 
 <a id="b16"></a>
 
-![Figure 3.43: Scenario 2: Two hosts (with retransmissions) and a router with finite buffers](../../assets/net/pdf9784.jpg)
+![图 3.43 · 两条连接共享一跳，缓冲区容量有限 — 从主机 A 到 D 和从主机 B 到 C 的两条连接共享一条输出链路。发送负载包括原始数据和重传数据。](../../assets/net/drawings/fig-3-43-zh.svg)
 
 <a id="b15"></a>
 
@@ -86,7 +86,7 @@
 
 <a id="b19"></a>
 
-![Figure 3.44 · Finite buffers and throughput — Three scenarios with output rates R/2, R/3 and R/4 at offered load R/2.](../../assets/net/drawings/fig-3-44.svg)
+![图 3.44 · 有限缓冲区与吞吐量 — 输入负载为 R/2 时，三种情形下的输出速率分别是 R/2、R/3 和 R/4。](../../assets/net/drawings/fig-3-44.svg)
 
 <a id="b18"></a>
 
@@ -114,7 +114,7 @@
 
 <a id="b25"></a>
 
-![Figure 3.45: Four senders, routers with finite buffers, and multihop paths](../../assets/net/pdf9841.jpg)
+![图 3.45 · 四条两跳连接共享有限缓冲区 — A 到 C 经过 R1、R2，B 到 D 经过 R2、R3，C 到 A 经过 R3、R4，D 到 B 经过 R4、R1。](../../assets/net/drawings/fig-3-45-zh.svg)
 
 <a id="b24"></a>
 
@@ -152,7 +152,7 @@
 
 <a id="b34"></a>
 
-![Figure 3.47: N connections sharing a bottleneck link of capacity R](../../assets/net/pdf9957.jpg)
+![图 3.47 · N 条连接共享容量为 R 的瓶颈链路 — 编号为 1、2 到 N 的多条端到端连接通过同一台路由器。下方的双向箭头表示往返时间。](../../assets/net/drawings/fig-3-47-zh.svg)
 
 <a id="b33"></a>
 
@@ -216,7 +216,7 @@
 
 <a id="b47"></a>
 
-![Figure 3.48: Two feedback pathways for network-indicated congestion information](../../assets/net/pdf10060.jpg)
+![图 3.48 · 网络拥塞信息的两种反馈途径 — 主机 A 向主机 B 发送数据。网络可以直接向主机 A 反馈拥塞信息，也可以经接收方 B 反馈。](../../assets/net/drawings/fig-3-48-zh.svg)
 
 <a id="b46"></a>
 

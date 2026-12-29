@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="844" height="652" viewBox="0 0 844 652" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Figure 3.8: Reliable data transfer: Service model and service implementation</title>
+<desc id="desc">The reliable channel on the left delivers data from the sending process to the receiver. On the right, the transport protocols exchange packets over an unreliable channel and deliver data to the application.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m16blue" markerWidth="16" markerHeight="16" refX="4" refY="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L16 8L0 16L4 8Z" fill="var(--blue)"/></marker><marker id="m8blue" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="var(--blue)"/></marker></defs>
+<rect x="155" y="19" width="46" height="31" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="159" y="23" width="38" height="22" rx="2" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<path d="M173 50v6h-10l-3 3h36l-3 -3h-10v-6Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M159 63h38l4 6h-46Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M165 66L191 66" fill="none" stroke="var(--edge)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="310" y="19" width="46" height="31" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="314" y="23" width="38" height="22" rx="2" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<path d="M328 50v6h-10l-3 3h36l-3 -3h-10v-6Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M314 63h38l4 6h-46Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M320 66L346 66" fill="none" stroke="var(--edge)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="508" y="19" width="46" height="31" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="512" y="23" width="38" height="22" rx="2" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<path d="M526 50v6h-10l-3 3h36l-3 -3h-10v-6Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M512 63h38l4 6h-46Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M518 66L544 66" fill="none" stroke="var(--edge)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="704" y="19" width="46" height="31" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="708" y="23" width="38" height="22" rx="2" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<path d="M722 50v6h-10l-3 3h36l-3 -3h-10v-6Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M708 63h38l4 6h-46Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M714 66L740 66" fill="none" stroke="var(--edge)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="58" y="132.97" text-anchor="middle" font-size="16.5" font-weight="600" fill="var(--sub)">Application</text>
+<text x="58" y="154.25" text-anchor="middle" font-size="16.5" font-weight="600" fill="var(--sub)">layer</text>
+<text x="58" y="315.97" text-anchor="middle" font-size="16.5" font-weight="600" fill="var(--sub)">Transport</text>
+<text x="58" y="337.25" text-anchor="middle" font-size="16.5" font-weight="600" fill="var(--sub)">layer</text>
+<text x="58" y="472.97" text-anchor="middle" font-size="16.5" font-weight="600" fill="var(--sub)">Network</text>
+<text x="58" y="494.25" text-anchor="middle" font-size="16.5" font-weight="600" fill="var(--sub)">layer</text>
+<path d="M117 216L392 216" fill="none" stroke="var(--minor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<path d="M414 216L828 216" fill="none" stroke="var(--minor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<path d="M117 412L392 412" fill="none" stroke="var(--minor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<path d="M414 412L828 412" fill="none" stroke="var(--minor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 6"/>
+<ellipse cx="178" cy="119" rx="57" ry="34" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.5"/>
+<text x="178" y="114.12" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Sending</text>
+<text x="178" y="134.76" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">process</text>
+<ellipse cx="333" cy="119" rx="57" ry="34" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.5"/>
+<text x="333" y="114.12" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Receiver</text>
+<text x="333" y="134.76" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">process</text>
+<path d="M178 156L178 201" fill="none" stroke="var(--blue)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<path d="M333 213L333 168" fill="none" stroke="var(--blue)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<path d="M194.5 172.0l-4 -3h25l4 3Z" fill="var(--teal)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M194.5 172.0l-4 -3v14l4 3Z" fill="var(--teal)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="194.5" y="172" width="25" height="14" rx="0" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.25"/>
+<path d="M207 189L207 201" fill="none" stroke="var(--blue)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)"/>
+<path d="M349.5 184.0l-4 -3h25l4 3Z" fill="var(--teal)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M349.5 184.0l-4 -3v14l4 3Z" fill="var(--teal)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="349.5" y="184" width="25" height="14" rx="0" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.25"/>
+<path d="M362 178L362 165" fill="none" stroke="var(--blue)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)"/>
+<path d="M209 297.5h91a9 19.5 0 1 1 0 39h-91Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="209" cy="317" rx="9" ry="19.5" fill="var(--shade)" stroke="var(--edge)" stroke-width="1.5"/>
+<path d="M178 216V300Q178 317 195 317H198" fill="none" stroke="var(--blue)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<path d="M309 317H316Q333 317 333 300V231" fill="none" stroke="var(--blue)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<text x="255" y="364.61" text-anchor="middle" font-size="16.5" font-weight="550" fill="var(--ink)">Reliable channel</text>
+<g data-label="1">
+<rect x="446" y="263" width="170" height="85" rx="7" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="531" y="290.3" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">Reliable data</text>
+<text x="531" y="310.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">transfer protocol</text>
+<text x="531" y="331.58" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">(sending side)</text>
+</g>
+<path d="M531 364L531 396" fill="none" stroke="var(--blue)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)" marker-start="url(#m16blue)"/>
+<g data-label="1">
+<rect x="642" y="263" width="170" height="85" rx="7" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.45"/>
+<text x="727" y="290.3" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">Reliable data</text>
+<text x="727" y="310.94" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">transfer protocol</text>
+<text x="727" y="331.58" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">(receiving side)</text>
+</g>
+<path d="M727 364L727 396" fill="none" stroke="var(--blue)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)" marker-start="url(#m16blue)"/>
+<path d="M531 188L531 248" fill="none" stroke="var(--blue)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<path d="M727 260L727 199" fill="none" stroke="var(--blue)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<path d="M547.5 230.0l-4 -3h25l4 3Z" fill="var(--teal)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M547.5 230.0l-4 -3v14l4 3Z" fill="var(--teal)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="547.5" y="230" width="25" height="14" rx="0" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.25"/>
+<path d="M560 246L560 255" fill="none" stroke="var(--blue)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)"/>
+<path d="M744.5 229.0l-4 -3h25l4 3Z" fill="var(--teal)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M744.5 229.0l-4 -3v14l4 3Z" fill="var(--teal)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="744.5" y="229" width="25" height="14" rx="0" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.25"/>
+<path d="M757 223L757 201" fill="none" stroke="var(--blue)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)"/>
+<text x="517" y="245.44" text-anchor="end" font-size="16" font-weight="500" fill="var(--ink)" class="mono">rdt_send()</text>
+<text x="713" y="245.44" text-anchor="end" font-size="16" font-weight="500" fill="var(--ink)" class="mono">deliver_data()</text>
+<text x="517" y="384.44" text-anchor="end" font-size="16" font-weight="500" fill="var(--ink)" class="mono">udt_send()</text>
+<text x="713" y="384.44" text-anchor="end" font-size="16" font-weight="500" fill="var(--ink)" class="mono">rdt_rcv()</text>
+<path d="M546.5 380.0l-4 -3h35l4 3Z" fill="var(--purple)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M546.5 380.0l-4 -3v20l4 3Z" fill="var(--purple)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="546.5" y="380" width="35" height="20" rx="0" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.25"/>
+<path d="M742.5 380.0l-4 -3h35l4 3Z" fill="var(--purple)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M742.5 380.0l-4 -3v20l4 3Z" fill="var(--purple)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="742.5" y="380" width="35" height="20" rx="0" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.25"/>
+<path d="M760 374L760 357" fill="none" stroke="var(--blue)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8blue)"/>
+<path d="M572 449.5h111a9 19.5 0 1 1 0 39h-111Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="572" cy="469" rx="9" ry="19.5" fill="var(--shade)" stroke="var(--edge)" stroke-width="1.5"/>
+<path d="M531 427V451Q531 469 549 469H560" fill="none" stroke="var(--blue)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)" marker-start="url(#m16blue)"/>
+<path d="M727 427V451Q727 469 709 469H707" fill="none" stroke="var(--blue)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)" marker-start="url(#m16blue)"/>
+<text x="628" y="515.61" text-anchor="middle" font-size="16.5" font-weight="550" fill="var(--ink)">Unreliable channel</text>
+<path d="M117 541V551H392V541M254.5 551v7" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="254.5" y="586.78" text-anchor="middle" font-size="17" font-weight="650" fill="var(--ink)">a. Provided service</text>
+<path d="M414 541V551H828V541M621 551v7" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="621" y="586.78" text-anchor="middle" font-size="17" font-weight="650" fill="var(--ink)">b. Service implementation</text>
+<text x="285" y="628.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--sub)">Key</text>
+<path d="M337.5 616.0l-4 -3h25l4 3Z" fill="var(--teal)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M337.5 616.0l-4 -3v14l4 3Z" fill="var(--teal)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="337.5" y="616" width="25" height="14" rx="0" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.25"/>
+<path d="M464.5 613.0l-4 -3h35l4 3Z" fill="var(--purple)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M464.5 613.0l-4 -3v20l4 3Z" fill="var(--purple)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="464.5" y="613" width="35" height="20" rx="0" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.25"/>
+<text x="378" y="628.44" text-anchor="start" font-size="16" font-weight="450" fill="var(--ink)">Data</text>
+<text x="514" y="628.44" text-anchor="start" font-size="16" font-weight="450" fill="var(--ink)">Packet</text>
+</svg>

@@ -44,7 +44,7 @@
 
 <a id="b10"></a>
 
-![Figure 6.8: Various multiple access channels](../../assets/net/pdf18365.jpg)
+![图 6.8 · 各种多路访问信道 — 有线电视接入网的多户家庭、共用 WiFi 的三台笔记本和共用卫星的三个地面站，分别对应三种共享信道。另以鸡尾酒会作类比。](../../assets/net/drawings/fig-6-8-zh.svg)
 
 <a id="b9"></a>
 
@@ -184,7 +184,7 @@ TDM 让各个结点分时共享广播信道，FDM 则把一条 $R\,\mathrm{bps}$
 
 <a id="b44"></a>
 
-![Figure 6.10: Nodes 1, 2, and 3 collide in the first slot. Node 2 finally succeeds in the fourth slot, node 1 in the eighth slot, and node 3 in the ninth slot](../../assets/net/pdf18559.jpg)
+![图 6.10 · 时隙 ALOHA 的发送过程 — 结点 1、2、3 在首个时隙发生碰撞。结点 2、1、3 分别在第 4、8、9 个时隙发送成功。](../../assets/net/drawings/fig-6-10-zh.svg)
 
 <a id="b43"></a>
 
@@ -218,7 +218,7 @@ TDM 让各个结点分时共享广播信道，FDM 则把一条 $R\,\mathrm{bps}$
 
 <a id="b51"></a>
 
-![Figure 6.11: Interfering transmissions in pure ALOHA](../../assets/net/pdf18643.jpg)
+![图 6.11 · 纯 ALOHA 中相互干扰的传输 — 结点 i 从 t₀ 开始发送一帧。提前或推迟不足一帧时间开始的传输，会与该帧的前部或尾部重叠。](../../assets/net/drawings/fig-6-11-zh.svg)
 
 <a id="b50"></a>
 
@@ -266,7 +266,7 @@ Norm Abramson 是一位拥有博士学位的工程师，热爱冲浪，也对分
 
 <a id="b63"></a>
 
-![Figure 6.12: Space-time diagram of two CSMA nodes with colliding transmissions](../../assets/net/pdf18715.jpg)
+![图 6.12 · 两个 CSMA 结点的传输发生碰撞的时空图 — 结点 B、D 先后在 t₀、t₁ 开始发送。条纹区表示两次传输重叠。两结点均发送完整帧。](../../assets/net/drawings/fig-6-12-zh.svg)
 
 <a id="b62"></a>
 
@@ -286,7 +286,7 @@ Norm Abramson 是一位拥有博士学位的工程师，热爱冲浪，也对分
 
 <a id="b68"></a>
 
-![Figure 6.13: CSMA with collision detection](../../assets/net/pdf18760.jpg)
+![图 6.13 · 带碰撞检测的 CSMA — 结点 B、D 先后在 t₀、t₁ 开始发送。条纹区表示两次传输重叠。两个竖线段标出检测到碰撞至中止发送所需的时间。](../../assets/net/drawings/fig-6-13-zh.svg)
 
 <a id="b67"></a>
 
@@ -398,7 +398,7 @@ $$
 
 <a id="b92"></a>
 
-![Figure 6.14: Upstream and downstream channels between CMTS and cable modems](../../assets/net/pdf18941.jpg)
+![图 6.14 · CMTS 与电缆调制解调器之间的上行和下行信道 — 头端通过下行信道 i 发送 MAP 帧。上行信道 j 的时间区间从 t₁ 到 t₂，先为微时隙请求帧预留微时隙，再传输已获分配的数据帧。](../../assets/net/drawings/fig-6-14-zh.svg)
 
 <a id="b91"></a>
 

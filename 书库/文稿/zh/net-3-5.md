@@ -68,7 +68,7 @@ TCP 连接一旦建立，两个应用进程就可以相互发送数据。我们�
 
 <a id="b15"></a>
 
-![Figure 3.27: TCP send and receive buffers](../../assets/net/pdf8660.jpg)
+![图 3.27 · TCP 的发送缓冲区和接收缓冲区 — 发送进程通过套接字向 TCP 发送缓冲区写入数据。两个报文段向右传输。接收进程通过套接字从 TCP 接收缓冲区读取数据。](../../assets/net/drawings/fig-3-27-zh.svg)
 
 <a id="b14"></a>
 
@@ -192,7 +192,7 @@ Telnet 由 RFC 854 定义，是一种常用的远程登录应用层协议。它�
 
 <a id="b43"></a>
 
-![Figure 3.30: Sequence and acknowledgment numbers for a simple Telnet application over TCP](../../assets/net/pdf8869.jpg)
+![图 3.30 · 简单 Telnet 应用中的 TCP 序号和确认号 — 主机 A 发送字符 C，序号为 42，确认号为 79。主机 B 回显 C，序号为 79，确认号为 43。主机 A 发送序号为 43、确认号为 80 的纯确认报文段。](../../assets/net/drawings/fig-3-30-zh.svg)
 
 <a id="b42"></a>
 
@@ -395,7 +395,7 @@ TCP 发送方必须处理的第三个主要事件是收到接收方发来的确�
 
 <a id="b82"></a>
 
-![Figure 3.33: Retransmission due to a lost acknowledgment](../../assets/net/pdf9196.jpg)
+![图 3.33 · 确认丢失引起的重传 — 主机 A 发送序号为 92 的 8 字节数据，主机 B 发回的 ACK=100 丢失。A 超时后重传同一报文段，B 再次发回 ACK=100。](../../assets/net/drawings/fig-3-33-zh.svg)
 
 <a id="b81"></a>
 
@@ -407,7 +407,7 @@ TCP 发送方必须处理的第三个主要事件是收到接收方发来的确�
 
 <a id="b85"></a>
 
-![Figure 3.34: Segment 100 not retransmitted](../../assets/net/pdf9220.jpg)
+![图 3.34 · 报文段 100 未被重传 — 主机 A 先后发送序号为 92 和 100 的报文段，分别携带 8 和 20 字节。两个确认都迟到，A 超时后只重传序号为 92 的报文段。ACK=100 和 ACK=120 在第二次超时前到达，B 对重传段再次回复 ACK=120。](../../assets/net/drawings/fig-3-34-zh.svg)
 
 <a id="b84"></a>
 
@@ -421,7 +421,7 @@ TCP 发送方必须处理的第三个主要事件是收到接收方发来的确�
 
 <a id="b88"></a>
 
-![Figure 3.35: A cumulative acknowledgment avoids retransmission of the first segment](../../assets/net/pdf9241.jpg)
+![图 3.35 · 累积确认避免了第一个报文段的重传 — 主机 B 发回的 ACK=100 丢失。主机 A 在超时前收到 ACK=120，得知两个报文段都已收到，无须重传。](../../assets/net/drawings/fig-3-35-zh.svg)
 
 <a id="b87"></a>
 
@@ -557,7 +557,7 @@ $$
 
 <a id="b120"></a>
 
-![Figure 3.37: TCP three-way handshake: segment exchange](../../assets/net/pdf9482.jpg)
+![图 3.37 · TCP 三次握手中的报文段交换 — 客户主机以 client_isn 为初始序号请求连接。服务器主机用 server_isn 和确认号 client_isn+1 准许连接。客户主机将 SYN 置为 0，以 server_isn+1 确认。](../../assets/net/drawings/fig-3-37-zh.svg)
 
 <a id="b119"></a>
 
@@ -581,7 +581,7 @@ $$
 
 <a id="b126"></a>
 
-![Figure 3.38: Closing a TCP connection](../../assets/net/pdf9540.jpg)
+![图 3.38 · 关闭一条 TCP 连接 — 客户先发出 FIN，服务器回复 ACK。随后服务器也发出 FIN，客户回复 ACK。客户经过定时等待后关闭连接。](../../assets/net/drawings/fig-3-38-zh.svg)
 
 <a id="b125"></a>
 
@@ -593,7 +593,7 @@ $$
 
 <a id="b129"></a>
 
-![Figure 3.39: A typical sequence of TCP states visited by a client TCP](../../assets/net/pdf9561.jpg)
+![图 3.39 · 客户端 TCP 的典型状态序列 — 客户端发起连接，随后主动关闭连接。在这个例子中，客户端在 TIME_WAIT 状态等待 30 秒，再回到 CLOSED。](../../assets/net/drawings/fig-3-39-zh.svg)
 
 <a id="b128"></a>
 
@@ -611,7 +611,7 @@ $$
 
 <a id="b133"></a>
 
-![Figure 3.40: A typical sequence of TCP states visited by a server-side TCP](../../assets/net/pdf9582.jpg)
+![图 3.40 · 服务器端 TCP 的典型状态序列 — 服务器监听 SYN，建立连接，再响应客户端的 FIN。收到最后一个 ACK 后，服务器回到 CLOSED。](../../assets/net/drawings/fig-3-40-zh.svg)
 
 <a id="b132"></a>
 

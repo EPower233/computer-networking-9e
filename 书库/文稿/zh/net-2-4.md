@@ -170,7 +170,7 @@ DNS 的一种简单设计是用一台 DNS 服务器保存所有映射关系。�
 
 <a id="b41"></a>
 
-![Figure 2.17: Interaction of the various DNS servers](../../assets/net/pdf5511.jpg)
+![图 2.17 · 各种 DNS 服务器之间的交互 — 本地 DNS 服务器收到主机的查询后，依次向根、顶级域和权威 DNS 服务器查询，并将最终结果返回给主机。](../../assets/net/drawings/fig-2-17-zh.svg)
 
 <a id="b40"></a>
 
@@ -186,7 +186,7 @@ DNS 的一种简单设计是用一台 DNS 服务器保存所有映射关系。�
 
 <a id="b45"></a>
 
-![Figure 2.18: Recursive queries in DNS](../../assets/net/pdf5556.jpg)
+![图 2.18 · DNS 中的递归查询 — 请求主机将查询交给本地 DNS 服务器，再经根和顶级域 DNS 服务器传到权威服务器。回答沿原路逐级返回。](../../assets/net/drawings/fig-2-18-zh.svg)
 
 <a id="b44"></a>
 

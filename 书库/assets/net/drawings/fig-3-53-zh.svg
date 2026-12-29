@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="694" height="596" viewBox="0 0 694 596" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">图 3.53　RTT 和吞吐量随在途数据量的变化</title>
+<desc id="desc">上图为 RTT，下图为吞吐量。两条竖直虚线分别标出 BBR 和基于丢包的拥塞控制所寻求的工作点。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<path d="M344 88L344 487" fill="none" stroke="var(--minor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+<path d="M567 88L567 487" fill="none" stroke="var(--minor)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+<path d="M50 57V228H596" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 307V448H596" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M51 190H344L567 90" fill="none" stroke="var(--rust)" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M51 447L344 343H567" fill="none" stroke="var(--rust)" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="23" y="149.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)" transform="rotate(-90 23 143)">RTT</text>
+<text x="23" y="383.12" text-anchor="middle" font-size="18" font-weight="550" fill="var(--ink)" transform="rotate(-90 23 377)">吞吐量</text>
+<text x="55" y="255" font-size="17" fill="var(--ink)"><tspan font-size="19" font-style="italic">n</tspan><tspan dy="5" font-size="13.5">inflight</tspan><tspan dy="-5">：在途数据量</tspan></text>
+<text x="55" y="475" font-size="17" fill="var(--ink)"><tspan font-size="19" font-style="italic">n</tspan><tspan dy="5" font-size="13.5">inflight</tspan><tspan dy="-5">：在途数据量</tspan></text>
+<text x="344" y="66.78" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">带宽时延积</text>
+<text x="567" y="44.97" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)">带宽时延积 + 瓶颈缓冲区</text>
+<text x="567" y="66.25" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)">满时的排队时延</text>
+<text x="458" y="168.68" text-anchor="middle" font-size="16.7" font-weight="500" fill="var(--ink)" transform="rotate(-24.15 458 163)">瓶颈链路拥塞</text>
+<text x="344" y="511.81" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">BBR 所寻求的</text>
+<text x="344" y="533.75" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">工作点</text>
+<text x="567" y="511.91" text-anchor="middle" font-size="16.7" font-weight="500" fill="var(--ink)">基于丢包的拥塞控制</text>
+<text x="567" y="533.45" text-anchor="middle" font-size="16.7" font-weight="500" fill="var(--ink)">所寻求的工作点</text>
+</svg>

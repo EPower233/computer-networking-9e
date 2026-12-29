@@ -32,7 +32,7 @@
 
 <a id="b7"></a>
 
-![Figure 8.34: Firewall placement between the administered network and the outside world](../../assets/net/pdf28277.jpg)
+![图 8.34 · 防火墙在所辖网络与外界之间的部署位置 — 防火墙位于所辖网络和公共因特网之间。](../../assets/net/drawings/fig-8-34-zh.svg)
 
 <a id="b6"></a>
 
@@ -188,7 +188,7 @@ Palo Alto Networks、思科和 Check Point 都是当今领先的防火墙厂商�
 
 <a id="b41"></a>
 
-![Figure 8.35: Firewall consisting of an application gateway and a filter](../../assets/net/pdf28604.jpg)
+![图 8.35 · 由应用网关和过滤器组成的防火墙 — 两段 SSH 会话在应用网关处衔接。](../../assets/net/drawings/fig-8-35-zh.svg)
 
 <a id="b40"></a>
 
@@ -212,7 +212,7 @@ Palo Alto Networks、思科和 Check Point 都是当今领先的防火墙厂商�
 
 <a id="b47"></a>
 
-![Figure 8.36: Providing anonymity and privacy with a proxy](../../assets/net/pdf28645.jpg)
+![图 8.36 · 通过代理提供匿名性和隐私保护 — Alice 到匿名代理的路径标为 TLS，后一段标为明文。](../../assets/net/drawings/fig-8-36-zh.svg)
 
 <a id="b46"></a>
 
@@ -248,7 +248,7 @@ IDS 可以用来检测多种攻击，包括网络测绘（例如，由 nmap 发�
 
 <a id="b56"></a>
 
-![Figure 8.37: An organization deploying a filter, an application gateway, and IDS sensors](../../assets/net/pdf28707.jpg)
+![图 8.37 · 一家部署了过滤器、应用程序网关和 IDS 传感器的机构 — 内部网络部署两个 IDS 传感器，通往非军事区的链路上还有一个。](../../assets/net/drawings/fig-8-37-zh.svg)
 
 <a id="b55"></a>
 

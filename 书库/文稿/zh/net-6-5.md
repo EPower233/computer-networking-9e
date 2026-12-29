@@ -55,7 +55,7 @@
 
 <a id="b11"></a>
 
-![Figure 6.29: MPLS-enhanced forwarding](../../assets/net/pdf20123.jpg)
+![图 6.29 · MPLS 增强的转发 — R4、R3、R2 和 R1 的转发表分别给出入标签、出标签、目的地及出接口。R4 可经接口 0 到 R3，也可经接口 1 到 R2。R3 的接口 0 通往 D，接口 1 通往 R1。](../../assets/net/drawings/fig-6-29-zh.svg)
 
 **图中表格**
 
@@ -126,7 +126,7 @@ MPLS 还有许多其他用途。它可以用于快速恢复 MPLS 转发路径，
 
 <a id="b20"></a>
 
-![Figure 6.30: a VXLAN containing segments in Sunnyvale and Bangalore](../../assets/net/pdf20235.jpg)
+![图 6.30 · 连接两地网段的 VXLAN — 主机 A 发出的以太网帧由隧道端点 x 封装，经因特网发往隧道端点 y，解封装后交给主机 B。放大图显示以太网帧、UDP 报文段和 IP 数据报之间的封装关系。](../../assets/net/drawings/fig-6-30-zh.svg)
 
 <a id="b19"></a>
 

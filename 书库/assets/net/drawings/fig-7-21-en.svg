@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="716" height="940" viewBox="0 0 716 940" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Figure 7.21 · Collision avoidance using RTS/CTS</title>
+<desc id="desc">RTS and DATA from the source reach the destination but not the other nodes on the right. CTS and ACK travel both ways from the destination. The other nodes defer access after hearing CTS.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12edge" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--edge)"/></marker><style>svg{--data:#a7c6eb;--ctrl:#d1e2f6;--faint:#f5f8fd}@media(prefers-color-scheme:dark){svg{--data:#234e78;--ctrl:#203b53;--faint:#1c2837}}</style><linearGradient id="range"><stop stop-color="var(--data)"/><stop offset="1" stop-color="var(--faint)"/></linearGradient></defs>
+<path d="M95 123L95 908" fill="none" stroke="var(--edge)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" marker-end="url(#m12edge)"/>
+<path d="M374 123L374 908" fill="none" stroke="var(--edge)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" marker-end="url(#m12edge)"/>
+<path d="M675 123L675 908" fill="none" stroke="var(--edge)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" marker-end="url(#m12edge)"/>
+<path d="M524 123L524 359" fill="none" stroke="var(--edge)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7"/>
+<path d="M524 403L524 808" fill="none" stroke="var(--edge)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7"/>
+<path d="M524 852L524 908" fill="none" stroke="var(--edge)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" marker-end="url(#m12edge)"/>
+<text x="95" y="32.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">Source</text>
+<text x="374" y="32.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">Destination</text>
+<text x="599.5" y="32.46" text-anchor="middle" font-size="19" font-weight="650" fill="var(--ink)">All other nodes</text>
+<g transform="translate(95 83) scale(1.2)">
+<g transform="translate(0 -19) scale(1)">
+<circle cx="0" cy="0" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M-8 -3.2 Q0 -11.6 8 -3.2" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-15 -6.0 Q0 -21.75 15 -6.0" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="-20" y="-12" width="40" height="27" rx="3" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.6"/>
+<rect x="-16" y="-8" width="32" height="19" rx="1.3" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.2"/>
+<path d="M-20 15H20L26 24H-26Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-11 19L11 19" fill="none" stroke="var(--edge)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(374 91) scale(1.35)">
+<g transform="translate(-14 -16) scale(1)">
+<circle cx="0" cy="0" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M-8 -3.2 Q0 -11.6 8 -3.2" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-15 -6.0 Q0 -21.75 15 -6.0" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-14 -14L-14 9" fill="none" stroke="var(--blue)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-22 4L-15 -5H15L22 4V14H-22Z" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-22 4L22 4" fill="none" stroke="var(--blue)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-14" cy="9" r="1.55" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<circle cx="-8" cy="9" r="1.55" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<circle cx="-2" cy="9" r="1.55" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<path d="M8 9L16 9" fill="none" stroke="var(--blue)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(524 83) scale(1.2)">
+<g transform="translate(0 -19) scale(1)">
+<circle cx="0" cy="0" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M-8 -3.2 Q0 -11.6 8 -3.2" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-15 -6.0 Q0 -21.75 15 -6.0" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="-20" y="-12" width="40" height="27" rx="3" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.6"/>
+<rect x="-16" y="-8" width="32" height="19" rx="1.3" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.2"/>
+<path d="M-20 15H20L26 24H-26Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-11 19L11 19" fill="none" stroke="var(--edge)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(675 81) scale(1.2)">
+<g transform="translate(0 -18) scale(0.85)">
+<circle cx="0" cy="0" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M-8 -3.2 Q0 -11.6 8 -3.2" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-15 -6.0 Q0 -21.75 15 -6.0" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="-11" y="-12" width="22" height="39" rx="4" fill="var(--gray)" stroke="var(--ink)" stroke-width="1.55"/>
+<rect x="-8" y="-7" width="16" height="25" rx="1.25" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.2"/>
+<circle cx="0" cy="22" r="1.8" fill="var(--edge)" stroke="none" stroke-width="1.45"/>
+</g>
+<circle cx="586" cy="82" r="2.8" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="600" cy="82" r="2.8" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="614" cy="82" r="2.8" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M530 456H669V847L530 811Z" fill="var(--gray)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="599.5" y="657.78" text-anchor="middle" font-size="17" font-weight="500" fill="var(--ink)">Defer access</text>
+<path d="M88 123h-11V167h11M77 145h-8" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="61" y="150.61" text-anchor="end" font-size="16.5" font-weight="550" fill="var(--sub)">DIFS</text>
+<path d="M101 167L493 287v40L101 207Z" fill="url(#range)" stroke="var(--blue)" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="297" y="253.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)" transform="rotate(17.021 297 247)">RTS</text>
+<path d="M367 291h-11V323h11M356 307h-8" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="340" y="312.61" text-anchor="end" font-size="16.5" font-weight="550" fill="var(--sub)">SIFS</text>
+<path d="M101 399L368 323v40L101 439Z" fill="var(--data)" stroke="var(--blue)" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="234.5" y="387.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)" transform="rotate(-15.889 234.5 381)">CTS</text>
+<path d="M380 323L669 399v40L380 363Z" fill="var(--data)" stroke="var(--blue)" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="524.5" y="387.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)" transform="rotate(14.734 524.5 381)">CTS</text>
+<path d="M88 439h-11V475h11M77 457h-8" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="61" y="462.61" text-anchor="end" font-size="16.5" font-weight="550" fill="var(--sub)">SIFS</text>
+<path d="M101 475L493 585v186L101 661Z" fill="url(#range)" stroke="var(--blue)" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="297" y="629.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)" transform="rotate(15.675 297 623)">DATA</text>
+<path d="M367 738h-11V773h11M356 755.5h-8" fill="none" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="340" y="761.11" text-anchor="end" font-size="16.5" font-weight="550" fill="var(--sub)">SIFS</text>
+<path d="M101 847L368 773v40L101 887Z" fill="var(--ctrl)" stroke="var(--blue)" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="234.5" y="836.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)" transform="rotate(-15.491 234.5 830)">ACK</text>
+<path d="M380 773L669 847v40L380 813Z" fill="var(--ctrl)" stroke="var(--blue)" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="524.5" y="836.12" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)" transform="rotate(14.362 524.5 830)">ACK</text>
+</svg>

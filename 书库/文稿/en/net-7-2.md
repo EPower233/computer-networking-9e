@@ -48,7 +48,7 @@ At the most basic level, a time-varying electric current in an antenna at one lo
 
 <a id="b11"></a>
 
-![Figure 7.2: Electromagnetic wave: amplitude, wavelength, and phase](../../assets/net/pdf21379.jpg)
+![Figure 7.2 · Electromagnetic wave: amplitude, wavelength, and phase — Two cycles. The interval between crests represents one wavelength in space or one period in time. Phase is measured from the rising zero crossing.](../../assets/net/drawings/fig-7-2-en.svg)
 
 <a id="b10"></a>
 
@@ -76,7 +76,7 @@ The idealized electromagnetic wave in [Figure 7.2](net-7-2.md#b11) has just one 
 
 <a id="b18"></a>
 
-![Figure 7.3: (a) Signal power spectral density, (b) signal bandwidth (idealized)](../../assets/net/pdf21415.jpg)
+![Figure 7.3 · (a) Signal power spectral density, (b) signal bandwidth (idealized) — The spectrum peaks at 1.00 GHz. The idealized 22 MHz band extends from 2.427 to 2.449 GHz, centered at 2.438 GHz.](../../assets/net/drawings/fig-7-3-en.svg)
 
 <a id="b17"></a>
 
@@ -114,7 +114,7 @@ We know from our everyday experience (e.g., from listening to AM, FM, or satelli
 
 <a id="b26"></a>
 
-![Figure 7.4: Original signal, noise, and noisy received signal](../../assets/net/pdf21487.jpg)
+![Figure 7.4 · Original signal, noise, and noisy received signal — A twelve-cycle sinusoid and additive noise. A strong burst near the middle obscures the received signal.](../../assets/net/drawings/fig-7-4-en.svg)
 
 <a id="b25"></a>
 
@@ -188,7 +188,7 @@ The intuition behind this quadratic path loss is illustrated in [Figure 7.5](net
 
 <a id="b42"></a>
 
-![Figure 7.5: Free space path loss decreases according to the square of the distance between transmitter and receiver](../../assets/net/pdf21557.jpg)
+![Figure 7.5 · Free space path loss decreases according to the square of the distance between transmitter and receiver — At distances d, 2d, and 3d, the same bundle of rays crosses areas in the ratio 1 : 4 : 9.](../../assets/net/drawings/fig-7-5-en.svg)
 
 <a id="b41"></a>
 
@@ -206,7 +206,7 @@ The exponential decrease in received power as a function of distance gives rise 
 
 <a id="b46"></a>
 
-![Figure 7.6: Hidden terminals: A and B can hear each other, B and C can hear each other, but A and C cannot hear each other](../../assets/net/pdf21581.jpg)
+![Figure 7.6 · Hidden terminals: A and B can hear each other, B and C can hear each other, but A and C cannot hear each other — The received power of A at C and of C at A falls below the detection threshold. In the second example, mountains separate A and C. B can exchange signals with both.](../../assets/net/drawings/fig-7-6-en.svg)
 
 <a id="b45"></a>
 
@@ -222,7 +222,7 @@ The inverse square law also states that the received power decreases exponential
 
 <a id="b50"></a>
 
-![Figure 7.7: (a) Line-of-sight (LoS) signal; (b) LoS and reflected signal reception](../../assets/net/pdf21613.jpg)
+![Figure 7.7 · (a) Line-of-sight (LoS) signal; (b) LoS and reflected signal reception — The direct path reaches the car first. In (b), reflections from a high-rise and a factory produce two later pulses, red then purple.](../../assets/net/drawings/fig-7-7-en.svg)
 
 <a id="b49"></a>
 
@@ -234,7 +234,7 @@ Multipath also places constraints on the maximum rate at which a transmitter can
 
 <a id="b53"></a>
 
-![Figure 7.8: Multipath reflections determine coherence time](../../assets/net/pdf21628.jpg)
+![Figure 7.8 · Multipath reflections determine coherence time — Each transmitted pulse yields a direct pulse followed by two reflected pulses. The coherence interval spans the first group at the receiver.](../../assets/net/drawings/fig-7-8-en.svg)
 
 <a id="b52"></a>
 
@@ -262,7 +262,7 @@ MIMO gains its advantages over single-antenna systems by exploiting the multiple
 
 <a id="b60"></a>
 
-![Figure 7.9: Simple MIMO (a) spatial diversity, (b) spatial multiplexing](../../assets/net/pdf21679.jpg)
+![Figure 7.9 · Simple MIMO (a) spatial diversity, (b) spatial multiplexing — (a) One transmitting antenna sends x to two receiving antennas. (b) Each receiver observes a sum of the contributions from the two transmitting antennas. In Hᵢⱼ, i indexes the transmitter and j the receiver.](../../assets/net/drawings/fig-7-9-en.svg)
 
 <a id="b59"></a>
 
@@ -326,7 +326,7 @@ Our MIMO discussion above has implicitly focused so far on <strong>Single-user M
 
 <a id="b76"></a>
 
-![Figure 7.10: Beamforming in MU-MIMO](../../assets/net/pdf21794.jpg)
+![Figure 7.10 · Beamforming in MU-MIMO — On the left three transmissions reach one phone. On the right the same array steers separate beams toward a building, a moving car and a phone.](../../assets/net/drawings/fig-7-10-en.svg)
 
 <a id="b75"></a>
 
@@ -400,7 +400,7 @@ In this subsection, we’ll move “up” the stack (while staying in the physic
 
 <a id="b92"></a>
 
-![Figure 7.11: Major steps in physical-layer transmission and reception](../../assets/net/pdf21956.jpg)
+![Figure 7.11 · Major steps in physical-layer transmission and reception — Original data bits pass through coding, modulation and RF transmission. After the noisy channel, RF reception, demodulation and decoding recover the data bits. Dashed lines convey channel information back to the transmitter.](../../assets/net/drawings/fig-7-11-en.svg)
 
 <a id="b91"></a>
 
@@ -480,7 +480,7 @@ As shown in [Figure 7.12](net-7-2.md#b111), there are three common approaches fo
 
 <a id="b111"></a>
 
-![Figure 7.12: Amplitude, frequency, and phase modulation](../../assets/net/pdf22022.jpg)
+![Figure 7.12 · Amplitude, frequency and phase modulation — The same bits 0 0 1 0 1 1 modulate the amplitude, frequency and phase of the carrier. Red denotes 0 and blue denotes 1.](../../assets/net/drawings/fig-7-12-en.svg)
 
 <a id="b110"></a>
 
@@ -516,7 +516,7 @@ Thus, let’s next consider grouping the serial bits exiting the coding module i
 
 <a id="b120"></a>
 
-![Figure 7.13: Quadrature Phase Shift Keying (QPSK)](../../assets/net/pdf22115.jpg)
+![Figure 7.13 · Quadrature phase shift keying (QPSK) — Four equal-amplitude waveforms encode 00, 01, 10 and 11. The transmitted sequence is 00, 01, 10, 01, 11, 11.](../../assets/net/drawings/fig-7-13-en.svg)
 
 <a id="b119"></a>
 
@@ -532,7 +532,7 @@ The four symbols in QPSK can be succinctly characterized in a diagram known as a
 
 <a id="b124"></a>
 
-![Figure 7.14: QPSK constellation diagram—four symbols represented by four signal waveforms that have four different phases and identical amplitudes](../../assets/net/pdf22145.jpg)
+![Figure 7.14 · QPSK constellation — The four equal-amplitude symbols have phases of 45°, 135°, 225° and 315°, measured counterclockwise from the positive horizontal axis.](../../assets/net/drawings/fig-7-14-en.svg)
 
 <a id="b123"></a>
 
@@ -548,7 +548,9 @@ In QPSK, only the signal’s phase is modulated. In <strong>quadrature amplitude
 
 <a id="b128"></a>
 
-![Figure 7.15: Bit encodings for 4-QAM, 16-QAM, 64-QAM, constellations (for WiFi)](../../assets/net/pdf22184.jpg)
+![Figure 7.15 · WiFi bit encodings for 4-QAM, 16-QAM and 64-QAM — Red points represent symbols. Bit labels appear above each point and the axes cross at the center of each constellation.](../../assets/net/drawings/fig-7-15-en.svg)
+
+> 校注　图 7.15 的 64-QAM 星座图中，第五列八个标签在原图里都只有 5 位。按图中的格雷码顺序，前一组应为 110，图中保留原标注 10。
 
 <a id="b127"></a>
 
@@ -560,7 +562,7 @@ A constellation diagram can also provide us with additional insight about how no
 
 <a id="b131"></a>
 
-![Figure 7.16: Transmitted versus received 16-QAM-modulated signals](../../assets/net/pdf22208.jpg)
+![Figure 7.16 · Transmitted and received 16-QAM signals — The red point represents transmitted symbol 1111. The rightmost yellow received sample is closer to 1011.](../../assets/net/drawings/fig-7-16-en.svg)
 
 <a id="b130"></a>
 
@@ -582,7 +584,7 @@ A constellation diagram can also provide us with additional insight about how no
 
 <a id="b136"></a>
 
-![Figure 7.17: SNR versus BER for 4-QAM, 16-QAM, and 64-QAM](../../assets/net/pdf22241.jpg)
+![Figure 7.17 · SNR and bit error rate for 4-QAM, 16-QAM and 64-QAM — SNR in dB is shown horizontally, with bit error rate on a logarithmic vertical axis. Blue solid, red dotted and green dashed curves indicate 4-QAM, 16-QAM and 64-QAM.](../../assets/net/drawings/fig-7-17-en.svg)
 
 <a id="b135"></a>
 

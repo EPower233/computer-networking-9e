@@ -16,7 +16,7 @@ In the previous section, we noted that <strong>bit-level error detection and cor
 
 <a id="b3"></a>
 
-![Figure 6.3: Error-detection and -correction scenario](../../assets/net/pdf18028.jpg)
+![Figure 6.3 · Error detection and correction — The frame carries the link header and datagram as D, plus EDC. The receiver checks D′ and EDC′ before passing the datagram up.](../../assets/net/drawings/fig-6-3-en.svg)
 
 <a id="b2"></a>
 

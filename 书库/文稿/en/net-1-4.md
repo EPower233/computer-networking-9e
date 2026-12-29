@@ -28,7 +28,7 @@ Let’s explore these delays in the context of [Figure 1.17](net-1-4.md#b6). As 
 
 <a id="b6"></a>
 
-![Figure 1.17: The nodal delay at router A](../../assets/net/pdf2178.jpg)
+![Figure 1.17 · Nodal delay at router A — Packets travel through router A toward router B. The four intervals show processing, queueing, transmission, and propagation.](../../assets/net/drawings/fig-1-17-en.svg)
 
 <a id="b5"></a>
 
@@ -100,7 +100,7 @@ An analogy might clarify the notions of transmission and propagation delay. Cons
 
 <a id="b22"></a>
 
-![Figure 1.18: Caravan analogy](../../assets/net/pdf2262.jpg)
+![Figure 1.18 · The caravan analogy — A ten-car caravan approaches a series of toll booths spaced 100 km apart.](../../assets/net/drawings/fig-1-18-en.svg)
 
 <a id="b21"></a>
 
@@ -277,7 +277,7 @@ To gain further insight into the important concept of throughput, let’s consid
 
 <a id="b58"></a>
 
-![Figure 1.20: Throughput for a file transfer from server to client](../../assets/net/pdf2593.jpg)
+![Figure 1.20 · Throughput for a file transfer from server to client — The top path has two links with rates R_s and R_c. The bottom path has N links, with the first, second, and last rates shown.](../../assets/net/drawings/fig-1-20-en.svg)
 
 <a id="b57"></a>
 
@@ -295,7 +295,7 @@ Now consider another example motivated by today’s Internet. [Figure 1.21(a)](n
 
 <a id="b62"></a>
 
-![Figure 1.21: End-to-end throughput: (a) Client downloads a file from server; (b) 10 clients downloading with 10 servers](../../assets/net/pdf2625.jpg)
+![Figure 1.21 · End-to-end throughput — One client downloads from one server on the left. On the right, ten server–client pairs share a bottleneck link of capacity R.](../../assets/net/drawings/fig-1-21-en.svg)
 
 <a id="b61"></a>
 

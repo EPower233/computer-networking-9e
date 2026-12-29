@@ -16,7 +16,7 @@
 
 <a id="b3"></a>
 
-![Figure 3.1: The transport layer provides logical rather than physical communication between application processes](../../assets/net/pdf6989.jpg)
+![图 3.1 · 传输层的逻辑通信 — 家庭笔记本电脑与企业服务器通过传输层进行逻辑通信。沿途五台路由器的协议栈都只包含网络层、链路层和物理层。](../../assets/net/drawings/fig-3-1-zh.svg)
 
 <a id="b2"></a>
 

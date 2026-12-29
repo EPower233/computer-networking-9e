@@ -68,7 +68,7 @@ Once a TCP connection is established, the two application processes can send dat
 
 <a id="b15"></a>
 
-![Figure 3.27: TCP send and receive buffers](../../assets/net/pdf8660.jpg)
+![Figure 3.27 · TCP send and receive buffers — The sender writes through a socket into the TCP send buffer. Two segments travel to the right. The receiver reads from the TCP receive buffer through a socket.](../../assets/net/drawings/fig-3-27-en.svg)
 
 <a id="b14"></a>
 
@@ -192,7 +192,7 @@ Now suppose the user types a single letter, ‘C,’ and then grabs a coffee. Le
 
 <a id="b43"></a>
 
-![Figure 3.30: Sequence and acknowledgment numbers for a simple Telnet application over TCP](../../assets/net/pdf8869.jpg)
+![Figure 3.30 · Sequence and acknowledgment numbers for Telnet over TCP — A sends C with sequence 42 and acknowledgment 79. B echoes C with sequence 79 and acknowledgment 43. A acknowledges the echo with sequence 43 and acknowledgment 80, without data.](../../assets/net/drawings/fig-3-30-en.svg)
 
 <a id="b42"></a>
 
@@ -395,7 +395,7 @@ We have just described a highly simplified version of how TCP provides reliable 
 
 <a id="b82"></a>
 
-![Figure 3.33: Retransmission due to a lost acknowledgment](../../assets/net/pdf9196.jpg)
+![Figure 3.33 · Retransmission due to a lost acknowledgment — A sends 8 bytes at sequence 92. The first ACK=100 from B is lost. After timeout A retransmits the same segment, and B replies with ACK=100 again.](../../assets/net/drawings/fig-3-33-en.svg)
 
 <a id="b81"></a>
 
@@ -407,7 +407,7 @@ In a second scenario, shown in [Figure 3.34](net-3-5.md#b85), Host A sends two s
 
 <a id="b85"></a>
 
-![Figure 3.34: Segment 100 not retransmitted](../../assets/net/pdf9220.jpg)
+![Figure 3.34 · Segment 100 is not retransmitted — A sends 8 bytes at sequence 92 and 20 at sequence 100. Both acknowledgments are delayed. A retransmits only segment 92. ACK=100 and ACK=120 arrive before the second timeout. B sends another ACK=120 for the duplicate.](../../assets/net/drawings/fig-3-34-en.svg)
 
 <a id="b84"></a>
 
@@ -421,7 +421,7 @@ In a third and final scenario, suppose Host A sends the two segments, exactly as
 
 <a id="b88"></a>
 
-![Figure 3.35: A cumulative acknowledgment avoids retransmission of the first segment](../../assets/net/pdf9241.jpg)
+![Figure 3.35 · A cumulative acknowledgment avoids retransmission of the first segment — The ACK=100 from B is lost. Before the timer for sequence 92 expires, A receives ACK=120 covering both segments, so neither is retransmitted.](../../assets/net/drawings/fig-3-35-en.svg)
 
 <a id="b87"></a>
 
@@ -557,7 +557,7 @@ Once these three steps have been completed, the client and server hosts can send
 
 <a id="b120"></a>
 
-![Figure 3.37: TCP three-way handshake: segment exchange](../../assets/net/pdf9482.jpg)
+![Figure 3.37 · Segment exchange in the TCP three-way handshake — The client requests a connection using client_isn. The server grants it using server_isn and acknowledges client_isn+1. The client clears SYN and acknowledges server_isn+1.](../../assets/net/drawings/fig-3-37-en.svg)
 
 <a id="b119"></a>
 
@@ -581,7 +581,7 @@ All good things must come to an end, and the same is true with a TCP connection.
 
 <a id="b126"></a>
 
-![Figure 3.38: Closing a TCP connection](../../assets/net/pdf9540.jpg)
+![Figure 3.38 · Closing a TCP connection — The client sends FIN and the server replies with ACK. The server later sends FIN. The client sends ACK, waits for the timer, and closes.](../../assets/net/drawings/fig-3-38-en.svg)
 
 <a id="b125"></a>
 
@@ -593,7 +593,7 @@ During the life of a TCP connection, the TCP protocol running in each host makes
 
 <a id="b129"></a>
 
-![Figure 3.39: A typical sequence of TCP states visited by a client TCP](../../assets/net/pdf9561.jpg)
+![Figure 3.39 · Typical TCP states at the client — The client opens and closes the connection. In this example it waits 30 seconds in TIME_WAIT before returning to CLOSED.](../../assets/net/drawings/fig-3-39-en.svg)
 
 <a id="b128"></a>
 
@@ -611,7 +611,7 @@ Suppose that the client application decides it wants to close the connection. (N
 
 <a id="b133"></a>
 
-![Figure 3.40: A typical sequence of TCP states visited by a server-side TCP](../../assets/net/pdf9582.jpg)
+![Figure 3.40 · Typical TCP states at the server — The server listens for a SYN, establishes the connection, and responds to the client’s FIN. The final ACK returns it to CLOSED.](../../assets/net/drawings/fig-3-40-en.svg)
 
 <a id="b132"></a>
 

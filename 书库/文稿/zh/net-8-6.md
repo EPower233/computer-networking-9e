@@ -64,7 +64,7 @@ TLS 通过为运行在其上层的应用提供机密性、数据完整性、服�
 
 <a id="b14"></a>
 
-![Figure 8.24: The almost-TLS handshake, beginning with a TCP connection](../../assets/net/pdf27224.jpg)
+![图 8.24 · 以建立 TCP 连接开始的准 TLS 握手 — TCP 连接、TLS 问候与证书、主秘密的生成和传送。](../../assets/net/drawings/fig-8-24-zh.svg)
 
 <a id="b13"></a>
 
@@ -188,7 +188,7 @@ TLS 协议从 <span data-gap="863-1">[…]</span> 演进到 <span data-gap="863-
 
 <a id="b45"></a>
 
-![Figure 8.26: TLS 1.3 Handshake](../../assets/net/pdf27364.jpg)
+![图 8.26 · TLS 1.3 握手 — 客户机和服务器之间的 TLS 1.3 握手报文。](../../assets/net/drawings/fig-8-26-zh.svg)
 
 <a id="b44"></a>
 

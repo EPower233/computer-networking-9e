@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="942" height="700" viewBox="0 0 942 700" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">图 8.33　使用 EAP-AKA′ 的 5G 认证</title>
+<desc id="desc">受访网络与归属网络之间的 5G 认证报文。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m16blue" markerWidth="16" markerHeight="16" refX="4" refY="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L16 8L0 16L4 8Z" fill="var(--blue)"/></marker></defs>
+<g transform="translate(48 88) rotate(0) scale(1)">
+<rect x="-14" y="-19" width="28" height="49" rx="5" fill="var(--azure)" stroke="var(--sub)" stroke-width="1.45"/>
+<rect x="-10" y="-14" width="20" height="35" rx="2" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<circle cx="0" cy="25" r="2.1" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M-8 -27.2Q0 -36.4 8 -27.2" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-14 -29.6Q0 -45.7 14 -29.6" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-20 -32.0Q0 -55.0 20 -32.0" fill="none" stroke="var(--blue)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(205 84) rotate(0) scale(1)">
+<ellipse cx="0" cy="28" rx="58" ry="16" fill="var(--panel)" stroke="none" stroke-width="1.5"/>
+<g transform="translate(-38 13) rotate(0) scale(0.55)">
+<path d="M-20 -35L-12 -41H25L18 -35ZM18 -35L25 -41V28L18 36Z" fill="var(--shade)" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-20" y="-35" width="38" height="71" rx="2" fill="var(--gray)" stroke="var(--sub)" stroke-width="1.45"/>
+<rect x="-14" y="-28" width="26" height="5" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<circle cx="8" cy="-25.5" r="1.4" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="-14" y="-19" width="26" height="5" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<circle cx="8" cy="-16.5" r="1.4" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="-14" y="-10" width="26" height="5" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<circle cx="8" cy="-7.5" r="1.4" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="-14" y="-1" width="26" height="5" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<circle cx="8" cy="1.5" r="1.4" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="-14" y="8" width="26" height="5" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.1"/>
+<circle cx="8" cy="10.5" r="1.4" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="-14" y="20" width="26" height="9" rx="1" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.1"/>
+</g>
+<rect x="32" y="4" width="20" height="26" rx="5" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<ellipse cx="42" cy="9" rx="10" ry="4" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.2"/>
+<path d="M0 -39L-16 20L0 30L16 20ZM0 -39V30M-6 -17L6 -17M-11 0L0 6L11 0M-16 20H16" fill="none" stroke="var(--sub)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(0 -39) rotate(0) scale(0.9)">
+<circle cx="0" cy="0" r="2.7" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M6.4799999999999995 -5.8500000000000005Q12.06 0 6.4799999999999995 5.8500000000000005" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-6.4799999999999995 -5.8500000000000005Q-12.06 0 -6.4799999999999995 5.8500000000000005" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.24 -11.05Q22.78 0 12.24 11.05" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12.24 -11.05Q-22.78 0 -12.24 11.05" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.0 -16.25Q33.5 0 18.0 16.25" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-18.0 -16.25Q-33.5 0 -18.0 16.25" fill="none" stroke="var(--blue)" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="-17" y="35" width="34" height="9" rx="3" fill="var(--shade)" stroke="var(--sub)" stroke-width="1.45"/>
+<ellipse cx="0" cy="35" rx="17" ry="6" fill="var(--azure)" stroke="var(--sub)" stroke-width="1.2"/>
+<path d="M-7 33L7 37M-7 37L7 33" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="277" y="17" width="172" height="117" rx="5" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="363" y="58.61" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--ink)">AMF/SEAF</text>
+<text x="363" y="80.27" text-anchor="middle" font-size="15.5" font-weight="400" fill="var(--ink)">接入和移动性管理／</text>
+<text x="363" y="102.27" text-anchor="middle" font-size="15.5" font-weight="400" fill="var(--ink)">安全锚点功能</text>
+<rect x="611.5" y="17" width="149" height="117" rx="5" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="686" y="69.61" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--ink)">AUSF</text>
+<text x="686" y="91.27" text-anchor="middle" font-size="15.5" font-weight="400" fill="var(--ink)">鉴权服务器</text>
+<rect x="782" y="17" width="144" height="117" rx="5" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="854" y="69.61" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--ink)">UDM</text>
+<text x="854" y="91.27" text-anchor="middle" font-size="15.5" font-weight="400" fill="var(--ink)">统一数据管理</text>
+<rect x="16" y="183" width="371" height="482" rx="3" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<rect x="662" y="183" width="232" height="482" rx="3" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<path d="M48 125L48 680" fill="none" stroke="var(--sub)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8"/>
+<path d="M363 135L363 680" fill="none" stroke="var(--sub)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8"/>
+<path d="M686 135L686 680" fill="none" stroke="var(--sub)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8"/>
+<path d="M854 135L854 680" fill="none" stroke="var(--sub)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8"/>
+<path d="M205 130L205 144" fill="none" stroke="var(--minor)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8"/>
+<path d="M205 178L205 252" fill="none" stroke="var(--minor)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8"/>
+<path d="M205 296L205 400" fill="none" stroke="var(--minor)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8"/>
+<path d="M205 448L205 457" fill="none" stroke="var(--minor)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8"/>
+<path d="M205 501L205 564" fill="none" stroke="var(--minor)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8"/>
+<path d="M205 611L205 661" fill="none" stroke="var(--minor)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8"/>
+<text x="205" y="167.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">受访网络</text>
+<text x="770" y="167.61" text-anchor="middle" font-size="16.5" font-weight="600" fill="var(--ink)">归属网络</text>
+<g data-label="1">
+<rect x="27" y="195" width="117" height="34" rx="4" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="85.5" y="217.27" text-anchor="middle" font-size="15.5" font-weight="550" fill="var(--ink)">共享秘密</text>
+</g>
+<g data-label="1">
+<rect x="766" y="195" width="117" height="34" rx="4" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="824.5" y="217.27" text-anchor="middle" font-size="15.5" font-weight="550" fill="var(--ink)">共享秘密</text>
+</g>
+<text x="524" y="234.61" text-anchor="middle" font-size="16.5" font-weight="600" fill="var(--ink)">TLS 隧道</text>
+<path d="M407 248H644C655 248 655 622 644 622H407Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="407" cy="435" rx="7" ry="187" fill="var(--shade)" stroke="var(--edge)" stroke-width="1.25"/>
+<path d="M50 260L349 260" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<circle cx="81" cy="260" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="81" y="265.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">1</text>
+<text x="205" y="287.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">注册请求（IMSI 信息）</text>
+<path d="M365 289L672 289" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<text x="530" y="276.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">认证请求</text>
+<text x="530" y="313.1" fill="var(--ink)" font-size="15" font-weight="400" text-anchor="middle">（IMSI 信息、受访网络名）</text>
+<circle cx="686" cy="321" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="686" y="326.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">2</text>
+<path d="M700 351L840 351" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)" marker-start="url(#m16blue)"/>
+<text x="770" y="338.27" text-anchor="middle" font-size="15.5" font-weight="400" fill="var(--ink)">认证</text>
+<text x="770" y="375.27" text-anchor="middle" font-size="15.5" font-weight="400" fill="var(--ink)">请求／响应</text>
+<path d="M684 395L377 395" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<text x="530" y="382.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">认证响应</text>
+<text x="530" y="419.1" fill="var(--ink)" font-size="15" font-weight="400" text-anchor="middle">EAP-Request(nonce, auth_token)</text>
+<circle cx="363" cy="417" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="363" y="422.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">3</text>
+<g data-label="1">
+<rect x="655" y="423" width="62" height="33" rx="3" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.45"/>
+<text x="686" y="444.77" text-anchor="middle" font-size="15.5" font-weight="600" fill="var(--ink)">XRES</text>
+</g>
+<path d="M361 441L62 441" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<text x="205" y="427.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">EAP-Request (nonce, auth_token)</text>
+<circle cx="48" cy="464" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="48" y="469.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">4</text>
+<text x="205" y="480.44" fill="var(--ink)" font-size="16" font-weight="400" text-anchor="middle">EAP-Response(XRES<tspan font-size="14" dy="4">C</tspan><tspan dy="-4">&#8203;</tspan>)</text>
+<path d="M50 495L349 495" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<path d="M365 502L672 502" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<text x="530" y="489.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">认证请求</text>
+<text x="530" y="526.1" fill="var(--ink)" font-size="15" font-weight="400" text-anchor="middle">EAP-Response(XRES<tspan font-size="14" dy="4">C</tspan><tspan dy="-4">&#8203;</tspan>)</text>
+<circle cx="686" cy="544" r="13" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="686" y="549.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">5</text>
+<path d="M688 581L840 581" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<text x="770" y="567.27" text-anchor="middle" font-size="15.5" font-weight="400" fill="var(--ink)">认证成功</text>
+<path d="M684 581L377 581" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<text x="530" y="568.44" text-anchor="middle" font-size="16" font-weight="600" fill="var(--ink)">认证响应</text>
+<text x="530" y="605.1" fill="var(--ink)" font-size="15" font-weight="400" text-anchor="middle">(EAP-Success(Anchor_Key))</text>
+<path d="M361 603L62 603" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<text x="205" y="589.44" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">EAP-Success</text>
+<g transform="translate(51 636) rotate(0) scale(0.88)">
+<path d="M-7 -4A10 10 0 1 0 -7 4H0L4 8L8 4L12 7L16 3H24L29 0L24 -4Z" fill="#f6ce4b" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-19" cy="0" r="3.1" fill="var(--panel)" stroke="var(--gold)" stroke-width="1.1"/>
+<path d="M-4 -1.5L21 -1.5" fill="none" stroke="var(--gold)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(366 636) rotate(0) scale(0.88)">
+<path d="M-7 -4A10 10 0 1 0 -7 4H0L4 8L8 4L12 7L16 3H24L29 0L24 -4Z" fill="#f6ce4b" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-19" cy="0" r="3.1" fill="var(--panel)" stroke="var(--gold)" stroke-width="1.1"/>
+<path d="M-4 -1.5L21 -1.5" fill="none" stroke="var(--gold)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

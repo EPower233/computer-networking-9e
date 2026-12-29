@@ -20,7 +20,7 @@
 
 <a id="b4"></a>
 
-![Figure 2.12: A high-level view of the Internet e-mail system](../../assets/net/pdf4961.jpg)
+![图 2.12 · 因特网电子邮件系统概览 — 三个邮件服务器两两通过 SMTP 交换邮件。每个服务器有外发邮件队列和用户邮箱，三组网络中分别有一个、两个和三个用户代理。](../../assets/net/drawings/fig-2-12-zh.svg)
 
 <a id="b3"></a>
 

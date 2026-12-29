@@ -48,7 +48,7 @@ We’ll assume [Section 6.3](net-6-3.md) as background here, so you may want to 
 
 <a id="b11"></a>
 
-![Figure 7.18: Power spectrum of (a) an idealized single wideband channel; (b) frequency division multiplexing (FDM) with 12 subchannels; (c) orthogonal FDM (OFDM) with 12 subchannels](../../assets/net/pdf22365.jpg)
+![Figure 7.18 · Power spectra of one wideband channel, FDM and OFDM — All panels use the same frequency scale. Eleven guard bands separate twelve FDM subchannels. The spectra of the twelve OFDM subchannels overlap.](../../assets/net/drawings/fig-7-18-en.svg)
 
 <a id="b10"></a>
 
@@ -76,7 +76,7 @@ In [Section 7.4](net-7-4.md), we’ll see how <span style="border-bottom:1px dot
 
 <a id="b17"></a>
 
-![Figure 7.19: Orthogonal Frequency Division Multiple Access (OFDMA): combining frequency division and time division multiplexing](../../assets/net/pdf22422.jpg)
+![Figure 7.19 · Orthogonal frequency division multiple access (OFDMA) — Time runs to the right and frequencies span the vertical direction. The grid shows seven minislots and twelve colored subchannels.](../../assets/net/drawings/fig-7-19-en.svg)
 
 <a id="b16"></a>
 
@@ -120,7 +120,7 @@ Because of these two challenges, collisions at a destination are typically more 
 
 <a id="b28"></a>
 
-![Figure 7.20: CSMA/CA uses link-layer acknowledgments](../../assets/net/pdf22497.jpg)
+![Figure 7.20 · CSMA/CA uses link-layer acknowledgments — The source waits for DIFS and sends DATA. After receiving the complete frame, the destination waits for SIFS and returns ACK.](../../assets/net/drawings/fig-7-20-en.svg)
 
 <a id="b27"></a>
 
@@ -172,7 +172,7 @@ In order to avoid this problem, the CSMA/CA protocol has an optional, short <str
 
 <a id="b41"></a>
 
-![Figure 7.21: Collision avoidance using RTS/CTS](../../assets/net/pdf22570.jpg)
+![Figure 7.21 · Collision avoidance using RTS/CTS — RTS and DATA from the source reach the destination but not the other nodes on the right. CTS and ACK travel both ways from the destination. The other nodes defer access after hearing CTS.](../../assets/net/drawings/fig-7-21-en.svg)
 
 <a id="b40"></a>
 
@@ -269,7 +269,7 @@ So, let’s look beyond the gains in maximum throughput and make the following o
 
 <a id="b59"></a>
 
-![Figure 7.22: Elements of 802.11 Wireless LAN](../../assets/net/pdf22729.jpg)
+![Figure 7.22 · Elements of 802.11 Wireless LAN — Three stations in BSS 1 and four in BSS 2 use separate access points connected to the same switch or router, which leads to the Internet.](../../assets/net/drawings/fig-7-22-en.svg)
 
 <a id="b58"></a>
 
@@ -285,7 +285,7 @@ So, let’s look beyond the gains in maximum throughput and make the following o
 
 <a id="b63"></a>
 
-![Figure 7.23: WiFi channels in the 2.4 and 5 GHz bands](../../assets/net/pdf22757.jpg)
+![Figure 7.23 · WiFi channels in the 2.4 and 5 GHz bands — The upper plot shows 11 US channels in the 2.4 GHz band, highlighting 1, 6 and 11. Below, 5 GHz channel numbers are grouped by 20, 40, 80 and 160 MHz bandwidth.](../../assets/net/drawings/fig-7-23-en.svg)
 
 <a id="b62"></a>
 
@@ -309,7 +309,7 @@ The interaction of CSMA/CA, OFDM, and OFDMA is illustrated in [Figure 7.24](net-
 
 <a id="b69"></a>
 
-![Figure 7.24: Intervals of CSMA/CA, OFDM, and OFDMA](../../assets/net/pdf22820.jpg)
+![Figure 7.24 · Intervals of CSMA/CA, OFDM, and OFDMA — Gray strips mark CSMA/CA access using OFDM. White intervals after t₀, t₁ and t₃ carry devices a, b and b. OFDMA serves devices 1, 4, 5, 2 from top to bottom after t₂ and 1, 3, 2 after t₄.](../../assets/net/drawings/fig-7-24-en.svg)
 
 <a id="b68"></a>
 
@@ -327,7 +327,7 @@ The interaction of CSMA/CA, OFDM, and OFDMA is illustrated in [Figure 7.24](net-
 
 <a id="b73"></a>
 
-![Figure 7.25: WiFi: the wireless link layer](../../assets/net/pdf22843.jpg)
+![Figure 7.25 · WiFi: the wireless link layer — The device implements five layers. The AP bridges 802.11 MAC and 802.3 MAC. The dashed line links the two wireless MAC control planes.](../../assets/net/drawings/fig-7-25-en.svg)
 
 <a id="b72"></a>
 
@@ -423,7 +423,7 @@ To gain further insight into the purpose of Address <span style="border-bottom:1
 
 <a id="b89"></a>
 
-![Figure 7.27: Use of address fields in 802.11 frames: sending frames between H1 and R1](../../assets/net/pdf22964.jpg)
+![Figure 7.27 · Use of address fields in 802.11 frames: sending frames between H1 and R1 — H1 exchanges frames with router R1 through the access point in BSS 1. The access point in BSS 2 also connects to R1.](../../assets/net/drawings/fig-7-27-en.svg)
 
 <a id="b88"></a>
 
@@ -493,7 +493,7 @@ What is unique in the <span style="border-bottom:1px dotted currentColor" data-g
 
 <a id="b106"></a>
 
-![Figure 7.28: Major elements of a 5G network](../../assets/net/pdf23088.jpg)
+![Figure 7.28 · Major elements of a 5G network — User devices reach the 5G core through two base stations in the radio access network. The core connects to the Internet. The inset shows eleven core network functions, including AMF and UPF.](../../assets/net/drawings/fig-7-28-en.svg)
 
 **Data from the figure**
 
@@ -551,7 +551,7 @@ There is even one last higher level of bandwidth aggregation in <span style="bor
 
 <a id="b115"></a>
 
-![Figure 7.30: Bands, channels, and subcarriers](../../assets/net/pdf23163.jpg)
+![Figure 7.30 · Bands, channels, and subcarriers — One band contains multiple channels. Each channel contains multiple subcarriers.](../../assets/net/drawings/fig-7-30-en.svg)
 
 <a id="b114"></a>
 
@@ -619,7 +619,7 @@ Having earlier studied the WiFi link-layer protocol stack, let’s now take a lo
 
 <a id="b131"></a>
 
-![Figure 7.31: 5G RAN protocol stacks at the user device and base station](../../assets/net/pdf23261.jpg)
+![Figure 7.31 · 5G RAN protocol stacks at the user device and base station — SDAP serves the user plane and RRC the control plane. They share PDCP, RLC, MAC and the physical layer. Dashed lines join peers.](../../assets/net/drawings/fig-7-31-en.svg)
 
 <a id="b130"></a>
 
@@ -663,7 +663,7 @@ While the WiFi link-layer frame in [Figure 7.26](net-7-3.md#b77) is relatively s
 
 <a id="b141"></a>
 
-![Figure 7.32: 5G base station RAN control and packet-processing pipeline](../../assets/net/pdf23339.jpg)
+![Figure 7.32 · 5G base station RAN control and packet processing pipeline — RRC controls the processing stages. Control messages enter at PDCP and user datagrams at SDAP. The lower diagram locates the base station, device, and core functions.](../../assets/net/drawings/fig-7-32-en.svg)
 
 <a id="b140"></a>
 
@@ -679,7 +679,7 @@ In earlier <span style="border-bottom:1px dotted currentColor" data-gap="742-1">
 
 <a id="b145"></a>
 
-![Figure 7.33: Disaggregation: functional split of a 5G base station into three “units”](../../assets/net/pdf23375.jpg)
+![Figure 7.33 · Functional split of a 5G base station — The CU contains RRC, SDAP and PDCP. The DU contains RLC, MAC and part of PHY. The RU contains the rest of PHY, D/A conversion and the RF front end. The loops show real-time and near-real-time requirements.](../../assets/net/drawings/fig-7-33-en.svg)
 
 <a id="b144"></a>
 
@@ -699,7 +699,7 @@ The disaggregation of the <span style="border-bottom:1px dotted currentColor" da
 
 <a id="b150"></a>
 
-![Figure 7.34: SD-RAN: a software-defined RAN control plane](../../assets/net/pdf23395.jpg)
+![Figure 7.34 · SD-RAN, a software-defined RAN control plane — The refactored RRC includes a control plane proxy, a RIC with an R-NIB, and xApps for load balancing, handover and QoS.](../../assets/net/drawings/fig-7-34-en.svg)
 
 <a id="b149"></a>
 
@@ -769,7 +769,7 @@ After scanning for available networks and selecting the AP with which to associa
 
 <a id="b167"></a>
 
-![Figure 7.35: Associating with a WiFi network](../../assets/net/pdf23484.jpg)
+![Figure 7.35 · Associating with a WiFi network — H1 receives beacons from both access points, sends an association request to AP 2, and receives a response from it.](../../assets/net/drawings/fig-7-35-en.svg)
 
 **Data from the figure**
 
@@ -823,7 +823,7 @@ The process by which a device attaches to a <span style="border-bottom:1px dotte
 
 <a id="b177"></a>
 
-![Figure 7.36: Associating with a 5G network](../../assets/net/pdf23531.jpg)
+![Figure 7.36 · Associating with a 5G network — H1 receives SSBs and SIBs from two 5G networks, requests an RRC connection from base station 2, and receives the response.](../../assets/net/drawings/fig-7-36-en.svg)
 
 <a id="b176"></a>
 
@@ -1019,7 +1019,7 @@ As in the case of WiFi, when a user device has nothing to send or receive, there
 
 <a id="b222"></a>
 
-![Figure 7.38: A user device’s light sleep cycle, with short and long DRX cycles](../../assets/net/pdf23784.jpg)
+![Figure 7.38 · Short and long DRX cycles of a user device — The device enters short DRX cycles, then long cycles. The base station buffers the incoming packet until the device wakes and accepts a scheduling assignment.](../../assets/net/drawings/fig-7-38-en.svg)
 
 <a id="b221"></a>
 
@@ -1053,7 +1053,7 @@ LoRa (see [Section 7.5.3](net-7-5.md#b24)) \[Sematech 2019a, 2019b; Sinha 2017\]
 
 <a id="b229"></a>
 
-![Figure 7.39: LoRa wake-and-send](../../assets/net/pdf23848.jpg)
+![Figure 7.39 · LoRa wake-and-send — The device sends an uplink frame each time it wakes. The gateway sends the waiting downlink control message only after the second wakeup.](../../assets/net/drawings/fig-7-39-en.svg)
 
 <a id="b228"></a>
 

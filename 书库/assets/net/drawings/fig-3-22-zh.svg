@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="612" height="840" viewBox="0 0 612 840" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">图 3.22 · 回退 N 步协议的运行过程</title>
+<desc id="desc">分组 2 丢失。接收方丢弃失序到达的分组 3、4 和 5，并重复发送 ACK1。分组 2 超时，发送方重传分组 2 至 5。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12minor" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--minor)"/></marker><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker><marker id="m12teal" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--teal)"/></marker></defs>
+<text x="172" y="32.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">发送方</text>
+<path d="M172 50L172 810" fill="none" stroke="var(--minor)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" marker-end="url(#m12minor)"/>
+<text x="417" y="32.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">接收方</text>
+<path d="M417 50L417 810" fill="none" stroke="var(--minor)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" marker-end="url(#m12minor)"/>
+<text x="157" y="79.44" text-anchor="end" font-size="16" font-weight="400" fill="var(--ink)">发送分组 0</text>
+<path d="M175.92 74.82L404.27 122.35" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="157" y="156.44" text-anchor="end" font-size="16" font-weight="400" fill="var(--ink)">发送分组 1</text>
+<path d="M175.92 151.82L404.27 199.35" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="157" y="235.44" text-anchor="end" font-size="16" font-weight="400" fill="var(--ink)">发送分组 2</text>
+<path d="M176 230.9L237 244.62" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M246 254L258 242" fill="none" stroke="var(--rust)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M246 242L258 254" fill="none" stroke="var(--rust)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="252" y="276.27" text-anchor="middle" font-size="15.5" font-weight="600" fill="var(--rust)">丢失</text>
+<text x="157" y="312.44" text-anchor="end" font-size="16" font-weight="400" fill="var(--ink)">发送分组 3</text>
+<path d="M175.91 307.83L404.28 356.3" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="157" y="339.44" text-anchor="end" font-size="16" font-weight="400" fill="var(--sub)">（等待）</text>
+<text x="432" y="130.44" text-anchor="start" font-size="16" font-weight="400" fill="var(--ink)">收到分组 0</text>
+<text x="432" y="154.44" text-anchor="start" font-size="16" font-weight="400" fill="var(--teal)">发送 ACK0</text>
+<path d="M414.47 138.1L180.22 424.93" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+<text x="432" y="207.44" text-anchor="start" font-size="16" font-weight="400" fill="var(--ink)">收到分组 1</text>
+<text x="432" y="231.44" text-anchor="start" font-size="16" font-weight="400" fill="var(--teal)">发送 ACK1</text>
+<path d="M414.34 214.99L180.63 478.28" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+<text x="432" y="364.44" text-anchor="start" font-size="16" font-weight="400" fill="var(--ink)">收到分组 3，丢弃</text>
+<text x="432" y="388.44" text-anchor="start" font-size="16" font-weight="400" fill="var(--teal)">发送 ACK1</text>
+<path d="M414.2 371.86L374.1 412.72" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+<text x="157" y="440.44" text-anchor="end" font-size="16" font-weight="400" fill="var(--teal)">收到 ACK0</text>
+<text x="157" y="466.44" text-anchor="end" font-size="16" font-weight="400" fill="var(--ink)">发送分组 4</text>
+<path d="M175.91 461.86L404.3 512.2" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="157" y="493.44" text-anchor="end" font-size="16" font-weight="400" fill="var(--teal)">收到 ACK1</text>
+<text x="157" y="520.44" text-anchor="end" font-size="16" font-weight="400" fill="var(--ink)">发送分组 5</text>
+<path d="M175.8 516.26L404.66 591.92" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="432" y="520.44" text-anchor="start" font-size="16" font-weight="400" fill="var(--ink)">收到分组 4，丢弃</text>
+<text x="432" y="544.44" text-anchor="start" font-size="16" font-weight="400" fill="var(--teal)">发送 ACK1</text>
+<path d="M414.02 527.67L379.69 558.34" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+<text x="432" y="601.44" text-anchor="start" font-size="16" font-weight="400" fill="var(--ink)">收到分组 5，丢弃</text>
+<text x="432" y="625.44" text-anchor="start" font-size="16" font-weight="400" fill="var(--teal)">发送 ACK1</text>
+<path d="M414.04 608.69L394.63 626.27" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+<path d="M60 230H23q-6 0 -6 6V561q0 6 6 6H33" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="157" y="572.44" text-anchor="end" font-size="16" font-weight="500" fill="var(--rust)">分组 2 超时</text>
+<text x="157" y="601.44" text-anchor="end" font-size="16" font-weight="400" fill="var(--ink)">发送分组 2</text>
+<path d="M175.81 597.23L404.63 671.01" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="157" y="627.44" text-anchor="end" font-size="16" font-weight="400" fill="var(--ink)">发送分组 3</text>
+<path d="M175.68 623.58L405.05 721.88" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="157" y="655.44" text-anchor="end" font-size="16" font-weight="400" fill="var(--ink)">发送分组 4</text>
+<path d="M175.42 652.08L351.89 759.25" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="157" y="683.44" text-anchor="end" font-size="16" font-weight="400" fill="var(--ink)">发送分组 5</text>
+<path d="M175.41 680.09L366.91 797.22" fill="none" stroke="var(--blue)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="432" y="680.44" text-anchor="start" font-size="16" font-weight="400" fill="var(--ink)">收到分组 2，交付</text>
+<text x="432" y="704.44" text-anchor="start" font-size="16" font-weight="400" fill="var(--teal)">发送 ACK2</text>
+<path d="M413.94 687.58L394.94 703.62" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+<text x="432" y="732.44" text-anchor="start" font-size="16" font-weight="400" fill="var(--ink)">收到分组 3，交付</text>
+<text x="432" y="756.44" text-anchor="start" font-size="16" font-weight="400" fill="var(--teal)">发送 ACK3</text>
+<path d="M414.22 739.88L399.02 755.64" fill="none" stroke="var(--teal)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12teal)"/>
+</svg>

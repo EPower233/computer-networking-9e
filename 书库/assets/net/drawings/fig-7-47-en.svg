@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="605" height="386" viewBox="0 0 605 386" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">A Bluetooth piconet</title>
+<desc id="desc">One device with a central role (C) and three with peripheral roles (P) are within coverage. A two-ended arrow marks the diameter.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}
+svg{--forest:#408455;--greenwash:#dfedce;--lime:#bed981;--sky:#e8effa;--shelf:#d5e1f4;--coral:#cf492e;--fire:#bd2b24;--peach:#ffe5cf;--pearl:#fbfbf6;--device:#547487;--frost:#eff4fa;--glass:#f7fbff;--navy:#0f5a89;--plum:#b7b2d8;--sand:#fff4c7;--soil:#916e47;--water:#7db6d4}
+@media(prefers-color-scheme:dark){svg{--forest:#80c6a1;--greenwash:#283f30;--lime:#859f54;--sky:#243349;--shelf:#293e5a;--coral:#f88769;--fire:#ff8880;--peach:#53382b;--pearl:#324056;--device:#84a4bb;--frost:#222e3b;--glass:#3d4c61;--navy:#89c9f5;--plum:#5d5586;--sand:#554222;--soil:#bf996b;--water:#367899}}
+</style>
+<defs><marker id="m8ink" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="var(--ink)"/></marker></defs>
+<circle cx="192" cy="193" r="177" fill="var(--sky)" stroke="none" stroke-width="1.45"/>
+<path d="M172 193L22 193" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<path d="M212 193L362 193" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8ink)"/>
+<circle cx="192" cy="193" r="17.5" fill="#105787" stroke="none" stroke-width="1.6"/>
+<text x="192" y="199.8" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">C</text>
+<circle cx="135" cy="105" r="17.5" fill="#fff0a6" stroke="var(--fire)" stroke-width="1.6"/>
+<text x="135" y="111.8" text-anchor="middle" font-size="20" font-weight="700" fill="#21232a">P</text>
+<circle cx="143" cy="299" r="17.5" fill="#fff0a6" stroke="var(--fire)" stroke-width="1.6"/>
+<text x="143" y="305.8" text-anchor="middle" font-size="20" font-weight="700" fill="#21232a">P</text>
+<circle cx="254" cy="287" r="17.5" fill="#fff0a6" stroke="var(--fire)" stroke-width="1.6"/>
+<text x="254" y="293.8" text-anchor="middle" font-size="20" font-weight="700" fill="#21232a">P</text>
+<text x="284" y="175.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">Diameter of</text>
+<text x="284" y="220.44" text-anchor="middle" font-size="16" font-weight="500" fill="var(--ink)">coverage</text>
+<text x="410" y="210.78" text-anchor="start" font-size="17" font-weight="650" fill="var(--ink)">Key</text>
+<circle cx="415" cy="252" r="17.5" fill="#105787" stroke="none" stroke-width="1.6"/>
+<text x="415" y="258.8" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">C</text>
+<circle cx="415" cy="320" r="17.5" fill="#fff0a6" stroke="var(--fire)" stroke-width="1.6"/>
+<text x="415" y="326.8" text-anchor="middle" font-size="20" font-weight="700" fill="#21232a">P</text>
+<text x="449" y="245.2" text-anchor="start" font-size="17" font-weight="500" fill="var(--ink)">Device with a</text>
+<text x="449" y="270.36" text-anchor="start" font-size="17" font-weight="500" fill="var(--ink)">central role</text>
+<text x="449" y="313.2" text-anchor="start" font-size="17" font-weight="500" fill="var(--ink)">Device with a</text>
+<text x="449" y="338.36" text-anchor="start" font-size="17" font-weight="500" fill="var(--ink)">peripheral role</text>
+</svg>

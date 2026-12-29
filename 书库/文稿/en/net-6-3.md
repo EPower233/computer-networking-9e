@@ -44,7 +44,7 @@ Computer networks similarly have protocols—so-called <strong>multiple access p
 
 <a id="b10"></a>
 
-![Figure 6.8: Various multiple access channels](../../assets/net/pdf18365.jpg)
+![Figure 6.8 · Various multiple access channels — Five homes share a cable, three laptops share WiFi and three earth stations share a satellite. A cocktail party is the conversational analogy.](../../assets/net/drawings/fig-6-8-en.svg)
 
 <a id="b9"></a>
 
@@ -184,7 +184,7 @@ Slotted ALOHA works well when there is only one active node, but how efficient i
 
 <a id="b44"></a>
 
-![Figure 6.10: Nodes 1, 2, and 3 collide in the first slot. Node 2 finally succeeds in the fourth slot, node 1 in the eighth slot, and node 3 in the ninth slot](../../assets/net/pdf18559.jpg)
+![Figure 6.10 · Slotted ALOHA transmissions — All three nodes collide in the first slot. Nodes 2, 1 and 3 succeed in slots 4, 8 and 9, respectively.](../../assets/net/drawings/fig-6-10-en.svg)
 
 <a id="b43"></a>
 
@@ -218,7 +218,7 @@ To determine the maximum efficiency of pure ALOHA, we focus on an individual nod
 
 <a id="b51"></a>
 
-![Figure 6.11: Interfering transmissions in pure ALOHA](../../assets/net/pdf18643.jpg)
+![Figure 6.11 · Interfering transmissions in pure ALOHA — A frame starting less than one frame time before or after t₀ overlaps the start or the end of node i’s frame.](../../assets/net/drawings/fig-6-11-en.svg)
 
 <a id="b50"></a>
 
@@ -266,7 +266,7 @@ The first question that you might ask about CSMA is why, if all nodes perform ca
 
 <a id="b63"></a>
 
-![Figure 6.12: Space-time diagram of two CSMA nodes with colliding transmissions](../../assets/net/pdf18715.jpg)
+![Figure 6.12 · Colliding CSMA transmissions in space and time — B begins at t₀ and D at t₁. Stripes show where their transmissions overlap. Both nodes send their entire frames.](../../assets/net/drawings/fig-6-12-en.svg)
 
 <a id="b62"></a>
 
@@ -286,7 +286,7 @@ In [Figure 6.12](net-6-3.md#b63), nodes do not perform collision detection; both
 
 <a id="b68"></a>
 
-![Figure 6.13: CSMA with collision detection](../../assets/net/pdf18760.jpg)
+![Figure 6.13 · CSMA with collision detection — B begins at t₀ and D at t₁. Stripes show where their transmissions overlap. Two vertical segments mark the collision detection and abort intervals.](../../assets/net/drawings/fig-6-13-en.svg)
 
 <a id="b67"></a>
 
@@ -398,7 +398,7 @@ As illustrated in [Figure 6.14](net-6-3.md#b92), each upstream channel is divide
 
 <a id="b92"></a>
 
-![Figure 6.14: Upstream and downstream channels between CMTS and cable modems](../../assets/net/pdf18941.jpg)
+![Figure 6.14 · Upstream and downstream channels between the CMTS and cable modems — The head end sends a MAP frame downstream on channel i. Between t₁ and t₂, upstream channel j carries minislot requests followed by data frames in assigned minislots.](../../assets/net/drawings/fig-6-14-en.svg)
 
 <a id="b91"></a>
 

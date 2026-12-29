@@ -55,7 +55,7 @@ In the example in [Figure 6.29](net-6-5.md#b11), routers <span style="border-bot
 
 <a id="b11"></a>
 
-![Figure 6.29: MPLS-enhanced forwarding](../../assets/net/pdf20123.jpg)
+![Figure 6.29 · MPLS-enhanced forwarding — Four tables give the incoming label, outgoing label, destination and outgoing interface. R4 reaches R3 on interface 0 and R2 on interface 1. R3 reaches D on interface 0 and R1 on interface 1.](../../assets/net/drawings/fig-6-29-en.svg)
 
 **Data from the figure**
 
@@ -126,7 +126,7 @@ The <span style="border-bottom:1px dotted currentColor" data-gap="650-1">802.1Q<
 
 <a id="b20"></a>
 
-![Figure 6.30: a VXLAN containing segments in Sunnyvale and Bangalore](../../assets/net/pdf20235.jpg)
+![Figure 6.30 · A VXLAN connecting Sunnyvale and Bangalore — An Ethernet frame from host A is encapsulated at tunnel endpoint x, carried across the Internet to endpoint y, then delivered to host B. The detail shows the Ethernet frame inside a UDP segment within an IP datagram.](../../assets/net/drawings/fig-6-30-en.svg)
 
 <a id="b19"></a>
 

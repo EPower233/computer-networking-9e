@@ -24,7 +24,7 @@ In this section, we consider the problem of reliable data transfer in a general 
 
 <a id="b5"></a>
 
-![Figure 3.8: Reliable data transfer: Service model and service implementation](../../assets/net/pdf7679.jpg)
+![Figure 3.8 · Reliable data transfer: Service model and service implementation — The reliable channel on the left delivers data from the sending process to the receiver. On the right, the transport protocols exchange packets over an unreliable channel and deliver data to the application.](../../assets/net/drawings/fig-3-8-en.svg)
 
 <a id="b4"></a>
 
@@ -316,7 +316,7 @@ rdt3.0 · State transitions
 
 <a id="b55"></a>
 
-![Figure 3.16: Operation of rdt3.0, the alternating-bit protocol](../../assets/net/pdf8119.jpg)
+![Figure 3.16 · Operation of the alternating-bit protocol rdt3.0 — The four traces show normal operation, loss of packet 1, loss of ACK1, and a premature timeout. Duplicate packets are detected and redundant acknowledgments ignored.](../../assets/net/drawings/fig-3-16-en.svg)
 
 <a id="b54"></a>
 
@@ -348,7 +348,7 @@ $$
 
 <a id="b62"></a>
 
-![Figure 3.17: Stop-and-wait versus pipelined protocol](../../assets/net/pdf8156.jpg)
+![Figure 3.17 · Stop-and-wait versus pipelining — Two hosts on opposite US coasts exchange packets. With stop-and-wait, just one data packet is in flight. Pipelining allows several data packets and returning ACKs in flight together.](../../assets/net/drawings/fig-3-17-en.svg)
 
 <a id="b61"></a>
 
@@ -368,7 +368,7 @@ $$
 
 <a id="b66"></a>
 
-![Figure 3.18: Stop-and-wait and pipelined sending](../../assets/net/pdf8181.jpg)
+![Figure 3.18 · Stop-and-wait and pipelined sending — A packet takes L/R to transmit. By the time the first acknowledgment returns at RTT + L/R, pipelining has sent three packets while stop-and-wait has sent one.](../../assets/net/drawings/fig-3-18-en.svg)
 
 <a id="b65"></a>
 
@@ -410,7 +410,7 @@ In a <strong>Go-Back-N (GBN) protocol</strong>, the sender is allowed to transmi
 
 <a id="b76"></a>
 
-![Figure 3.19: Sender’s view of sequence numbers in Go-Back-N](../../assets/net/pdf8244.jpg)
+![Figure 3.19 · Sender’s view of sequence numbers in Go-Back-N — The window starts at base and spans N sequence numbers. The next unused sequence number is nextseqnum.](../../assets/net/drawings/fig-3-19-en.svg)
 
 <a id="b75"></a>
 
@@ -502,7 +502,7 @@ In our GBN protocol, the receiver discards a packet that has been received corre
 
 <a id="b92"></a>
 
-![Figure 3.22: Go-Back-N in operation](../../assets/net/pdf8381.jpg)
+![Figure 3.22 · Go-Back-N in operation — Packet 2 is lost. The receiver discards packets 3, 4, and 5 and repeats ACK1. When packet 2 times out, the sender retransmits packets 2 through 5.](../../assets/net/drawings/fig-3-22-en.svg)
 
 <a id="b91"></a>
 
@@ -530,7 +530,7 @@ As the name suggests, selective-repeat protocols avoid unnecessary retransmissio
 
 <a id="b99"></a>
 
-![Figure 3.23: Selective-repeat (SR) sender and receiver views of sequence-number space](../../assets/net/pdf8427.jpg)
+![Figure 3.23 · Selective-repeat sender and receiver windows — Both windows span N sequence numbers. The dashed line marks the packet the receiver is waiting for. The next three packets are buffered and acknowledged.](../../assets/net/drawings/fig-3-23-en.svg)
 
 <a id="b98"></a>
 
@@ -574,7 +574,7 @@ The SR receiver will acknowledge a correctly received packet whether or not it i
 
 <a id="b110"></a>
 
-![Figure 3.26: SR operation](../../assets/net/pdf8465.jpg)
+![Figure 3.26 · Selective repeat in operation — Shading marks a window of four. When packet 2 is lost, the receiver buffers and acknowledges packets 3, 4, and 5. Only packet 2 is retransmitted, allowing delivery of packets 2 through 5.](../../assets/net/drawings/fig-3-26-en.svg)
 
 <a id="b109"></a>
 

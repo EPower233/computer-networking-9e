@@ -56,7 +56,7 @@ Let’s now explore the bandwidth-flooding attack in more detail. Recalling our 
 
 <a id="b13"></a>
 
-![Figure 1.26: A distributed denial-of-service attack](../../assets/net/pdf3063.jpg)
+![Figure 1.26 · A distributed denial-of-service attack — Gray arrows connect the attacker to five compromised hosts. Blue arrows show traffic converging on the victim’s access router.](../../assets/net/drawings/fig-1-26-en.svg)
 
 <a id="b12"></a>
 

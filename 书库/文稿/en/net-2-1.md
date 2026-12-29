@@ -16,7 +16,7 @@ At the core of network application development is writing programs that run on d
 
 <a id="b3"></a>
 
-![Figure 2.1: Communication for a network application takes place between end systems at the application layer](../../assets/net/pdf3653.jpg)
+![Figure 2.1 · Communication at the application layer — Five-layer stacks identify a mobile computer, a datacenter server and an enterprise desktop. Both two-way arrows connect the clients’ application layers to the server’s application layer.](../../assets/net/drawings/fig-2-1-en.svg)
 
 <a id="b2"></a>
 
@@ -36,7 +36,7 @@ Before diving into software coding, you should have a broad architectural plan f
 
 <a id="b8"></a>
 
-![Figure 2.2: (a) Client-server architecture; (b) P2P architecture](../../assets/net/pdf3714.jpg)
+![Figure 2.2 · Client-server and peer-to-peer architectures — At left, three clients exchange data with the same datacenter. At right, the arrows show five direct exchanges between pairs of peers.](../../assets/net/drawings/fig-2-2-en.svg)
 
 <a id="b7"></a>
 
@@ -96,7 +96,7 @@ As noted above, most applications consist of pairs of communicating processes, w
 
 <a id="b23"></a>
 
-![Figure 2.3: Application processes, sockets, and underlying transport protocol](../../assets/net/pdf3822.jpg)
+![Figure 2.3 · Application processes, sockets, and underlying transport protocol — Each application process exchanges data with TCP through a socket. The operating systems control TCP and communicate across the Internet.](../../assets/net/drawings/fig-2-3-en.svg)
 
 <a id="b22"></a>
 

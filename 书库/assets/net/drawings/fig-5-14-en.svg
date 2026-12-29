@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="746" height="567" viewBox="0 0 746 567" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Figure 5.14: Components of the SDN architecture: SDN-controlled switches, the SDN controller, network-control applications</title>
+<desc id="desc">Routing, access control and load balancing use the northbound API. The controller manages five switches through the southbound API.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m8sub" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8L2 4Z" fill="var(--sub)"/></marker></defs>
+<path d="M89 55L113 55" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M89 358L113 358" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M101 63L101 350" fill="none" stroke="var(--sub)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8sub)" marker-start="url(#m8sub)"/>
+<text x="78" y="201.62" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)">Control</text>
+<text x="78" y="222.26" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)">plane</text>
+<path d="M89 358L113 358" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M89 508L113 508" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M101 366L101 500" fill="none" stroke="var(--sub)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m8sub)" marker-start="url(#m8sub)"/>
+<text x="78" y="428.12" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)">Data</text>
+<text x="78" y="448.76" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)">plane</text>
+<text x="370" y="31.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">Network-control applications</text>
+<rect x="177.5" y="60" width="25" height="42" rx="3" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="180.75" y="64.54" width="18.5" height="4.37" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<circle cx="195.5" cy="66.72" r="1" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="180.75" y="71.89" width="18.5" height="4.37" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<circle cx="195.5" cy="74.07" r="1" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="180.75" y="79.24" width="18.5" height="4.37" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<circle cx="195.5" cy="81.42" r="1" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="180.75" y="86.59" width="18.5" height="4.37" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<circle cx="195.5" cy="88.77" r="1" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<path d="M183 96.54L191.25 96.54" fill="none" stroke="var(--blue)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="190" cy="145" rx="63" ry="31" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.5"/>
+<text x="190" y="150.44" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Routing</text>
+<rect x="373.5" y="60" width="25" height="42" rx="3" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="376.75" y="64.54" width="18.5" height="4.37" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<circle cx="391.5" cy="66.72" r="1" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="376.75" y="71.89" width="18.5" height="4.37" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<circle cx="391.5" cy="74.07" r="1" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="376.75" y="79.24" width="18.5" height="4.37" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<circle cx="391.5" cy="81.42" r="1" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="376.75" y="86.59" width="18.5" height="4.37" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<circle cx="391.5" cy="88.77" r="1" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<path d="M379 96.54L387.25 96.54" fill="none" stroke="var(--blue)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="386" cy="145" rx="63" ry="31" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.5"/>
+<text x="386" y="140.12" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Access</text>
+<text x="386" y="160.76" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">control</text>
+<rect x="533.5" y="60" width="25" height="42" rx="3" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="536.75" y="64.54" width="18.5" height="4.37" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<circle cx="551.5" cy="66.72" r="1" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="536.75" y="71.89" width="18.5" height="4.37" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<circle cx="551.5" cy="74.07" r="1" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="536.75" y="79.24" width="18.5" height="4.37" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<circle cx="551.5" cy="81.42" r="1" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="536.75" y="86.59" width="18.5" height="4.37" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<circle cx="551.5" cy="88.77" r="1" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<path d="M539 96.54L547.25 96.54" fill="none" stroke="var(--blue)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="546" cy="145" rx="63" ry="31" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.5"/>
+<text x="546" y="140.12" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">Load</text>
+<text x="546" y="160.76" text-anchor="middle" font-size="16" font-weight="550" fill="var(--ink)">balancer</text>
+<circle cx="278" cy="145" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="288" cy="145" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="298" cy="145" r="2.4" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M118 206L607 206" fill="none" stroke="var(--sub)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<text x="674" y="201.12" text-anchor="middle" font-size="16" font-weight="650" fill="var(--ink)">Northbound</text>
+<text x="674" y="221.76" text-anchor="middle" font-size="16" font-weight="650" fill="var(--ink)">API</text>
+<path d="M118 358L607 358" fill="none" stroke="var(--sub)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<text x="674" y="353.12" text-anchor="middle" font-size="16" font-weight="650" fill="var(--ink)">Southbound</text>
+<text x="674" y="373.76" text-anchor="middle" font-size="16" font-weight="650" fill="var(--ink)">API</text>
+<path d="M190 178L190 242" fill="none" stroke="var(--edge)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M386 178L386 242" fill="none" stroke="var(--edge)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M546 178L546 242" fill="none" stroke="var(--edge)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<rect x="126" y="257.5" width="28" height="51" rx="3" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="129.64" y="263.01" width="20.72" height="5.3" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<circle cx="146.16" cy="265.66" r="1" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="129.64" y="271.93" width="20.72" height="5.3" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<circle cx="146.16" cy="274.59" r="1" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="129.64" y="280.86" width="20.72" height="5.3" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<circle cx="146.16" cy="283.51" r="1" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="129.64" y="289.78" width="20.72" height="5.3" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<circle cx="146.16" cy="292.44" r="1" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<path d="M132.16 301.87L141.4 301.87" fill="none" stroke="var(--blue)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g data-label="1">
+<rect x="170" y="242" width="427" height="79" rx="7" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<text x="383.5" y="276.31" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">SDN controller</text>
+<text x="383.5" y="298.25" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">(network operating system)</text>
+</g>
+<path d="M212 322L212 415" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M286 322L286 475" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M384 322L384 386" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M474 322L474 475" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M558 322L558 415" fill="none" stroke="var(--edge)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path d="M212 427L286 487" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M212 427L384 398" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M212 427L474 487" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M286 487L474 487" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M286 487L558 427" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M384 398L474 487" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M384 398L558 427" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M474 487L558 427" fill="none" stroke="var(--sub)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M189 427v6.96a23 9.66 0 0 0 46 0v-6.96Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="212" cy="427" rx="23" ry="9.66" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.4"/>
+<path d="M210.39 426.03L202.57 421.78L204.64 420.62L196.59 419.95L197.97 424.1L200.04 423.14L208.55 427.77Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M210.39 427.97L202.57 432.22L204.64 433.38L196.59 434.05L197.97 429.9L200.04 430.86L208.55 426.23Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M213.61 426.03L221.43 421.78L219.36 420.62L227.41 419.95L226.03 424.1L223.96 423.14L215.45 427.77Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M213.61 427.97L221.43 432.22L219.36 433.38L227.41 434.05L226.03 429.9L223.96 430.86L215.45 426.23Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M263 487v6.96a23 9.66 0 0 0 46 0v-6.96Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="286" cy="487" rx="23" ry="9.66" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.4"/>
+<path d="M284.39 486.03L276.57 481.78L278.64 480.62L270.59 479.95L271.97 484.1L274.04 483.14L282.55 487.77Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M284.39 487.97L276.57 492.22L278.64 493.38L270.59 494.05L271.97 489.9L274.04 490.86L282.55 486.23Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M287.61 486.03L295.43 481.78L293.36 480.62L301.41 479.95L300.03 484.1L297.96 483.14L289.45 487.77Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M287.61 487.97L295.43 492.22L293.36 493.38L301.41 494.05L300.03 489.9L297.96 490.86L289.45 486.23Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M361 398v6.96a23 9.66 0 0 0 46 0v-6.96Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="384" cy="398" rx="23" ry="9.66" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.4"/>
+<path d="M382.39 397.03L374.57 392.78L376.64 391.62L368.59 390.95L369.97 395.1L372.04 394.14L380.55 398.77Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M382.39 398.97L374.57 403.22L376.64 404.38L368.59 405.05L369.97 400.9L372.04 401.86L380.55 397.23Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M385.61 397.03L393.43 392.78L391.36 391.62L399.41 390.95L398.03 395.1L395.96 394.14L387.45 398.77Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M385.61 398.97L393.43 403.22L391.36 404.38L399.41 405.05L398.03 400.9L395.96 401.86L387.45 397.23Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M451 487v6.96a23 9.66 0 0 0 46 0v-6.96Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="474" cy="487" rx="23" ry="9.66" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.4"/>
+<path d="M472.39 486.03L464.57 481.78L466.64 480.62L458.59 479.95L459.97 484.1L462.04 483.14L470.55 487.77Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M472.39 487.97L464.57 492.22L466.64 493.38L458.59 494.05L459.97 489.9L462.04 490.86L470.55 486.23Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M475.61 486.03L483.43 481.78L481.36 480.62L489.41 479.95L488.03 484.1L485.96 483.14L477.45 487.77Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M475.61 487.97L483.43 492.22L481.36 493.38L489.41 494.05L488.03 489.9L485.96 490.86L477.45 486.23Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M535 427v6.96a23 9.66 0 0 0 46 0v-6.96Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="558" cy="427" rx="23" ry="9.66" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.4"/>
+<path d="M556.39 426.03L548.57 421.78L550.64 420.62L542.59 419.95L543.97 424.1L546.04 423.14L554.55 427.77Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M556.39 427.97L548.57 432.22L550.64 433.38L542.59 434.05L543.97 429.9L546.04 430.86L554.55 426.23Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M559.61 426.03L567.43 421.78L565.36 420.62L573.41 419.95L572.03 424.1L569.96 423.14L561.45 427.77Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M559.61 427.97L567.43 432.22L565.36 433.38L573.41 434.05L572.03 429.9L569.96 430.86L561.45 426.23Z" fill="var(--blue)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="379" y="545.12" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ink)">SDN-controlled switches</text>
+</svg>

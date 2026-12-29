@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="476" viewBox="0 0 744 476" role="img" aria-labelledby="title desc" xml:lang="zh">
+<title id="title">图 3.4：源端口号和目的端口号的对调</title>
+<desc id="desc">主机 A 从 19157 向服务器 B 的 46428 端口发送报文段。服务器 B 从 46428 向 A 的 19157 端口回送报文段。</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m16blue" markerWidth="16" markerHeight="16" refX="4" refY="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L16 8L0 16L4 8Z" fill="var(--blue)"/></marker><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker></defs>
+<g transform="translate(216 173) scale(2.36111 2.56667)">
+<path d="M31 80C3 80 0 40 24 34C23 14 50 3 67 17C87 -4 123 5 129 24C149 15 173 31 169 49C187 63 166 86 147 81C141 91 117 91 105 82C87 92 65 90 55 81Q46 88 31 80Z" fill="var(--panel)" stroke="var(--shade)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M96 38L50 117V167L96 213Z" fill="var(--gray)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="49" y="56.78" text-anchor="middle" font-size="17" font-weight="650" fill="var(--ink)">主机 A</text>
+<rect x="26" y="117" width="46" height="31" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="30" y="121" width="38" height="22" rx="2" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<path d="M44 148v6h-10l-3 3h36l-3 -3h-10v-6Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 161h38l4 6h-46Z" fill="var(--panel)" stroke="var(--edge)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36 164L62 164" fill="none" stroke="var(--edge)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="96" y="38" width="122" height="35" rx="0" fill="var(--mint)" stroke="var(--edge)" stroke-width="1.4"/>
+<rect x="96" y="73" width="122" height="35" rx="0" fill="var(--mint)" stroke="var(--edge)" stroke-width="1.4"/>
+<rect x="96" y="108" width="122" height="35" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.4"/>
+<rect x="96" y="143" width="122" height="35" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.4"/>
+<rect x="96" y="178" width="122" height="35" rx="0" fill="var(--azure)" stroke="var(--edge)" stroke-width="1.4"/>
+<ellipse cx="157" cy="49" rx="34" ry="15" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<rect x="135" y="64" width="44" height="18" rx="1" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.45"/>
+<path d="M185 39L253 21" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="262" y="26.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--ink)">客户进程</text>
+<path d="M179 73L253 62" fill="none" stroke="var(--sub)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="262" y="67.44" text-anchor="start" font-size="16" font-weight="500" fill="var(--ink)">套接字</text>
+<text x="688" y="92.78" text-anchor="middle" font-size="17" font-weight="650" fill="var(--ink)">服务器 B</text>
+<rect x="671" y="109" width="34" height="50" rx="4" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.45"/>
+<rect x="676" y="114" width="24" height="6" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<circle cx="695" cy="117" r="1.4" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="676" y="123" width="24" height="6" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<circle cx="695" cy="126" r="1.4" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="676" y="132" width="24" height="6" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<circle cx="695" cy="135" r="1.4" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<rect x="676" y="141" width="24" height="6" rx="1" fill="var(--mint)" stroke="var(--teal)" stroke-width="1"/>
+<circle cx="695" cy="144" r="1.4" fill="var(--teal)" stroke="none" stroke-width="1.45"/>
+<path d="M679 153L697 153" fill="none" stroke="var(--sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M168 45V235Q168 264 197 264H648Q677 264 677 235V176" fill="none" stroke="var(--blue)" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<path d="M699 164V259Q699 292 666 292H183Q146 292 146 255V55" fill="none" stroke="var(--blue)" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m16blue)"/>
+<path d="M278 195L397 238L516 195Z" fill="var(--shade)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M365 358L484 317L603 358Z" fill="var(--shade)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="278" y="100" width="119" height="51" rx="0" fill="var(--rose)" stroke="var(--ink)" stroke-width="1.45"/>
+<text x="337.5" y="120.27" text-anchor="middle" font-size="15.5" font-weight="400" fill="var(--ink)">源端口</text>
+<text x="337.5" y="141.78" text-anchor="middle" font-size="17" font-weight="650" fill="var(--ink)">19157</text>
+<rect x="397" y="100" width="119" height="51" rx="0" fill="var(--lilac)" stroke="var(--ink)" stroke-width="1.45"/>
+<text x="456.5" y="120.27" text-anchor="middle" font-size="15.5" font-weight="400" fill="var(--ink)">目的端口</text>
+<text x="456.5" y="141.78" text-anchor="middle" font-size="17" font-weight="650" fill="var(--ink)">46428</text>
+<rect x="278" y="151" width="238" height="24" rx="0" fill="var(--mint)" stroke="var(--ink)" stroke-width="1.35"/>
+<rect x="278" y="175" width="238" height="20" rx="0" fill="var(--azure)" stroke="var(--ink)" stroke-width="1.35"/>
+<circle cx="397" cy="157" r="1.85" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="397" cy="163" r="1.85" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="397" cy="169" r="1.85" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<rect x="365" y="358" width="119" height="51" rx="0" fill="var(--rose)" stroke="var(--ink)" stroke-width="1.45"/>
+<text x="424.5" y="378.27" text-anchor="middle" font-size="15.5" font-weight="400" fill="var(--ink)">源端口</text>
+<text x="424.5" y="399.78" text-anchor="middle" font-size="17" font-weight="650" fill="var(--ink)">46428</text>
+<rect x="484" y="358" width="119" height="51" rx="0" fill="var(--lilac)" stroke="var(--ink)" stroke-width="1.45"/>
+<text x="543.5" y="378.27" text-anchor="middle" font-size="15.5" font-weight="400" fill="var(--ink)">目的端口</text>
+<text x="543.5" y="399.78" text-anchor="middle" font-size="17" font-weight="650" fill="var(--ink)">19157</text>
+<rect x="365" y="409" width="238" height="24" rx="0" fill="var(--mint)" stroke="var(--ink)" stroke-width="1.35"/>
+<rect x="365" y="433" width="238" height="20" rx="0" fill="var(--azure)" stroke="var(--ink)" stroke-width="1.35"/>
+<circle cx="484" cy="415" r="1.85" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="484" cy="421" r="1.85" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<circle cx="484" cy="427" r="1.85" fill="var(--blue)" stroke="none" stroke-width="1.45"/>
+<path d="M389 224l12 9v19l-12 -9Z" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M389 224h4l12 9v19h-4V233Z" fill="var(--purple)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M409 238L453 238" fill="none" stroke="var(--blue)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M476 303l12 9v19l-12 -9Z" fill="var(--lilac)" stroke="var(--purple)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M476 303h4l12 9v19h-4V312Z" fill="var(--purple)" stroke="var(--purple)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M472 317L428 317" fill="none" stroke="var(--blue)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+</svg>

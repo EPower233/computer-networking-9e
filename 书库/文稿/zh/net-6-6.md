@@ -34,7 +34,7 @@ Google、Microsoft、Amazon 和阿里巴巴等因特网公司都已建成规模�
 
 <a id="b7"></a>
 
-![Figure 6.31: A data center network with a hierarchical topology](../../assets/net/pdf20368.jpg)
+![图 6.31 · 采用层次拓扑的数据中心网络 — 边界路由器向下连接两台接入路由器。每个分支有一台负载均衡器和一台第 1 层交换机。左侧的 B 通过 A 和 C 分别连接机架 1 至 4 和 5 至 8。全网共画出 16 台机架顶部交换机。](../../assets/net/drawings/fig-6-31-zh.svg)
 
 <a id="b6"></a>
 
@@ -86,7 +86,7 @@ Google、Microsoft、Amazon 和阿里巴巴等公司运营的云数据中心同�
 
 <a id="b19"></a>
 
-![Figure 6.32: A three-tier, highly interconnected data network topology](../../assets/net/pdf20509.jpg)
+![图 6.32 · 高度互联的三层数据网络拓扑 — 四台核心交换机与四台汇聚交换机完全互联。每台接入交换机接入两台汇聚交换机。蓝线标出机架 1 和 11 之间的两条独立路径。](../../assets/net/drawings/fig-6-32-zh.svg)
 
 <a id="b18"></a>
 
@@ -102,7 +102,7 @@ Google、Microsoft、Amazon 和阿里巴巴等公司运营的云数据中心同�
 
 <a id="b23"></a>
 
-![Figure 6.33: Leaf and spine switch interconnection](../../assets/net/pdf20550.jpg)
+![图 6.33 · 叶交换机和脊交换机的互联 — 图中 16 台叶交换机分别连接到上方展示的每一台脊交换机。五种颜色分别标示五台脊交换机的链路，省略号代表其余脊交换机。](../../assets/net/drawings/fig-6-33-zh.svg)
 
 <a id="b22"></a>
 

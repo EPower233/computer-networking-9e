@@ -12,7 +12,7 @@ In this book, we’ll use the public Internet, a specific computer network, as o
 
 <a id="b2"></a>
 
-![Figure 1.1: Some pieces of the Internet](../../assets/net/pdf955.jpg)
+![Figure 1.1 · Some pieces of the Internet — Mobile, home and enterprise networks connect to service providers and datacenters. The key identifies the hosts, network equipment and other connected devices.](../../assets/net/drawings/fig-1-1-en.svg)
 
 <a id="b1"></a>
 
@@ -94,7 +94,7 @@ It is probably easiest to understand the notion of a computer network protocol b
 
 <a id="b22"></a>
 
-![Figure 1.2: A human protocol and a computer network protocol](../../assets/net/pdf1125.jpg)
+![Figure 1.2 · A human protocol and a computer network protocol — Two people greet each other before asking and giving the time. In parallel, a client and a server exchange a TCP connection request and reply, then a GET request and a file.](../../assets/net/drawings/fig-1-2-en.svg)
 
 <a id="b21"></a>
 

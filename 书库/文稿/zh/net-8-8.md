@@ -44,7 +44,7 @@ WiFi 认证的方式取决于网络的使用环境。在“个人”环境中（
 
 <a id="b10"></a>
 
-![Figure 8.30: WPA3-Personal security](../../assets/net/pdf27887.jpg)
+![图 8.30 · WPA3-Personal 安全机制 — 客户设备和 WiFi 接入点之间的发现、认证、关联及密钥派生。](../../assets/net/drawings/fig-8-30-zh.svg)
 
 <a id="b9"></a>
 
@@ -88,7 +88,7 @@ WiFi 认证的方式取决于网络的使用环境。在“个人”环境中（
 
 <a id="b21"></a>
 
-![Figure 8.31: WPA3 -Enterprise / 802.1x security using EAP-TTLS](../../assets/net/pdf27985.jpg)
+![图 8.31 · 使用 EAP-TTLS 的 WPA3-Enterprise / 802.1x 安全机制 — 客户设备、WiFi 接入点和认证服务器之间的 EAP-TTLS 认证。](../../assets/net/drawings/fig-8-31-zh.svg)
 
 <a id="b20"></a>
 
@@ -128,7 +128,7 @@ WiFi 认证的方式取决于网络的使用环境。在“个人”环境中（
 
 <a id="b31"></a>
 
-![Figure 8.32: EAP is an end-to-end protocol. EAP messages are encapsulated using EAPoL over the wireless link between the mobile device and the access point, and using RADIUS over UDP/IP between the access point and the authentication server](../../assets/net/pdf28046.jpg)
+![图 8.32 · EAP 端到端协议 — 移动设备、接入点与认证服务器之间的 EAP 报文封装。](../../assets/net/drawings/fig-8-32-zh.svg)
 
 <a id="b30"></a>
 
@@ -152,7 +152,7 @@ WiFi 认证的方式取决于网络的使用环境。在“个人”环境中（
 
 <a id="b37"></a>
 
-![Figure 8.33: 5G Authentication with EAP-AKA’](../../assets/net/pdf28086.jpg)
+![图 8.33 · 使用 EAP-AKA′ 的 5G 认证 — 受访网络与归属网络之间的 5G 认证报文。](../../assets/net/drawings/fig-8-33-zh.svg)
 
 <a id="b36"></a>
 

@@ -20,7 +20,7 @@ First recall from [Section 2.6](net-2-6.md) that a process (as part of a network
 
 <a id="b4"></a>
 
-![Figure 3.2: Transport-layer multiplexing and demultiplexing](../../assets/net/pdf7160.jpg)
+![Figure 3.2 · Transport-layer multiplexing and demultiplexing — The left host’s P3 communicates with P1 on the middle host. P4 on the right communicates with P2 on the middle host. Each process uses its own socket.](../../assets/net/drawings/fig-3-2-en.svg)
 
 <a id="b3"></a>
 
@@ -98,7 +98,7 @@ You may be wondering now, what is the purpose of the source port number? As show
 
 <a id="b21"></a>
 
-![Figure 3.4: The inversion of source and destination port numbers](../../assets/net/pdf7291.jpg)
+![Figure 3.4 · The inversion of source and destination port numbers — Host A sends from port 19157 to port 46428 on server B. The reply goes from port 46428 on B to port 19157 on A.](../../assets/net/drawings/fig-3-4-en.svg)
 
 **Data from the figure**
 
@@ -180,7 +180,7 @@ The situation is illustrated in [Figure 3.5](net-3-2.md#b38), in which Host C in
 
 <a id="b38"></a>
 
-![Figure 3.5: Two clients, using the same destination port number (80) to communicate with the same Web server application](../../assets/net/pdf7368.jpg)
+![Figure 3.5 · Two clients, using the same destination port number (80) to communicate with the same Web server application — The connections from C:26145, C:7532 and A:26145 all reach B:80. The transport layer directs them to the left, middle and right HTTP processes respectively.](../../assets/net/drawings/fig-3-5-en.svg)
 
 **Data from the figure**
 

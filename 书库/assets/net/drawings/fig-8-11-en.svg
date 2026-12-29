@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="838" height="537" viewBox="0 0 838 537" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Figure 8.11: Sending a digitally signed message</title>
+<desc id="desc">Bob’s long message to Alice, a fixed-length hash and a signed hash. The message and signature point to the package for Alice.</desc>
+<style>svg{--ink:#172c42;--sub:#415976;--minor:#5a748e;--edge:#567087;--paper:#fff;--panel:#f2f6fa;--blue:#12629c;--azure:#cde5fa;--mint:#d7efe9;--teal:#08796c;--rose:#f9dcd4;--rust:#ab412b;--lemon:#fff1c6;--purple:#574caa;--lilac:#e5e2fc;--gray:#dee5eb;--shade:#d7dde4;--gold:#905804}
+@media(prefers-color-scheme:dark){svg{--ink:#e2edf4;--sub:#c3d3df;--minor:#afc1d1;--edge:#8da9be;--paper:#1c1d21;--panel:#252c36;--blue:#81c1fa;--azure:#224666;--mint:#144942;--teal:#73dfc7;--rose:#512f33;--rust:#ffad99;--lemon:#4b3e1c;--purple:#bab6ff;--lilac:#3b3b65;--gray:#38434f;--shade:#465261;--gold:#f6cd85}}
+text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}text.math{font-family:"Cambria Math",Georgia,serif;font-style:italic}text.mono{white-space:pre;font-family:Consolas,"SFMono-Regular",monospace}</style>
+<defs><marker id="m12blue" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--blue)"/></marker></defs>
+<g transform="translate(53 46) scale(0.93333)">
+<circle cx="0" cy="0" r="29" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.7"/>
+<path d="M-19 19 Q-17 13 -6 11 L-5 5 H5 L6 11 Q17 13 19 19 Q0 36 -19 19Z" fill="#2f8473" stroke="#29364a" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-6 11 L-5 5 H5 L6 11 Q0 22 -6 11Z" fill="#f2caa8" stroke="#29364a" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-12 -4 C-20 -4 -16 4 -12 4 Q-9 12 0 12 Q9 12 12 4 C16 4 20 -4 12 -4 C12 -23 -12 -23 -12 -4Z" fill="#f2caa8" stroke="#29364a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-13 -4 Q-15 -9 -12 -13 L-14 -15 Q-6 -24 7 -20 Q17 -17 13 -3 L10 -6 L8 -14 Q-1 -11 -9 -14Z" fill="#737372" stroke="#29364a" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-10.9" y="-4.6" width="9.8" height="7.6" rx="2.7" fill="none" stroke="#29364a" stroke-width="1.7"/>
+<rect x="1.1" y="-4.6" width="9.8" height="7.6" rx="2.7" fill="none" stroke="#29364a" stroke-width="1.7"/>
+<path d="M-1 -2L1 -2" fill="none" stroke="#29364a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-5.3" cy="-1.1" r="1.36" fill="#29364a" stroke="none" stroke-width="1.45"/>
+<circle cx="5.3" cy="-1.1" r="1.36" fill="#29364a" stroke="none" stroke-width="1.45"/>
+<path d="M-3 5 Q0 8 4 4" fill="none" stroke="#29364a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="159" y="59.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">Long message</text>
+<path d="M24 87h208v210q0 21 11 32h-208q-11 -11 -11 -32Z" fill="var(--azure)" stroke="var(--blue)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="37" y="114.27" text-anchor="start" font-size="15.5" font-weight="425" fill="var(--ink)">Dear Alice:</text>
+<text x="37" y="135.27" text-anchor="start" font-size="15.5" font-weight="425" fill="var(--ink)">This is a VERY long letter</text>
+<text x="37" y="156.27" text-anchor="start" font-size="15.5" font-weight="425" fill="var(--ink)">since there is so much to</text>
+<text x="37" y="177.27" text-anchor="start" font-size="15.5" font-weight="425" fill="var(--ink)">say.....</text>
+<text x="37" y="198.27" text-anchor="start" font-size="15.5" font-weight="425" fill="var(--ink)">..........</text>
+<text x="37" y="219.27" text-anchor="start" font-size="15.5" font-weight="425" fill="var(--ink)">..........</text>
+<path d="M17 252L31 246" fill="none" stroke="var(--blue)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17 259L31 253" fill="none" stroke="var(--blue)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M225 252L239 246" fill="none" stroke="var(--blue)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M225 259L239 253" fill="none" stroke="var(--blue)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="207" y="303.44" text-anchor="end" font-size="16" font-weight="500" fill="var(--ink)">Bob</text>
+<path d="M236 172L264 172" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g data-label="1">
+<rect x="277" y="127" width="167" height="90" rx="6" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="360.5" y="166.81" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">Many-to-one</text>
+<text x="360.5" y="188.75" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">hash function</text>
+</g>
+<path d="M448 172L483 172" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="590" y="99.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">Fixed-length hash</text>
+<path d="M496 128h188v56q0 21 11 32h-188q-11 -11 -11 -32Z" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="590" y="166.11" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)" class="mono">Opgmdvboijrtnsd</text>
+<text x="590" y="189.11" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)" class="mono">gghPPdogm;lcvkb</text>
+<path d="M590 220L590 406" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<g data-label="1">
+<rect x="496" y="419" width="188" height="90" rx="6" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<text x="590" y="458.81" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">Encryption</text>
+<text x="590" y="480.75" text-anchor="middle" font-size="17" font-weight="550" fill="var(--ink)">algorithm</text>
+</g>
+<g transform="translate(760 430)">
+<path d="M-6 -4H21L26 0L21 5L18 2L14 6L10 3L6 7L2 4H-6A11 11 0 1 1 -6 -4Z" fill="var(--lemon)" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-19" cy="0" r="3.1" fill="var(--panel)" stroke="var(--gold)" stroke-width="1.2"/>
+<path d="M-2 -1L19 -1" fill="none" stroke="var(--gold)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="760" y="466.1" text-anchor="middle" font-size="15" font-weight="550" fill="var(--ink)">Bob’s private key</text>
+<text class="math" x="760" y="494" fill="var(--ink)" font-size="19" text-anchor="middle">K<tspan font-size="14" dy="5">B</tspan><tspan font-size="15" dy="-13">−</tspan><tspan dy="8"></tspan></text>
+<path d="M727 430L697 430" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M492 464L468 464" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M267 420h188v56q0 21 11 32h-188q-11 -11 -11 -32Z" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="361" y="458.11" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)" class="mono">Fgkopdgoo69cmxw</text>
+<text x="361" y="481.11" text-anchor="middle" font-size="16.5" font-weight="500" fill="var(--ink)" class="mono">54psdterma[asofmz</text>
+<text x="361" y="393.78" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">Signed hash</text>
+<path d="M263 464L182 464" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<path d="M128 333L128 361" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m12blue)"/>
+<text x="128" y="395.97" text-anchor="middle" font-size="16.5" font-weight="550" fill="var(--ink)">Package to send</text>
+<text x="128" y="417.25" text-anchor="middle" font-size="16.5" font-weight="550" fill="var(--ink)">to Alice</text>
+<g transform="translate(128 464)">
+<rect x="-6" y="7" width="9" height="31" rx="1" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.45"/>
+<path d="M-25 11V-7A16 16 0 0 1 -9 -23H11A16 16 0 0 1 27 -7V11Z" fill="var(--mint)" stroke="var(--teal)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-5 11V-7A16 16 0 0 1 27 -7V11Z" fill="var(--shade)" stroke="var(--teal)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-5 11H27L38 23Q39 26 34 26H9Q6 26 5 24Z" fill="var(--gray)" stroke="var(--edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-15 -8L-15 -32" fill="none" stroke="var(--rust)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-15" y="-32" width="12" height="9" rx="1" fill="var(--rose)" stroke="var(--rust)" stroke-width="1.45"/>
+<circle cx="-15" cy="-8" r="3" fill="var(--rust)" stroke="none" stroke-width="1.45"/>
+</g>
+</svg>

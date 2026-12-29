@@ -1,3 +1,4 @@
+import { readerPalette } from './teek-palette.mjs'
 import { fileURLToPath } from 'node:url'
 import { safeTeekStorage } from './teek-storage.mjs'
 
@@ -34,21 +35,8 @@ export function readerEnhance() {
         return "import { readerKey } from 'epower:preferences';\n" + source.replaceAll('ns.storageKey(', 'readerKey(')
       }
       if (file.endsWith('/vitepress-theme-teek/es/components/theme/theme-enhance/src/theme-color.vue2.mjs')) {
-        // VueUse applies html.dark in a post watcher. Teek caches the previous
-        // CSS brand, so refresh it before deriving the spread colors.
-        const old = 'watch(isDark, updateThemeColor);'
-        if (!source.includes(old)) this.error('Unrecognized Teek color watcher')
         palette = true
-        return source.replace(old, `watch(isDark, () => {
-      if (themeColorList.includes(themeColorName.value)) {
-        const brand = getComputedStyle(document.documentElement).getPropertyValue(varNameList.vpBrand1);
-        if (brand && brand !== primaryColor.value) {
-          primaryColor.value = brand;
-          return;
-        }
-      }
-      updateThemeColor();
-    }, { flush: "post" });`)
+        return readerPalette(source)
       }
       // #read/net-3-5/12 belongs to the offline router, not a CSS selector.
       if (file.endsWith('/article-heading-highlight/src/index.vue2.mjs')) {

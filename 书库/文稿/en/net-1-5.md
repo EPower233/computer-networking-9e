@@ -20,7 +20,7 @@ Before attempting to organize our thoughts on Internet architecture, let’s loo
 
 <a id="b4"></a>
 
-![Figure 1.22: Taking an airplane trip: actions](../../assets/net/pdf2720.jpg)
+![Figure 1.22 · Actions on an airplane trip — Follow the trip down the left side from ticket purchase to takeoff. After routing, follow the right side up from landing to baggage claim and a complaint.](../../assets/net/drawings/fig-1-22-en.svg)
 
 <a id="b3"></a>
 
@@ -152,7 +152,7 @@ While the job of the link layer is to move entire frames from one network elemen
 
 <a id="b33"></a>
 
-![Figure 1.25: Hosts, routers, and link-layer switches; each contains a different set of layers, reflecting their differences in functionality](../../assets/net/pdf2896.jpg)
+![Figure 1.25 · Protocol layers in hosts, a link-layer switch, and a router — The blue path descends the source stack, reaches the switch’s link layer and the router’s network layer, and rises to the destination application. Adjacent fields show message M and the headers added and removed in transit.](../../assets/net/drawings/fig-1-25-en.svg)
 
 <a id="b32"></a>
 
