@@ -36,6 +36,8 @@ Bob 刚把笔记本电脑接入网络时，如果没有 IP 地址，他就什么
 
 <strong>1.</strong> Bob 笔记本电脑上的操作系统创建一份 DHCP 请求报文（[第 4.3.3 节](net-4-3.md#b66)），把它放入一个 UDP 报文段（[第 3.3 节](net-3-3.md)），目的端口为 <span style="border-bottom:1px dotted currentColor" data-gap="665-1">67</span>（DHCP 服务器），源端口为 <span style="border-bottom:1px dotted currentColor" data-gap="665-2">68</span>（DHCP 客户）。随后，将 UDP 报文段放入一个 IP 数据报（[第 4.3.1 节](net-4-3.md#b2)），目的 IP 地址为广播地址 <span style="border-bottom:1px dotted currentColor" data-gap="665-3">（255.255.255.255）</span>，源 IP 地址为 <span style="border-bottom:1px dotted currentColor" data-gap="665-4">0.0.0.0</span>，因为 Bob 的笔记本电脑还没有 IP 地址。
 
+> 另见　[第 4.3.2 节](net-4-3.md#b17) 主机通过 DHCP 请求地址的过程
+
 <a id="b7"></a>
 
 <strong>2.</strong> 接着，把包含 DHCP 请求报文的 IP 数据报放入一个以太网帧（[第 6.4.2 节](net-6-4.md#b40)）。该以太网帧的目的 MAC 地址为 <span style="border-bottom:1px dotted currentColor" data-gap="666-1">FF:FF:FF:FF:FF:FF</span>，以便将帧广播到连接在交换机上的所有设备（希望其中就有一台 DHCP 服务器）。帧的源 MAC 地址为 Bob 的笔记本电脑的 MAC 地址 <span style="border-bottom:1px dotted currentColor" data-gap="666-2">00:16:D3:23:68:8A</span>。
@@ -56,6 +58,8 @@ Bob 刚把笔记本电脑接入网络时，如果没有 IP 地址，他就什么
 
 > 中文第 8 版第 356 页　（仅供参校）第 8 版中 DHCP 服务器的地址池和 DHCP ACK 给出的子网地址块均为 68.85.2.0/24，分给 Bob 的地址为 68.85.2.101。
 
+> 另见　[第 4.3.2 节](net-4-3.md#b17) CIDR 地址块与 DHCP 确认报文
+
 <a id="b11"></a>
 
 <strong>6.</strong> 路由器把包含 DHCP ACK 的以太网帧以单播方式发送给交换机。由于交换机具有自学习功能（[第 6.4.3 节](net-6-4.md#b73)），先前又从 Bob 的笔记本电脑收到过一个以太网帧（其中包含 DHCP 请求），所以它知道，发往 <span style="border-bottom:1px dotted currentColor" data-gap="667-1">00:16:D3:23:68:8A</span> 的帧只应转发到连接 Bob 的笔记本电脑的那个输出端口。
@@ -63,6 +67,8 @@ Bob 刚把笔记本电脑接入网络时，如果没有 IP 地址，他就什么
 <a id="b12"></a>
 
 <strong>7.</strong> Bob 的笔记本电脑收到包含 DHCP ACK 的以太网帧，从帧中取出 IP 数据报，从 IP 数据报中取出 UDP 报文段，再从 UDP 报文段中取出 DHCP ACK 报文。随后，Bob 的 DHCP 客户记录下自己的 IP 地址以及 DNS 服务器的 IP 地址。它还把默认网关的地址写入自己的 IP 转发表（[第 4.1 节](net-4-1.md)）。凡是目的地址不在本机所属子网 <span style="border-bottom:1px dotted currentColor" data-gap="667-2">68.85.2.0/24</span> 内的数据报，Bob 的笔记本电脑都会发给默认网关。至此，Bob 的笔记本电脑已经初始化了它的网络 <span style="border-bottom:1px dotted currentColor" data-gap="667-3">组件，可以开始获取网页了。（这个例子只用到了第 4 章所述 DHCP 四个步骤中的最后两步。）</span>
+
+> 另见　[第 4 章](net-4.md) 第 4.3.2 节中的 DHCP 四步交互
 
 <a id="b13"></a>
 
@@ -72,11 +78,15 @@ Bob 刚把笔记本电脑接入网络时，如果没有 IP 地址，他就什么
 
 当 Bob 在 Web 浏览器中键入 www.google.com 的 URL 时，就启动了一长串事件，最终 Google 的主页将显示在他的 Web 浏览器中。Bob 的 Web 浏览器首先着手创建一个 TCP 套接字（[第 2.7 节](net-2-7.md)），用它向 www.google.com 发送 HTTP 请求（[第 2.2 节](net-2-2.md)）。为了创建这个套接字，Bob 的笔记本电脑需要知道 www.google.com 的 IP 地址。我们在 [第 2.5 节](net-2-5.md) 中学过，这种将名称转换为 IP 地址的服务由 DNS 协议提供。
 
+> 另见　[第 2.6.2 节](net-2-6.md#b56) TCP 客户如何创建套接字 · [第 2.4 节](net-2-4.md) DNS 如何将主机名解析为 IP 地址
+
 <a id="b15"></a>
 
 <strong>8.</strong> 于是，Bob 笔记本电脑上的操作系统创建一份 DNS 查询报文（[第 2.5.3 节](net-2-5.md#b11)），把字符串“www.google.com” 放入 DNS 报文的问题部分。接着，这份 DNS 报文被放入一个目的端口为 <span style="border-bottom:1px dotted currentColor" data-gap="668-1">53</span>（DNS 服务器）的 UDP 报文段。然后，UDP 报文段被放入一个 IP 数据报，其目的 IP 地址为 <span style="border-bottom:1px dotted currentColor" data-gap="668-2">68.87.71.226</span>（第 5 步中通过 DHCP ACK 返回的 DNS 服务器地址），源 IP 地址为 <span style="border-bottom:1px dotted currentColor" data-gap="668-3">68.85.2.101</span>。
 
 > 中文第 8 版第 357 页　（仅供参校）第 8 版中，承载 DNS 查询的 UDP 报文段的目的端口为 53。
+
+> 另见　[第 2.4.3 节](net-2-4.md#b49) DNS 查询报文中的问题区
 
 <a id="b16"></a>
 
@@ -116,6 +126,8 @@ Bob 刚把笔记本电脑接入网络时，如果没有 IP 地址，他就什么
 
 <strong>16.</strong> 包含 DNS 查询的 IP 数据报最终到达 DNS 服务器。DNS 服务器取出 DNS 查询报文，在自己的 DNS 数据库（[第 2.5 节](net-2-5.md)）中查找名称 www.google.com，找到包含 www.google.com 的 IP 地址 <span style="border-bottom:1px dotted currentColor" data-gap="670-1">（64.233.169.105）</span> 的 DNS 资源记录（假设 DNS 服务器当前缓存了这条记录）。回想一下，这条缓存数据最初来自 google.com 的权威 DNS 服务器（[第 2.5.2 节](net-2-5.md#b6)）。DNS 服务器构造一份包含该主机名到 IP 地址映射的 DNS 应答报文，将其放入一个 UDP 报文段，再把报文段放入一个发往 Bob 的笔记本电脑 <span style="border-bottom:1px dotted currentColor" data-gap="670-2">（68.85.2.101）</span> 的 IP 数据报。这个数据报将经 Comcast 网络转发回学校的路由器，再从那里经以太网交换机到达 Bob 的笔记本电脑。
 
+> 另见　[第 2.4 节](net-2-4.md) DNS 数据库中的资源记录 · [第 2.4.2 节](net-2-4.md#b20) 权威 DNS 服务器与 DNS 缓存
+
 <a id="b25"></a>
 
 <strong>17.</strong> Bob 的笔记本电脑从 DNS 报文中取出服务器 www.google.com 的 IP 地址。经过这么多步骤，Bob 的笔记本电脑终于准备好联系 www.google.com 服务器了！
@@ -127,6 +139,8 @@ Bob 刚把笔记本电脑接入网络时，如果没有 IP 地址，他就什么
 <a id="b27"></a>
 
 <strong>18.</strong> 现在，Bob 的笔记本电脑已经有了 www.google.com 的 IP 地址，可以创建 TCP 套接字（[第 2.7 节](net-2-7.md)），用它向 www.google.com 发送 HTTP GET 报文（[第 2.2.3 节](net-2-2.md#b34)）。Bob 创建 TCP 套接字时，他的笔记本电脑中的 TCP 必须先与 www.google.com 中的 TCP 进行三次握手（[第 3.5.6 节](net-3-5.md#b114)）。因此，Bob 的笔记本电脑首先创建一个目的端口为 <span style="border-bottom:1px dotted currentColor" data-gap="670-3">80</span>（用于 HTTP）的 TCP SYN 报文段，把这个 TCP 报文段放入一个目的 IP 地址为 <span style="border-bottom:1px dotted currentColor" data-gap="670-4">64.233.169.105</span>（www.google.com）的 IP 数据报，再把数据报放入一个目的 MAC 地址为 <span style="border-bottom:1px dotted currentColor" data-gap="670-5">00:22:6B:45:1F:1B</span>（网关路由器）的帧中，并把帧发送给交换机。
+
+> 另见　[第 2.6.2 节](net-2-6.md#b56) TCP 客户如何创建套接字
 
 <a id="b28"></a>
 

@@ -5,7 +5,15 @@ function mdPath(path,local=false){
  const hit=path.match(/^#read\/([^/]+)(?:\/(\d+))?$/)
  if(hit&&local)return hit[1]+'.md'+(hit[2]===undefined?'':'#b'+hit[2])
  if(local&&path.startsWith('书库/'))return '../../'+path.slice(3)
- return new URL(path,document.baseURI).href.replaceAll('(','%28').replaceAll(')','%29')
+ // A downloaded file is portable beside the offline reader. Never embed the
+ // machine's absolute path. The prebuilt manuscript has its own paths above.
+ const href=new URL(path,document.baseURI).href
+ if(!local&&href.startsWith('file:')){
+  const base=new URL('.',document.baseURI).href
+  if(!href.startsWith(base))return null
+  return './'+href.slice(base.length).replaceAll('(','%28').replaceAll(')','%29')
+ }
+ return href.replaceAll('(','%28').replaceAll(')','%29')
 }
 function mdEscape(s,cell=false){
  let v=s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -149,11 +157,13 @@ function mdOf(row,lang){return mdRow(blocks[row],lang)}
 function readingOrder(s,rows){
  const order=rows.map((b,i)=>i)
  if(s.k==='net'){
+  // Keep the illustration with its explanation, before the list opener.
+  if(rows[2]?.a==='image-17589'){order[1]=2;order[2]=1}
   for(let i=0;i<rows.length-1;i++){
    // Diagrams represented by a native table retain their figure and caption anchors.
    const next=rows[i+1]
    if(rows[i].k!=='caption'||!(next.k==='figure'||next.k==='table'&&next.a?.startsWith('fig-')))continue
-   if(rows[i+1].a==='fig-5-4'&&rows[i+2]?.k==='table'){
+   if(['fig-5-4','fig-8-8'].includes(rows[i+1].a)&&rows[i+2]?.k==='table'){
     order[i]=i+1;order[i+1]=i+2;order[i+2]=i;i+=2
    }else{order[i]=i+1;order[i+1]=i;i++}
   }
@@ -165,7 +175,13 @@ function mdDocument(s,rows,lang='bi',local=false){
  const resources='原版第 '+s.p+(s.p===s.z?'':'–'+s.z)+' 页'
  const pair=local?' · ['+(lang==='zh'?'English':'中文')+'](../'+(lang==='zh'?'en':'zh')+'/'+s.id+'.md) · [目录](../目录.md)':''
  const parts=['# '+mdEscape(title),resources+pair]
- const routePrefix=local?'../../../双语书架.html':new URL(location.pathname,location.href).href.split('#')[0]
+ if(!local&&location.protocol==='file:'){
+  const online='https://epower233.github.io/computer-networking-9e/'+jump(s.id)
+  parts.push(lang==='en'?
+   '> For offline images and links, place this file beside 双语书架.html. [Read online]('+online+')':
+   '> 离线查看插图和章节链接时，请把本文件放在「双语书架.html」旁。[在线阅读本节]('+online+')')
+ }
+ const routePrefix=local?'../../../双语书架.html':mdPath(location.pathname)
  if(rows.some(x=>x.e.includes('data-gap=')))parts.push('> '+(lang==='en'?'[…] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources.':'〔…〕表示原件缺口。校补处据同册图文或第 8 版中文译本核定，补述与校补出处见阅读版。')+' ['+(lang==='en'?'Check in the reader':'在阅读版中核对依据')+']('+routePrefix+jump(s.id)+')')
  const order=readingOrder(s,rows)
  const key=s.k.split('-')[0],edition=window.SHELF?.versions?.[key]?.edition
@@ -185,6 +201,12 @@ function mdDocument(s,rows,lang='bi',local=false){
   if(b.note)parts.push('> 校注　'+mdEscape(b.note))
   for(const [p,body] of b.comparison||[]){
    parts.push('> 中文第 '+edition+' 版第 '+p+' 页　'+mdEscape(body))
+  }
+  if(b.further?.length){
+   const en=lang==='en'
+   parts.push('> '+(en?'See also  ':'另见　')+b.further.map(a=>
+    '['+mdEscape(en?a.en:a.zh)+']('+mdPath(a.href,local)+') '+mdEscape(en?a.whyEn:a.why)
+   ).join(' · '))
   }
   if(b.l?.length)parts.push(b.l.map(([label,id,n])=>'['+mdEscape(label)+']('+mdPath(jump(id,n),local)+')').join(' · '))
  }

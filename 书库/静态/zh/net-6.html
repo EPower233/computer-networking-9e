@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Crect%20width=%2224%22%20height=%2224%22%20rx=%225%22%20fill=%22%233451b2%22/%3E%3Cpath%20d=%22M4%205Q9%204%2012%207Q15%204%2020%205V18Q16%2017%2012%2020Q8%2017%204%2018Z%22%20fill=%22white%22/%3E%3C/svg%3E">
+<title>第 6 章 · 链路层与局域网 · 计算机网络（第 9 版）</title>
+<link rel="alternate" hreflang="en" href="../en/net-6.html">
+<link rel="stylesheet" href="../static.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至正文</a>
+<header><div class="bar">
+<a class="brand" href="../index.html#net-6"><span class="book" aria-hidden="true"></span>计算机网络<span class="edition">第 9 版</span></a>
+<nav aria-label="阅读">
+<a href="../index.html#net-6">全书目录</a>
+
+<a class="switch" lang="en" href="../en/net-6.html">English</a>
+</nav>
+</div></header>
+<div class="layout">
+<nav class="rail" aria-label="本章目录"><h2><a href="net-6.html" aria-current="page">第 6 章 · 链路层与局域网</a></h2><a href="net-6-1.html">6.1 链路层简介</a>
+<a href="net-6-2.html">6.2 差错检测与纠正技术</a>
+<a href="net-6-3.html">6.3 多路访问链路与协议</a>
+<a href="net-6-4.html">6.4 交换式局域网</a>
+<a href="net-6-5.html">6.5 链路虚拟化——用网络实现链路层</a>
+<a href="net-6-6.html">6.6 数据中心网络</a>
+<a href="net-6-7.html">6.7 回顾——一次网页请求的全过程</a>
+<a href="net-6-8.html">6.8 本章小结</a>
+<a href="net-6-extra-676-0.html">Wireshark 实验——802.11 与以太网</a></nav>
+
+<main id="main">
+<article>
+<a class="interactive" href="../../../index.html#read/net-6">← 返回交互阅读版</a>
+<div class="meta">原版第 573–575 页</div>
+<h1>第 6 章 · 链路层与局域网</h1>
+<div id="flow"><div class="row k-figure" id="b0"><figure class="cell"><a class="plate" href="../../assets/net/pdf859.jpg"><img src="../../assets/net/pdf859.jpg" class="natural diagram" alt="Aqueduct" width="4743" height="3162" style="width:33.000em;max-width:100%;height:auto;--vh-bound:111.00000vh;aspect-ratio:4743.0000 / 3162.0000" decoding="async" loading="lazy"></a></figure><a class="pair" href="../en/net-6.html#b0" lang="en">English</a></div>
+<div class="row k-p" id="b1"><p class="cell">在前两章中，我们了解到，网络层为任意两台网络主机提供通信服务。在两台主机之间，数据报从源主机出发，沿一系列通信链路（有些是有线的，有些是无线的）传输，途经一系列分组交换机（交换机和路由器），最终到达目的主机。沿协议栈继续向下，从网络层来到链路层，我们自然会想，分组怎样通过组成端到端通信路径的一条条链路呢？在单条链路上传输时，网络层数据报如何封装到链路层帧中？通信路径上的不同链路使用的链路层协议相同吗？广播链路上的传输冲突如何解决？链路层也有编址吗？如果有，链路层编址怎样与我们在 <a href="net-4.html">第 4 章</a> 中学习的网络层编址配合工作？还有，交换机与路由器究竟有什么区别？本章将回答这些问题以及其他一些重要问题。</p><a class="pair" href="../en/net-6.html#b1" lang="en">English</a></div>
+<div class="row k-p" id="b2"><p class="cell">在讨论链路层时，我们会看到两种有根本区别的链路层信道。第一种是广播信道，在无线局域网、卫星网络以及混合光纤同轴电缆（HFC）接入网中，这种信道把多台主机连接起来。由于许多主机连接到同一个广播通信信道，需要一种称为介质访问协议的协议来协调帧的传输。有时可以由中央控制器协调传输，有时则由各主机自行协调。第二种链路层信道是点对点通信链路。例如，通过长途链路相连的两台路由器之间，或用户办公室的计算机与它连接的附近以太网交换机之间，常用的就是这种链路。协调对点对点链路的访问比较简单。本书网站上的参考资料详细讨论了点对点协议（PPP），其应用场景从利用电话线的拨号服务，到光纤链路上的高速点对点帧传输，不一而足。</p><a class="pair" href="../en/net-6.html#b2" lang="en">English</a></div>
+<div class="row k-p" id="b3"><p class="cell">本章将探讨链路层的几个重要概念和技术。我们会更深入地研究 <a href="net-3.html">第 3 章</a> 中简要提到的差错检测和纠正问题，考察多路访问网络和交换局域网，包括迄今最普及的有线局域网技术——以太网。我们还将介绍虚拟局域网和数据中心网络。尽管 WiFi 乃至更一般的无线局域网都属于链路层的内容，但我们将把这些重要主题留到 <a href="net-7.html">第 7 章</a> 再学习。</p><a class="pair" href="../en/net-6.html#b3" lang="en">English</a></div></div>
+</article>
+<nav class="pager" aria-label="相邻章节"><a href="net-5-interview.html" rel="prev"><small>← 上一节</small>访谈——Jennifer Rexford</a><a href="net-6-1.html" rel="next"><small>下一节 →</small>6.1 链路层简介</a></nav>
+<footer><a href="../index.html#net-6">全书目录</a><a href="#top">回到页首 ↑</a></footer>
+</main></div></body></html>

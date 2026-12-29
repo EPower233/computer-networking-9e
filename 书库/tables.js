@@ -3,6 +3,10 @@
 // The original table remains the source for zoom, export and wider layouts.
 (function(){
  const plans={
+ "net-2-4:67:7x3": ["dns"],
+ "net-6-4:112:4x4": ["compare",1,[2,1],[1,1,1]],
+ "net-8-3:15:5x3": ["octets"],
+ "net-8-3:16:5x3": ["octets"],
  "net-4-3:15:7x4": [
   "ip"
  ],
@@ -273,6 +277,19 @@
   delete grid.dataset.records
   grid.dataset.fit='tight'
   if(fits(grid,width))return true
+  if(['dns','compare','octets','example'].includes(kind)){
+   // Hyphenate only reviewed prose in the display copy, never the data.
+   const words='Iden-ti-fi-ca-tion Num-ber ques-tions an-swer au-thor-i-ty ad-di-tion-al Ad-di-tion-al re-sponse Rec-ords au-thor-i-ta-tive serv-ers in-for-ma-tion help-ful com-mu-ni-ca-tion House-hold Ap-pli-ca-tion Rout-ers Switch-es Traf-fic iso-la-tion Op-ti-mal rout-ing Mes-sage Rep-re-sen-ta-tion Check-sum'
+   const breaks=new Map(words.split(' ').map(s=>[s.replaceAll('-',''),s.replaceAll('-','\u00ad')]))
+   const copy=grid.cloneNode(true)
+   const walker=document.createTreeWalker(copy,NodeFilter.SHOW_TEXT)
+   while(walker.nextNode()){
+    const node=walker.currentNode
+    if(!node.parentElement.closest('code,.tex'))
+     node.data=node.data.replace(/[A-Za-z]+/g,s=>breaks.get(s)||s)
+   }
+   if(panel(grid,[copy],width))return true
+  }
   if(kind==='ip'){
    // Only soften long English field labels in the onscreen copy. Never
    // change a bit count, break a field into new cells or edit the export.
@@ -282,6 +299,21 @@
     const part=walker.currentNode
     part.data=part.data.replace('Fragmentation','Frag\u00admen\u00adta\u00adtion')
                         .replace('Datagram','Data\u00adgram').replace('checksum','check\u00adsum')
+   }
+   if(panel(grid,[copy],width))return true
+  }
+  if(kind==='column'){
+   // Keep the source and the exported table intact. Only the display copy
+   // gets discretionary breaks in English header words.
+   const copy=grid.cloneNode(true)
+   const breaks={Plaintext:'Plain\u00adtext',Ciphertext:'Ci\u00adpher\u00adtext',
+    Letter:'Let\u00adter',numeric:'nu\u00admer\u00adic',representation:'rep\u00adre\u00adsen\u00adta\u00adtion'}
+   for(const cell of copy.querySelectorAll('th')){
+    const walker=document.createTreeWalker(cell,NodeFilter.SHOW_TEXT)
+    while(walker.nextNode()){
+     const node=walker.currentNode
+     node.data=node.data.replace(/\b(?:Plaintext|Ciphertext|Letter|numeric|representation)\b/g,s=>breaks[s])
+    }
    }
    if(panel(grid,[copy],width))return true
   }

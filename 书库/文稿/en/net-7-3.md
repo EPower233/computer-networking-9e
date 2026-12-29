@@ -64,6 +64,8 @@ In [Section 7.4](net-7-4.md), we’ll see how <span style="border-bottom:1px dot
 
 > 校注　原页指向第 7.4 节。WiFi 的信道宽度见第 7.3.2 节图 7.23，蜂窝网的信道和子信道见第 7.3.3 节图 7.29。
 
+> See also  [Section 7.3.2](net-7-3.md#b46) WiFi channel widths · [Section 7.3.3](net-7-3.md#b98) Channel and subchannel widths in 4G and 5G
+
 <a id="b14"></a>
 
 ### Orthogonal Frequency Division Multiple Access (OFDMA)
@@ -202,6 +204,8 @@ Pervasive in the workplace, home, educational institutions, cafés, airports, st
 
 > 校注　本段第一次引用表 7.3。本章只有表 7.1 和表 7.2，同一句后半和第 723 页均将各代 WiFi 标准及频段列在表 7.2。
 
+> See also  [Table 7.2](net-7-3.md#b51) WiFi generations and their operating frequencies
+
 <a id="b48"></a>
 
 ### Overview of 802.11\* Wireless LANs
@@ -211,6 +215,8 @@ Pervasive in the workplace, home, educational institutions, cafés, airports, st
 We’ve already covered many of the foundational aspects of WiFi in [Section 7.3.1](net-7-3.md#b2), including CSMA/CA, OFDM, and OFDMA. So we’ve already gotten a great start in understanding WiFi! In this section we’ll provide an overview of WiFi networks, and discuss its channel structure, frame formats, and internetworking with wired Ethernet LANs. Later in this chapter, we’ll also cover how a device discovers and attaches to a WiFi network ([Section 7.3.4](net-7-3.md#b159)), the scheduling of WiFi frame transmissions ([Section 7.3.5](net-7-3.md#b179)) and how a device conserves energy in a WiFi network through sleep/wake cycles in [Section 7.3.6](net-7-3.md#b210). We’ll also cover how a wireless network (including WiFi) supports device mobility in [Section 7.4.2](net-7-4.md#b18).
 
 > 校注　此处指向第 7.4.2 节，该节讲用户面功能。WiFi 网络的移动性见第 7.5.2 节。
+
+> See also  [Section 7.5.2](net-7-5.md#b18) Mobility in WiFi networks · [Section 7.5.3](net-7-5.md#b24) Mobility in 5G networks
 
 <a id="b50"></a>
 
@@ -250,6 +256,8 @@ So, let’s look beyond the gains in maximum throughput and make the following o
 - <em>Bandwidth</em>. The bandwidth used by WiFi networks is divided into channels of different channel bandwidths, with each successive WiFi generation boasting of an increase in the maximum channel bandwidth. The minimum channel bandwidth is <span style="border-bottom:1px dotted currentColor" data-gap="724-5">20 MHz</span>, with higher channel bandwidths achieved by “bonding” multiple adjacent <span style="border-bottom:1px dotted currentColor" data-gap="724-6">20 MHz</span> channels together; see [Figure 7.43](net-7-5.md#b8). An individual WiFi network will operate on just one of these channels.
 
 > 校注　本段末尾指向图 7.43。相邻信道的组合见图 7.23(b)，图 7.43 讨论设备的移动程度。
+
+> See also  [Figure 7.23](net-7-3.md#b63) Channel bonding in panel (b)
 
 <a id="b56"></a>
 
@@ -607,6 +615,8 @@ Having earlier studied the WiFi link-layer protocol stack, let’s now take a lo
 
 > 校注　本段把移动性指向第 7.4.2 节。该节讲用户面功能和隧道，5G 网络的切换过程见第 7.5.3 节。
 
+> See also  [Section 7.5.3](net-7-5.md#b24) How 5G devices move between base stations
+
 <a id="b131"></a>
 
 ![Figure 7.31: 5G RAN protocol stacks at the user device and base station](../../assets/net/pdf23261.jpg)
@@ -624,6 +634,8 @@ Having earlier studied the WiFi link-layer protocol stack, let’s now take a lo
 - The <strong>Radio Resource Control (RRC)</strong> is the control-plane function responsible for (i) establishing, maintaining and releasing link-layer logical channels, (ii) managing the per-device link-layer connection state ([Sections 7.3.4](net-7-3.md#b159) and [7.3.6](net-7-3.md#b210)), (iii) managing aspects of device mobility ([Section 7.4](net-7-4.md)), and (iv) performing channel quality measurement and reporting ([Section 7.3.5](net-7-3.md#b179)). The RRC accomplishes its work by configuring local link- and physical-layer state, using the <strong>RRC protocol</strong> \[3GPP RRC TS 38.331 2024\] to send control messages between the base station and a user device.
 
 > 校注　第 7.4 节介绍核心网。这里提到的 5G 设备移动性管理可对照第 7.5.3 节及图 7.45。
+
+> See also  [Section 7.5.3](net-7-5.md#b24) Mobility management in 5G networks · [Figure 7.45](net-7-5.md#b30) RAN and core network operations during handover
 
 <a id="b134"></a>
 
@@ -721,6 +733,8 @@ An SD-RAN controller will typically have the following main components shown in 
 
 - The <strong>RIC control processes</strong> that make RAN control decisions regarding load balancing, device handover, QoS provisioning, and more. These processes, known as <strong>xApps</strong> in the OpenRAN parlance, can access information in the R-NIB and are implemented as separate software <span style="border-bottom:1px dotted currentColor" data-gap="745-1">processes outside the RIC itself, as shown in Figure 7.34.</span>
 
+> See also  [Figure 7.34](net-7-3.md#b150) The software-defined RAN control plane
+
 <a id="b158"></a>
 
 For a thoughtful discussion of the softwareization of the <span style="border-bottom:1px dotted currentColor" data-gap="745-2">5G</span> RAN, see \[Peterson 2024\].
@@ -775,6 +789,8 @@ Associating with a WiFi network
 
 Once associated with a WiFi AP, the device will want to join the subnet (in the IP addressing sense of [Section 4.3.3](net-4-3.md#b66)) to which the AP belongs. The device will thus typically send a DHCP discovery message (see [Figure 4.21](net-4-3.md#b43)) into the subnet via the AP in order to obtain an IP address on the subnet. Once the address is obtained, the rest of the world then views that device simply as another device with an IP address in that subnet.
 
+> See also  [Section 4.3.2](net-4-3.md#b17) IPv4 subnets and DHCP address allocation · [Figure 4.24](net-4-3.md#b63) The DHCP discover message and the exchange that follows
+
 <a id="b169"></a>
 
 ### Attaching to a 5G network
@@ -802,6 +818,8 @@ The process by which a device attaches to a <span style="border-bottom:1px dotte
 <a id="b175"></a>
 
 <strong>2.</strong> Now suppose that the device decides that it wants to associate with this <span style="border-bottom:1px dotted currentColor" data-gap="748-1">5G</span> network. However, the base station is not yet even aware of the device’s existence, and the device has yet to be allocated any uplink RBs that can be used to communicate with the base station. Thus, the device uses the cell’s upstream random-access channel to send a <strong>Radio Resource Control (RRC) connection setup request</strong> (similar in spirit to the <span style="border-bottom:1px dotted currentColor" data-gap="748-2">802.11 association request in Figure 7.35). In step 3, the base station returns an RRC connection setup response, as shown in Figure 7.36.</span>
+
+> See also  [Figure 7.35](net-7-3.md#b167) Association request and response in WiFi · [Figure 7.36](net-7-3.md#b177) RRC connection setup in 5G
 
 <a id="b177"></a>
 
@@ -967,6 +985,8 @@ We can identify two main approaches towards energy management via radio sleep/wa
 
 > 校注　原页把蓝牙和 LoRaWAN 分别指向第 7.5.1 节和第 7.5.3 节。本版的对应内容见第 7.6.1 节和第 7.6.3 节。
 
+> See also  [Section 7.6.1](net-7-6.md#b1) Bluetooth networks · [Section 7.6.3](net-7-6.md#b38) LoRaWAN in IoT networks
+
 <a id="b215"></a>
 
 ### Coordinated sleep/wake in IEEE 802.11 networks
@@ -982,6 +1002,8 @@ We can identify two main approaches towards energy management via radio sleep/wa
 A number of more recent power-management capabilities have also been added to <span style="border-bottom:1px dotted currentColor" data-gap="756-2">802.11</span>. <span style="border-bottom:1px dotted currentColor" data-gap="756-3">WiFi 6</span> introduced a Target Wake Time (TWT) that allows a device to negotiate the length of its sleep period with the AP. This is valuable in IoT settings where devices may only occasionally report sensor values. The maximum TWT value is <span data-gap="756-4">[…]</span>, <span data-gap="756-5">[…]</span> months, <span data-gap="756-6">[…]</span> days, <span data-gap="756-7">[…]</span> hours, <span data-gap="756-8">[…]</span> minutes, and <span data-gap="756-9">[…]</span> seconds—a <em>very</em> long sleep! The <span style="border-bottom:1px dotted currentColor" data-gap="756-10">IEEE 802.11</span>ah standard, designed specifically for IoT applications (see [Section 7.5.3](net-7-5.md#b24)), inherited <span data-gap="756-11">[…]</span> power-saving capabilities and added other enhancements, such as reduced header sizes, to save additional energy. A thorough and readable overview of WiFi’s modern energy-saving mechanisms is \[Guerin 2023\].
 
 > 校注　此处原引第 7.5.3 节。本版讨论物联网及 802.11ah 的位置是第 7.6.3 节。
+
+> See also  [Section 7.6.3](net-7-6.md#b38) IEEE 802.11ah in IoT networks
 
 <a id="b218"></a>
 
@@ -1022,6 +1044,8 @@ There are additional user device sleep states that are even longer and deeper th
 LoRa (see [Section 7.5.3](net-7-5.md#b24)) \[Sematech 2019a, 2019b; Sinha 2017\] is a low-power, low-bitrate, wireless networking technology for relatively simple IoT devices whose typical task is to report sensor measurement data to a nearby gateway, typically within a few kilometers of the device. The simplest type of LoRa device, known as a Class A device, uses its radio in an uncoordinated, wake-and-send approach to do so. A device with data to send simply wakes up, transmits its data without any coordination with a gateway node (or even knowing that a gateway node is present), optionally waits for downlink data from the gateway node, and then goes back to sleep. Here, device-energy conservation is a first-class consideration, with the device’s usual sleep state only occasionally disturbed by device-initiated wake-up for data transmission.
 
 > 校注　原页引用第 7.5.3 节。本版对 LoRa 的进一步介绍见第 7.6.3 节。
+
+> See also  [Section 7.6.3](net-7-6.md#b38) LoRa and LoRaWAN in IoT networks
 
 <a id="b227"></a>
 

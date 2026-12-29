@@ -250,6 +250,8 @@ TCP Vegas operates under the intuition that TCP senders should “Keep the pipe 
 
 To gain insight into BBR, let’s recall our discussion of a bottleneck link from [Section 3.6.1](net-3-6.md#b2) and [Figure 3.48](net-3-6.md#b47), and again consider <span style="border-bottom:1px dotted currentColor" data-gap="366-2"><em>N</em></span> connections passing through a bottleneck link. Now consider what happens as each of these connections allows progressively more and more unacknowledged packets to be in-flight from sender to receiver. The number of in-flight packets, <span style="border-bottom:1px dotted currentColor" data-gap="366-3"><em>n</em><sub>inflight</sub></span>, is subtly different from the $\lambda'_{\mathrm{in}}$ value plotted on the <span style="border-bottom:1px dotted currentColor" data-gap="366-5">x-axis</span> in [Figures 3.42](net-3-6.md#b11), [3.44](net-3-6.md#b19), and [3.46](net-3-6.md#b29):
 
+> See also  [Figure 3.47](net-3-6.md#b34) Connections sharing a bottleneck link
+
 <a id="b56"></a>
 
 - First, $\lambda'_{\mathrm{in}}$ is strictly a measure of transmission rate, while the number of inflight packets is a count of the number of in-flight packets. Note that <span style="border-bottom:1px dotted currentColor" data-gap="367-2"><em>n</em><sub>inflight</sub></span>, is also implicitly a function of the amount of time packets are in-flight, i.e., the RTT. Intuitively, if our goal is to “keep the pipe just full” then it’s important to account for the fact that a longer RTT pipe is able to hold more packets than a shorter RTT pipe.
@@ -304,6 +306,8 @@ BBR operates by directly measuring the RTT, estimating the <span style="border-b
 
 BBR also has a transmission pacing mechanism to ensure that a large burst of segments are not sent back-to-back. The details of <span style="border-bottom:1px dotted currentColor" data-gap="369-3">BBRv3</span> operation are described in \[Cardwell 2024\]. A concern with earlier versions of BBR was its fairness (see [Section 7.3.4](net-7-3.md#b159)) with respect to competing TCP flows using a traditional loss-based approach toward congestion control (e.g., TCP CUBIC or Reno) at the bottleneck link \[Ware 2019\], a concern explicitly addressed in <span style="border-bottom:1px dotted currentColor" data-gap="369-4">BBRv3</span>.
 
+> See also  [Section 3.7.4](net-3-7.md#b77) Fairness among competing TCP flows
+
 <a id="b69"></a>
 
 ## 3.7.3 Network-Assisted Explicit Congestion Notification
@@ -345,6 +349,8 @@ Other transport-layer protocols besides TCP may also make use of network-layer-s
 Consider $K$ TCP connections, each with a different end-to-end path, each taking a loss-based AIMD approach toward congestion control. Each of these connection pass through a bottlneck link (see [Section 7.6.2](net-7-6.md#b17)) with transmission rate $R\,\mathrm{bps}$. (By <em>bottleneck link</em>, we mean that for each connection, all the other links along the connection’s path are not congested and have abundant transmission capacity as compared with the transmission capacity of the bottleneck link.) Suppose each connection is transferring a large file and there is no UDP traffic passing through the bottleneck link. A congestion-control mechanism is said to be <em>fair</em> if the average transmission rate of each connection is approximately $R/K$<em>;</em> that is, each connection gets an equal share of the link capacity.
 
 > 中文第 8 版第 201 页　旧版把连接数记为 K，瓶颈链路速率记为 R。若每条连接的平均速率都接近 R/K，就达到了例中所说的公平。
+
+> See also  [Section 3.6.1](net-3-6.md#b2) How a bottleneck link limits throughput · [Figure 3.47](net-3-6.md#b34) Connections sharing a bottleneck link
 
 <a id="b79"></a>
 

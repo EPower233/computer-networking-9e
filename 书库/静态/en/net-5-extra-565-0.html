@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Crect%20width=%2224%22%20height=%2224%22%20rx=%225%22%20fill=%22%233451b2%22/%3E%3Cpath%20d=%22M4%205Q9%204%2012%207Q15%204%2020%205V18Q16%2017%2012%2020Q8%2017%204%2018Z%22%20fill=%22white%22/%3E%3C/svg%3E">
+<title>Programming Assignment: Routing · Computer Networking, 9th ed.</title>
+<link rel="alternate" hreflang="zh-Hans" href="../zh/net-5-extra-565-0.html">
+<link rel="stylesheet" href="../static.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to text</a>
+<header><div class="bar">
+<a class="brand" href="../index.html#net-5-extra-565-0"><span class="book" aria-hidden="true"></span>Computer Networking<span class="edition">9th edition</span></a>
+<nav aria-label="Reading">
+<a href="../index.html#net-5-extra-565-0">Contents</a>
+
+<a class="switch" lang="zh-Hans" href="../zh/net-5-extra-565-0.html">中文</a>
+</nav>
+</div></header>
+<div class="layout">
+<nav class="rail" aria-label="Chapter contents"><h2><a href="net-5.html">Chapter 5 · The Network Layer: Control Plane</a></h2><a href="net-5-1.html">5.1 Introduction</a>
+<a href="net-5-2.html">5.2 Routing Algorithms</a>
+<a href="net-5-3.html">5.3 Intra-AS Routing in the Internet: OSPF</a>
+<a href="net-5-4.html">5.4 Routing Among the ISPs: BGP</a>
+<a href="net-5-5.html">5.5 The SDN Control Plane</a>
+<a href="net-5-6.html">5.6 ICMP: The Internet Control Message Protocol</a>
+<a href="net-5-7.html">5.7 Network Management and SNMP, NETCONF/YANG</a>
+<a href="net-5-8.html">5.8 Summary</a>
+<a href="net-5-extra-564-0.html">Socket Programming Assignment 5: ICMP Ping</a>
+<a href="net-5-extra-565-0.html" aria-current="page">Programming Assignment: Routing</a>
+<a href="net-5-extra-567-0.html">Wireshark Lab: ICMP</a>
+<a href="net-5-interview.html">An Interview with Jennifer Rexford</a></nav>
+
+<main id="main">
+<article>
+<a class="interactive" href="../../../index.html#read/net-5-extra-565-0">← Interactive reader</a>
+<div class="meta">Chapter 5 · The Network Layer: Control Plane · Original pages 565–566</div>
+<h1>Programming Assignment: Routing</h1>
+<div id="flow"><div class="row k-p" id="b0"><p class="cell">In this programming assignment, you will be writing a “distributed” set of procedures that implements a distributed asynchronous distance-vector routing for the network shown below.</p><a class="pair" href="../zh/net-5-extra-565-0.html#b0" lang="zh-Hans">中文</a></div>
+<div class="row k-figure" id="b2" data-a="image-17589"><figure class="cell"><a class="plate" href="../../assets/net/drawings/exercise-network.svg"><img src="../../assets/net/drawings/exercise-network.svg" class="diagram network-art" alt="Four-node network — Nodes 0 and 2 are joined by a diagonal edge of cost 3." width="324" height="305" style="width:19.059em;max-width:100%;height:auto;--vh-bound:78.6098vh;aspect-ratio:324 / 305" decoding="async" loading="lazy"></a></figure><a class="pair" href="../zh/net-5-extra-565-0.html#b2" lang="zh-Hans">中文</a></div>
+<div class="row k-p" id="b1"><p class="cell">You are to write the following routines that will “execute” asynchronously within the emulated environment provided for this assignment. For node <span class="restored" data-gap="565-1">0</span>, you will write the routines:</p><a class="pair" href="../zh/net-5-extra-565-0.html#b1" lang="zh-Hans">中文</a></div>
+<div class="row k-li" id="b3"><div class="cell">• <em>rtinit0()</em>. This routine will be called once at the beginning of the emulation. <em>rtinit0()</em> has no arguments. It should initialize your distance table in node <span class="restored" data-gap="565-2">0</span> to reflect the direct costs of <span class="restored" data-gap="565-3">1, 3</span>, and <span class="restored" data-gap="565-4">7</span> to nodes <span class="restored" data-gap="565-5">1, 2,</span> and <span class="restored" data-gap="565-6">3</span>, respectively. In the figure above, all links are bidirectional and the costs in both directions are identical. After initializing the distance table and any other data structures needed by your node <span class="restored" data-gap="565-7">0</span> routines, it should then send its directly connected neighbors (in this case, <span class="restored" data-gap="565-8">1, 2</span>, and <span class="restored" data-gap="565-9">3</span>) the cost of its minimum-cost paths to all other network nodes. This minimum-cost information is sent to neighboring nodes in a routing update packet by calling the routine <em>tolayer2()</em>, as described in the full assignment. The format of the routing update packet is also described in the full assignment.</div><a class="pair" href="../zh/net-5-extra-565-0.html#b3" lang="zh-Hans">中文</a></div>
+<div class="row k-li" id="b4"><div class="cell">• <em>rtupdate0(struct rtpkt *rcvdpkt)</em>. This routine will be called when node <span class="restored" data-gap="566-1">0</span> receives a routing packet that was sent to it by one of its directly connected neighbors. The parameter <em>*rcvdpkt</em> is a pointer to the packet that was received. <em>rtupdate0()</em> is the “heart” of the distance-vector algorithm. The values it receives in a routing update packet from some other node <span class="restored" data-gap="566-2">i</span> contain <em>i’</em>s current shortest-path costs to all other network nodes. <em>rtupdate0()</em> uses these received values to update its own distance table (as specified by the distance-vector algorithm). If its own minimum cost to another node changes as a result of the update, node <span class="restored" data-gap="566-3">0</span> informs its directly connected neighbors of this change in minimum cost by sending them a routing <span class="restored" data-gap="566-6">packet.</span></div><a class="pair" href="../zh/net-5-extra-565-0.html#b4" lang="zh-Hans">中文</a></div>
+<div class="row k-p" id="b5"><p class="cell">Similar routines are defined for nodes <span class="restored" data-gap="566-4">1, 2</span>, and <span class="restored" data-gap="566-5">3</span>. Thus, you will write eight procedures in all: <em>rtinit0(), rtinit1(), rtinit2(), rtinit3(), rtupdate0(), rtupdate1(), rtupdate2()</em>, and <em>rtupdate3().</em> These routines will together implement a distributed, asynchronous computation of the distance tables for the topology and costs shown in the figure on the preceding page.</p><a class="pair" href="../zh/net-5-extra-565-0.html#b5" lang="zh-Hans">中文</a></div>
+<div class="row k-p" id="b6"><p class="cell">You can find the full details of the programming assignment, as well as C code that you will need to create the simulated hardware/software environment, at http://www.pearsonhighered.com/cs-resource. A Java version of the assignment is also available.</p><a class="pair" href="../zh/net-5-extra-565-0.html#b6" lang="zh-Hans">中文</a></div></div>
+<p class="legend">Dotted underlines mark editorial restorations. […] indicates missing source material.</p></article>
+<nav class="pager" aria-label="Adjacent sections"><a href="net-5-extra-564-0.html" rel="prev"><small>← Previous</small>Socket Programming Assignment 5: ICMP Ping</a><a href="net-5-extra-567-0.html" rel="next"><small>Next →</small>Wireshark Lab: ICMP</a></nav>
+<footer><a href="../index.html#net-5-extra-565-0">Contents</a><a href="#top">Back to top ↑</a></footer>
+</main></div></body></html>

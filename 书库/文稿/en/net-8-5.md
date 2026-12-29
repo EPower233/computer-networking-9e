@@ -16,7 +16,7 @@ Interestingly, it is possible to provide security services in any of the top fou
 
 <a id="b2"></a>
 
-In [Sections 8.5](net-8-5.md) through 8.8, we examine how security tools are being used in the application, transport, network, and link layers. Being consistent with the general structure of this book, we begin at the top of the protocol stack and discuss security at the application layer. Our approach is to use a specific application, e-mail, as a case study for application-layer security. We then move down the protocol stack. We’ll examine the TLS protocol (which provides security at the transport layer), IPsec (which provides security at the network layer), and the security of the IEEE 802.11 wireless LAN protocol.
+In [Sections 8.5](net-8-5.md) through [8.8](net-8-8.md), we examine how security tools are being used in the application, transport, network, and link layers. Being consistent with the general structure of this book, we begin at the top of the protocol stack and discuss security at the application layer. Our approach is to use a specific application, e-mail, as a case study for application-layer security. We then move down the protocol stack. We’ll examine the TLS protocol (which provides security at the transport layer), IPsec (which provides security at the network layer), and the security of the IEEE 802.11 wireless LAN protocol.
 
 <a id="b3"></a>
 
@@ -28,7 +28,7 @@ You might be wondering why security functionality is being provided at more than
 
 <a id="b5"></a>
 
-We now use the cryptographic principles of [Sections 8.2](net-8-2.md) through 8.3 to create a secure e-mail system. We create this high-level design in an incremental manner, at each step introducing new security services. When designing a secure e-mail system, let us keep in mind the racy example introduced in [Section 8.1](net-8-1.md)—the love affair between Alice and Bob. Imagine that Alice wants to send an e-mail message to Bob, and Trudy wants to intrude.
+We now use the cryptographic principles of [Sections 8.2](net-8-2.md) through [8.3](net-8-3.md) to create a secure e-mail system. We create this high-level design in an incremental manner, at each step introducing new security services. When designing a secure e-mail system, let us keep in mind the racy example introduced in [Section 8.1](net-8-1.md)—the love affair between Alice and Bob. Imagine that Alice wants to send an e-mail message to Bob, and Trudy wants to intrude.
 
 <a id="b6"></a>
 
@@ -64,7 +64,7 @@ Having designed a secure e-mail system that provides confidentiality, let’s no
 
 <a id="b14"></a>
 
-Now let’s consider designing an e-mail system that provides confidentiality, sender authentication, <em>and</em> message integrity. This can be done by combining the procedures in [Figures 8.19](net-8-5.md#b10) and 8.20. Alice first creates a preliminary package, exactly as in [Figure 8.20](net-8-5.md#b13), that consists of her original message along with a digitally signed hash of the message. She then treats this preliminary package as a message in itself and sends this new message through the sender steps in [Figure 8.19](net-8-5.md#b10), creating a new package that is sent to Bob. The steps applied by Alice are shown in [Figure 8.21](net-8-5.md#b16). When Bob receives the package, he first applies his side of [Figure 8.19](net-8-5.md#b10) and then his side of [Figure 8.20](net-8-5.md#b13). It should be clear that this design achieves the goal of providing confidentiality, sender authentication, and message integrity. Note that, in this scheme, Alice uses public key cryptography twice: once with her own private key and once with Bob’s public key. Similarly, Bob also uses public key cryptography twice—once with his private key and once with Alice’s public key.
+Now let’s consider designing an e-mail system that provides confidentiality, sender authentication, <em>and</em> message integrity. This can be done by combining the procedures in [Figures 8.19](net-8-5.md#b10) and [8.20](net-8-5.md#b13). Alice first creates a preliminary package, exactly as in [Figure 8.20](net-8-5.md#b13), that consists of her original message along with a digitally signed hash of the message. She then treats this preliminary package as a message in itself and sends this new message through the sender steps in [Figure 8.19](net-8-5.md#b10), creating a new package that is sent to Bob. The steps applied by Alice are shown in [Figure 8.21](net-8-5.md#b16). When Bob receives the package, he first applies his side of [Figure 8.19](net-8-5.md#b10) and then his side of [Figure 8.20](net-8-5.md#b13). It should be clear that this design achieves the goal of providing confidentiality, sender authentication, and message integrity. Note that, in this scheme, Alice uses public key cryptography twice: once with her own private key and once with Bob’s public key. Similarly, Bob also uses public key cryptography twice—once with his private key and once with Alice’s public key.
 
 <a id="b16"></a>
 

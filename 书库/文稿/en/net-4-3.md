@@ -373,6 +373,8 @@ NAT has enjoyed widespread deployment in recent years. But NAT is not without de
 
 More “philosophical” arguments have also been raised against NAT by architectural purists. Here, the concern is that routers are meant to be layer 3 (i.e., network-layer) devices, and should process packets only up to the network layer. NAT violates this principle that hosts should be talking directly with each other, without interfering nodes modifying IP addresses, much less port numbers. We’ll return to this debate later in [Section 4.5](net-4-5.md), when we cover middleboxes.
 
+> See also  [Section 4.4.4](net-4-4.md#b47) The debate over NAT and network layering
+
 <a id="b77"></a>
 
 ### Focus on Security
@@ -392,6 +394,8 @@ As a network administrator, you may first try installing a firewall between your
 <a id="b81"></a>
 
 Additional protection can be provided with an IDS. An IDS, typically situated at the network boundary, performs “deep packet inspection,” examining not only header fields but also the payloads in the datagram (including application-layer data). An IDS has a database of packet signatures that are known to be part of attacks. This database is automatically updated as new attacks are discovered. As packets pass through the IDS, the IDS attempts to match header fields and payloads to the signatures in its signature database. If such a match is found, an alert is created. An intrusion prevention system (IPS) is similar to an IDS, except that it actually blocks packets in addition to creating alerts. We’ll explore firewalls and IDSs in more detail in [Section 4.5](net-4-5.md) and in again [Chapter 8](net-8.md).
+
+> See also  [Section 4.4.4](net-4-4.md#b47) Security services provided by middleboxes · [Section 8.9](net-8-9.md) Firewalls and intrusion detection systems
 
 <a id="b82"></a>
 

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Crect%20width=%2224%22%20height=%2224%22%20rx=%225%22%20fill=%22%233451b2%22/%3E%3Cpath%20d=%22M4%205Q9%204%2012%207Q15%204%2020%205V18Q16%2017%2012%2020Q8%2017%204%2018Z%22%20fill=%22white%22/%3E%3C/svg%3E">
+<title>访谈——Leonard Kleinrock · 计算机网络（第 9 版）</title>
+<link rel="alternate" hreflang="en" href="../en/net-1-interview.html">
+<link rel="stylesheet" href="../static.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至正文</a>
+<header><div class="bar">
+<a class="brand" href="../index.html#net-1-interview"><span class="book" aria-hidden="true"></span>计算机网络<span class="edition">第 9 版</span></a>
+<nav aria-label="阅读">
+<a href="../index.html#net-1-interview">全书目录</a>
+<a class="local" href="#outline">本节目录</a>
+<a class="switch" lang="en" href="../en/net-1-interview.html">English</a>
+</nav>
+</div></header>
+<div class="layout">
+<nav class="rail" aria-label="本章目录"><h2><a href="net-1.html">第 1 章 · 计算机网络与互联网</a></h2><a href="net-1-1.html">1.1 什么是互联网？</a>
+<a href="net-1-2.html">1.2 网络边缘</a>
+<a href="net-1-3.html">1.3 网络核心</a>
+<a href="net-1-4.html">1.4 分组交换网络中的时延、丢包与吞吐量</a>
+<a href="net-1-5.html">1.5 协议分层与服务模型</a>
+<a href="net-1-6.html">1.6 网络面临的攻击</a>
+<a href="net-1-7.html">1.7 计算机网络与互联网的发展史</a>
+<a href="net-1-8.html">1.8 本章小结</a>
+<a href="net-1-interview.html" aria-current="page">访谈——Leonard Kleinrock</a></nav>
+<nav class="outline" id="outline" aria-label="本节目录"><h2>本节目录</h2><a class="depth-h3" href="#b3">是什么让您决定专攻网络与互联网技术？</a>
+<a class="depth-h3" href="#b5">您在计算机行业的第一份工作是什么？具体做些什么？</a>
+<a class="depth-h3" href="#b7">从加州大学洛杉矶分校向斯坦福研究所发出第一条主机间报文时，您在想什么？</a>
+<a class="depth-h3" href="#b10">您如何看待网络技术的未来？</a>
+<a class="depth-h3" href="#b13">哪些人给您的职业生涯带来了启发？</a>
+<a class="depth-h3" href="#b15">对准备进入网络与互联网领域的学生，您有什么建议？</a><a class="close" href="#main">收起目录 ↑</a></nav>
+<main id="main">
+<article>
+<a class="interactive" href="../../../index.html#read/net-1-interview">← 返回交互阅读版</a>
+<div class="meta">第 1 章 · 计算机网络与互联网 · 原版第 127–131 页</div>
+<h1>访谈——Leonard Kleinrock</h1>
+<div id="flow"><div class="row k-figure" id="b0"><figure class="cell"><a class="plate" href="../../assets/net/pdf3454.jpg"><img src="../../assets/net/pdf3454.jpg" class="natural diagram" alt="Leonard Kleinrock" width="857" height="1126" style="width:20.405em;max-width:100%;height:auto;--vh-bound:56.32149vh;aspect-ratio:857.0000 / 1126.0000" decoding="async" loading="lazy"></a></figure><a class="pair" href="../en/net-1-interview.html#b0" lang="en">English</a></div>
+<div class="row k-footnote" id="b1"><aside class="cell">图片由 Leonard Kleinrock 提供</aside><a class="pair" href="../en/net-1-interview.html#b1" lang="en">English</a></div>
+<div class="row k-p" id="b2"><p class="cell">Leonard Kleinrock 是加利福尼亚大学洛杉矶分校计算机科学杰出教授。1961 年，他创立了阐明分组交换原理的数学理论，由此开启了支撑因特网的技术的发展历程。1969 年，他在加利福尼亚大学洛杉矶分校的计算机成为因特网的第一个结点，他的团队从那里发出了因特网上的第一条报文。他在纽约市立学院（CCNY）获得电气工程学士学位，在麻省理工学院获得电气工程硕士和博士学位。</p><a class="pair" href="../en/net-1-interview.html#b2" lang="en">English</a></div>
+<div class="row k-h3" id="b3"><h3 class="cell">是什么让您决定专攻网络与互联网技术？</h3><a class="pair" href="../en/net-1-interview.html#b3" lang="en">English</a></div>
+<div class="row k-p" id="b4"><p class="cell">1959 年，我在麻省理工学院攻读博士学位时，环顾四周，发现大多数同学都在研究信息论和编码理论，这个领域是伟大的研究者 Claude Shannon 开创的。我认为他已经解决了其中大部分重要问题。剩下的研究问题都很难，在我看来意义也没那么大。于是，我决定闯一闯还没有人设想过的新领域。在麻省理工学院，我身边有许多计算机，我很清楚，这些机器迟早需要彼此通信。当时还没有什么有效的办法让它们通信，我意识到，解决这个重要问题会产生很大的影响。我对这个问题已经有了思路，于是决定把创立一套数学理论作为我的博士研究课题，用这套理论为高效可靠的数据网络建模，并对其进行评估、设计和优化。</p><a class="pair" href="../en/net-1-interview.html#b4" lang="en">English</a></div>
+<div class="row k-h3" id="b5"><h3 class="cell">您在计算机行业的第一份工作是什么？具体做些什么？</h3><a class="pair" href="../en/net-1-interview.html#b5" lang="en">English</a></div>
+<div class="row k-p" id="b6"><p class="cell">整个高中期间，我都得挣钱贴补家用。到了该上大学的时候，为了白天能拿一份全职工作的薪水，我从 1951 年到 1957 年一直在纽约市立学院夜间部读书，攻读电气工程学士学位。白天，我在一家叫 Photobell 的小型工业电子公司上班，先当技术员，后来当助理电气工程师。在那里，我把数字技术引入了公司的产品线。简单地说，我们用光电器件检测某些物体（箱子、人等）是否出现。我意识到，要把数字处理技术引入这个检测领域，一种当时称为双稳态多谐振荡器的电路正是我们所需要的。这些电路恰好也是构成计算机的基本部件，用今天的常用说法就叫触发器或开关。</p><a class="pair" href="../en/net-1-interview.html#b6" lang="en">English</a></div>
+<div class="row k-h3" id="b7"><h3 class="cell">从加州大学洛杉矶分校向斯坦福研究所发出第一条主机间报文时，您在想什么？</h3><a class="pair" href="../en/net-1-interview.html#b7" lang="en">English</a></div>
+<div class="row k-p" id="b8"><p class="cell">坦白说，我们当时根本没有意识到那件事有多重要。我们没有像过去许多发明家那样，特意准备一句具有历史意义的话。比如 Samuel Morse 的“上帝创造了何等奇迹！”，Alexander Graham Bell 的“Watson，快过来！我需要你。”，还有 Neal Armstrong 的“这是个人的一小步，却是人类的一大步。”那些人可真聪明！他们懂媒体，也懂公关。我们只是一群技术迷，一心想证明我们能远程登录 SRI 的计算机。于是我们敲了个“L”，对方正确收到了。再敲个“o”，也正确收到了。接着我们敲下“g”，SRI 的主机就崩溃了！结果，我们发出的报文或许是能想象得到的最简洁、最有预见性、也最有力量的一句话，就是“Lo!”（瞧！），也就是“Lo and behold”（快看哪）里的那个“Lo”（这层意思是我后来加上去的！）。</p><a class="pair" href="../en/net-1-interview.html#b8" lang="en">English</a></div>
+<div class="row k-p" id="b9"><p class="cell">在第一个结点建成的几个月前，加利福尼亚大学洛杉矶分校的一篇新闻稿引用了我的一段话。“眼下，计算机网络还处于婴儿期。但随着它们成长起来，日趋成熟，我们很可能会看到‘计算公用事业’的普及，就像今天的供电和电话服务一样，为全国各地的家庭和办公室提供服务。”所以，我当时的设想是，因特网将无处不在，始终在线，随时可用，任何人都可以在任何时间、任何地点用任何设备接入，而且人们将感觉不到它的存在。不过，我完全没料到社交网络会兴起。比如，我从来没想过我 99 岁的母亲居然会和我 5 岁的孙女同时上网，可她还真这么做了！</p><a class="pair" href="../en/net-1-interview.html#b9" lang="en">English</a></div>
+<div class="row k-h3" id="b10"><h3 class="cell">您如何看待网络技术的未来？</h3><a class="pair" href="../en/net-1-interview.html#b10" lang="en">English</a></div>
+<div class="row k-p" id="b11"><p class="cell">展望未来，比较容易的部分是预测基础设施本身。我预计，我们会看到大量无线设备和移动设备部署在智能空间中，造就我喜欢称之为“隐形因特网”的网络。这一步将让我们走出虚无缥缈的网络空间，进入由智能空间构成的物理世界。借助执行器、传感器、逻辑电路、处理和存储设备、摄像头、麦克风、扬声器、显示器和通信手段，技术将使我们周围的环境（书桌、墙壁、车辆、手表、腰带、指甲、身体等）变得生机勃勃。靠这些嵌入式技术，我们周围的环境就能随时随地按需提供 IP 服务。我走进房间，房间就会知道我来了。我可以用自然的方式与周围的环境交流，比如说英语、通过触觉或打手势，最终还能通过大脑与因特网之间的接口进行交流。我提出请求后，得到的应答可以通过墙上的显示屏、我的眼镜，或以语音、全息图像等形式，把网页呈现在我面前。再往远处看，我设想，未来的网络还会包含以下几个关键组成部分。 我看到，定制的智能软件代理遍布整个网络，负责挖掘数据、根据数据采取行动、观察趋势，并以动态、自适应的方式执行任务。我看到，人们部署区块链技术，提供不可抵赖、不可篡改的分布式账本，并配合信誉系统，使内容和功能值得信赖。我看到，网络流量大幅增长，新增流量主要来自嵌入式设备、智能软件代理和分布式账本，人产生的流量倒在其次。我看到，众多自组织系统组成的庞大群体控制着这个规模巨大、速度极快的网络。我看到，海量信息转瞬间便穿过这个网络，其间经历大规模的处理和过滤。隐形因特网实质上将成为一个无处不在的智能化全球神经系统。在我们飞速迈过 21 世纪的进程中，我看到了这一切，还有更多。</p><a class="pair" href="../en/net-1-interview.html#b11" lang="en">English</a></div>
+<div class="row k-p" id="b12"><p class="cell">展望未来，更难的是预测应用和服务。它们总是给我们带来巨大的惊喜，例如电子邮件、搜索技术、万维网、博客、对等网络、社交网络、用户生成的内容，以及音乐、照片和视频的分享等。这些应用仿佛“从天而降”，来得突然，出乎意料，又呈爆炸式增长。还有一点很重要，我们眼下正在目睹先进的生成式人工智能技术以惊人的速度崛起，其影响力与日俱增，我们也必须直面这一变化。面对未来的挑战、风险和可能性，这里有广阔的天地可供人们开展研究，做出影响深远的创新。等待下一代去探索的世界是多么精彩啊！</p><a class="pair" href="../en/net-1-interview.html#b12" lang="en">English</a></div>
+<div class="row k-h3" id="b13"><h3 class="cell">哪些人给您的职业生涯带来了启发？</h3><a class="pair" href="../en/net-1-interview.html#b13" lang="en">English</a></div>
+<div class="row k-p" id="b14"><p class="cell">毫无疑问，是麻省理工学院的 Claude Shannon。他是一位才华横溢的研究者，能以极为直观的方式把自己的数学思想同物理世界联系起来。他也是我博士论文答辩委员会中一位非常出色的委员。</p><a class="pair" href="../en/net-1-interview.html#b14" lang="en">English</a></div>
+<div class="row k-h3" id="b15"><h3 class="cell">对准备进入网络与互联网领域的学生，您有什么建议？</h3><a class="pair" href="../en/net-1-interview.html#b15" lang="en">English</a></div>
+<div class="row k-p" id="b16"><p class="cell">因特网及其所带来的一切构成了一片广阔的新天地，不断涌现令人惊叹的挑战。这里有足够的空间让你做出伟大的创新。别让今天的技术束缚住你。放开眼界，想象未来的可能，再把它变成现实。</p><a class="pair" href="../en/net-1-interview.html#b16" lang="en">English</a></div></div>
+</article>
+<nav class="pager" aria-label="相邻章节"><a href="net-1-8.html" rel="prev"><small>← 上一节</small>1.8 本章小结</a><a href="net-2.html" rel="next"><small>下一节 →</small>第 2 章 · 应用层</a></nav>
+<footer><a href="../index.html#net-1-interview">全书目录</a><a href="#top">回到页首 ↑</a></footer>
+</main></div></body></html>

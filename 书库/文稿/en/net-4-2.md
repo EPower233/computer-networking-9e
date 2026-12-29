@@ -30,6 +30,8 @@ A high-level view of a generic router architecture is shown in [Figure 4.4](net-
 
 - <em>Routing processor.</em> The routing processor performs control-plane functions. In traditional routers, it executes the routing protocols (which we’ll study in [Sections 5.3](net-5-3.md) and [5.4](net-5-4.md)), maintains routing tables and attached link state information, and computes the forwarding table for the router. In SDN routers, the routing processor is responsible for communicating with the remote controller in order to (among other activities) receive forwarding table entries computed by the remote controller, and install these entries in the router’s input ports. The routing processor also performs the network <span style="border-bottom:1px dotted currentColor" data-gap="403-6">management functions that we’ll study in Section 5.7.</span>
 
+> See also  [Section 5.7](net-5-7.md) Network management functions in routers
+
 <a id="b7"></a>
 
 ![Figure 4.4: Router architecture](../../assets/net/pdf11625.jpg)
@@ -240,6 +242,8 @@ Let’s next consider whether queueing can occur at a switch’s output ports. S
 <a id="b52"></a>
 
 When there is not enough memory to buffer an incoming packet, a decision must be made to either drop the arriving packet (a policy known as <strong>drop-tail</strong>) or remove one or more already-queued packets to make room for the newly arrived packet. In some cases, it may be advantageous to drop (or mark the header of) a packet <em>before</em> the buffer is full in order to provide a congestion signal to the sender. This marking could be done using the Explicit Congestion Notification bits that we studied in [Section 3.7.2](net-3-7.md#b37). A number of proactive packet-dropping and -marking policies (which collectively have become known as <strong>active queue management</strong> (<strong>AQM</strong>) algorithms) have been proposed and analyzed \[Labrador 1999, Hollot 2002\]. One of the most widely studied and implemented AQM algorithms is the <strong>Random Early Detection</strong> (<strong>RED</strong>) algorithm \[Christiansen 2001\]. More recent AQM policies include PIE (the Proportional Integral controller Enhanced \[RFC 8033\]), and CoDel \[Nichols 2012\].
+
+> See also  [Section 3.7.3](net-3-7.md#b69) Explicit congestion notification (ECN) bits
 
 <a id="b53"></a>
 

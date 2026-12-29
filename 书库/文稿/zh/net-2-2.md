@@ -512,6 +512,8 @@ QUIC 是一种可供许多应用使用的通用协议，不过它的首要设计
 
 很久以前（大约到 2005 年为止），大多数 Web 事务直接运行在 TCP 之上，不采用任何加密措施。但随着时间的推移，加密和身份鉴别逐渐成为大多数 Web 事务的默认要求，包括网页浏览、网络搜索和基于 Web 的电子邮件。Web 应用通常通过 TLS 获得这些安全服务，[第 2.3 节](net-2-3.md) 中的“聚焦安全”专栏对此有所介绍，[第 8 章](net-8.md) 中还将详细讨论。因此，如今大多数 <span style="border-bottom:1px dotted currentColor" data-gap="177-1">HTTP/1.1</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="177-2">HTTP/2</span> Web 事务都使用运行在 TCP 之上的 TLS（如该专栏所述，TLS 运行在应用层的一个子层中）。不过，这种“TLS 运行在 TCP 之上”的设计（通常称为 HTTPS）需要两个握手阶段，先建立 TCP 连接，随后让客户端和服务器共享加密密钥。这可能会给网页浏览等交互式 HTTP 应用带来不希望出现的时延。QUIC 最重要的特性之一，就是将 TLS 握手阶段并入最初建立连接的握手过程，省去了双重握手。“快速 UDP 因特网连接”中的“快速”一词便由此而来。
 
+> 另见　[第 2.1.4 节](net-2-1.md#b41) “保障 TCP 的安全”专栏
+
 <a id="b111"></a>
 
 更具体地说，QUIC 把较新版本的 TLS，即 <span style="border-bottom:1px dotted currentColor" data-gap="177-3">TLS 1.3</span>，直接集成到 QUIC 协议中，从而无须单独进行 TLS 握手。这样，QUIC 只用一次往返就能同时完成连接建立和加密设置，缩短了时延。此外，重新连接时，QUIC 可以使用先前保存的会话和加密参数，无须等待完整的握手过程就能进行 <span style="border-bottom:1px dotted currentColor" data-gap="177-4">0-RTT</span> 数据传输，进一步缩短连接建立时间。

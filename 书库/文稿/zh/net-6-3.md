@@ -370,6 +370,8 @@ $$
 
 > 校注　原页引用第 7.5.1 节。蓝牙的轮询机制见第 7.6.1 节，第 7.5.1 节讨论移动性原理。
 
+> 另见　[第 7.6.1 节](net-7-6.md#b1) 蓝牙网络的轮询机制
+
 <a id="b86"></a>
 
 第二种轮流接入协议是令牌传递协议。在这种协议中，没有控制结点。各结点按某个固定次序传递一种称为令牌的小型专用帧。例如，结点 <span style="border-bottom:1px dotted currentColor" data-gap="609-2">1</span> 可能总把令牌发给结点 <span style="border-bottom:1px dotted currentColor" data-gap="609-3">2</span>，结点 <span style="border-bottom:1px dotted currentColor" data-gap="609-4">2</span> 总把令牌发给结点 <span style="border-bottom:1px dotted currentColor" data-gap="609-5">3</span>，而结点 $N$ 又总把令牌发给结点 <span style="border-bottom:1px dotted currentColor" data-gap="609-7">1</span>。结点收到令牌后，只有在自己有帧要发送时才会持有令牌，否则立即把令牌转发给下一个结点。如果结点收到令牌时确有帧要发送，它就发送不超过规定上限的帧，然后把令牌转发给下一个结点。令牌传递是分散式的，而且效率很高。不过，它也有自身的问题。例如，一个结点发生故障就可能使整个信道瘫痪。又如，如果某个结点无意中忘了释放令牌，就必须调用某种恢复过程，让令牌重新流转起来。多年来，人们开发了许多令牌传递协议，包括光纤分布式数据接口（FDDI）协议 \[Jain 1994\] 和 IEEE 802.5 令牌环协议 \[IEEE 802.5 2012\]。每种协议都必须解决上述问题以及其他棘手的问题。

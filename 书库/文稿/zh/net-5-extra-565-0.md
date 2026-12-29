@@ -8,13 +8,13 @@
 
 在这道编程作业中，你将编写一组“分布式”的过程，为下图所示的网络实现分布式异步距离向量路由选择。
 
-<a id="b1"></a>
-
-你要编写以下例程，它们将在本作业提供的仿真环境中异步“执行”。对于结点 <span style="border-bottom:1px dotted currentColor" data-gap="565-1">0</span>，需要编写如下例程。
-
 <a id="b2"></a>
 
 ![Four-node network — Nodes 0 and 2 are joined by a diagonal edge of cost 3.](../../assets/net/drawings/exercise-network.svg)
+
+<a id="b1"></a>
+
+你要编写以下例程，它们将在本作业提供的仿真环境中异步“执行”。对于结点 <span style="border-bottom:1px dotted currentColor" data-gap="565-1">0</span>，需要编写如下例程。
 
 <a id="b3"></a>
 

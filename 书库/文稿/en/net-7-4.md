@@ -129,6 +129,8 @@ The protocol details of the tunneling protocol are fairly straightforward and ca
 
 > 校注　此处引用第 7.4 节。5G 设备更换基站时的切换过程见第 7.5.3 节及图 7.45。
 
+> See also  [Section 7.5.3](net-7-5.md#b24) How 5G devices move between base stations · [Figure 7.45](net-7-5.md#b30) RAN and core network operations during handover
+
 <a id="b25"></a>
 
 Consider again the example in [Figure 7.41](net-7-4.md#b22). Without tunneling, <em>all</em> of the routers in the backhaul network would need to maintain up-to-date information about a device’s location (i.e., the base station to which the device is currently attached) in order to forward a datagram to that device. Indeed, the routers would need to maintain that information for <em>all devices</em> in the provider’s network! With tunneling, only the tunnel endpoint (i.e., the User Plane Function) needs to know the identity of the base station to which the device is attached; the backhaul routers need only know how to forward and route datagrams to and from the base stations. The UPF thus serves as an <strong>anchor point</strong> for forwarding datagrams from a device to the larger Internet, and <em>vice versa</em>, for the duration of a device’s attachment to the <span style="border-bottom:1px dotted currentColor" data-gap="767-1">5G</span> network, regardless of the particular base station to which the device happens to be attached at a given time.

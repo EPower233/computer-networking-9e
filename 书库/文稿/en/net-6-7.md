@@ -36,6 +36,8 @@ When Bob first connects his laptop to the network, he can’t do anything (e.g.,
 
 <strong>1.</strong> The operating system on Bob’s laptop creates a <strong>DHCP request message</strong> ([Section 4.3.3](net-4-3.md#b66)) and puts this message within a <strong>UDP segment</strong> ([Section 3.3](net-3-3.md)) with destination port <span style="border-bottom:1px dotted currentColor" data-gap="665-1">67</span> (DHCP server) and source port <span style="border-bottom:1px dotted currentColor" data-gap="665-2">68</span> (DHCP client). The UDP segment is then placed within an <strong>IP datagram</strong> ([Section 4.3.1](net-4-3.md#b2)) with a broadcast IP destination address <span style="border-bottom:1px dotted currentColor" data-gap="665-3">(255.255.255.255)</span> and a source IP address of <span style="border-bottom:1px dotted currentColor" data-gap="665-4">0.0.0.0</span>, since Bob’s laptop doesn’t yet have an IP address.
 
+> See also  [Section 4.3.2](net-4-3.md#b17) How a host requests an address using DHCP
+
 <a id="b7"></a>
 
 <strong>2.</strong> The IP datagram containing the DHCP request message is then placed within an <strong>Ethernet frame</strong> ([Section 6.4.2](net-6-4.md#b40)). The Ethernet frame has a destination MAC addresses of <span style="border-bottom:1px dotted currentColor" data-gap="666-1">FF:FF:FF:FF:FF:FF</span> so that the frame will be broadcast to all devices connected to the switch (hopefully including a DHCP server); the frame’s source MAC address is that of Bob’s laptop, <span style="border-bottom:1px dotted currentColor" data-gap="666-2">00:16:D3:23:68:8A</span>.
@@ -56,6 +58,8 @@ When Bob first connects his laptop to the network, he can’t do anything (e.g.,
 
 > 中文第 8 版第 356 页　（仅供参校）第 8 版中 DHCP 服务器的地址池和 DHCP ACK 给出的子网地址块均为 68.85.2.0/24，分给 Bob 的地址为 68.85.2.101。
 
+> See also  [Section 4.3.2](net-4-3.md#b17) CIDR address blocks and DHCP acknowledgments
+
 <a id="b11"></a>
 
 <strong>6.</strong> The Ethernet frame containing the DHCP ACK is sent (unicast) by the router to the switch. Because the switch is <strong>self-learning</strong> ([Section 6.4.3](net-6-4.md#b73)) and previously received an Ethernet frame (containing the DHCP request) from Bob’s laptop, the switch knows to forward a frame addressed to <span style="border-bottom:1px dotted currentColor" data-gap="667-1">00:16:D3:23:68:8A</span> only to the output port leading to Bob’s laptop.
@@ -63,6 +67,8 @@ When Bob first connects his laptop to the network, he can’t do anything (e.g.,
 <a id="b12"></a>
 
 <strong>7.</strong> Bob’s laptop receives the Ethernet frame containing the DHCP ACK, extracts the IP datagram from the Ethernet frame, extracts the UDP segment from the IP datagram, and extracts the DHCP ACK message from the UDP segment. Bob’s DHCP client then records its IP address and the IP address of its DNS server. It also installs the address of the default gateway into its <strong>IP forwarding table</strong> ([Section 4.1](net-4-1.md)). Bob’s laptop will send all datagrams with destination address outside of its subnet <span style="border-bottom:1px dotted currentColor" data-gap="667-2">68.85.2.0/24</span> to the default gateway. At this point, Bob’s laptop has initialized its networking <span style="border-bottom:1px dotted currentColor" data-gap="667-3">components and is ready to start fetching the Web page. (This example uses only the last two steps of the four-step DHCP exchange described in Chapter 4.)</span>
+
+> See also  [Chapter 4](net-4.md) The four-step DHCP exchange in Section 4.3.2
 
 <a id="b13"></a>
 
@@ -72,11 +78,15 @@ When Bob first connects his laptop to the network, he can’t do anything (e.g.,
 
 When Bob types the URL for www.google.com into his Web browser, he begins the long chain of events that will eventually result in Google’s home page being displayed by his Web browser. Bob’s Web browser begins the process by creating a <strong>TCP socket</strong> ([Section 2.7](net-2-7.md)) that will be used to send the <strong>HTTP request</strong> ([Section 2.2](net-2-2.md)) to www.google.com. In order to create the socket, Bob’s laptop will need to know the IP address of www.google.com. We learned in [Section 2.5](net-2-5.md), that the <strong>DNS protocol</strong> is used to provide this name-to-IP-address translation service.
 
+> See also  [Section 2.6.2](net-2-6.md#b56) How a TCP client creates a socket · [Section 2.4](net-2-4.md) How DNS maps hostnames to IP addresses
+
 <a id="b15"></a>
 
 <strong>8.</strong> The operating system on Bob’s laptop thus creates a <strong>DNS query message</strong> ([Section 2.5.3](net-2-5.md#b11)), putting the string “www.google.com” in the question section of the DNS message. This DNS message is then placed within a UDP segment with a destination port of <span style="border-bottom:1px dotted currentColor" data-gap="668-1">53</span> (DNS server). The UDP segment is then placed within an IP datagram with an IP destination address of <span style="border-bottom:1px dotted currentColor" data-gap="668-2">68.87.71.226</span> (the address of the DNS server returned in the DHCP ACK in step 5) and a source IP address of <span style="border-bottom:1px dotted currentColor" data-gap="668-3">68.85.2.101</span>.
 
 > 中文第 8 版第 357 页　（仅供参校）第 8 版中，承载 DNS 查询的 UDP 报文段的目的端口为 53。
+
+> See also  [Section 2.4.3](net-2-4.md#b49) The question section of a DNS query
 
 <a id="b16"></a>
 
@@ -116,6 +126,8 @@ When Bob types the URL for www.google.com into his Web browser, he begins the lo
 
 <strong>16.</strong> Eventually the IP datagram containing the DNS query arrives at the DNS server. The DNS server extracts the DNS query message, looks up the name www.google.com in its DNS database ([Section 2.5](net-2-5.md)), and finds the <strong>DNS resource record</strong> that contains the IP address <span style="border-bottom:1px dotted currentColor" data-gap="670-1">(64.233.169.105)</span> for www.google.com. (assuming that it is currently cached in the DNS server). Recall that this cached data originated in the <strong>authoritative DNS server</strong> ([Section 2.5.2](net-2-5.md#b6)) for google.com. The DNS server forms a <strong>DNS reply message</strong> containing this hostname-to-IP-address mapping, and places the DNS reply message in a UDP segment, and the segment within an IP datagram addressed to Bob’s laptop <span style="border-bottom:1px dotted currentColor" data-gap="670-2">(68.85.2.101)</span>. This datagram will be forwarded back through the Comcast network to the school’s router and from there, via the Ethernet switch to Bob’s laptop.
 
+> See also  [Section 2.4](net-2-4.md) Resource records in the DNS database · [Section 2.4.2](net-2-4.md#b20) Authoritative DNS servers and DNS caching
+
 <a id="b25"></a>
 
 <strong>17.</strong> Bob’s laptop extracts the IP address of the server www.google.com from the DNS message. <em>Finally</em>, after a <em>lot</em> of work, Bob’s laptop is now ready to contact the www.google.com server!
@@ -127,6 +139,8 @@ When Bob types the URL for www.google.com into his Web browser, he begins the lo
 <a id="b27"></a>
 
 <strong>18.</strong> Now that Bob’s laptop has the IP address of www.google.com, it can create the <strong>TCP socket</strong> ([Section 2.7](net-2-7.md)) that will be used to send the <strong>HTTP GET</strong> message ([Section 2.2.3](net-2-2.md#b34)) to www.google.com. When Bob creates the TCP socket, the TCP in Bob’s laptop must first perform a <strong>three-way handshake</strong> ([Section 3.5.6](net-3-5.md#b114)) with the TCP in www.google.com. Bob’s laptop thus first creates a <strong>TCP SYN</strong> segment with destination port <span style="border-bottom:1px dotted currentColor" data-gap="670-3">80</span> (for HTTP), places the TCP segment inside an IP datagram with a destination IP address of <span style="border-bottom:1px dotted currentColor" data-gap="670-4">64.233.169.105</span> (www.google.com), places the datagram inside a frame with a destination MAC address of <span style="border-bottom:1px dotted currentColor" data-gap="670-5">00:22:6B:45:1F:1B</span> (the gateway router) and sends the frame to the switch.
+
+> See also  [Section 2.6.2](net-2-6.md#b56) How a TCP client creates a socket
 
 <a id="b28"></a>
 

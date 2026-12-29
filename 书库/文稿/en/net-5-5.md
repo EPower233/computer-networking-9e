@@ -30,6 +30,8 @@ Four key characteristics of an SDN architecture can be identified \[Kreutz 2015\
 
 - <em>A programmable network control plane.</em> The network control plane is programmable through the network-control applications running in the control plane. These applications represent the “brains” of the SDN control plane, using the APIs provided by the SDN controller to specify and control the data plane in the network devices. For example, a routing network-control application might determine the end-end paths between sources and destinations (for example, by executing Dijkstra’s algorithm using the node-state and link-state information maintained by the SDN controller). Another network application might perform access control, that is, determine which packets are to be blocked at a switch, as in our third example in [Section 4.4.3](net-4-4.md#b26). Yet another application might have switches forward packets in a <span style="border-bottom:1px dotted currentColor" data-gap="529-1">way that balances the load, as in our second example in Section 4.4.3.</span>
 
+> See also  [Section 4.4.3](net-4-4.md#b26) Load balancing in the second OpenFlow example
+
 <a id="b7"></a>
 
 ![Figure 5.14: Components of the SDN architecture: SDN-controlled switches, the SDN controller, network-control applications](../../assets/net/pdf16458.jpg)
@@ -246,6 +248,8 @@ Orion \[Ferguson 2021\] is the second-generation SDN platform used to control Go
 
 > 校注　本段后半将 Orion 架构图引作图 7.18。对照本段开头和第 541 页图内的 Orion core，应参看图 5.18。图 7.18 描绘无线信道的功率谱。
 
+> See also  [Figure 5.18](net-5-5.md#b59) The Orion core and its northbound interface
+
 <a id="b59"></a>
 
 ![Figure 5.18: Google’s Orion SDN](../../assets/net/pdf16767.jpg)
@@ -285,6 +289,8 @@ The following components, implemented as microservices, are found in the Orion c
 The Orion apps sit above the Orion core and interact with each other and with other Orion components via the NIB. The Routing Engine is the intra-domain routing app, and provides the abstracted topology and reachability information needed by interdomain routing apps, e.g., Raven, and datacenter spline routing apps, e.g., IBR-C. The TE app shown in [Figure 7.18](net-7-3.md#b11) performs traffic engineering and the Path Exporter app exports data-plane state to services outside of Orion.
 
 > 校注　原页引作图 7.18。标有 TE App、Routing Engine 和 Path Exporter 的 Orion 架构图是图 5.18（第 541 页）。
+
+> See also  [Figure 5.18](net-5-5.md#b59) The traffic engineering application in Orion
 
 <a id="b67"></a>
 

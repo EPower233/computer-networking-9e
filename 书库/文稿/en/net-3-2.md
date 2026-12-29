@@ -94,6 +94,8 @@ It is important to note that a UDP socket is fully identified by a two-tuple con
 
 You may be wondering now, what is the purpose of the source port number? As shown in [Figure 3.4](net-3-2.md#b21), in the A-to-B segment the source port number serves as part of a “return address”—when B wants to send a segment back to A, the destination port in the B-to-A segment will take its value from the source port value of the A-to-B segment. (The complete return address is A’s IP address and the source port number.) As an example, recall the UDP server program studied in [Section 2.7](net-2-7.md). In `UDPServer.py`, the server uses the `recvfrom()` method to extract the client-side (source) port number from the segment it receives from the client; it then sends a new segment to the client, with the extracted source port number serving as the destination port number in this new segment.
 
+> See also  [Section 2.6.1](net-2-6.md#b6) The recvfrom() call in UDPServer.py
+
 <a id="b21"></a>
 
 ![Figure 3.4: The inversion of source and destination port numbers](../../assets/net/pdf7291.jpg)

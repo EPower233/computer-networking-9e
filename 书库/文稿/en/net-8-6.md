@@ -14,6 +14,8 @@ In the previous section, we saw how cryptographic techniques can provide confide
 
 Recall that we learned in [Section 2.2.6](net-2-2.md#b87) that, strictly speaking, TLS is an application-layer protocol that provides security services between the client and server processes using TLS. Historically, TLS has been implemented on top of TCP, securing the underlying process-to-process services provided by TCP. We learned in [Section 2.2.6](net-2-2.md#b87) that TLS is now also run on top of UDP as part of the QUIC protocol, which provides transport services for <span style="border-bottom:1px dotted currentColor" data-gap="857-1">HTTP/3</span>.
 
+> See also  [Section 2.2.7](net-2-2.md#b100) Where TLS fits in the stack and how QUIC integrates it
+
 <a id="b2"></a>
 
 TLS has its roots in the earlier Secure Socket Layer (SSL) protocol that was published and developed for Netscape. Indeed, RFC 2246, which specified <span data-gap="857-2">[…]</span> noted “The differences between this protocol and <span style="border-bottom:1px dotted currentColor" data-gap="857-3">SSL 3.0</span> are not dramatic.” We briefly note that the basic ideas behind securing TCP had predated Netscape’s work (e.g., see \[Woo1994\]).
@@ -21,6 +23,8 @@ TLS has its roots in the earlier Secure Socket Layer (SSL) protocol that was pub
 <a id="b3"></a>
 
 TLS enjoys broad deployment. TLS is supported by all popular Web browsers and Web servers, is used by default in <span data-gap="857-4">[…]</span>, and is used by Gmail and essentially all Internet commerce sites (including Amazon, eBay, and TaoBao). Hundreds of billions of dollars are spent over TLS every year. In fact, if you have ever purchased anything over the Internet with your credit card, the communication between your browser and the server for this purchase almost certainly went over TLS. (You can identify that TLS is being used by your browser when the URL begins with “https:” rather than “http:”.) The current version of TLS is <span style="border-bottom:1px dotted currentColor" data-gap="858-1">TLS 1.3</span>, specified in RFC 8446. <span style="border-bottom:1px dotted currentColor" data-gap="858-2">TLS 1.3</span> improves over earlier versions by introducing faster initial handshakes (as discussed in [Section 2.2.6](net-2-2.md#b87)) and by removing older and less secure cryptographic algorithms and procedures.
+
+> See also  [Section 2.2.7](net-2-2.md#b100) Handshake latency when QUIC integrates TLS 1.3
 
 <a id="b4"></a>
 
@@ -212,4 +216,4 @@ At some point, either Bob or Alice will want to end the TLS session. One approac
 
 <a id="b51"></a>
 
-This completes our introduction to TLS. We’ve seen that it uses many of the cryptography principles discussed in [Sections 8.2](net-8-2.md) and 8.3. Readers who want to explore TLS on yet a deeper level can read Rescorla’s foundational book on SSL/TLS \[Rescorla 2001\] as well as more recent updates regarding <span style="border-bottom:1px dotted currentColor" data-gap="867-1">TLS 1.3</span> <span style="border-bottom:1px dotted currentColor" data-gap="867-2">specifically \[Cloudflare TLS 2018, Cloudflare TLS 2025\].</span>
+This completes our introduction to TLS. We’ve seen that it uses many of the cryptography principles discussed in [Sections 8.2](net-8-2.md) and [8.3](net-8-3.md). Readers who want to explore TLS on yet a deeper level can read Rescorla’s foundational book on SSL/TLS \[Rescorla 2001\] as well as more recent updates regarding <span style="border-bottom:1px dotted currentColor" data-gap="867-1">TLS 1.3</span> <span style="border-bottom:1px dotted currentColor" data-gap="867-2">specifically \[Cloudflare TLS 2018, Cloudflare TLS 2025\].</span>

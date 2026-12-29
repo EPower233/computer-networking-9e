@@ -88,6 +88,8 @@
 
 > 校注　本段指向第 7.6 节。WiFi 的信道划分见第 7.3.2 节图 7.23。图 7.3(b) 展示的是 22 MHz 宽的理想信号，图 7.23(a) 标注的是 20 MHz 信道。
 
+> 另见　[第 7.3.2 节](net-7-3.md#b46) WiFi 的工作频段与信道划分 · [图 7.23](net-7-3.md#b63) 2.4 GHz 和 5 GHz 频段中的 WiFi 信道
+
 <a id="b20"></a>
 
 特别要注意，无线物理层中信号“带宽”的这一精确定义，即无线电信号所占频带的宽度，与网络领域其他地方较为宽泛地用“带宽”一词指代链路比特传输速率或容量的做法很不一样。学生们常常把这两个概念混淆，这是可以理解的。首先请注意，无线电信号的带宽以赫兹为单位，链路的传输速率则以比特每秒（bps）为单位。我们将看到，无线电信道的带宽（以赫兹为单位）与无线链路所能达到的比特传输速率（以比特每秒为单位）有关。一般来说，带宽越大，所能达到的比特传输速率就越高。例如，一条宽度为 <span style="border-bottom:1px dotted currentColor" data-gap="687-7">20</span> MHz 的 <span style="border-bottom:1px dotted currentColor" data-gap="687-8">802.11n</span> WiFi 信道（见 [第 7.3.2 节](net-7-3.md#b46)）支持的最大传输速率为 <span data-gap="687-9">[…]</span> Mbps，而一条 <span style="border-bottom:1px dotted currentColor" data-gap="687-10">宽度为 40 MHz 的</span> <span style="border-bottom:1px dotted currentColor" data-gap="687-11">802.11n</span> WiFi 信道的最大传输速率为 <span data-gap="687-12">[…]</span> Mbps \[Intel 2024\]。不过，我们将看到，无线电信道带宽（以赫兹为单位）与链路传输带宽（以比特每秒为单位）之间的关系相当复杂。在本章中，我们将谨慎地使用“带宽”一词，专指无线电信号所占频带的宽度。
@@ -368,9 +370,9 @@ MIMO 信号处理技术的理论和实践远远超出了这里所能涵盖的范
 
 | 频段（通称） | 网络类型 | 许可（L）或免许可（U） | 备注 |
 | --- | --- | --- | --- |
-| <span style="border-bottom:1px dotted currentColor" data-gap="700-1">2.4 GHz</span> | WiFi、蓝牙、Zigbee | U | WiFi：<span style="border-bottom:1px dotted currentColor" data-gap="700-2">802.11 b/g/n/ax</span>。见第 7.3.2 节。蓝牙：见[第 7.6.1 节](net-7-6.md#b1)。 |
-| <span style="border-bottom:1px dotted currentColor" data-gap="700-3">5 GHz</span> | WiFi | U | <span data-gap="700-4">[…]</span>。见第 7.3.2 节。 |
-| <span style="border-bottom:1px dotted currentColor" data-gap="700-5">6 GHz</span> | WiFi | U | <span style="border-bottom:1px dotted currentColor" data-gap="700-6">802.11</span> ax/be。见第 7.3.2 节。 |
+| <span style="border-bottom:1px dotted currentColor" data-gap="700-1">2.4 GHz</span> | WiFi、蓝牙、Zigbee | U | WiFi：<span style="border-bottom:1px dotted currentColor" data-gap="700-2">802.11 b/g/n/ax</span>。见[第 7.3.2 节](net-7-3.md#b46)。蓝牙：见[第 7.6.1 节](net-7-6.md#b1)。 |
+| <span style="border-bottom:1px dotted currentColor" data-gap="700-3">5 GHz</span> | WiFi | U | <span data-gap="700-4">[…]</span>。见[第 7.3.2 节](net-7-3.md#b46)。 |
+| <span style="border-bottom:1px dotted currentColor" data-gap="700-5">6 GHz</span> | WiFi | U | <span style="border-bottom:1px dotted currentColor" data-gap="700-6">802.11</span> ax/be。见[第 7.3.2 节](net-7-3.md#b46)。 |
 | <span data-gap="700-7">[…]</span>（蜂窝网络的各种“低频段”频率） | 蜂窝网络 | L | <span style="border-bottom:1px dotted currentColor" data-gap="700-8">2G/3G/4G/5G</span>。见[第 7.2.2 节](net-7-2.md#b88)。低频段的覆盖距离较远（<span style="border-bottom:1px dotted currentColor" data-gap="700-9">数十</span> 英里），但速率较低。 |
 | （蜂窝网络的各种“中频段”频率） | 蜂窝网络 | L | <span style="border-bottom:1px dotted currentColor" data-gap="701-1">2G/3G/4G/5G</span>。见[第 7.3.3 节](net-7-3.md#b98)。中频段是兼顾覆盖距离 <span data-gap="701-2">[…]</span> 和传输速率 <span data-gap="701-3">[…]</span> 的“最佳平衡点”。 |
 | <span style="border-bottom:1px dotted currentColor" data-gap="701-4">3.5 GHz</span> 公民宽带无线电服务（CBRS） | 蜂窝网络 | L/U | CBRS 也称为“专用 <span style="border-bottom:1px dotted currentColor" data-gap="701-5">5G</span>”。 |

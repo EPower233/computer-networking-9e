@@ -46,7 +46,7 @@ kbd{font:11px/1.5 var(--sans);border:1px solid var(--line);border-bottom-width:2
 .skip{position:absolute;top:-100px;z-index:88}
 .skip:focus{top:0;background:var(--lift);padding:12px}
 #progress{position:fixed;top:calc(var(--head) - 2px);height:2px;background:var(--green);transform:scaleX(0);transform-origin:left;left:0;right:0;z-index:31}
-.loading,.empty,.error{margin:56px auto;text-align:center;color:var(--dim);max-width:560px;padding:20px}
+.loading,:is(#content,#modal) .empty,.error{margin:56px auto;text-align:center;color:var(--dim);max-width:560px;padding:20px}
 .error h2{margin-bottom:10px}
 .error a{color:var(--green);display:inline-block;margin-top:1em}
 .shelf-wrap,.book-view{width:min(1116px,100% - 100px);margin:0 auto;padding-bottom:34px}
@@ -273,11 +273,13 @@ sub{bottom:-.22em}
 [data-tone=dark] .cell img.paper{filter:invert(.93) hue-rotate(180deg);mix-blend-mode:screen}
 [data-tone=dark] .cell img.natural{filter:brightness(.9)}
 .cell img[src$=".svg"]{background:#fff}
-.k-caption{margin:1.15em 0 1.5em;font-family:var(--sans);font-size:.88em;line-height:1.62}
+.k-caption{margin:1.15em 0 1.65em;font-family:var(--sans);font-size:.9em;line-height:1.68}
 .k-caption .cell{text-align:center;color:var(--dim);text-wrap:pretty}
 .k-caption .cell strong{color:var(--body)}
-.k-figure+.k-caption,.k-caption+.k-figure{margin-top:-.9em}
-.k-table+.k-caption,.k-caption+.k-table{margin-top:-.85em}
+/* A figure's caption follows its plate. A numbered table's title precedes it. */
+.k-figure+.k-caption:not([data-a^="tab-"]){margin-top:-.9em}
+.k-table+.k-caption:not([data-a^="tab-"]),.k-caption[data-a^="tab-"]+.k-table{margin-top:-.85em}
+.k-caption+.k-figure,.k-caption+.k-table[data-a^="fig-"],.k-table+.k-caption[data-a^="tab-"]{margin-top:1.65em}
 .k-table,.k-code{margin:1.42em 0}
 .table-view,.k-code pre{overflow:auto;max-width:100%;min-width:0;scrollbar-width:thin;overscroll-behavior-x:contain}
 .table-view{padding-bottom:.25em}

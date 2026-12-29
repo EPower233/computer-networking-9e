@@ -98,6 +98,8 @@ There are several reasons why hosts and router interfaces have MAC addresses in 
 
 Now suppose that the host with IP address <span style="border-bottom:1px dotted currentColor" data-gap="618-1">222.222.222.220</span> wants to send an IP datagram to host <span style="border-bottom:1px dotted currentColor" data-gap="618-2">222.222.222.222</span>. In this example, both the source and destination are in the same subnet, in the addressing sense of [Section 4.3.3](net-4-3.md#b66). To send a datagram, the source must give its adapter not only the IP datagram but also the MAC address for destination <span style="border-bottom:1px dotted currentColor" data-gap="618-3">222.222.222.222</span>. The sending adapter will then construct a link-layer frame containing the destination’s MAC address and send the frame into the LAN.
 
+> See also  [Section 4.3.2](net-4-3.md#b17) How to tell whether interfaces share a subnet
+
 <a id="b22"></a>
 
 The important question addressed in this section is, How does the sending host determine the MAC address for the destination host with IP address <span style="border-bottom:1px dotted currentColor" data-gap="619-1">222.222.222.222</span>? As you might have guessed, it uses ARP. An ARP module in the sending host takes any IP address on the same LAN as input, and returns the corresponding MAC address. In the example at hand, sending host <span style="border-bottom:1px dotted currentColor" data-gap="619-2">222.222.222.220</span> provides its ARP module the IP address <span style="border-bottom:1px dotted currentColor" data-gap="619-3">222.222.222.222</span>, and the ARP module returns the corresponding MAC address <span style="border-bottom:1px dotted currentColor" data-gap="619-4">49-BD-D2-C7-56-2A</span>.
@@ -107,6 +109,8 @@ The important question addressed in this section is, How does the sending host d
 <a id="b23"></a>
 
 So we see that ARP resolves an IP address to a MAC address. In many ways it is analogous to DNS (studied in [Section 2.5](net-2-5.md)), which resolves host names to IP addresses. However, one important difference between the two resolvers is that DNS resolves host names for hosts anywhere in the Internet, whereas ARP resolves IP addresses only for hosts and router interfaces on the same subnet. If a node in California were to try to use ARP to resolve the IP address for a node in Mississippi, ARP would return with an error.
+
+> See also  [Section 2.4](net-2-4.md) How DNS maps hostnames to IP addresses
 
 <a id="b24"></a>
 
@@ -239,6 +243,8 @@ We can learn a lot about Ethernet by examining the Ethernet frame, which is show
 - <em>Data field (</em><span style="border-bottom:1px dotted currentColor" data-gap="625-3">46</span> <em>to</em> <span style="border-bottom:1px dotted currentColor" data-gap="625-4">1,500 bytes</span><em>)</em>. This field carries the IP datagram. The maximum transmission unit (MTU) of Ethernet is <span style="border-bottom:1px dotted currentColor" data-gap="625-5">1,500 bytes</span>. This means that if the IP datagram exceeds <span style="border-bottom:1px dotted currentColor" data-gap="625-6">1,500 bytes,</span> then the host has to fragment the datagram, as discussed in [Section 4.3.2](net-4-3.md#b17). The minimum size of the data field is <span style="border-bottom:1px dotted currentColor" data-gap="625-7">46 bytes</span>. This means that if the IP datagram is less than <span style="border-bottom:1px dotted currentColor" data-gap="625-8">46</span> bytes, the data field has to be “stuffed” to fill it out to <span style="border-bottom:1px dotted currentColor" data-gap="625-9">46 bytes</span>. When stuffing is used, the data passed to the network layer contains the stuffing as well as an IP datagram. The network layer uses the length field in the IP datagram header to remove the stuffing.
 
 > 中文第 8 版第 337 页　（仅供参校）第 8 版以太网帧的数据字段为 46 至 1 500 字节，少于 46 字节时需要填充，MTU 为 1 500 字节。
+
+> See also  [Section 4.3.1](net-4-3.md#b2) A brief introduction to IPv4 fragmentation and its header fields
 
 <a id="b51"></a>
 

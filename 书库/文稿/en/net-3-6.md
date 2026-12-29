@@ -164,6 +164,8 @@ A path’s bottleneck link plays an important role in congestion control. Suppos
 
 > 校注　原页引作第 7.3.4 节。讨论瓶颈链路公平共享的是第 3.7.4 节“公平性”（第 371 页）。
 
+> See also  [Section 3.7.4](net-3-7.md#b77) Fairness among competing TCP flows
+
 <a id="b36"></a>
 
 With this insight and now back in the realm of computer networking, we can see that <em>the goal of congestion control should be for the</em> <span style="border-bottom:1px dotted currentColor" data-gap="349-10"><em>N</em></span> <em>connections in [Figure 3.47](net-3-6.md#b34) to set their transport layer’s sending rates so that their aggregate sending rate is close to, but does not exceed, the bottleneck link capacity.</em> An aggregate sending rate that is lower than this ideal rate would sometimes leave the link idle when the senders have additional data to send; an aggregate sending rate that is higher than this ideal rate will suffer all of the negative consequences of link congestion that we just studied.
@@ -178,11 +180,15 @@ Two fundamental questions thus come immediately to mind:
 
 > 校注　原页引作第 7.6.2 节，该节讨论卫星网络。关于连接如何获知拥塞，参见本页下方第 3.6.2 节。
 
+> See also  [Section 3.6.2](net-3-6.md#b40) How a connection detects congestion
+
 <a id="b39"></a>
 
 - How do connections individually regulate their sending rates so that their aggregate sending rate is close to, but does not exceed, their path’s bottleneck link capacity? We’ll see how different flavors of TCP congestion control address this question in [Section 7.3](net-7-3.md).
 
 > 校注　原页引作第 7.3 节。本题问的是不同 TCP 拥塞控制算法如何调节发送速率，可对照第 3.7 节（第 353 页）。
+
+> See also  [Section 3.7](net-3-7.md) How TCP congestion control regulates the sending rate
 
 <a id="b40"></a>
 

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Crect%20width=%2224%22%20height=%2224%22%20rx=%225%22%20fill=%22%233451b2%22/%3E%3Cpath%20d=%22M4%205Q9%204%2012%207Q15%204%2020%205V18Q16%2017%2012%2020Q8%2017%204%2018Z%22%20fill=%22white%22/%3E%3C/svg%3E">
+<title>8.1 What Is Network Security? · Computer Networking, 9th ed.</title>
+<link rel="alternate" hreflang="zh-Hans" href="../zh/net-8-1.html">
+<link rel="stylesheet" href="../static.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to text</a>
+<header><div class="bar">
+<a class="brand" href="../index.html#net-8-1"><span class="book" aria-hidden="true"></span>Computer Networking<span class="edition">9th edition</span></a>
+<nav aria-label="Reading">
+<a href="../index.html#net-8-1">Contents</a>
+
+<a class="switch" lang="zh-Hans" href="../zh/net-8-1.html">中文</a>
+</nav>
+</div></header>
+<div class="layout">
+<nav class="rail" aria-label="Chapter contents"><h2><a href="net-8.html">Chapter 8 · Security in Computer Networks</a></h2><a href="net-8-1.html" aria-current="page">8.1 What Is Network Security?</a>
+<a href="net-8-2.html">8.2 Principles of Cryptography</a>
+<a href="net-8-3.html">8.3 Message Integrity and Digital Signatures</a>
+<a href="net-8-4.html">8.4 End-Point Authentication</a>
+<a href="net-8-5.html">8.5 Securing E-Mail</a>
+<a href="net-8-6.html">8.6 Securing TCP and HTTP Connections: TLS</a>
+<a href="net-8-7.html">8.7 Network-Layer Security: IPsec and Virtual Private Networks</a>
+<a href="net-8-8.html">8.8 Securing Wireless LANs and 4G/5G Cellular Networks</a>
+<a href="net-8-9.html">8.9 Operational Security: Firewalls and Intrusion Detection Systems</a>
+<a href="net-8-10.html">8.10 Summary</a>
+<a href="net-8-extra-911-0.html">Wireshark Lab: TLS</a>
+<a href="net-8-extra-911-9.html">IPsec Lab</a></nav>
+
+<main id="main">
+<article>
+<a class="interactive" href="../../../index.html#read/net-8-1">← Interactive reader</a>
+<div class="meta">Chapter 8 · Security in Computer Networks · Original pages 805–808</div>
+<h1>8.1 What Is Network Security?</h1>
+<div id="flow"><div class="row k-p" id="b0"><p class="cell">Let’s begin our study of network security by returning to our lovers, Alice and Bob, who want to communicate “securely.” What precisely does this mean? Certainly, Alice wants only Bob to be able to understand a message that she has sent, even though they <em>are</em> communicating over an insecure medium where an intruder (Trudy, the intruder) may intercept whatever is transmitted from Alice to Bob. Bob also wants to be sure that the message he receives from Alice was indeed sent by Alice, and Alice wants to make sure that the person with whom she is communicating is indeed Bob. Alice and Bob also want to make sure that the contents of their messages have not been altered in transit. They also want to be assured that they can communicate in the first place (i.e., that no one denies them access to the resources needed to communicate). Given these considerations, we can identify the following desirable properties of <strong>secure communication</strong>.</p><a class="pair" href="../zh/net-8-1.html#b0" lang="zh-Hans">中文</a></div>
+<div class="row k-li" id="b1"><div class="cell">• <em>Confidentiality</em>. Only the sender and intended receiver should be able to understand the contents of the transmitted message. Because eavesdroppers may intercept the message, this necessarily requires that the message be somehow <strong>encrypted</strong> so that an intercepted message cannot be understood by an interceptor. This aspect of confidentiality is probably the most commonly perceived meaning of the term <em>secure communication</em>. We’ll study cryptographic techniques for encrypting and decrypting data in <a href="net-8-2.html">Section 8.2</a>.</div><a class="pair" href="../zh/net-8-1.html#b1" lang="zh-Hans">中文</a></div>
+<div class="row k-li" id="b2"><div class="cell">• <em>Message integrity</em>. Alice and Bob want to ensure that the content of their communication is not altered, either maliciously or by accident, in transit. Extensions to the checksumming techniques that we encountered in reliable transport and data link protocols can be used to provide such message integrity. We will study message integrity in <a href="net-8-3.html">Section 8.3</a>.</div><a class="pair" href="../zh/net-8-1.html#b2" lang="zh-Hans">中文</a></div>
+<div class="row k-li" id="b3"><div class="cell">• <em>End-point authentication</em>. Both the sender and receiver should be able to confirm the identity of the other party involved in the communication—to confirm that the other party is indeed who or what they claim to be. Face-to-face human communication solves this problem easily by visual recognition. When communicating entities exchange messages over a medium where they cannot see the other party, authentication is not so simple. When a user wants to access an inbox, how does the mail server verify that the user is the person he or she claims to be? We study end-point authentication in <a href="net-8-4.html">Section 8.4</a>.</div><a class="pair" href="../zh/net-8-1.html#b3" lang="zh-Hans">中文</a></div>
+<div class="row k-li" id="b4"><div class="cell">• <em>Operational security</em>. Almost all organizations (companies, universities, and so on) today have networks that are attached to the public Internet. These networks therefore can potentially be compromised. Attackers can attempt to deposit worms into the hosts in the network, obtain corporate secrets, map the internal network configurations, and launch DoS attacks. We’ll see in <a href="net-8-9.html">Section 8.9</a> that operational devices such as firewalls and intrusion detection systems are used to counter attacks against an organization’s network. A firewall sits between the organization’s network and the public network, controlling packet access to and from the network. An intrusion detection system performs “deep packet inspection,” alerting the network administrators about suspicious activity.</div><a class="pair" href="../zh/net-8-1.html#b4" lang="zh-Hans">中文</a></div>
+<div class="row k-p" id="b5"><p class="cell">Having established what we mean by network security, let’s next consider exactly what information an intruder may have access to, and what actions can be taken by the intruder. <a href="#b9">Figure 8.1</a> illustrates the scenario. Alice, the sender, wants to send data to Bob, the receiver. In order to exchange data securely, while meeting the requirements of confidentiality, end-point authentication, and message integrity, Alice and Bob will exchange control messages and data messages (in much the same way that TCP senders and receivers exchange control segments and data segments). All or some of these messages will typically be encrypted. As discussed in <a href="net-1-6.html">Section 1.6</a>, an intruder can potentially perform</p><a class="pair" href="../zh/net-8-1.html#b5" lang="zh-Hans">中文</a></div>
+<div class="row k-li" id="b6"><div class="cell">• <em>eavesdropping</em>—sniffing and recording control and data messages on the channel.</div><a class="pair" href="../zh/net-8-1.html#b6" lang="zh-Hans">中文</a></div>
+<div class="row k-li" id="b7"><div class="cell">• <em>modification, insertion</em>, or <em>deletion</em> of messages or message content.</div><a class="pair" href="../zh/net-8-1.html#b7" lang="zh-Hans">中文</a></div>
+<div class="row k-figure" id="b9" data-a="fig-8-1"><figure class="cell"><a class="plate" href="../../assets/net/pdf25229.jpg"><img src="../../assets/net/pdf25229.jpg" class="paper diagram" alt="Figure 8.1: Sender, receiver, and intruder (Alice, Bob, and Trudy)" width="1588" height="615" style="width:37.810em;max-width:100%;height:auto;--vh-bound:191.07642vh;aspect-ratio:1588.0000 / 615.0000" decoding="async" loading="lazy"></a></figure><a class="pair" href="../zh/net-8-1.html#b9" lang="zh-Hans">中文</a></div>
+<div class="row k-caption" id="b8"><div class="cell"><a href="#b9">Figure 8.1</a>: Sender, receiver, and intruder (Alice, Bob, and Trudy)</div><a class="pair" href="../zh/net-8-1.html#b8" lang="zh-Hans">中文</a></div>
+<div class="row k-p" id="b10"><p class="cell">As we’ll see, unless appropriate countermeasures are taken, these capabilities allow an intruder to mount a wide variety of security attacks: snooping on communication (possibly stealing passwords and data), impersonating another entity, hijacking an ongoing session, denying service to legitimate network users by overloading system resources, and so on. A summary of such vulnerabilities is maintained at the CERT Coordination Center [CERT 2025].</p><a class="pair" href="../zh/net-8-1.html#b10" lang="zh-Hans">中文</a></div>
+<div class="row k-p" id="b11"><p class="cell">Having established that there are indeed real threats loose in the Internet, what are the Internet equivalents of Alice and Bob, our friends who need to communicate securely? Certainly, Bob and Alice might be human users at two end systems, for example, a real Alice and a real Bob who really do want to exchange secure e-mail. They might also be participants in an electronic commerce transaction. For example, a real Bob might want to transfer his credit card number securely to a Web server to purchase an item online. Similarly, a real Alice might want to interact with her bank online. The parties needing secure communication might themselves also be part of the network infrastructure. Recall that the domain name system (DNS, see <a href="net-2-4.html">Section 2.4</a>) or routing daemons that exchange routing information (see <a href="net-5.html">Chapter 5</a>) require secure communication between two parties. The same is true for network management applications, a topic we examined in <a href="net-5.html">Chapter 5</a>). An intruder that could actively interfere with DNS lookups (as discussed in <a href="net-2-4.html">Section 2.4</a>), routing computations (<a href="net-5-3.html">Sections 5.3</a> and <a href="net-5-4.html">5.4</a>), or network management functions (<a href="net-5-5.html">Sections 5.5</a> and <a href="net-5-7.html">5.7</a>) could wreak havoc in the Internet.</p><a class="pair" href="../zh/net-8-1.html#b11" lang="zh-Hans">中文</a></div>
+<div class="row k-p" id="b12"><p class="cell">Having now established the framework, a few of the most important definitions, and the need for network security, let us next delve into cryptography. While the use of cryptography in providing confidentiality is self-evident, we’ll see shortly that it is also central to providing end-point authentication and message integrity—making cryptography a cornerstone of network security.</p><a class="pair" href="../zh/net-8-1.html#b12" lang="zh-Hans">中文</a></div></div>
+</article>
+<nav class="pager" aria-label="Adjacent sections"><a href="net-8.html" rel="prev"><small>← Previous</small>Chapter 8 · Security in Computer Networks</a><a href="net-8-2.html" rel="next"><small>Next →</small>8.2 Principles of Cryptography</a></nav>
+<footer><a href="../index.html#net-8-1">Contents</a><a href="#top">Back to top ↑</a></footer>
+</main></div></body></html>

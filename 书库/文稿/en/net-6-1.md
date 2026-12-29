@@ -60,6 +60,8 @@ Before diving into our detailed study of the link layer, let’s conclude this i
 
 > 校注　原页指向第 6.5 节。以太网协议见第 6.4.2 节，第 6.5 节介绍链路虚拟化。
 
+> See also  [Section 6.4.2](net-6-4.md#b40) Ethernet protocols
+
 <a id="b14"></a>
 
 ![Figure 6.2: Network adapter: Its relationship to other host components and to protocol stack functionality](../../assets/net/pdf17963.jpg)

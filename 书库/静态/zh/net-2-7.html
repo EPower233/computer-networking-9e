@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Crect%20width=%2224%22%20height=%2224%22%20rx=%225%22%20fill=%22%233451b2%22/%3E%3Cpath%20d=%22M4%205Q9%204%2012%207Q15%204%2020%205V18Q16%2017%2012%2020Q8%2017%204%2018Z%22%20fill=%22white%22/%3E%3C/svg%3E">
+<title>2.7 本章小结 · 计算机网络（第 9 版）</title>
+<link rel="alternate" hreflang="en" href="../en/net-2-7.html">
+<link rel="stylesheet" href="../static.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至正文</a>
+<header><div class="bar">
+<a class="brand" href="../index.html#net-2-7"><span class="book" aria-hidden="true"></span>计算机网络<span class="edition">第 9 版</span></a>
+<nav aria-label="阅读">
+<a href="../index.html#net-2-7">全书目录</a>
+
+<a class="switch" lang="en" href="../en/net-2-7.html">English</a>
+</nav>
+</div></header>
+<div class="layout">
+<nav class="rail" aria-label="本章目录"><h2><a href="net-2.html">第 2 章 · 应用层</a></h2><a href="net-2-1.html">2.1 网络应用原理</a>
+<a href="net-2-2.html">2.2 万维网与 HTTP</a>
+<a href="net-2-3.html">2.3 互联网上的电子邮件</a>
+<a href="net-2-4.html">2.4 DNS——互联网的目录服务</a>
+<a href="net-2-5.html">2.5 视频流式传输与内容分发网络</a>
+<a href="net-2-6.html">2.6 套接字编程——创建网络应用</a>
+<a href="net-2-7.html" aria-current="page">2.7 本章小结</a>
+<a href="net-2-extra-245-0.html">Wireshark 实验——HTTP 与 DNS</a>
+<a href="net-2-extra-245-9.html">Wireshark 实验——DNS</a></nav>
+
+<main id="main">
+<article>
+<a class="interactive" href="../../../index.html#read/net-2-7">← 返回交互阅读版</a>
+<div class="meta">第 2 章 · 应用层 · 原版第 243–244 页</div>
+<h1>2.7 本章小结</h1>
+<div id="flow"><div class="row k-p" id="b0"><p class="cell">本章从概念和实现两个方面研究了网络应用。我们学习了许多因特网应用采用的、随处可见的客户—服务器体系结构，并看到了它在 HTTP、SMTP 和 DNS 协议中的应用。我们较为详细地研究了这些重要的应用层协议及其相关应用（Web、文件传输、电子邮件和 DNS）。我们还了解了流式视频，以及现代视频分发系统如何利用 CDN。我们考察了如何使用套接字 API 构建网络应用，逐步学习了如何针对面向连接（TCP）和无连接（UDP）的端到端传输服务使用套接字。沿着分层网络体系结构自顶向下的学习之旅，我们已经迈出了第一步！</p><a class="pair" href="../en/net-2-7.html#b0" lang="en">English</a></div>
+<div class="row k-p" id="b1"><p class="cell">在本书开篇的 <a href="net-1-1.html">第 1.1 节</a> 中，我们给协议下了一个相当笼统而简略的定义，即“两个或多个通信实体之间交换的报文的格式和顺序，以及在发送和（或）接收报文或发生其他事件时所采取的动作”。本章的内容，特别是对 HTTP、SMTP 和 DNS 协议的详细研究，已经让这一定义充实了许多。协议是计算机网络中的一个关键概念。通过学习应用层协议，我们现在有机会对协议究竟是怎么回事形成更直观的认识。</p><a class="pair" href="../en/net-2-7.html#b1" lang="en">English</a></div>
+<div class="row k-p" id="b2"><p class="cell">在 <a href="net-2-1.html">第 2.1 节</a> 中，我们介绍了 TCP 和 UDP 向调用它们的应用提供的服务模型。在 <a href="net-2-6.html">第 2.6 节</a> 中开发运行在 TCP 和 UDP 之上的简单应用时，我们更仔细地考察了这些服务模型。不过，对于 TCP 和 UDP 如何实现这些服务模型，我们还谈得很少。例如，我们知道 TCP 提供可靠的数据传输服务，却还没有说明它是如何做到的。下一章，我们将仔细考察传输协议做了什么、如何做到这些，以及为什么要这样做。</p><a class="pair" href="../en/net-2-7.html#b2" lang="en">English</a></div>
+<div class="row k-p" id="b3"><p class="cell">了解了因特网应用的结构和应用层协议后，我们现在可以沿着协议栈继续向下，在 <a href="net-3.html">第 3 章</a> 中考察传输层了。</p><a class="pair" href="../en/net-2-7.html#b3" lang="en">English</a></div></div>
+</article>
+<nav class="pager" aria-label="相邻章节"><a href="net-2-6.html" rel="prev"><small>← 上一节</small>2.6 套接字编程——创建网络应用</a><a href="net-2-extra-245-0.html" rel="next"><small>下一节 →</small>Wireshark 实验——HTTP 与 DNS</a></nav>
+<footer><a href="../index.html#net-2-7">全书目录</a><a href="#top">回到页首 ↑</a></footer>
+</main></div></body></html>

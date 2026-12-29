@@ -40,7 +40,7 @@ A <strong>firewall</strong> is a combination of hardware and software that isola
 
 <a id="b8"></a>
 
-Palo Alto Networks, Cisco and Check Point are two of the leading firewall vendors today. Furthermore, as discussed in [Chapters 4](net-4.md) and 5, firewalls are now frequently implemented in routers and controlled remotely using SDNs.
+Palo Alto Networks, Cisco and Check Point are two of the leading firewall vendors today. Furthermore, as discussed in [Chapters 4](net-4.md) and [5](net-5.md), firewalls are now frequently implemented in routers and controlled remotely using SDNs.
 
 <a id="b9"></a>
 

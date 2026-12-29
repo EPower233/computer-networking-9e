@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Crect%20width=%2224%22%20height=%2224%22%20rx=%225%22%20fill=%22%233451b2%22/%3E%3Cpath%20d=%22M4%205Q9%204%2012%207Q15%204%2020%205V18Q16%2017%2012%2020Q8%2017%204%2018Z%22%20fill=%22white%22/%3E%3C/svg%3E">
+<title>Chapter 4 · The Network Layer: Data Plane · Computer Networking, 9th ed.</title>
+<link rel="alternate" hreflang="zh-Hans" href="../zh/net-4.html">
+<link rel="stylesheet" href="../static.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to text</a>
+<header><div class="bar">
+<a class="brand" href="../index.html#net-4"><span class="book" aria-hidden="true"></span>Computer Networking<span class="edition">9th edition</span></a>
+<nav aria-label="Reading">
+<a href="../index.html#net-4">Contents</a>
+
+<a class="switch" lang="zh-Hans" href="../zh/net-4.html">中文</a>
+</nav>
+</div></header>
+<div class="layout">
+<nav class="rail" aria-label="Chapter contents"><h2><a href="net-4.html" aria-current="page">Chapter 4 · The Network Layer: Data Plane</a></h2><a href="net-4-1.html">4.1 Overview of Network Layer</a>
+<a href="net-4-2.html">4.2 What’s Inside a Router?</a>
+<a href="net-4-3.html">4.3 The Internet Protocol (IP): IPV4, Addressing, IPV6, and More</a>
+<a href="net-4-4.html">4.4 Generalized Forwarding and SDN</a>
+<a href="net-4-5.html">4.5 Architectural Principles of the Internet</a>
+<a href="net-4-6.html">4.6 Summary</a>
+<a href="net-4-extra-477-0.html">Wireshark Lab: IP</a></nav>
+
+<main id="main">
+<article>
+<a class="interactive" href="../../../index.html#read/net-4">← Interactive reader</a>
+<div class="meta">Original pages 389–391</div>
+<h1>Chapter 4 · The Network Layer: Data Plane</h1>
+<div id="flow"><div class="row k-figure" id="b0"><figure class="cell"><a class="plate" href="../../assets/net/pdf859.jpg"><img src="../../assets/net/pdf859.jpg" class="natural diagram" alt="Aqueduct" width="4743" height="3162" style="width:33.000em;max-width:100%;height:auto;--vh-bound:111.00000vh;aspect-ratio:4743.0000 / 3162.0000" decoding="async" loading="lazy"></a></figure><a class="pair" href="../zh/net-4.html#b0" lang="zh-Hans">中文</a></div>
+<div class="row k-p" id="b1"><p class="cell">We learned in the previous chapter that the transport layer provides various forms of process-to-process communication by relying on the network layer’s host-to-host communication service. We also learned that the transport layer does so without any knowledge about how the network layer actually implements this service. So perhaps you’re now wondering, what’s under the hood of the host-to-host communication service, what makes it tick?</p><a class="pair" href="../zh/net-4.html#b1" lang="zh-Hans">中文</a></div>
+<div class="row k-p" id="b2"><p class="cell">In this chapter and the next, we’ll learn exactly how the network layer can provide its host-to-host communication service. We’ll see that unlike the transport and application layers, <em>there is a piece of the network layer in each and every host and router in the network.</em> Because of this, network-layer protocols are among the most challenging (and therefore among the most interesting!) in the protocol stack.</p><a class="pair" href="../zh/net-4.html#b2" lang="zh-Hans">中文</a></div>
+<div class="row k-p" id="b3"><p class="cell">Since the network layer is arguably the most complex layer in the protocol stack, we’ll have a lot of ground to cover here. Indeed, there is so much to cover that we cover the network layer in two chapters. We’ll see that the network layer can be decomposed into two interacting parts, the <strong>data plane</strong> and the <strong>control plane</strong>. In <a href="net-4.html">Chapter 4</a>, we’ll first cover the data plane functions of the network layer—the <em>per-router</em> functions in the network layer that determine how a datagram (that is, a network-layer packet) arriving on one of a router’s input links is forwarded to one of that router’s output links. We’ll cover both traditional IP forwarding (where forwarding is based on a datagram’s destination address) and generalized forwarding (where forwarding and other functions may be performed using values in several different fields in the datagram’s header). We’ll study the IPv4 and IPv6 protocols and addressing in detail. In <a href="net-5.html">Chapter 5</a>, we’ll cover the control plane functions of the network layer—the <em>network-wide</em> logic that controls how a datagram is routed among routers along an end-to-end path from the source host to the destination host. We’ll cover routing algorithms, as well as routing protocols, such as OSPF and BGP, that are in widespread use in today’s Internet. Traditionally, these control-plane routing protocols and data-plane forwarding functions have been implemented together, monolithically, within a router. Software-defined networking (SDN) explicitly separates the data plane and control plane by implementing these control plane functions as a separate service, typically in a remote “controller.” We’ll also cover SDN controllers in <a href="net-5.html">Chapter 5</a>.</p><a class="pair" href="../zh/net-4.html#b3" lang="zh-Hans">中文</a></div>
+<div class="row k-p" id="b4"><p class="cell">This distinction between data-plane and control-plane functions in the network layer is an important concept to keep in mind as you learn about the network layer—it will help structure your thinking about the network layer and reflects a modern view of the network layer’s role in computer networking.</p><a class="pair" href="../zh/net-4.html#b4" lang="zh-Hans">中文</a></div></div>
+</article>
+<nav class="pager" aria-label="Adjacent sections"><a href="net-3-interview.html" rel="prev"><small>← Previous</small>An Interview with Van Jacobson</a><a href="net-4-1.html" rel="next"><small>Next →</small>4.1 Overview of Network Layer</a></nav>
+<footer><a href="../index.html#net-4">Contents</a><a href="#top">Back to top ↑</a></footer>
+</main></div></body></html>

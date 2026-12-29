@@ -8,13 +8,13 @@
 
 In this programming assignment, you will be writing a “distributed” set of procedures that implements a distributed asynchronous distance-vector routing for the network shown below.
 
-<a id="b1"></a>
-
-You are to write the following routines that will “execute” asynchronously within the emulated environment provided for this assignment. For node <span style="border-bottom:1px dotted currentColor" data-gap="565-1">0</span>, you will write the routines:
-
 <a id="b2"></a>
 
 ![Four-node network — Nodes 0 and 2 are joined by a diagonal edge of cost 3.](../../assets/net/drawings/exercise-network.svg)
+
+<a id="b1"></a>
+
+You are to write the following routines that will “execute” asynchronously within the emulated environment provided for this assignment. For node <span style="border-bottom:1px dotted currentColor" data-gap="565-1">0</span>, you will write the routines:
 
 <a id="b3"></a>
 

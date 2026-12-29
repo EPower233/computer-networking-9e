@@ -98,6 +98,8 @@ MAC 地址有个有趣的性质，任意两个适配器的地址都不相同。�
 
 现在假设 IP 地址为 <span style="border-bottom:1px dotted currentColor" data-gap="618-1">222.222.222.220</span> 的主机想向主机 <span style="border-bottom:1px dotted currentColor" data-gap="618-2">222.222.222.222</span> 发送一个 IP 数据报。在这个例子中，按照 [第 4.3.3 节](net-4-3.md#b66) 中介绍的编址概念，源和目的地位于同一个子网。为了发送数据报，源主机除了把 IP 数据报交给自己的适配器，还必须把目的主机 <span style="border-bottom:1px dotted currentColor" data-gap="618-3">222.222.222.222</span> 的 MAC 地址也交给适配器。随后，发送适配器会构造一个包含目的 MAC 地址的链路层帧，并将该帧发送到局域网中。
 
+> 另见　[第 4.3.2 节](net-4-3.md#b17) 如何判断接口是否在同一子网
+
 <a id="b22"></a>
 
 本节要解决的关键问题是，发送主机怎样确定 IP 地址为 <span style="border-bottom:1px dotted currentColor" data-gap="619-1">222.222.222.222</span> 的目的主机的 MAC 地址呢？你或许已经猜到了，它使用 ARP。发送主机中的 ARP 模块以同一局域网上的任意 IP 地址为输入，返回相应的 MAC 地址。在眼前的例子中，发送主机 <span style="border-bottom:1px dotted currentColor" data-gap="619-2">222.222.222.220</span> 把 IP 地址 <span style="border-bottom:1px dotted currentColor" data-gap="619-3">222.222.222.222</span> 提供给它的 ARP 模块，ARP 模块就返回相应的 MAC 地址 <span style="border-bottom:1px dotted currentColor" data-gap="619-4">49-BD-D2-C7-56-2A</span>。
@@ -107,6 +109,8 @@ MAC 地址有个有趣的性质，任意两个适配器的地址都不相同。�
 <a id="b23"></a>
 
 可见，ARP 把 IP 地址解析为 MAC 地址。它在很多方面类似于把主机名解析为 IP 地址的 DNS（我们已在 [第 2.5 节](net-2-5.md) 中学过）。不过，这两种解析机制有一个重要区别。DNS 可以为因特网上任何地方的主机解析主机名，而 ARP 只能为同一子网上的主机和路由器接口解析 IP 地址。如果加利福尼亚州的一个结点试图用 ARP 解析密西西比州某个结点的 IP 地址，ARP 就会返回错误。
+
+> 另见　[第 2.4 节](net-2-4.md) DNS 如何将主机名解析为 IP 地址
 
 <a id="b24"></a>
 
@@ -239,6 +243,8 @@ MAC 地址有个有趣的性质，任意两个适配器的地址都不相同。�
 - 数据字段（<span style="border-bottom:1px dotted currentColor" data-gap="625-3">46</span> 到 <span style="border-bottom:1px dotted currentColor" data-gap="625-4">1500 字节</span>）。这个字段携带 IP 数据报。以太网的最大传输单元（MTU）为 <span style="border-bottom:1px dotted currentColor" data-gap="625-5">1500 字节</span>。这意味着，如果 IP 数据报的长度超过 <span style="border-bottom:1px dotted currentColor" data-gap="625-6">1500 字节</span>，主机就必须按照 [第 4.3.2 节](net-4-3.md#b17) 中介绍的方式对数据报进行分片。数据字段的最小长度为 <span style="border-bottom:1px dotted currentColor" data-gap="625-7">46 字节</span>。因此，如果 IP 数据报短于 <span style="border-bottom:1px dotted currentColor" data-gap="625-8">46</span> 字节，就必须向数据字段中加入“填充”内容，将其补足到 <span style="border-bottom:1px dotted currentColor" data-gap="625-9">46 字节</span>。采用填充时，交给网络层的数据既包含 IP 数据报，也包含填充内容。网络层利用 IP 数据报首部中的长度字段去除填充内容。
 
 > 中文第 8 版第 337 页　（仅供参校）第 8 版以太网帧的数据字段为 46 至 1 500 字节，少于 46 字节时需要填充，MTU 为 1 500 字节。
+
+> 另见　[第 4.3.1 节](net-4-3.md#b2) IPv4 分片及相关首部字段简介
 
 <a id="b51"></a>
 

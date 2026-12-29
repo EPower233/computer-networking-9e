@@ -14,6 +14,8 @@
 
 回想一下，我们在[第 2.2.6 节](net-2-2.md#b87)中学过，严格地说，TLS 是一个应用层协议，它在使用 TLS 的客户进程和服务器进程之间提供安全服务。以往，TLS 一直在 TCP 之上实现，为底层 TCP 提供的进程间服务提供安全保障。我们在[第 2.2.6 节](net-2-2.md#b87)中还学过，如今 TLS 也作为 QUIC 协议的一部分运行在 UDP 之上，QUIC 为 <span style="border-bottom:1px dotted currentColor" data-gap="857-1">HTTP/3</span> 提供传输服务。
 
+> 另见　[第 2.2.7 节](net-2-2.md#b100) TLS 在协议栈中的位置及其与 QUIC 的集成
+
 <a id="b2"></a>
 
 TLS 起源于更早的安全套接字层（SSL）协议，该协议是为网景公司开发并发布的。事实上，规定了 <span data-gap="857-2">[…]</span> 的 RFC 2246 就指出，“本协议与 <span style="border-bottom:1px dotted currentColor" data-gap="857-3">SSL 3.0</span> 之间的差异并不大。”顺便提一下，保护 TCP 安全的基本思想早在网景公司开展这项工作之前就已出现（例如，参见 \[Woo1994\]）。
@@ -21,6 +23,8 @@ TLS 起源于更早的安全套接字层（SSL）协议，该协议是为网景�
 <a id="b3"></a>
 
 TLS 的部署十分广泛。所有流行的 Web 浏览器和 Web 服务器都支持 TLS，<span data-gap="857-4">[…]</span> 默认使用 TLS，Gmail 和几乎所有电子商务网站（包括亚马逊、eBay 和淘宝）也都使用 TLS。每年通过 TLS 完成的消费金额达数千亿美元。事实上，如果你曾在因特网上用信用卡购买过东西，那么几乎可以肯定，你的浏览器与服务器为这次购物进行的通信使用了 TLS。（当 URL 以“https:”而非“http:”开头时，就可以看出浏览器正在使用 TLS。）TLS 的当前版本是 <span style="border-bottom:1px dotted currentColor" data-gap="858-1">TLS 1.3</span>，由 RFC 8446 规定。与早期版本相比，<span style="border-bottom:1px dotted currentColor" data-gap="858-2">TLS 1.3</span> 采用了更快的初始握手（见[第 2.2.6 节](net-2-2.md#b87)），并移除了较旧、安全性较低的密码算法和过程。
+
+> 另见　[第 2.2.7 节](net-2-2.md#b100) QUIC 集成 TLS 1.3 后的握手时延
 
 <a id="b4"></a>
 

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Crect%20width=%2224%22%20height=%2224%22%20rx=%225%22%20fill=%22%233451b2%22/%3E%3Cpath%20d=%22M4%205Q9%204%2012%207Q15%204%2020%205V18Q16%2017%2012%2020Q8%2017%204%2018Z%22%20fill=%22white%22/%3E%3C/svg%3E">
+<title>5.3 互联网中的自治系统内部路由选择——OSPF · 计算机网络（第 9 版）</title>
+<link rel="alternate" hreflang="en" href="../en/net-5-3.html">
+<link rel="stylesheet" href="../static.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至正文</a>
+<header><div class="bar">
+<a class="brand" href="../index.html#net-5-3"><span class="book" aria-hidden="true"></span>计算机网络<span class="edition">第 9 版</span></a>
+<nav aria-label="阅读">
+<a href="../index.html#net-5-3">全书目录</a>
+<a class="local" href="#outline">本节目录</a>
+<a class="switch" lang="en" href="../en/net-5-3.html">English</a>
+</nav>
+</div></header>
+<div class="layout">
+<nav class="rail" aria-label="本章目录"><h2><a href="net-5.html">第 5 章 · 网络层——控制平面</a></h2><a href="net-5-1.html">5.1 引言</a>
+<a href="net-5-2.html">5.2 路由选择算法</a>
+<a href="net-5-3.html" aria-current="page">5.3 互联网中的自治系统内部路由选择——OSPF</a>
+<a href="net-5-4.html">5.4 互联网服务提供商之间的路由选择——BGP</a>
+<a href="net-5-5.html">5.5 SDN 控制平面</a>
+<a href="net-5-6.html">5.6 ICMP——网际控制报文协议</a>
+<a href="net-5-7.html">5.7 网络管理与 SNMP、NETCONF/YANG</a>
+<a href="net-5-8.html">5.8 本章小结</a>
+<a href="net-5-extra-564-0.html">套接字编程作业 5——ICMP Ping</a>
+<a href="net-5-extra-565-0.html">编程作业——路由选择</a>
+<a href="net-5-extra-567-0.html">Wireshark 实验——ICMP</a>
+<a href="net-5-interview.html">访谈——Jennifer Rexford</a></nav>
+<nav class="outline" id="outline" aria-label="本节目录"><h2>本节目录</h2><a class="depth-h3" href="#b5">开放最短路径优先（OSPF）</a>
+<a class="depth-h3" href="#b8">原理与实践</a>
+<a class="depth-h4" href="#b9">设置 OSPF 链路权重</a><a class="close" href="#main">收起目录 ↑</a></nav>
+<main id="main">
+<article>
+<a class="interactive" href="../../../index.html#read/net-5-3">← 返回交互阅读版</a>
+<div class="meta">第 5 章 · 网络层——控制平面 · 原版第 505–510 页</div>
+<h1>5.3 互联网中的自治系统内部路由选择——OSPF</h1>
+<div id="flow"><div class="row k-p" id="b0"><p class="cell">到目前为止，在研究路由选择算法时，我们只是把网络看作一组相互连接的路由器。所有路由器都执行相同的路由选择算法，计算穿过整个网络的路径。从这个意义上说，路由器彼此没有区别。实际中，这种把网络看成一组同质路由器、所有路由器都执行相同路由选择算法的模型过于简单，主要有以下两个原因。</p><a class="pair" href="../en/net-5-3.html#b0" lang="en">English</a></div>
+<div class="row k-li" id="b1"><div class="cell">• 规模。随着路由器数量增多，传递、计算和存储路由信息的开销会大到难以承受。当今的因特网由数亿台路由器组成。在每台路由器上存储到各个可能目的地的路由信息，显然需要海量内存。要让所有路由器通过广播获知连通关系和链路开销的变化，也会消耗大量资源！让距离向量算法在如此众多的路由器之间迭代，恐怕永远也不会收敛。显然，在因特网这样规模巨大的网络中，必须采取措施降低路由计算的复杂度。</div><a class="pair" href="../en/net-5-3.html#b1" lang="en">English</a></div>
+<div class="row k-li" id="b2"><div class="cell">• 管理自治。如 <a href="net-1-3.html">第 1.3 节</a> 所述，因特网是由各家 ISP 组成的网络，每家 ISP 都有自己的路由器网络。ISP 通常希望按自己的意愿运行网络（例如，在内部运行自己选择的任意路由选择算法），或希望对外隐藏网络内部组织结构的某些细节。理想情况下，一个组织应当既能按照自己的意愿运行和管理自己的网络，又能把自己的网络与其他外部网络连接起来。</div><a class="pair" href="../en/net-5-3.html#b2" lang="en">English</a></div>
+<div class="row k-p" id="b3"><p class="cell">将路由器组织成自治系统（AS）就能解决这两个问题。每个 AS 由一组处于同一管理机构控制之下的路由器组成。通常，一家 ISP 内的路由器和将它们互联起来的链路构成一个 AS。不过，有些 ISP 将自己的网络划分为多个 AS。具体来说，有些 <span class="restored" data-gap="506-1">第一层</span> ISP 用一个巨大的 AS 覆盖其整个网络，另一些 ISP 则把自己的网络划分为数十个相互连接的 AS。每个自治系统由一个全球唯一的自治系统号（ASN）标识 [RFC 1930]。与 IP 地址一样，AS 号也由 ICANN 的区域注册管理机构分配 [ICANN 2025]。</p><a class="pair" href="../en/net-5-3.html#b3" lang="en">English</a></div>
+<div class="row k-p" id="b4"><p class="cell">同一个 AS 内的路由器都运行相同的路由选择算法，并且掌握彼此的信息。在一个自治系统内部运行的路由选择算法称为自治系统内部路由选择协议。</p><a class="pair" href="../en/net-5-3.html#b4" lang="en">English</a></div>
+<div class="row k-h3" id="b5"><h3 class="cell">开放最短路径优先（OSPF）</h3><a class="pair" href="../en/net-5-3.html#b5" lang="en">English</a></div>
+<div class="row k-p" id="b6"><p class="cell">OSPF 路由选择协议及其近亲 IS-IS 都广泛用于因特网上的 AS 内部路由选择。OSPF 中的 Open（开放）表示该路由选择协议的规范是公开的（相比之下，思科的 EIGRP 协议作为思科专有协议使用了约 20 年，直到不久前才开放 [Savage 2015]）。OSPF 的最新版本，即第 <span class="restored" data-gap="506-2">2</span> 版，由公开文档 [RFC 2328] 定义。</p><a class="pair" href="../en/net-5-3.html#b6" lang="en">English</a><details class="compare"><summary>参校 · 中文第 8 版</summary><p lang="zh-Hans">第 279 页　（仅供参校）第 8 版在这里所指的是 RFC 2328 规定的 OSPF 版本 2，文中对版本先后的表述应结合其引用的规范理解。</p></details></div>
+<div class="row k-p" id="b7"><p class="cell">OSPF 是一种链路状态协议，采用链路状态信息的洪泛机制和 Dijkstra 最低开销路径算法。使用 OSPF 时，每台路由器都构建一幅涵盖整个自治系统的完整拓扑图（即一个图）。随后，每台路由器都在本地运行 Dijkstra 最短路径算法，确定一棵以自身为根结点、通往所有子网的最短路径树。每条链路的开销由网络管理员配置（见“原理与实践：设置 OSPF 权重”专栏）。管理员可以选择将所有链路的开销都设为 <span class="restored" data-gap="506-3">1</span>，从而实现最少跳数路由选择，也可以选择让链路权重与链路容量成反比，从而使流量尽量避开低带宽链路。OSPF 并不强制规定设置链路权重的策略（那是网络管理员的职责），它提供的是根据一组给定的链路权重确定最低开销路由的机制（协议）。</p><a class="pair" href="../en/net-5-3.html#b7" lang="en">English</a><details class="compare"><summary>参校 · 中文第 8 版</summary><p lang="zh-Hans">第 279 页　（仅供参校）第 8 版以所有链路开销均为 1 为例，此时最低开销路径就是跳数最少的路径。</p></details></div>
+<div class="row k-h3" id="b8"><h3 class="cell">原理与实践</h3><a class="pair" href="../en/net-5-3.html#b8" lang="en">English</a></div>
+<div class="row k-h4" id="b9"><h4 class="cell">设置 OSPF 链路权重</h4><a class="pair" href="../en/net-5-3.html#b9" lang="en">English</a></div>
+<div class="row k-p" id="b10"><p class="cell">前面讨论链路状态路由选择时，我们一直暗中假设，先设定链路权重，再运行 OSPF 这样的路由选择算法，然后流量就按照 LS 算法计算出的路由表流动。从因果关系来看，链路权重是已知的（即先有链路权重），据此（通过 Dijkstra 算法）得到使总开销最小的路由路径。从这个角度看，链路权重反映了使用链路的开销（例如，如果链路权重与容量成反比，那么容量大的链路权重就较小，因此在选择路由时更有吸引力），而 Dijkstra 算法的作用是使总开销最小。</p><a class="pair" href="../en/net-5-3.html#b10" lang="en">English</a></div>
+<div class="row k-p" id="b11"><p class="cell">在实践中，链路权重和路由路径之间的因果关系可能反过来。网络运营商会配置链路权重，以获得能实现某些流量工程目标的路由路径 [Fortz 2000, Fortz 2002]。例如，假设网络运营商已经估计出从每个入口点进入网络、发往每个出口点的流量。运营商可能希望为这些从入口到出口的流量安排特定的路由，使整个网络所有链路中最高的那一个利用率尽可能低。然而，采用 OSPF 这样的路由选择算法时，运营商要调节流量在网络中所走的路由，手头主要的“旋钮”就是链路权重。因此，为了实现最高链路利用率最小化的目标，运营商必须找出能实现该目标的一组链路权重。这就颠倒了因果关系。现在，期望的流量路由是已知的，需要找出一组 OSPF 链路权重，使 OSPF 路由选择算法恰好算出期望的流量路由。</p><a class="pair" href="../en/net-5-3.html#b11" lang="en">English</a></div>
+<div class="row k-p" id="b12"><p class="cell">使用 OSPF 时，路由器向自治系统内的所有其他路由器广播路由信息，接收范围并不限于它的邻居路由器。每当链路状态发生变化（如开销改变或链路接通、断开），路由器就广播链路状态信息。即使链路状态没有变化，路由器也会定期广播其状态（至少每 30 分钟一次）。RFC 2328 指出，“这样定期更新链路状态通告，增强了链路状态算法的健壮性。”OSPF 通告包含在 OSPF 报文中，OSPF 报文由 IP 直接承载，OSPF 对应的上层协议号为 <span class="restored" data-gap="509-1">89</span>。因此，OSPF 协议必须自行实现可靠报文传输和链路状态广播等功能。OSPF 协议还会检查链路是否正常工作（通过向直连邻居发送 HELLO 报文），并允许一台 OSPF 路由器从邻居路由器取得全网链路状态数据库。</p><a class="pair" href="../en/net-5-3.html#b12" lang="en">English</a><details class="compare"><summary>参校 · 中文第 8 版</summary><p lang="zh-Hans">第 279 页　（仅供参校）第 8 版在此给出的 OSPF 对应的 IP 协议号为 89。</p></details></div>
+<div class="row k-p" id="b13"><p class="cell">OSPF 所体现的若干改进包括以下几点。</p><a class="pair" href="../en/net-5-3.html#b13" lang="en">English</a></div>
+<div class="row k-li" id="b14"><div class="cell">• 安全性。OSPF 路由器之间交换的信息（如链路状态更新）可以进行鉴别。启用鉴别后，只有受信任的路由器才能参与自治系统内的 OSPF 协议，从而防止恶意入侵者（或想拿刚学到的知识过把瘾的网络课程学生）向路由器的表中注入错误信息。默认情况下，路由器之间的 OSPF 分组不经过鉴别，因而可能被伪造。可以配置两种鉴别方式，即简单鉴别和 <span class="restored" data-gap="509-2">MD5</span> 鉴别（关于 <span class="restored" data-gap="509-3">MD5</span> 和一般鉴别原理的讨论，见 <a href="net-8.html">第 8 章</a>）。使用简单鉴别时，每台路由器都配置相同的口令。路由器发送 OSPF 分组时，以明文形式把口令包含在分组中。显然，简单鉴别并不十分安全。<span class="restored" data-gap="509-4">MD5</span> 鉴别则基于在所有路由器中配置的共享密钥。每发送一个 OSPF 分组，路由器就把密钥附在 OSPF 分组内容之后，计算两者合在一起的 <span class="restored" data-gap="509-5">MD5</span> 散列值。（参见 <a href="net-8.html">第 8 章</a> 中关于报文鉴别码的讨论。）然后，路由器将所得散列值放入 OSPF 分组。接收路由器使用预先配置的密钥计算该分组的 <span class="restored" data-gap="509-6">MD5</span> 散列值，并将其与分组携带的散列值进行比较，从而验证分组的真实性。 <span class="restored" data-gap="509-7">MD5</span> 鉴别还结合使用序号来防范重放攻击。</div><a class="pair" href="../en/net-5-3.html#b14" lang="en">English</a></div>
+<div class="row k-li" id="b15"><div class="cell">• 多条等开销路径。当通往某个目的地的多条路径开销相同时，OSPF 允许同时使用多条路径（也就是说，存在多条等开销路径时，无须只选一条来承载所有流量）。</div><a class="pair" href="../en/net-5-3.html#b15" lang="en">English</a></div>
+<div class="row k-li" id="b16"><div class="cell">• 统一支持单播和多播路由选择。多播 OSPF（MOSPF）[RFC 1584] 对 OSPF 做了简单的扩展，使其能够支持多播路由选择。MOSPF 利用已有的 OSPF 链路数据库，并在现有的 OSPF 链路状态广播机制中增加了一种新的链路状态通告。</div><a class="pair" href="../en/net-5-3.html#b16" lang="en">English</a></div>
+<div class="row k-li" id="b17"><div class="cell">• 支持单个自治系统内部的层次结构。一个 OSPF 自治系统可以按层次划分为若干区域。每个区域运行自己的 OSPF 链路状态路由选择算法，区域内的每台路由器都向该区域内所有其他路由器广播自己的链路状态。在每个区域内，由一台或多台区域边界路由器负责将分组路由到区域之外。最后，自治系统中有且仅有一个 OSPF 区域被配置为骨干区域。骨干区域的主要职责是在该自治系统的其他区域之间为流量选择路由。骨干区域始终包含自治系统中所有的区域边界路由器，也可以包含非边界路由器。在自治系统内进行区域间路由选择时，必须先将分组路由到一台区域边界路由器（区域内路由选择），再经骨干区域将其路由到目的区域的区域边界路由器，最后路由到最终目的地。</div><a class="pair" href="../en/net-5-3.html#b17" lang="en">English</a></div>
+<div class="row k-p" id="b18"><p class="cell">OSPF 是个相对复杂的协议，这里只能做简要介绍。更多细节可参见 [Huitema 1998; Moy 1998; RFC 2328]。</p><a class="pair" href="../en/net-5-3.html#b18" lang="en">English</a></div></div>
+<p class="legend">点线标出校补处，〔…〕表示底本缺文。</p></article>
+<nav class="pager" aria-label="相邻章节"><a href="net-5-2.html" rel="prev"><small>← 上一节</small>5.2 路由选择算法</a><a href="net-5-4.html" rel="next"><small>下一节 →</small>5.4 互联网服务提供商之间的路由选择——BGP</a></nav>
+<footer><a href="../index.html#net-5-3">全书目录</a><a href="#top">回到页首 ↑</a></footer>
+</main></div></body></html>

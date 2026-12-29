@@ -94,6 +94,8 @@ clientSocket.bind((’’, 19157))
 
 现在你可能在想，源端口号有什么用呢？如 [图 3.4](net-3-2.md#b21) 所示，在 A 发往 B 的报文段中，源端口号是“回信地址”的一部分。当 B 要向 A 回送报文段时，B 发往 A 的报文段的目的端口号，就取自 A 发往 B 的报文段的源端口号。（完整的回信地址由 A 的 IP 地址和源端口号组成。）例如，回想一下 [第 2.7 节](net-2-7.md) 中学习过的 UDP 服务器程序。在 `UDPServer.py` 中，服务器使用 `recvfrom()` 方法，从客户端发来的报文段中提取客户端的端口号（即源端口号），然后向客户端发送一个新报文段，在这个新报文段中使用提取出的源端口号作为目的端口号。
 
+> 另见　[第 2.6.1 节](net-2-6.md#b6) UDPServer.py 中的 recvfrom() 调用
+
 <a id="b21"></a>
 
 ![Figure 3.4: The inversion of source and destination port numbers](../../assets/net/pdf7291.jpg)

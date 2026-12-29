@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Crect%20width=%2224%22%20height=%2224%22%20rx=%225%22%20fill=%22%233451b2%22/%3E%3Cpath%20d=%22M4%205Q9%204%2012%207Q15%204%2020%205V18Q16%2017%2012%2020Q8%2017%204%2018Z%22%20fill=%22white%22/%3E%3C/svg%3E">
+<title>编程作业 · 计算机网络（第 9 版）</title>
+<link rel="alternate" hreflang="en" href="../en/net-3-extra-383-0.html">
+<link rel="stylesheet" href="../static.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至正文</a>
+<header><div class="bar">
+<a class="brand" href="../index.html#net-3-extra-383-0"><span class="book" aria-hidden="true"></span>计算机网络<span class="edition">第 9 版</span></a>
+<nav aria-label="阅读">
+<a href="../index.html#net-3-extra-383-0">全书目录</a>
+<a class="local" href="#outline">本节目录</a>
+<a class="switch" lang="en" href="../en/net-3-extra-383-0.html">English</a>
+</nav>
+</div></header>
+<div class="layout">
+<nav class="rail" aria-label="本章目录"><h2><a href="net-3.html">第 3 章 · 传输层</a></h2><a href="net-3-1.html">3.1 传输层及其服务简介</a>
+<a href="net-3-2.html">3.2 多路复用与多路分解</a>
+<a href="net-3-3.html">3.3 无连接传输——UDP</a>
+<a href="net-3-4.html">3.4 可靠数据传输原理</a>
+<a href="net-3-5.html">3.5 面向连接的传输——TCP</a>
+<a href="net-3-6.html">3.6 拥塞控制原理</a>
+<a href="net-3-7.html">3.7 TCP 拥塞控制</a>
+<a href="net-3-8.html">3.8 传输层功能的演进</a>
+<a href="net-3-9.html">3.9 本章小结</a>
+<a href="net-3-extra-383-0.html" aria-current="page">编程作业</a>
+<a href="net-3-extra-384-0.html">Wireshark 实验——探究 TCP</a>
+<a href="net-3-extra-384-13.html">Wireshark 实验——探究 UDP</a>
+<a href="net-3-interview.html">访谈——Van Jacobson</a></nav>
+<nav class="outline" id="outline" aria-label="本节目录"><h2>本节目录</h2><a class="depth-h2" href="#b0">实现可靠传输协议</a><a class="close" href="#main">收起目录 ↑</a></nav>
+<main id="main">
+<article>
+<a class="interactive" href="../../../index.html#read/net-3-extra-383-0">← 返回交互阅读版</a>
+<div class="meta">第 3 章 · 传输层 · 原版第 383 页</div>
+<h1>编程作业</h1>
+<div id="flow"><div class="row k-h2" id="b0"><h2 class="cell">实现可靠传输协议</h2><a class="pair" href="../en/net-3-extra-383-0.html#b0" lang="en">English</a></div>
+<div class="row k-p" id="b1"><p class="cell">在这次编程实验作业中，你将编写传输层的发送端和接收端代码，实现一个简单的可靠数据传输协议。本实验有两个版本，即交替比特协议版和 GBN 版。这个实验应该很有趣，你要实现的代码与真实环境中所需的代码相差无几。</p><a class="pair" href="../en/net-3-extra-383-0.html#b1" lang="en">English</a></div>
+<div class="row k-p" id="b2"><p class="cell">由于你很可能没有可独立使用且能让你修改操作系统的机器，因此代码需要在模拟的硬件和软件环境中执行。不过，该环境为你的例程提供的编程接口，即从上层和下层调用你所实现的实体的代码，与实际 UNIX 环境中的做法非常接近。（事实上，本编程作业描述的软件接口，比许多教材中用无限循环描述的发送方和接收方更符合实际。）定时器的停止和启动也是模拟的，定时器中断会激活你编写的定时器处理例程。</p><a class="pair" href="../en/net-3-extra-383-0.html#b2" lang="en">English</a></div>
+<div class="row k-p" id="b3"><p class="cell">完整的实验作业以及需要与你自己的代码一起编译的代码，均可从本书网站 www.pearsonhighered.com/cs-resources 获取。</p><a class="pair" href="../en/net-3-extra-383-0.html#b3" lang="en">English</a></div></div>
+</article>
+<nav class="pager" aria-label="相邻章节"><a href="net-3-9.html" rel="prev"><small>← 上一节</small>3.9 本章小结</a><a href="net-3-extra-384-0.html" rel="next"><small>下一节 →</small>Wireshark 实验——探究 TCP</a></nav>
+<footer><a href="../index.html#net-3-extra-383-0">全书目录</a><a href="#top">回到页首 ↑</a></footer>
+</main></div></body></html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Crect%20width=%2224%22%20height=%2224%22%20rx=%225%22%20fill=%22%233451b2%22/%3E%3Cpath%20d=%22M4%205Q9%204%2012%207Q15%204%2020%205V18Q16%2017%2012%2020Q8%2017%204%2018Z%22%20fill=%22white%22/%3E%3C/svg%3E">
+<title>5.6 ICMP——网际控制报文协议 · 计算机网络（第 9 版）</title>
+<link rel="alternate" hreflang="en" href="../en/net-5-6.html">
+<link rel="stylesheet" href="../static.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至正文</a>
+<header><div class="bar">
+<a class="brand" href="../index.html#net-5-6"><span class="book" aria-hidden="true"></span>计算机网络<span class="edition">第 9 版</span></a>
+<nav aria-label="阅读">
+<a href="../index.html#net-5-6">全书目录</a>
+
+<a class="switch" lang="en" href="../en/net-5-6.html">English</a>
+</nav>
+</div></header>
+<div class="layout">
+<nav class="rail" aria-label="本章目录"><h2><a href="net-5.html">第 5 章 · 网络层——控制平面</a></h2><a href="net-5-1.html">5.1 引言</a>
+<a href="net-5-2.html">5.2 路由选择算法</a>
+<a href="net-5-3.html">5.3 互联网中的自治系统内部路由选择——OSPF</a>
+<a href="net-5-4.html">5.4 互联网服务提供商之间的路由选择——BGP</a>
+<a href="net-5-5.html">5.5 SDN 控制平面</a>
+<a href="net-5-6.html" aria-current="page">5.6 ICMP——网际控制报文协议</a>
+<a href="net-5-7.html">5.7 网络管理与 SNMP、NETCONF/YANG</a>
+<a href="net-5-8.html">5.8 本章小结</a>
+<a href="net-5-extra-564-0.html">套接字编程作业 5——ICMP Ping</a>
+<a href="net-5-extra-565-0.html">编程作业——路由选择</a>
+<a href="net-5-extra-567-0.html">Wireshark 实验——ICMP</a>
+<a href="net-5-interview.html">访谈——Jennifer Rexford</a></nav>
+
+<main id="main">
+<article>
+<a class="interactive" href="../../../index.html#read/net-5-6">← 返回交互阅读版</a>
+<div class="meta">第 5 章 · 网络层——控制平面 · 原版第 545–547 页</div>
+<h1>5.6 ICMP——网际控制报文协议</h1>
+<div id="flow"><div class="row k-p" id="b0"><p class="cell">主机和路由器使用 [RFC 792] 规定的网际控制报文协议（ICMP）相互传递网络层信息。ICMP 最典型的用途是报告差错。例如，在进行 HTTP 会话时，你可能遇到过“目的网络不可达”之类的错误消息。这条消息就源于 ICMP。在某个时刻，一台 IP 路由器无法找到通往你的 HTTP 请求中指定的主机的路径，于是它创建了一条 ICMP 报文并发送给你的主机，指明发生了这一差错。</p><a class="pair" href="../en/net-5-6.html#b0" lang="en">English</a></div>
+<div class="row k-p" id="b1"><p class="cell">ICMP 常被视为 IP 的一部分，但从体系结构上看，它位于紧邻 IP 的上方，因为 ICMP 报文承载在 IP 数据报中。也就是说，ICMP 报文和 TCP 或 UDP 报文段一样，都是作为 IP 的有效载荷传送的。同样，主机收到一个指明上层协议为 ICMP（上层协议号为 <span class="restored" data-gap="545-1">1</span>）的 IP 数据报时，就会将数据报的内容分解给 ICMP，正如它会将相应数据报的内容分解给 TCP 或 UDP 一样。</p><a class="pair" href="../en/net-5-6.html#b1" lang="en">English</a><details class="compare"><summary>参校 · 中文第 8 版</summary><p lang="zh-Hans">第 297 页　（仅供参校）第 8 版在这里列出的 ICMP 协议号为 1，随后说明差错报文带回原 IP 数据报的首部和其后的前 8 字节。</p></details></div>
+<div class="row k-p" id="b2"><p class="cell">ICMP 报文中有类型和代码两个字段，还包含引发这条 ICMP 报文的原 IP 数据报的首部和开头的 <span class="restored" data-gap="545-2">8 个字节</span>（以便发送方确定是哪一个数据报引起了差错）。<a href="#b4">图 5.19</a> 列出了部分 ICMP 报文类型。注意，ICMP 报文的用途并不限于指示差错情况。</p><a class="pair" href="../en/net-5-6.html#b2" lang="en">English</a></div>
+<div class="row k-table" id="b4" data-a="fig-5-19"><div class="cell" tabindex="0" role="region" aria-label="表格"><table><thead><tr><th>ICMP 类型</th><th>代码</th><th>说明</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>回显回答（响应 ping）</td></tr><tr><td>3</td><td>0</td><td>目的网络不可达</td></tr><tr><td>3</td><td>1</td><td>目的主机不可达</td></tr><tr><td>3</td><td>2</td><td>目的协议不可达</td></tr><tr><td>3</td><td>3</td><td>目的端口不可达</td></tr><tr><td>3</td><td>6</td><td>目的网络未知</td></tr><tr><td>3</td><td>7</td><td>目的主机未知</td></tr><tr><td>4</td><td>0</td><td>源抑制（拥塞控制）</td></tr><tr><td>8</td><td>0</td><td>回显请求</td></tr><tr><td>9</td><td>0</td><td>路由器通告</td></tr><tr><td>10</td><td>0</td><td>路由器发现</td></tr><tr><td>11</td><td>0</td><td>TTL 到期</td></tr><tr><td>12</td><td>0</td><td>IP 首部有误</td></tr></tbody></table></div><a class="pair" href="../en/net-5-6.html#b4" lang="en">English</a></div>
+<div class="row k-caption" id="b3"><div class="cell"><a href="#b4">图 5.19</a>： ICMP 报文类型</div><a class="pair" href="../en/net-5-6.html#b3" lang="en">English</a></div>
+<div class="row k-p" id="b5"><p class="cell">大家熟悉的 ping 程序向指定主机发送一条类型为 <span class="restored" data-gap="546-1">8</span>、代码为 <span class="restored" data-gap="546-2">0</span> 的 ICMP 报文。目的主机看到这个回显请求后，就发回一条类型为 <span class="restored" data-gap="546-3">0</span>、代码为 <span class="restored" data-gap="546-4">0</span> 的 ICMP 回显回答。大多数 TCP/IP 实现都直接在操作系统中支持 ping 服务器，也就是说，服务器并非一个独立进程。[Stevens 1990] 的第 11 章给出了 ping 客户端程序的源代码。注意，客户端程序必须能够指示操作系统生成类型为 <span class="restored" data-gap="546-5">8</span>、代码为 <span class="restored" data-gap="546-6">0</span> 的 ICMP 报文。</p><a class="pair" href="../en/net-5-6.html#b5" lang="en">English</a></div>
+<div class="row k-p" id="b6"><p class="cell">在 <a href="net-1.html">第 1 章</a> 中，我们介绍过 Traceroute 程序，它能让我们跟踪从一台主机到世界上其他任意一台主机的路由。有趣的是，Traceroute 是用 ICMP 报文实现的。为了确定从源到目的地之间各台路由器的名称和地址，源主机上的 Traceroute 向目的地发送一系列普通的 IP 数据报。每个数据报都携带一个 UDP 报文段，其 UDP 端口号选用一个几乎不可能有人使用的值。第一个数据报的 TTL 为 <span class="restored" data-gap="546-7">1</span>，第二个为 <span class="restored" data-gap="546-8">2</span>，第三个为 <span class="restored" data-gap="546-9">3</span>，依此类推。源主机还为每个数据报分别启动定时器。当第 <span class="restored" data-gap="546-10"><i>n</i></span> 个数据报到达第 <span class="restored" data-gap="546-11"><i>n</i></span> 台路由器时，第 <span class="restored" data-gap="546-12"><i>n</i></span> 台路由器发现该数据报的 TTL 刚好到期。根据 IP 协议的规定，路由器必须丢弃 TTL 已到期的数据报。此外，路由器通常还会向源主机发送一条 ICMP 警告报文（类型为 <span class="restored" data-gap="546-13">11</span>，代码为 <span class="restored" data-gap="546-14">0</span>）。这条警告报文包含路由器的名称和 IP 地址。该 ICMP 报文返回源主机时，源主机从定时器得到往返时间，从 ICMP 报文得到第 <span class="math"><em>n</em></span> 台路由器的名称和 IP 地址。</p><a class="pair" href="../en/net-5-6.html#b6" lang="en">English</a></div>
+<div class="row k-p" id="b7"><p class="cell">Traceroute 的源主机怎么知道何时停止发送 UDP 报文段呢？回想一下，源主机每发送一个数据报，都会递增 TTL 字段的值。因此，最终会有一个数据报一路到达目的主机。由于这个数据报包含的 UDP 报文段使用了一个极少有人使用的端口号，目的主机便向源主机发回一条端口不可达的 ICMP 报文（类型为 <span class="restored" data-gap="547-1">3</span>，代码为 <span class="restored" data-gap="547-2">3</span>）。源主机收到这条特定的 ICMP 报文时，就知道无须再发送探测分组了。（标准的 Traceroute 程序实际上会为每个 TTL 值发送一组 3 个分组，因此 Traceroute 的输出中每个 TTL 都对应 3 个结果。）</p><a class="pair" href="../en/net-5-6.html#b7" lang="en">English</a></div>
+<div class="row k-p" id="b8"><p class="cell">通过这种方式，源主机就知道了自己与目的主机之间有多少台路由器、分别是哪些路由器，以及两台主机之间的往返时间。注意，Traceroute 客户端程序必须能够指示操作系统生成具有特定 TTL 值的 UDP 数据报，还必须能在 ICMP 报文到达时接收操作系统的通知。现在你已经理解了 Traceroute 的工作原理，不妨回过头去多试几次。</p><a class="pair" href="../en/net-5-6.html#b8" lang="en">English</a></div>
+<div class="row k-p" id="b9"><p class="cell">RFC 4443 为 <span class="restored" data-gap="547-3">IPv6</span> 定义了新版 ICMP。除了重新组织已有的 ICMP 类型和代码定义，<span class="restored" data-gap="547-4">ICMPv6</span> 还加入了 <span class="restored" data-gap="547-5">IPv6</span> 新功能所需的新类型和新代码。其中包括“分组过大”类型和“无法识别的 <span class="restored" data-gap="547-6">IPv6</span> 选项”差错代码。</p><a class="pair" href="../en/net-5-6.html#b9" lang="en">English</a><details class="compare"><summary>参校 · 中文第 8 版</summary><p lang="zh-Hans">第 298 页　（仅供参校）第 8 版将 RFC 4443 针对 IPv6 定义的协议记为 ICMPv6。</p></details></div></div>
+<p class="legend">点线标出校补处，〔…〕表示底本缺文。</p></article>
+<nav class="pager" aria-label="相邻章节"><a href="net-5-5.html" rel="prev"><small>← 上一节</small>5.5 SDN 控制平面</a><a href="net-5-7.html" rel="next"><small>下一节 →</small>5.7 网络管理与 SNMP、NETCONF/YANG</a></nav>
+<footer><a href="../index.html#net-5-6">全书目录</a><a href="#top">回到页首 ↑</a></footer>
+</main></div></body></html>

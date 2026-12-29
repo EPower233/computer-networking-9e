@@ -243,6 +243,8 @@ The match-plus-action flow tables that we’ve seen in this section are actually
 
 Routers are the workhorses of the network layer, and in this chapter, we’ve learned how they accomplish their “bread and butter” job of forwarding IP datagrams toward their destination. But in this chapter, and in earlier chapters, we’ve also encountered other network equipment (“boxes”) within the network that sit on the data path and perform functions other than forwarding. We encountered Web caches in [Section 2.2.5](net-2-2.md#b76); TCP connection splitters in [section 3.7](net-3-7.md); and network address translation (NAT), firewalls, and intrusion detection systems in [Section 4.3.4](net-4-3.md#b83). We learned in [Section 4.4](net-4-4.md) that generalized forwarding allows a modern router to easily and naturally perform firewalling and load balancing with generalized “match plus action” operations.
 
+> See also  [Section 4.3.3](net-4-3.md#b66) NAT and the sidebar on firewalls and intrusion detection
+
 <a id="b49"></a>
 
 In the past 20 years, we’ve seen tremendous growth in such <strong>middleboxes</strong>, which RFC 3234 defines as:
@@ -258,6 +260,8 @@ We can broadly identify three types of services performed by middleboxes:
 <a id="b52"></a>
 
 - <em>NAT Translation.</em> As we saw in [Section 4.3.4](net-4-3.md#b83), NAT boxes implement private network addressing, rewriting datagram header IP addresses and port numbers.
+
+> See also  [Section 4.3.3](net-4-3.md#b66) How NAT rewrites addresses and port numbers
 
 <a id="b53"></a>
 

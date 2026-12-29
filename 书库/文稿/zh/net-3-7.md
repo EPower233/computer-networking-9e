@@ -250,6 +250,8 @@ TCP Vegas 的基本思路是，TCP 发送方应当“让管道恰好充满，多
 
 为了理解 BBR，我们回顾一下 [第 3.6.1 节](net-3-6.md#b2) 和 [图 3.48](net-3-6.md#b47) 中对瓶颈链路的讨论，再次考虑 <span style="border-bottom:1px dotted currentColor" data-gap="366-2"><em>N</em></span> 条连接通过一条瓶颈链路的情形。现在，假设每条连接都允许从发送方到接收方途中的未确认分组逐渐增多，看看会发生什么。在途分组数 <span style="border-bottom:1px dotted currentColor" data-gap="366-3"><em>n</em><sub>inflight</sub></span> 与[图 3.42](net-3-6.md#b11)、[图 3.44](net-3-6.md#b19) 和[图 3.46](net-3-6.md#b29) 中 <span style="border-bottom:1px dotted currentColor" data-gap="366-5">横轴</span> 上标出的 $\lambda'_{\mathrm{in}}$ 输入值有些微妙的区别。
 
+> 另见　[图 3.47](net-3-6.md#b34) 多条连接共享一条瓶颈链路
+
 <a id="b56"></a>
 
 - 首先，$\lambda'_{\mathrm{in}}$ 严格来说是对传输速率的度量，而在途分组数统计的是处于传输途中的分组有多少个。注意，<span style="border-bottom:1px dotted currentColor" data-gap="367-2"><em>n</em><sub>inflight</sub></span> 还隐含地取决于分组处于途中多长时间，即 RTT。直观地说，如果我们的目标是“让管道恰好充满”，就必须考虑到这样一个事实：RTT 较长的管道可以比 RTT 较短的管道容纳更多分组。
@@ -304,6 +306,8 @@ BBR 直接测量 RTT，估算 <span style="border-bottom:1px dotted currentColor
 
 BBR 还设有控制发送节奏的机制，防止一大批报文段突发式地接连发出。\[Cardwell 2024\] 详细介绍了 <span style="border-bottom:1px dotted currentColor" data-gap="369-3">BBRv3</span> 的工作原理。早期版本的 BBR 曾引发一项关于公平性（见 [第 7.3.4 节](net-7-3.md#b159)）的担忧。当它与采用传统的基于丢包的拥塞控制方法（如 TCP CUBIC 或 Reno）的 TCP 数据流在瓶颈链路上竞争时，能否公平地共享带宽 \[Ware 2019\]？<span style="border-bottom:1px dotted currentColor" data-gap="369-4">BBRv3</span> 专门处理了这一问题。
 
+> 另见　[第 3.7.4 节](net-3-7.md#b77) TCP 流如何公平共享带宽
+
 <a id="b69"></a>
 
 ## 3.7.3 网络辅助的显式拥塞通知
@@ -345,6 +349,8 @@ BBR 还设有控制发送节奏的机制，防止一大批报文段突发式地�
 考虑 $K$ 条 TCP 连接，它们各有不同的端到端路径，都采用基于丢包的 AIMD 方法进行拥塞控制。每条连接都经过同一条传输速率为 $R\,\mathrm{bps}$ 的瓶颈链路（见 [第 7.6.2 节](net-7-6.md#b17)）。（所谓瓶颈链路，是指对每条连接来说，其路径上的所有其他链路都没有拥塞，与这条链路相比，其他链路的传输容量十分充裕。）假设每条连接都在传输一个大文件，且没有 UDP 流量经过这条瓶颈链路。如果每条连接的平均传输速率都近似等于 $R/K$，也就是说每条连接都分得同样多的链路容量，我们就称这种拥塞控制机制是公平的。
 
 > 中文第 8 版第 201 页　旧版把连接数记为 K，瓶颈链路速率记为 R。若每条连接的平均速率都接近 R/K，就达到了例中所说的公平。
+
+> 另见　[第 3.6.1 节](net-3-6.md#b2) 瓶颈链路如何影响吞吐量 · [图 3.47](net-3-6.md#b34) 多条连接共享一条瓶颈链路
 
 <a id="b79"></a>
 

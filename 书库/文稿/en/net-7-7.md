@@ -16,6 +16,8 @@ We began this chapter with an introduction to wireless and mobile networks and t
 
 > 中文第 8 版第 412 页　（仅供参校）第 8 版第 7.7 节讨论无线和移动性对高层协议的影响，第 7.8 节才是小结。本版第 7.7 节已是小结，前一节介绍蓝牙、卫星和物联网无线网络。
 
+> See also  [Section 7.6](net-7-6.md) Bluetooth, satellite and wireless IoT networks
+
 <a id="b2"></a>
 
 Although we’ve devoted an entire chapter to the study of wireless and mobile networks, an entire book (or more!) would be required to fully explore this exciting and rapidly expanding field. A full course could be taught on this topic alone—and such a course is indeed taught by one of the co-authors \[Kurose 2025\]. We encourage you to delve more deeply into this field by consulting the many resources noted in this chapter.

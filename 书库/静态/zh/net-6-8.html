@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Crect%20width=%2224%22%20height=%2224%22%20rx=%225%22%20fill=%22%233451b2%22/%3E%3Cpath%20d=%22M4%205Q9%204%2012%207Q15%204%2020%205V18Q16%2017%2012%2020Q8%2017%204%2018Z%22%20fill=%22white%22/%3E%3C/svg%3E">
+<title>6.8 本章小结 · 计算机网络（第 9 版）</title>
+<link rel="alternate" hreflang="en" href="../en/net-6-8.html">
+<link rel="stylesheet" href="../static.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至正文</a>
+<header><div class="bar">
+<a class="brand" href="../index.html#net-6-8"><span class="book" aria-hidden="true"></span>计算机网络<span class="edition">第 9 版</span></a>
+<nav aria-label="阅读">
+<a href="../index.html#net-6-8">全书目录</a>
+
+<a class="switch" lang="en" href="../en/net-6-8.html">English</a>
+</nav>
+</div></header>
+<div class="layout">
+<nav class="rail" aria-label="本章目录"><h2><a href="net-6.html">第 6 章 · 链路层与局域网</a></h2><a href="net-6-1.html">6.1 链路层简介</a>
+<a href="net-6-2.html">6.2 差错检测与纠正技术</a>
+<a href="net-6-3.html">6.3 多路访问链路与协议</a>
+<a href="net-6-4.html">6.4 交换式局域网</a>
+<a href="net-6-5.html">6.5 链路虚拟化——用网络实现链路层</a>
+<a href="net-6-6.html">6.6 数据中心网络</a>
+<a href="net-6-7.html">6.7 回顾——一次网页请求的全过程</a>
+<a href="net-6-8.html" aria-current="page">6.8 本章小结</a>
+<a href="net-6-extra-676-0.html">Wireshark 实验——802.11 与以太网</a></nav>
+
+<main id="main">
+<article>
+<a class="interactive" href="../../../index.html#read/net-6-8">← 返回交互阅读版</a>
+<div class="meta">第 6 章 · 链路层与局域网 · 原版第 673–675 页</div>
+<h1>6.8 本章小结</h1>
+<div id="flow"><div class="row k-p" id="b0"><p class="cell">本章考察了链路层，包括它提供的服务、工作原理，以及运用这些原理实现链路层服务的若干重要的具体协议。</p><a class="pair" href="../en/net-6-8.html#b0" lang="en">English</a></div>
+<div class="row k-p" id="b1"><p class="cell">我们看到，链路层的基本服务是将网络层数据报从一个结点（主机、交换机、路由器或 WiFi 接入点）传送到相邻结点。所有链路层协议在工作时，都会先把网络层数据报封装在链路层帧中，再通过链路将帧发往相邻结点。不过，除了共同具备的成帧功能外，不同链路层协议所提供的链路接入、交付和传输服务各不相同。造成这些差异的部分原因在于，链路层协议必须运行在多种多样的链路上。简单的点对点链路上，只有一个发送方和一个接收方通过一根“导线”通信。多路访问链路由多个发送方和接收方共享，因此，多路访问信道的链路层协议中包含一个协调链路接入的协议（即多路访问协议）。在 VXLAN 和 MPLS 中，连接两个结点的“链路”本身实际上可能就是一个网络。从某种意义上说，把网络看作一条链路并不奇怪。例如，连接家中调制解调器或计算机与远程调制解调器或路由器的电话链路，实际上就是穿过一个精密而复杂的电话网的一条路径。</p><a class="pair" href="../en/net-6-8.html#b1" lang="en">English</a></div>
+<div class="row k-p" id="b2"><p class="cell">在链路层通信所依据的原理中，我们考察了差错检测和纠正技术、多路访问协议、链路层编址、虚拟化（VLAN），以及如何构建扩展的交换式局域网和数据中心网络。如今，链路层研究的重点很大程度上就集中在这些交换式网络上。对于差错检测和纠正，我们考察了如何在帧首部中增加一些比特，以检测帧通过链路传输时可能出现的比特翻转差错，并在某些情况下纠正这些差错。我们介绍了奇偶校验、检验和这两种简单方案，以及更为可靠的循环冗余校验。随后，我们转向多路访问协议这一主题，辨别并研究了协调广播信道接入的 3 类基本方法，即信道划分方法（TDM、FDM）、随机接入方法（ALOHA 协议和 CSMA 协议）以及轮流接入方法（轮询和令牌传递）。我们研究了有线电视接入网，发现其中使用了上述多路访问方法中的许多种。我们还看到，让多个结点共享一条广播信道所带来的一个结果是，需要在链路层为结点提供地址。 我们了解到，链路层地址与网络层地址很不相同。在因特网中，使用一种专门的协议（ARP，即地址解析协议）在这两种编址方式之间进行转换。我们还详细研究了极为成功的以太网协议。随后，我们考察了共享一条广播信道的结点如何组成局域网，以及如何将多个局域网连接起来组成更大的局域网。所有这些本地结点的互联都无须网络层路由选择的介入。我们还学习了如何在同一套物理局域网基础设施上创建多个虚拟局域网。</p><a class="pair" href="../en/net-6-8.html#b2" lang="en">English</a></div>
+<div class="row k-p" id="b3"><p class="cell">在链路层学习的最后一部分，我们以 MPLS 和 VXLAN 为例，集中讨论了链路虚拟化。随后，我们概述了当今大规模数据中心的网络设计。最后，我们通过梳理获取一个简单网页所需的众多协议，为本章（其实也为前 5 章）作了总结。学完链路层，我们沿着协议栈自顶向下的旅程就结束了！当然，链路层之下还有物理层，但物理层的细节或许最好留给另一门课去讲（如通信原理课，而非计算机网络课）。不过，本章以及 <a href="net-1.html">第 1 章</a>（在 <a href="net-1-2.html">第 1.2 节</a> 对物理介质的讨论中）都已涉及物理层的若干方面。下一章研究无线链路的特性时，我们还会再次谈到物理层。</p><a class="pair" href="../en/net-6-8.html#b3" lang="en">English</a></div>
+<div class="row k-p" id="b4"><p class="cell">虽然沿协议栈自顶向下的旅程已经结束，但我们对计算机网络的学习还没有结束。在接下来的两章中，我们将介绍无线联网和网络安全。这两个主题都很难归入某一层，事实上，每个主题都横跨多个层次。因此，要理解这些主题（有些网络教材将其列为高级主题），就需要在协议栈的每一层都打下扎实的基础。学完链路层，我们现在已经把这个基础打好了！</p><a class="pair" href="../en/net-6-8.html#b4" lang="en">English</a></div></div>
+</article>
+<nav class="pager" aria-label="相邻章节"><a href="net-6-7.html" rel="prev"><small>← 上一节</small>6.7 回顾——一次网页请求的全过程</a><a href="net-6-extra-676-0.html" rel="next"><small>下一节 →</small>Wireshark 实验——802.11 与以太网</a></nav>
+<footer><a href="../index.html#net-6-8">全书目录</a><a href="#top">回到页首 ↑</a></footer>
+</main></div></body></html>

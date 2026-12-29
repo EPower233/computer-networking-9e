@@ -24,7 +24,7 @@ We define the message integrity problem using, once again, Alice and Bob. Suppos
 
 <a id="b4"></a>
 
-We’ll see in [Sections 8.4](net-8-4.md) through 8.7 that this problem of message integrity is a critical concern in just about all secure networking protocols.
+We’ll see in [Sections 8.4](net-8-4.md) through [8.7](net-8-7.md) that this problem of message integrity is a critical concern in just about all secure networking protocols.
 
 <a id="b5"></a>
 
@@ -71,10 +71,6 @@ Informally, this property means that it is computationally infeasible for an int
 | `9 B O B` | `39 42 4F 42` |   |
 |   | `B2 C1 D2 AC` | Checksum |
 
-<a id="b14"></a>
-
-[Figure 8.8](net-8-3.md#b15): Initial message and fraudulent message have the same checksum!
-
 <a id="b16"></a>
 
 | Message | ASCII Representation |   |
@@ -83,6 +79,10 @@ Informally, this property means that it is computationally infeasible for an int
 | `0 0 . 1` | `30 30 2E 31` |   |
 | `9 B O B` | `39 42 4F 42` |   |
 |   | `B2 C1 D2 AC` | Checksum |
+
+<a id="b14"></a>
+
+[Figure 8.8](net-8-3.md#b15): Initial message and fraudulent message have the same checksum!
 
 <a id="b17"></a>
 
@@ -230,7 +230,9 @@ In the context of Bob sending a message to Alice, [Figure 8.11](net-8-3.md#b50) 
 
 <a id="b53"></a>
 
-Before moving on, let’s briefly compare digital signatures with MACs, since they have parallels, but also have important subtle differences. Both digital signatures and MACs start with a message (or a document). To create a MAC out of the message, we append an authentication key to the message, and then take the hash of the result. Note that neither public key nor symmetric key encryption is involved in creating the MAC. To create a digital signature, we first take the hash of the message and then encrypt the message with our private key (using public key cryptography). Thus, a digital signature is a “heavier” technique, since it requires an underlying Public Key Infrastructure (PKI) with certification authorities as described below. We’ll see in [Section 8.4](net-8-4.md) that PGP—a popular secure e-mail system—uses digital signatures for message integrity. We’ve seen already that OSPF uses MACs for message integrity. We’ll see in [Sections 8.5](net-8-5.md) and 8.6 that MACs are also used for popular transport-layer and network-layer security protocols.
+Before moving on, let’s briefly compare digital signatures with MACs, since they have parallels, but also have important subtle differences. Both digital signatures and MACs start with a message (or a document). To create a MAC out of the message, we append an authentication key to the message, and then take the hash of the result. Note that neither public key nor symmetric key encryption is involved in creating the MAC. To create a digital signature, we first take the hash of the message and then encrypt the message with our private key (using public key cryptography). Thus, a digital signature is a “heavier” technique, since it requires an underlying Public Key Infrastructure (PKI) with certification authorities as described below. We’ll see in [Section 8.4](net-8-4.md) that PGP—a popular secure e-mail system—uses digital signatures for message integrity. We’ve seen already that OSPF uses MACs for message integrity. We’ll see in [Sections 8.5](net-8-5.md) and [8.6](net-8-6.md) that MACs are also used for popular transport-layer and network-layer security protocols.
+
+> See also  [Section 8.5.2](net-8-5.md#b18) An example of a signed PGP message · [Section 8.6](net-8-6.md) Message authentication at the transport layer · [Section 8.7](net-8-7.md) Message authentication at the network layer
 
 <a id="b54"></a>
 

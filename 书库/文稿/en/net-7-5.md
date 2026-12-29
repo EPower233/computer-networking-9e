@@ -64,6 +64,8 @@ Any approach toward supporting device mobility among access networks within a si
 
 > 校注　本段指向第 7.5.3 节。企业 WiFi 的移动性见第 7.5.2 节，下一段关于蜂窝网络的第 7.5.3 节引用正确。
 
+> See also  [Section 7.5.2](net-7-5.md#b18) Mobility in enterprise WiFi networks
+
 <a id="b13"></a>
 
 On the other hand, if device mobility is supported across the provider’s entire network, network-layer (and/or higher-layer) support will be needed. For example, the core network will need to know the particular access network to which the mobile device is currently attached, so that incoming datagrams from the larger Internet can be forwarded to that subnet for delivery to the device. As we will see in [Section 7.5.3](net-7-5.md#b24), this is the approach taken in <span style="border-bottom:1px dotted currentColor" data-gap="775-1">5G</span> (and <span style="border-bottom:1px dotted currentColor" data-gap="775-2">4G</span> and <span style="border-bottom:1px dotted currentColor" data-gap="775-3">3G</span>) cellular networks.
@@ -85,6 +87,8 @@ A wireless device will also typically measure the signal quality of all base sta
 In the following two subsections, we’ll study how these mobility considerations are addressed in institutional WiFi networks ([Section 7.5.3](net-7-5.md#b24)) and <span style="border-bottom:1px dotted currentColor" data-gap="776-3">5G</span> cellular networks ([Section 7.5.4](net-7-5.md#b36)).
 
 > 校注　原页将 WiFi 与蜂窝网络的移动性分别指向第 7.5.3 节与第 7.5.4 节。本版对应的是第 7.5.2 节和第 7.5.3 节。
+
+> See also  [Section 7.5.2](net-7-5.md#b18) Mobility in WiFi networks · [Section 7.5.3](net-7-5.md#b24) Mobility in 5G networks
 
 <a id="b18"></a>
 
@@ -179,6 +183,8 @@ Given Mobile IP’s technical solutions, it has perhaps been the lack of motivat
 Today, mobile Internet connectivity is provided via a dual technology solution—mobile services via cellular networks when we are truly mobile and “on the go” (i.e., the center and rightmost side of the mobility spectrum in [Figure 7.44](net-7-5.md#b22)) and Internet services via <span style="border-bottom:1px dotted currentColor" data-gap="782-3">802.11</span> networks or wireline networks when we are stationary or moving locally (i.e., the center and leftmost side of the mobility spectrum in [Figure 7.44](net-7-5.md#b22)). Perhaps this dual-technology solution that we’ve now had in place for <span data-gap="783-1">[…]</span>
 
 > 校注　本段两次将设备移动程度的范围指向图 7.44。对应的图是第 774 页的图 7.43，图 7.44 讲的是 WiFi 扩展服务集内的切换。
+
+> See also  [Figure 7.43](net-7-5.md#b8) Degrees of mobility while a device stays connected
 
 <a id="b40"></a>
 

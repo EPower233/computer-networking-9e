@@ -78,6 +78,8 @@ CDNs typically adopt one of two different server placement philosophies \[Huang 
 
 - <strong>Enter Deep.</strong> One philosophy, pioneered by Akamai, is to <em>enter deep</em> into the access networks of Internet Service Providers, by deploying server clusters in access ISPs all over the world. (Access networks are described in [Section 1.3](net-1-3.md).) Akamai takes this approach with clusters in thousands of locations. The goal is to get close to end users, thereby improving user-perceived delay and throughput by decreasing the number of links and routers between the end user and the CDN server from which it receives content. Because of this highly distributed design, the task of maintaining and managing the clusters becomes challenging.
 
+> See also  [Section 1.2.1](net-1-2.md#b10) What access networks are and how they differ
+
 <a id="b17"></a>
 
 - <strong>Bring Home.</strong> A second design philosophy, taken by Limelight and many other CDN companies, is to <em>bring the ISPs home</em> by building large clusters at a smaller number (for example, tens) of sites. Instead of getting inside the access ISPs, these CDNs typically place their clusters in Internet Exchange Points (IXPs) (see [Section 1.3](net-1-3.md)). Compared with the enter-deep design philosophy, the bring-home design typically results in lower maintenance and management overhead, possibly at the expense of higher delay and lower throughput to end users.

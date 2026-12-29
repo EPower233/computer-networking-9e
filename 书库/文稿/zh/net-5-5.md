@@ -30,6 +30,8 @@ SDN 体系结构有 4 个关键特征 \[Kreutz 2015\]。
 
 - 可编程的网络控制平面。通过运行在控制平面中的网络控制应用，可以对网络控制平面进行编程。这些应用就是 SDN 控制平面的“大脑”，它们使用 SDN 控制器提供的 API，规定并控制网络设备中数据平面的行为。例如，负责路由选择的网络控制应用可以确定源与目的地之间的端到端路径（例如，利用 SDN 控制器维护的结点状态和链路状态信息执行 Dijkstra 算法）。另一个网络应用可以执行访问控制，即确定应在交换机处拦截哪些分组，就像 [第 4.4.3 节](net-4-4.md#b26) 中的第三个例子那样。还有的应用可能让交换机以 <span style="border-bottom:1px dotted currentColor" data-gap="529-1">实现负载均衡（见第 4.4.3 节的第二个例子）</span> 的方式转发分组。
 
+> 另见　[第 4.4.3 节](net-4-4.md#b26) 第二个 OpenFlow 示例中的负载均衡
+
 <a id="b7"></a>
 
 ![Figure 5.14: Components of the SDN architecture: SDN-controlled switches, the SDN controller, network-control applications](../../assets/net/pdf16458.jpg)
@@ -246,6 +248,8 @@ Orion \[Ferguson 2021\] 是第二代 SDN 平台，用来控制 Google 的 Jupite
 
 > 校注　本段后半将 Orion 架构图引作图 7.18。对照本段开头和第 541 页图内的 Orion core，应参看图 5.18。图 7.18 描绘无线信道的功率谱。
 
+> 另见　[图 5.18](net-5-5.md#b59) Orion 核心及其北向接口
+
 <a id="b59"></a>
 
 ![Figure 5.18: Google’s Orion SDN](../../assets/net/pdf16767.jpg)
@@ -285,6 +289,8 @@ Orion 核心包含以下以微服务形式实现的组件。
 Orion 应用位于 Orion 核心之上，各应用通过 NIB 相互交互，并与 Orion 的其他组件交互。路由引擎是域内路由选择应用，它为域间路由选择应用（如 Raven）和数据中心骨干路由选择应用（如 IBR-C）提供所需的抽象拓扑和可达性信息。[图 7.18](net-7-3.md#b11) 中的 TE 应用执行流量工程，路径导出器应用则把数据平面状态导出给 Orion 之外的服务。
 
 > 校注　原页引作图 7.18。标有 TE App、Routing Engine 和 Path Exporter 的 Orion 架构图是图 5.18（第 541 页）。
+
+> 另见　[图 5.18](net-5-5.md#b59) Orion 架构中的流量工程应用
 
 <a id="b67"></a>
 
