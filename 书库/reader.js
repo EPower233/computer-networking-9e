@@ -934,9 +934,9 @@ async function route(event){
    if(!Array.isArray(data)||data.length!==s.n)throw Error('章节内容不完整')
    blocks=data;contents.innerHTML=sectionHTML(s,blocks);outlinePanel(s)
    prepFlow()
-   await document.fonts.ready
-   if(task!==epoch)return
-   overflowHints()
+   // The section is interactive once its rows exist. A web font can take
+   // seconds to arrive. Don't drop language changes or replay a deep link
+   // over a scroll or a second navigation during that interval.
    positionReader(restore,n,trace)
   }catch(e){
    if(task!==epoch)return
@@ -2102,8 +2102,10 @@ function redraw(action){
  const atTop=window.scrollY===0
  const edge=readingEdge(),i=lastBlock,top=current?by('b'+i)?.getBoundingClientRect().top:null
  apply();save()
- if(action==='mode'&&current&&ready){
-  head(current);navPanel(current);outlinePanel(current);refreshRows();document.title=label(current)+' · '+books[family(current.k)].name
+ if(action==='mode'&&current){
+  head(current);navPanel(current)
+  if(ready){outlinePanel(current);refreshRows()}
+  document.title=label(current)+' · '+books[family(current.k)].name
  }else if(action==='tone'||action==='mode')head(current)
  else if(action==='margin'&&current)refreshRows()
  if(current&&top!=null){
@@ -2444,10 +2446,7 @@ function boot(){
   if(innerWidth<960&&t?.closest('a')&&$('.VPSidebar.open'))$('.VPBackdrop')?.click()
  })
  let columnLine=null,layoutFrame=0
- const observer=new ResizeObserver(entries=>{
-  const width=Math.round(entries[0].contentRect.width)
-  if(!width||width===lastMeasure)return
-  lastMeasure=width
+ function queueLayout(){
   if(layoutFrame)return
   // Fitting a formula can change this same element's height. Keep writes
   // out of the observer delivery cycle, including when a dialog hides the
@@ -2469,10 +2468,17 @@ function boot(){
     sync()
    }
   })
+ }
+ const observer=new ResizeObserver(entries=>{
+  const width=Math.round(entries[0].contentRect.width)
+  if(!width||width===lastMeasure)return
+  lastMeasure=width
+  queueLayout()
  })
  observer.observe(contents)
  modal.addEventListener('close',()=>{if(!modal.open){selectedMemo=null;draft=null}})
- document.fonts.addEventListener('loadingdone',()=>{if(ready)overflowHints()})
+ // Formula metrics may change height without a column resize.
+ document.fonts.addEventListener('loadingdone',()=>{if(ready)queueLayout()})
  media.addEventListener('close',()=>{
   if(media.open)return
   media.refit=null;media.move=null;media.zoom=null;media.replaceChildren()

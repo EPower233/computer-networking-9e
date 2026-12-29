@@ -253,6 +253,44 @@ async function run(){
    await ctx.close()
    console.log(width,'navigation, search, appearance, anchors, figure, notes, static page OK')
   }
+  if(mode==='local'){
+   // A slow font must not suppress a mode change or rewind the user.
+   const slow=await browser.newContext({viewport:{width:1760,height:900},locale:'zh-CN',reducedMotion:'reduce'})
+   let releaseData,releaseFonts,fonts=0
+   const data=new Promise(r=>releaseData=r),gate=new Promise(r=>releaseFonts=r)
+   await slow.route('**/*',async request=>{
+    if(request.request().url().endsWith('/net-3-5.js'))await data
+    if(request.request().resourceType()==='font'){fonts++;await gate}
+    await request.continue()
+   })
+   try{
+    const p=await open(slow,'#read/net-3-5/15')
+    const change=lang=>p.locator('.bilingual-btn[data-act="mode:'+lang+'"]:visible').first().click()
+    await change('en')
+    releaseData()
+    await visible(p,'#b15 img[src$="fig-3-27-en.svg"]')
+    assert.match(await p.title(),/TCP/)
+    await change('bi')
+    await visible(p,'#b15 .figure-language')
+    await p.locator('#b15 [data-act="figure-lang:15:en"]').click()
+    await visible(p,'#b15 img[src$="fig-3-27-en.svg"]')
+    assert(fonts>0)
+    assert.equal(await p.evaluate(()=>document.fonts.status),'loading')
+    await p.evaluate(()=>{location.hash='#read/net-3-5/82'})
+    await visible(p,'#b82.focus-row')
+    await p.evaluate(()=>document.querySelector('#b85').scrollIntoView({block:'start',behavior:'instant'}))
+    await p.waitForFunction(()=>lastBlock===85)
+    const anchor=p.locator('#b85'),y=(await anchor.boundingBox()).y
+    releaseFonts()
+    await measure(p)
+    assert(Math.abs((await anchor.boundingBox()).y-y)<8)
+    assert.equal(await p.evaluate(()=>lastBlock),85)
+    console.log('Slow chapter, font fallback, language and reading position OK')
+   }finally{
+    releaseData();releaseFonts()
+    await slow.close()
+   }
+  }
   const ctx=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:800}})
   const page=await open(ctx,'')
   await page.locator('#reader-help > p a').click()
