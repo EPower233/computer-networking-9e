@@ -364,7 +364,7 @@ In many countries, spectrum is allocated to commercial cellular network provider
 
 Table 7.1: Most common US spectrum bands used by wireless networks (non-exhaustive; non-US frequencies differ slightly)
 
-> 校注　表 7.1 跨第 700、701 页。续页开头的 at lower speeds 接上一页低频段的说明。末行关于高速率的说明在左括号后截断，原页未给出可读的数值。
+> 校注　表 7.1 跨第 700、701 页。5 GHz 一行缺少标准名称。按第 723 页表 7.2 的频率列，802.11n、802.11ac、802.11ax 和 802.11be 均可使用这一频段。两表的列举范围不同，未将这份清单抄入空格。续页开头的 at lower speeds 接上一页低频段的说明。末行关于高速率的说明在左括号后截断，原页未给出可读的数值。
 
 <a id="b85"></a>
 
@@ -461,6 +461,8 @@ then after the receiver unshuffles the received bits to obtain:
 <a id="b105"></a>
 
 there are still enough received bits for the receiver to recover the original eight data bits, even in the presence of a burst error. There are much more sophisticated coding techniques that offer more efficient techniques than the simple redundancy code illustrated above, and indeed entire courses are taught on this topic; see \[Goldsmith 2005\].
+
+> 校注　第 703 至 704 页缺少打乱次序后的比特串、接收结果和复原次序后的比特串。要从这个例子中的突发差错恢复数据，每个原始比特及其副本中至少要有一个接收成功。满足这个条件的排列有多种，无法据此确定原例的排列及出错位置。
 
 <a id="b106"></a>
 
@@ -579,6 +581,8 @@ A constellation diagram can also provide us with additional insight about how no
 <a id="b134"></a>
 
 [Figure 7.17](net-7-2.md#b136) illustrates this insight. Suppose the goal is to keep the <strong>bit error rate</strong> (BER) below <span data-gap="710-1">[…]</span>. At the same time, of course, we’d like to achieve the highest bit rate possible subject to this constraint. [Figure 7.17](net-7-2.md#b136) indicates that if the signal-to-noise ratio (SNR, measured in dB) is less than <span data-gap="710-2">[…]</span>, then <span style="border-bottom:1px dotted currentColor" data-gap="710-3">4-QAM</span> should be used. On the other hand, if the SNR is between <span data-gap="710-4">[…]</span> and <span data-gap="710-5">[…]</span>, then <span style="border-bottom:1px dotted currentColor" data-gap="710-6">16-QAM</span> can be used, with a correspondingly higher bit rate. And if the SNR is higher than <span data-gap="710-7">[…]</span>, then <span style="border-bottom:1px dotted currentColor" data-gap="710-8">64-QAM</span> can be used. As the SNR varies over time, the modulation technique used by the transmitter and receiver can be changed dynamically to realize the highest throughput possible at a given time, given the BER constraint. Of course, this will require that the sender and receiver coordinate to measure and report BER and SNR, and to coordinate changes in modulation technique. We’ll see how this is done when we study the 4G/5G wireless networks.
+
+> 校注　读图 7.17 时，可在目标 BER 处画一条水平线。它与 16-QAM、64-QAM 曲线交点的横坐标，分别给出可改用这两种调制方式的 SNR 门限。原页缺少目标 BER，图中也没有标出这条水平线，因此两个门限都无法唯一确定。
 
 > 中文第 8 版第 371 页　（仅供参校）第 8 版图 7-3 比较 BPSK、QAM16 和 QAM256，本版图 7.17 比较 4-QAM、16-QAM 和 64-QAM，不能据旧图推定本版的信噪比阈值。
 

@@ -112,7 +112,7 @@ TDM 让各个结点分时共享广播信道，FDM 则把一条 $R\,\mathrm{bps}$
 
 <a id="b25"></a>
 
-第三种信道划分协议是码分多址（CDMA）。TDM 和 FDM 分别给各个结点分配时隙和频带，CDMA 则为每个结点分配一个不同的编码。随后，每个结点使用自己独有的编码对要发送的数据比特进行编码。如果对这些编码作精心选择，CDMA 网络就具有一种很出色的特性。不同结点可以同时发送数据，尽管有其他结点的传输造成干扰，各自的接收方仍能正确收到相应发送方编码后的数据比特（假设接收方知道发送方的编码）。CDMA 曾是 <span data-gap="596-1">[…]</span> 蜂窝网络的基础技术，但在 <span style="border-bottom:1px dotted currentColor" data-gap="596-2">4G</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="596-3">5G</span> 网络中被其他技术取代了。关于 CDMA，可参阅本教材早期版本的 [第 7 章](net-7.md)。
+第三种信道划分协议是码分多址（CDMA）。TDM 和 FDM 分别给各个结点分配时隙和频带，CDMA 则为每个结点分配一个不同的编码。随后，每个结点使用自己独有的编码对要发送的数据比特进行编码。如果对这些编码作精心选择，CDMA 网络就具有一种很出色的特性。不同结点可以同时发送数据，尽管有其他结点的传输造成干扰，各自的接收方仍能正确收到相应发送方编码后的数据比特（假设接收方知道发送方的编码）。CDMA 曾是 <span style="border-bottom:1px dotted currentColor" data-gap="596-1">3G</span> 蜂窝网络的基础技术，但在 <span style="border-bottom:1px dotted currentColor" data-gap="596-2">4G</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="596-3">5G</span> 网络中被其他技术取代了。关于 CDMA，可参阅本教材早期版本的 [第 7 章](net-7.md)。
 
 <a id="b26"></a>
 

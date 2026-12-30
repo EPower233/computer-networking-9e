@@ -343,8 +343,8 @@ TCP 在 IP 提供的不可靠的尽力而为服务之上构建了可靠数据传
 <a id="b76"></a>
 
 ```
-/* Assume sender is not constrained by TCP flow or congestion control, that data from above is less
-than MSS in size, and that data transfer is in one direction only. */
+/* 假设发送方不受 TCP 流量控制或拥塞控制的限制，
+   上层每次交来的数据都小于 MSS，且数据只沿一个方向传输。 */
 
 NextSeqNum=InitialSeqNumber
 SendBase=InitialSeqNumber
@@ -374,7 +374,7 @@ loop (forever) {
                 }
             break;
 
-    } /* end of loop forever */
+    } /* 无限循环结束 */
 ```
 
 <a id="b77"></a>

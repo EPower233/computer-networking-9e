@@ -10,9 +10,9 @@ James F. Kurose、Keith W. Ross 著。中文依据英文第 9 版新译，参校
 
 英文底本止于第 911 页的 [IPsec 实验](https://epower233.github.io/computer-networking-9e/read/net-8-extra-911-9.html)。[原书目录](https://epower233.github.io/computer-networking-9e/read/net-contents.html)所列的各章作业、第 1 章 Wireshark 实验、第 2 章套接字编程作业、部分访谈和参考文献没有独立正文。
 
-- 共记录 4,266 处空缺。其中 3,651 处依据本版上下文或中文第 8 版校补，另有 10 处确认为表格留空。详见[校补与留空记录](https://epower233.github.io/computer-networking-9e/proof/fixed-1.html)。
-- [605 处待核空缺](https://epower233.github.io/computer-networking-9e/proof/missing-1.html)仍用 `[…]` 标出。校补文字及公式可能与英文印本有出入。展开正文中的“校勘依据”可查看对应说明。
-- 另有 [51 条原书校注](https://epower233.github.io/computer-networking-9e/proof/notes-1.html)、[216 条版本参校记录](https://epower233.github.io/computer-networking-9e/proof/compare-1.html)和 [24 处保留英文的段落](https://epower233.github.io/computer-networking-9e/proof/kept-1.html)。页码从底本第 1 页算起。译文和推导尚未逐项复核。
+- 共记录 4,266 处空缺。其中 3,653 处依据本版上下文或中文第 8 版校补，另有 10 处确认为表格留空。详见[校补与留空记录](https://epower233.github.io/computer-networking-9e/proof/fixed-1.html)。
+- [603 处待核空缺](https://epower233.github.io/computer-networking-9e/proof/missing-1.html)仍用 `[…]` 标出。校补文字及公式可能与英文印本有出入。展开正文中的“校勘依据”可查看对应说明。
+- 另有 [56 条原书校注](https://epower233.github.io/computer-networking-9e/proof/notes-1.html)、[216 条版本参校记录](https://epower233.github.io/computer-networking-9e/proof/compare-1.html)和 [24 处保留英文的段落](https://epower233.github.io/computer-networking-9e/proof/kept-1.html)。页码从底本第 1 页算起。译文和推导尚未逐项复核。
 
 ## 阅读与检索
 

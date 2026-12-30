@@ -261,7 +261,7 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 
 <a id="b56"></a>
 
-- 物理层。<span style="border-bottom:1px dotted currentColor" data-gap="724-7">802.11</span> 物理层起初采用一种与 <span style="border-bottom:1px dotted currentColor" data-gap="724-8">3G</span> 蜂窝网络所用调制方式相关的扩频调制方式，后来演进到 OFDM，再到 OFDMA。支持密集部署的 <span style="border-bottom:1px dotted currentColor" data-gap="724-9">4G</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="724-10">5G</span> 网络也采用 OFDMA 这种调制技术。由于 AP 必须支持各种新旧设备，例如从早期的 <span data-gap="724-11">[…]</span> 设备到如今支持 <span data-gap="724-12">[…]</span> 的设备，AP 必须同时支持 OFDM、OFDMA 和 CSMA/CA。我们很快就会看到这一技术难题是如何解决的。
+- 物理层。<span style="border-bottom:1px dotted currentColor" data-gap="724-7">802.11</span> 物理层起初采用一种与 <span style="border-bottom:1px dotted currentColor" data-gap="724-8">3G</span> 蜂窝网络所用调制方式相关的扩频调制方式，后来演进到 OFDM，再到 OFDMA。支持密集部署的 <span style="border-bottom:1px dotted currentColor" data-gap="724-9">4G</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="724-10">5G</span> 网络也采用 OFDMA 这种调制技术。由于 AP 必须支持各种新旧设备，例如从早期的 <span data-gap="724-11">[…]</span> 设备到如今支持 <span style="border-bottom:1px dotted currentColor" data-gap="724-12">WiFi 6</span> 的设备，AP 必须同时支持 OFDM、OFDMA 和 CSMA/CA。我们很快就会看到这一技术难题是如何解决的。
 
 <a id="b57"></a>
 
@@ -306,6 +306,8 @@ WiFi 的 CSMA/CA 协议还有一种巧妙的预留方案（可选），即使存
 <a id="b67"></a>
 
 [图 7.24](net-7-3.md#b69)展示了 CSMA/CA、OFDM 和 OFDMA 如何协同工作。在这个例子中，有两台老式 <span data-gap="727-3">[…]</span> 设备（比 WiFi <span style="border-bottom:1px dotted currentColor" data-gap="727-4">6</span> 还早！）<span style="border-bottom:1px dotted currentColor" data-gap="727-5"><em>a</em></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="727-6"><em>b</em></span>，以及 5 台 <span style="border-bottom:1px dotted currentColor" data-gap="727-7">802.11ax</span>（WiFi 6）设备。设备 <span style="border-bottom:1px dotted currentColor" data-gap="727-8"><em>a</em></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="727-9"><em>b</em></span> 使用 CSMA/CA 协议，分别在 <span style="border-bottom:1px dotted currentColor" data-gap="728-1"><em>t</em><sub>0</sub></span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="728-2"><em>t</em><sub>1</sub></span> 之后获得整条 OFDM 信道的使用权。在 <span style="border-bottom:1px dotted currentColor" data-gap="728-3"><em>t</em><sub>2</sub></span> 时刻，AP 采用带 MU-RTS 机制的 CSMA/CA（所用的时间和频率由始于 <span style="border-bottom:1px dotted currentColor" data-gap="728-4"><em>t</em><sub>2</sub></span> 的灰色阴影框表示），成功地预留了信道，以便在图示的各个 RU 上使用 OFDMA 同时向设备 <span style="border-bottom:1px dotted currentColor" data-gap="728-5">1、2、4</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="728-6">5</span> 传输数据。在 <span style="border-bottom:1px dotted currentColor" data-gap="728-7"><em>t</em><sub>3</sub></span> 时刻，设备 <span style="border-bottom:1px dotted currentColor" data-gap="728-8"><em>b</em></span> 再次使用 CSMA/CA 获得信道接入权，并用 OFDM 发送另一帧。在 <span style="border-bottom:1px dotted currentColor" data-gap="728-9"><em>t</em><sub>4</sub></span> 时刻，AP 使用 MU-RTS 机制成功地预留了信道，以便在图示的各个 RU 上使用 OFDMA 向设备 <span style="border-bottom:1px dotted currentColor" data-gap="728-10">1、2</span> 和 <span style="border-bottom:1px dotted currentColor" data-gap="728-11">3</span> 传输数据。
+
+> 校注　图 7.24 中，设备 a 和 b 轮流使用整条 OFDM 信道，设备 1 至 5 则可通过 OFDMA 分用信道。据此可以区分两类设备，但图中没有标明 a、b 所用的具体 802.11 标准。
 
 <a id="b69"></a>
 
@@ -876,6 +878,8 @@ MAC 调度有四个关键的考虑因素：
 <a id="b189"></a>
 
 [图 7.37](net-7-3.md#b191) 展示了四种不同的 MAC 调度算法，图中画出了在基站排队等候发往六个下游设备的数据（即链路层帧）。这里我们着重讨论从基站到与之关联的设备的下行传输调度。不过，我们的讨论同样适用于上行信道，因为基站也负责调度上行信道，并告知各设备它们可以使用哪些上行信道资源以及何时可以使用。对于 OFDMA 下行信道，从当前调度时刻到下一调度时刻之间，发往哪个设备的排队帧将在哪些资源块（RB）上传输，取决于调度器的决策。在 <span style="border-bottom:1px dotted currentColor" data-gap="751-1">4G/5G</span> 系统中，每隔 <span style="border-bottom:1px dotted currentColor" data-gap="751-2">1 ms</span> 就作出一次调度决策。在 <span data-gap="751-3">[…]</span> 中，相邻调度决策之间的时间间隔还可以更短 \[Qualcomm 2021\]。
+
+> 校注　关于较短的调度间隔，可参看第 736 页对 4G 和 5G 的比较。5G 还允许采用更宽的子信道和相应更短的微时隙。该段说明的是物理层的时间单位，无法据此确定本句所缺的技术名称。
 
 <a id="b191"></a>
 

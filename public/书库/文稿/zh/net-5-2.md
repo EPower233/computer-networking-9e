@@ -107,8 +107,8 @@
 10   add w to N’
 11   update D(v) for each neighbor v of w and not in N’:
 12         D(v) = min(D(v), D(w)+ c(w,v) )
-13    /* new cost to v is either old cost to v or known
-14     least path cost to w plus cost from <w> to v */
+13    /* 到 v 的新开销取以下两者中较小的一个：原来到 v 的开销，
+14     或已知的到 w 的最低路径开销加上从 w 到 v 的链路开销。 */
 15   until N’= N
 ```
 
@@ -290,7 +290,7 @@ $$
 ```
 1   Initialization:
 2      for all destinations y in N:
-3         Dx(y)= c(x,y)/* if y is not a neighbor then c(x,y)= ∞ */
+3         Dx(y)= c(x,y)/* 若 y 不是 x 的邻居，则 c(x,y) = ∞ */
 4      for each neighbor w
 5         Dw(y) = ? for all destinations y in N
 6      for each neighbor w
