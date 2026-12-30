@@ -1,0 +1,654 @@
+# 3.5 Connection-Oriented Transport: TCP
+
+原版第 305–339 页 · [中文](../zh/net-3-5.md) · [目录](../目录.md)
+
+> […] marks a gap in the source file. Editorial readings use internal evidence or the Chinese eighth edition. See the reader for sources. [Check in the reader](https://epower233.github.io/computer-networking-9e/read/net-3-5.html)
+
+参校 · 中文第 8 版第 168 页 · 3.5 面向连接的运输 TCP
+
+<a id="b0"></a>
+
+Now that we have covered the underlying principles of reliable data transfer, let’s turn to TCP—the Internet’s transport-layer, connection-oriented, reliable transport protocol. In this section, we’ll see that in order to provide reliable data transfer, TCP relies on many of the underlying principles discussed in the previous section, including error detection, retransmissions, cumulative acknowledgments, timers, and header fields for sequence and acknowledgment numbers. TCP is defined in RFC 793 and updated in various additional RFCs over the years, including RFC 1122, RFC 2018, RFC 5681, and RFC 7323. These and other changes have been gathered together with the original RFC 793 TCP specification into a new RFC \[RFC 9293\] that officially “obsoletes” RFC 793.
+
+<a id="b1"></a>
+
+## 3.5.1 The TCP Connection
+
+<a id="b2"></a>
+
+TCP is said to be <strong>connection-oriented</strong> because before one application process can begin to send data to another, the two processes must first “handshake” with each other—that is, they must send some preliminary segments to each other to establish the parameters of the ensuing data transfer. As part of TCP connection establishment, both sides of the connection will initialize many TCP state variables (many of which will be discussed in this section and in [Section 3.7](net-3-7.md)) associated with the TCP connection.
+
+<a id="b3"></a>
+
+The TCP “connection” is not an end-to-end TDM or FDM circuit as in a circuit-switched network. Instead, the “connection” is a logical one, with common state residing only in the TCPs in the two communicating end systems. Recall that because the TCP protocol runs only in the end systems and not in the intermediate network elements (routers and link-layer switches), the intermediate network elements do not maintain TCP connection state. In fact, the intermediate routers are completely oblivious to TCP connections; they see datagrams, not connections.
+
+<a id="b4"></a>
+
+A TCP connection provides a <strong>full-duplex service</strong>: If there is a TCP connection between Process A on one host and Process B on another host, then application-layer data can flow from Process A to Process B at the same time as application-layer data flows from Process B to Process A. A TCP connection is also always <strong>point-to-point</strong>, that is, between a single sender and a single receiver. So-called “multicasting” (see the online supplementary materials for this text)—the transfer of data from one sender to many receivers in a single send operation—is not possible with TCP. With TCP, two hosts are company and three are a crowd!
+
+<a id="b5"></a>
+
+Let’s now take a look at how a TCP connection is established. Suppose a process running in one host wants to initiate a connection with another process in another host. Recall that the process that is initiating the connection is called the <em>client process</em>, while the other process is called the <em>server process</em>. The client application process first informs the client transport layer that it wants to establish a connection to a process in the server. Recall from [Section 2.6.2](net-2-6.md#b56), a Python client program does this by issuing the command
+
+<a id="b6"></a>
+
+```
+clientSocket.connect((serverName,serverPort))
+```
+
+<a id="b7"></a>
+
+### Case History
+
+<a id="b8"></a>
+
+#### Vinton Cerf, Robert Kahn, and TCP/IP
+
+<a id="b9"></a>
+
+In the early 1970s, packet-switched networks began to proliferate, with the ARPAnet—the precursor of the Internet—being just one of many networks. Each of these networks had its own protocol. Two researchers, Vinton Cerf and Robert Kahn, recognized the importance of interconnecting these networks and invented a cross-network protocol called TCP/IP, which stands for Transmission Control Protocol/Internet Protocol. Although Cerf and Kahn began by seeing the protocol as a single entity, it was later split into its two parts, TCP and IP, which operated separately. Cerf and Kahn published a paper on TCP/IP in May 1974 in <em>IEEE Transactions on Communications Technology</em> \[Cerf 1974\].
+
+<a id="b10"></a>
+
+The TCP/IP protocol, which is the bread and butter of today’s Internet, was devised before PCs, workstations, smartphones, and tablets, before the proliferation of Ethernet, cable, and DSL, WiFi, and other access network technologies, and before the Web, social media, and streaming video. Cerf and Kahn saw the need for a networking protocol that, on the one hand, provides broad support for yet-to-be-defined applications and, on the other hand, allows arbitrary hosts and link-layer protocols to interoperate.
+
+<a id="b11"></a>
+
+In 2004, Cerf and Kahn received the ACM’s Turing Award, considered the “Nobel Prize of Computing” for “pioneering work on internetworking, including the design and implementation of the Internet’s basic communications protocols, TCP/IP, and for inspired leadership in networking.”
+
+<a id="b12"></a>
+
+where `serverName` is the name of the server and `serverPort` identifies the process on the server. TCP in the client then proceeds to establish a TCP connection with TCP in the server. At the end of this section we discuss in some detail the connection-establishment procedure. For now it suffices to know that the client first sends a special TCP segment; the server responds with a second special TCP segment; and finally the client responds again with a third special segment. The first two segments carry no payload, that is, no application-layer data; the third of these segments may carry a payload. Because three segments are sent between the two hosts, this connection-establishment procedure is often referred to as a <strong>three-way handshake</strong>.
+
+<a id="b13"></a>
+
+Once a TCP connection is established, the two application processes can send data to each other. Let’s consider the sending of data from the client process to the server process. The client process passes a stream of data through the socket (the door of the process), as described in [Section 2.6](net-2-6.md). Once the data passes through the door, the data is in the hands of TCP running in the client. As shown in [Figure 3.27](net-3-5.md#b15), TCP directs this data to the connection’s <strong>send buffer</strong>, which is one of the buffers that is set aside during the initial three-way handshake. From time to time, TCP will grab chunks of data from the send buffer and pass the data to the network layer. Interestingly, the original TCP specification \[RFC 793\] is very laid back about specifying when TCP should actually send buffered data, stating that TCP should “send that data in segments at its own convenience.” The maximum amount of data that can be grabbed and placed in a segment is limited by the <strong>maximum segment size (MSS)</strong>. The MSS is typically set by first determining the length of the largest link-layer frame that can be sent by the local sending host (the so-called <strong>maximum transmission unit, MTU</strong>), and then setting the MSS to ensure that a TCP segment (when encapsulated in an IP datagram) plus the TCP/IP header length (typically <span style="border-bottom:1px dotted currentColor" data-gap="308-1">40 bytes</span>) will fit into a single link-layer frame. Both Ethernet and PPP link-layer protocols have an MTU of <span style="border-bottom:1px dotted currentColor" data-gap="308-2">1,500 bytes</span>. Thus, a typical value of MSS is <span style="border-bottom:1px dotted currentColor" data-gap="308-3">1,460 bytes.</span> Approaches have also been proposed for discovering the path MTU—the largest link-layer frame that can be sent on all links from source to destination \[RFC 1191\] —and setting the MSS based on the path MTU value. Note that the MSS is the maximum amount of application-layer data in the segment, not the maximum size of the TCP segment including headers. (This terminology is confusing but we have to live with it as it is well entrenched )
+
+> 中文第 8 版第 169 页　旧版的普通示例取 MTU 为 1,500 字节，IP 与 TCP 首部合计 40 字节，因而 MSS 为 1,460 字节。
+
+<a id="b15"></a>
+
+![Figure 3.27 · TCP send and receive buffers — The sender writes through a socket into the TCP send buffer. Two segments travel to the right. The receiver reads from the TCP receive buffer through a socket.](../../assets/net/drawings/fig-3-27-en.svg)
+
+<a id="b14"></a>
+
+[Figure 3.27](net-3-5.md#b15): TCP send and receive buffers
+
+<a id="b16"></a>
+
+TCP pairs each chunk of client data with a TCP header, thereby forming <strong>TCP segments</strong>. The segments are passed down to the network layer, where they are separately encapsulated within network-layer IP datagrams. The IP datagrams are then sent into the network. When TCP receives a segment at the other end, the segment’s data is placed in the TCP connection’s receive buffer, as shown in [Figure 3.27](net-3-5.md#b15). The application reads the stream of data from this buffer. Each side of the connection has its own send buffer and its own receive buffer. (You can see the online flow-control interactive animation on the authors’ website, http://gaia.cs.umass.edu/kurose\_ross, or at the publisher’s website, https://media.pearsoncmg.com/ov2/ph/esm/ecs\_kurose\_compnetwork\_9/cw/ which provides an animation of the send and receive buffers.)
+
+<a id="b17"></a>
+
+We see from this discussion that a TCP connection consists of buffers, variables, and a socket connection to a process in one host, and another set of buffers, variables, and a socket connection to a process in another host. As mentioned earlier, no buffers or variables are allocated to the connection in the network elements (routers, switches, and repeaters) between the hosts.
+
+<a id="b18"></a>
+
+## 3.5.2 TCP Segment Structure
+
+<a id="b19"></a>
+
+Having taken a brief look at the TCP connection, let’s examine the TCP segment structure. The TCP segment consists of header fields and a data field. The data field contains a chunk of application data. As mentioned above, the MSS limits the maximum size of a segment’s data field. When TCP sends a large file, such as an image as part of a Web page, it typically breaks the file into chunks of size MSS (except for the last chunk, which will often be less than the MSS). Interactive applications, however, often transmit data chunks that are smaller than the MSS; for example, with remote login applications such as Telnet and ssh, the data field in the TCP segment is often only one byte. Because the TCP header is typically <span style="border-bottom:1px dotted currentColor" data-gap="309-1">20 bytes</span> (<span style="border-bottom:1px dotted currentColor" data-gap="309-2">12 bytes</span> more than the UDP header), segments sent by Telnet and ssh may be only <span style="border-bottom:1px dotted currentColor" data-gap="309-3">21 bytes</span> in length.
+
+> 中文第 8 版第 170 页　旧版取 TCP 首部为 20 字节，比 UDP 首部多 12 字节。只承载 1 字节数据时，整个 TCP 报文段为 21 字节。
+
+<a id="b20"></a>
+
+[Figure 3.28](net-3-5.md#b27) shows the structure of the TCP segment. As with UDP, the header includes <strong>source and destination port numbers</strong>, which are used for multiplexing/demultiplexing data from/to upper-layer applications. Also, as with UDP, the header includes a <strong>checksum field</strong>. A TCP segment header also contains the following fields:
+
+<a id="b21"></a>
+
+- The <span style="border-bottom:1px dotted currentColor" data-gap="310-1">32-bit</span> <strong>sequence number field</strong> and the <span style="border-bottom:1px dotted currentColor" data-gap="310-2">32-bit</span> <strong>acknowledgment number field</strong> are used by the TCP sender and receiver in implementing a reliable data transfer service, as discussed below.
+
+<a id="b22"></a>
+
+- The <span style="border-bottom:1px dotted currentColor" data-gap="310-3">16-bit</span> <strong>receive window</strong> field is used for flow control. We will see shortly that it is used to indicate the number of bytes that a receiver is willing to accept.
+
+> 中文第 8 版第 170 页　旧版中，接收窗口字段本身占 16 比特，所通告的接收量以字节计。
+
+<a id="b23"></a>
+
+- The <span style="border-bottom:1px dotted currentColor" data-gap="310-4">4-bit</span> <strong>header length field</strong> specifies the length of the TCP header in <span style="border-bottom:1px dotted currentColor" data-gap="310-5">32-bit</span> words. The TCP header can be of variable length due to the TCP options field. (Typically, the options field is empty, so that the length of the typical TCP header is <span style="border-bottom:1px dotted currentColor" data-gap="310-6">20 bytes</span>.)
+
+> 中文第 8 版第 170 页　旧版用 4 比特表示 TCP 首部长度，以 32 比特的字为单位计数。无选项时首部通常为 20 字节。
+
+<a id="b24"></a>
+
+- The optional and variable-length <strong>options field</strong> is used when a sender and receiver negotiate the maximum segment size (MSS) or as a window scaling factor for use in high-speed networks. A time-stamping option is also defined. See RFC 854 and RFC 1323 for additional details.
+
+<a id="b25"></a>
+
+- The <strong>flag field</strong> contains <span style="border-bottom:1px dotted currentColor" data-gap="311-1">8 bits</span>. The <strong>ACK bit</strong> is used to indicate that the value carried in the acknowledgment field is valid; that is, the segment contains an acknowledgment for a segment that has been successfully received. The <strong>RST</strong>, <strong>SYN</strong>, and <strong>FIN</strong> bits are used for connection setup and teardown, as we <span style="border-bottom:1px dotted currentColor" data-gap="311-3">will see later in this section. CWR and ECE are used for explicit congestion notification. When set to 1, the PSH bit tells the receiver to pass the data to the upper layer immediately. URG indicates that the sending application has marked some data as urgent. The 16-bit urgent data pointer identifies the end of the urgent data, and TCP notifies the receiving application.</span>
+
+<a id="b27"></a>
+
+<table><caption>32 bits</caption><tbody><tr><td>Source port #</td><td>Dest. port #</td></tr><tr><td colspan="2">Sequence number</td></tr><tr><td colspan="2">Acknowledgment number</td></tr><tr><td>Header length · Unused<br><code>CWR</code> <code>ECE</code> <code>URG</code> <code>ACK</code> <code>PSH</code> <code>RST</code> <code>SYN</code> <code>FIN</code></td><td>Receive window</td></tr><tr><td>Internet checksum</td><td>Urgent data pointer</td></tr><tr><td colspan="2">Options</td></tr><tr><td colspan="2">Data</td></tr></tbody></table>
+
+<a id="b26"></a>
+
+[Figure 3.28](net-3-5.md#b27): TCP segment structure
+
+<a id="b28"></a>
+
+Our experience as teachers is that our students sometimes find discussion of packet formats rather dry and perhaps a bit boring. For a fun and fanciful look at TCP header fields, particularly if you love <span style="border-bottom:1px dotted currentColor" data-gap="311-2">LEGOs</span> as we do, see \[Pomeranz 2010\].
+
+<a id="b29"></a>
+
+### Sequence Numbers and Acknowledgment Numbers
+
+<a id="b30"></a>
+
+Two of the most important fields in the TCP segment header are the sequence number field and the acknowledgment number field. These fields are a critical part of TCP’s reliable data transfer service. But before discussing how these fields are used to provide reliable data transfer, let us first explain what exactly TCP puts in these fields.
+
+<a id="b31"></a>
+
+TCP views data as an unstructured, but ordered, stream of bytes. TCP’s use of sequence numbers reflects this view in that sequence numbers are over the stream of transmitted bytes and <em>not</em> over the series of transmitted segments. The <strong>sequence number for a segment</strong> is therefore the byte-stream number of the first byte in the segment. Let’s look at an example. Suppose that a process in Host A wants to send a stream of data to a process in Host B over a TCP connection. The TCP in Host A will implicitly number each byte in the data stream. Suppose that the data stream consists of a file consisting of <span style="border-bottom:1px dotted currentColor" data-gap="312-1">500,000 bytes</span> that the MSS is <span style="border-bottom:1px dotted currentColor" data-gap="312-2">1,000 bytes</span>, and that the first byte of the data stream is numbered 0. As shown in [Figure 3.29](net-3-5.md#b33), TCP constructs <span style="border-bottom:1px dotted currentColor" data-gap="312-3">500</span> segments out of the data stream. The first segment gets assigned sequence number <span style="border-bottom:1px dotted currentColor" data-gap="312-4">0</span>, the second segment gets assigned sequence number <span style="border-bottom:1px dotted currentColor" data-gap="312-5">1,000</span>, the third segment gets assigned sequence number <span style="border-bottom:1px dotted currentColor" data-gap="312-6">2,000</span>, and so on. Each sequence number is inserted in the sequence number field in the header of the appropriate TCP segment.
+
+> 中文第 8 版第 171 页　旧版取文件长度为 500,000 字节，MSS 为 1,000 字节，共分成 500 个报文段。若起始字节编号为 0，前三段的序号依次为 0、1,000、2,000。
+
+<a id="b33"></a>
+
+![Figure 3.29 · TCP file segments — A 500,000-byte file starts at byte 0. The first segment starts at 0 and the second covers bytes 1,000 to 1,999. The last byte is 499,999.](../../assets/net/drawings/fig-3-29-en.svg)
+
+<a id="b32"></a>
+
+[Figure 3.29](net-3-5.md#b33): Dividing file data into TCP segments
+
+<a id="b34"></a>
+
+Now let’s consider acknowledgment numbers. These are a little trickier than sequence numbers. Recall that TCP is full-duplex, so that Host A may be receiving data from Host B while it sends data to Host B (as part of the same TCP connection). Each of the segments that arrive from Host B has a sequence number for the data flowing from B to A. <em>The acknowledgment number that Host A puts in its segment is the sequence number of the next byte Host A is expecting from Host B.</em> It is good to look at a few examples to understand what is going on here. Suppose that Host A has received all bytes numbered <span style="border-bottom:1px dotted currentColor" data-gap="312-7">0</span> through <span style="border-bottom:1px dotted currentColor" data-gap="312-8">535</span> from B and suppose that it is about to send a segment to Host B. Host A is waiting for byte <span style="border-bottom:1px dotted currentColor" data-gap="312-9">536</span> and all the subsequent bytes in Host B’s data stream. So Host A puts <span style="border-bottom:1px dotted currentColor" data-gap="313-1">536</span> in the <span style="border-bottom:1px dotted currentColor" data-gap="313-2">acknowledgment number field of the segment it sends to Host B.</span>
+
+> 中文第 8 版第 171 页　旧版例中，A 已连续收到编号 0 至 535 的字节，因此给 B 的确认号填 536，表示下一个期望收到的字节编号。
+
+<a id="b35"></a>
+
+As another example, suppose that Host A has received one segment from Host B containing bytes <span style="border-bottom:1px dotted currentColor" data-gap="313-3">0</span> through <span style="border-bottom:1px dotted currentColor" data-gap="313-4">535</span> and another segment containing bytes <span style="border-bottom:1px dotted currentColor" data-gap="313-5">900</span> through <span style="border-bottom:1px dotted currentColor" data-gap="313-6">1,000</span>. For some reason Host A has not yet received bytes <span style="border-bottom:1px dotted currentColor" data-gap="313-7">536</span> through <span style="border-bottom:1px dotted currentColor" data-gap="313-8">899</span>. In this example, Host A is still waiting for byte <span style="border-bottom:1px dotted currentColor" data-gap="313-9">536</span> (and beyond) in order to re-create B’s data stream. Thus, A’s next segment to B will contain <span style="border-bottom:1px dotted currentColor" data-gap="313-10">536</span> in the acknowledgment number field. Because TCP only acknowledges bytes up to the first missing byte in the stream, TCP is said to provide <strong>cumulative acknowledgments.</strong>
+
+> 中文第 8 版第 172 页　旧版例中，A 已收到 0 至 535 和 900 至 1,000 两段字节，缺少 536 至 899。累积确认号仍为 536。
+
+<a id="b36"></a>
+
+This last example also brings up an important but subtle issue. Host A received the third segment (bytes <span style="border-bottom:1px dotted currentColor" data-gap="313-11">900</span> through <span style="border-bottom:1px dotted currentColor" data-gap="313-12">1,000</span>) before receiving the second segment (bytes <span style="border-bottom:1px dotted currentColor" data-gap="313-13">536</span> through <span style="border-bottom:1px dotted currentColor" data-gap="313-14">899</span>). Thus, the third segment arrived out of order. The subtle issue is: What does a host do when it receives out-of-order segments in a TCP connection? Interestingly, the TCP RFCs do not impose any rules here and leave the decision up to the programmers implementing a TCP implementation. There are basically two choices: either (1) the receiver immediately discards out-of-order segments (which, as we discussed earlier, can simplify receiver design), or (2) the receiver keeps the out-of-order bytes and waits for the missing bytes to fill in the gaps. Clearly, the latter choice is more efficient in terms of network bandwidth, and is the approach taken in practice.
+
+<a id="b37"></a>
+
+In [Figure 3.29](net-3-5.md#b33), we assumed that the initial sequence number was zero. In truth, both sides of a TCP connection randomly choose an initial sequence number. This is done to minimize the possibility that a segment that is still present in the network from an earlier, already-terminated connection between two hosts is mistaken for a valid segment in a later connection between these same two hosts (which also happen to be using the same port numbers as the old connection) \[Sunshine 1978\].
+
+<a id="b38"></a>
+
+### Telnet: A Case Study for Sequence and Acknowledgment Numbers
+
+<a id="b39"></a>
+
+Telnet, defined in RFC 854, is a popular application-layer protocol used for remote login. It runs over TCP and is designed to work between any pair of hosts. Unlike the bulk data transfer applications discussed in [Chapter 2](net-2.md), Telnet is an interactive application. We discuss a Telnet example here, as it nicely illustrates TCP sequence and acknowledgment numbers. We note that users now prefer to use the SSH protocol rather than Telnet, since data sent in a Telnet connection (including passwords!) are not encrypted, making Telnet vulnerable to eavesdropping attacks.
+
+<a id="b40"></a>
+
+Suppose Host A initiates a Telnet session with Host B. Because Host A initiates the session, it is labeled the client, and Host B is labeled the server. Each character typed by the user (at the client) will be sent to the remote host; the remote host will send back a copy of each character, which will be displayed on the Telnet user’s screen. This “echo back” is used to ensure that characters seen by the Telnet user have already been received and processed at the remote site. Each character thus traverses the network twice between the time the user hits the key and the time the character is displayed on the user’s monitor.
+
+<a id="b41"></a>
+
+Now suppose the user types a single letter, ‘C,’ and then grabs a coffee. Let’s examine the TCP segments that are sent between the client and server. As shown in [Figure 3.30](net-3-5.md#b43), we suppose the starting sequence numbers are <span style="border-bottom:1px dotted currentColor" data-gap="314-1">42</span> and <span style="border-bottom:1px dotted currentColor" data-gap="314-2">79</span> for the client and server, respectively. Recall that the sequence number of a segment is the sequence number of the first byte in the data field. Thus, the first segment sent from the client will have sequence number <span style="border-bottom:1px dotted currentColor" data-gap="314-3">42</span>; the first segment sent from the server will have sequence number <span style="border-bottom:1px dotted currentColor" data-gap="314-4">79</span>. Recall that the acknowledgment number is the sequence number of the next byte of data that the host is waiting for. After the TCP connection is established but before any data is sent, the client is waiting for byte <span style="border-bottom:1px dotted currentColor" data-gap="314-5">79</span> and the server is waiting for byte <span style="border-bottom:1px dotted currentColor" data-gap="314-6">42</span>.
+
+<a id="b43"></a>
+
+![Figure 3.30 · Sequence and acknowledgment numbers for Telnet over TCP — A sends C with sequence 42 and acknowledgment 79. B echoes C with sequence 79 and acknowledgment 43. A acknowledges the echo with sequence 43 and acknowledgment 80, without data.](../../assets/net/drawings/fig-3-30-en.svg)
+
+<a id="b42"></a>
+
+[Figure 3.30](net-3-5.md#b43): Sequence and acknowledgment numbers for a simple Telnet application over TCP
+
+<a id="b44"></a>
+
+As shown in [Figure 3.30](net-3-5.md#b43), three segments are sent. The first segment is sent from the client to the server, containing the <span style="border-bottom:1px dotted currentColor" data-gap="315-1">1-byte</span> ASCII representation of the letter ‘C’ in its data field. This first segment also has <span style="border-bottom:1px dotted currentColor" data-gap="315-2">42</span> in its sequence number field, as we just described. Also, because the client has not yet received any data from the server, this first segment will have <span style="border-bottom:1px dotted currentColor" data-gap="315-3">79</span> in its acknowledgment number field.
+
+<a id="b45"></a>
+
+The second segment is sent from the server to the client. It serves a dual purpose. First it provides an acknowledgment of the data the server has received. By putting <span style="border-bottom:1px dotted currentColor" data-gap="315-4">43</span> in the acknowledgment field, the server is telling the client that it has successfully received everything up through byte <span style="border-bottom:1px dotted currentColor" data-gap="315-5">42</span> and is now waiting for bytes <span style="border-bottom:1px dotted currentColor" data-gap="315-6">43</span> onward. The second purpose of this segment is to echo back the letter ‘C.’ Thus, the second segment has the ASCII representation of ‘C’ in its data field. This second segment has the sequence number <span style="border-bottom:1px dotted currentColor" data-gap="315-7">79</span>, the initial sequence number of the server-to-client data flow of this TCP connection, as this is the very first byte of data that the server is sending. Note that the acknowledgment for client-to-server data is carried in a segment carrying server-to-client data; this acknowledgment is said to be <strong>piggybacked</strong> on the server-to-client data segment.
+
+<a id="b46"></a>
+
+The third segment is sent from the client to the server. Its sole purpose is to acknowledge the data it has received from the server. (Recall that the second segment contained data—the letter ‘C’—from the server to the client.) This segment has an empty data field (that is, the acknowledgment is not being piggybacked with any client-to-server data). The segment has <span style="border-bottom:1px dotted currentColor" data-gap="315-8">80</span> in the acknowledgment number field because the client has received the stream of bytes up through byte sequence number <span style="border-bottom:1px dotted currentColor" data-gap="315-9">79</span> and it is now waiting for bytes <span style="border-bottom:1px dotted currentColor" data-gap="315-10">80</span> onward. You might think it odd that this segment also has a sequence number since the segment contains no data. But because TCP has a sequence number field, the segment needs to have some sequence number.
+
+<a id="b47"></a>
+
+## 3.5.3 Round-Trip Time Estimation and Timeout
+
+<a id="b48"></a>
+
+TCP, like our `rdt` protocol in [Section 3.4](net-3-4.md), uses a timeout/retransmit mechanism to recover from lost segments. Although this is conceptually simple, many subtle issues arise when we implement a timeout/retransmit mechanism in an actual protocol such as TCP. Perhaps the most obvious question is the length of the timeout intervals. Clearly, the timeout should be larger than the connection’s round-trip time (RTT), that is, the time from when a segment is sent until it is acknowledged. Otherwise, unnecessary retransmissions would be sent. But how much larger? How should the RTT be estimated in the first place? Should a timer be associated with each and every unacknowledged segment? So many questions! Our discussion in this section is based on the TCP work in \[Jacobson 1988\] and the current IETF recommendations for managing TCP timers \[RFC 6298\].
+
+<a id="b49"></a>
+
+### Estimating the Round-Trip Time
+
+<a id="b50"></a>
+
+Let’s begin our study of TCP timer management by considering how TCP estimates the round-trip time between sender and receiver. This is accomplished as follows. The sample RTT, denoted `SampleRTT`, for a segment is the amount of time between when the segment is sent (that is, passed to IP) and when an acknowledgment for the segment is received. Instead of measuring a `SampleRTT` for every transmitted segment, most TCP implementations take only one `SampleRTT` measurement at a time. That is, at any point in time, the `SampleRTT` is being estimated for only one of the transmitted but currently unacknowledged segments, leading to a new value of `SampleRTT` approximately once every RTT. Also, TCP never computes a `SampleRTT` for a segment that has been retransmitted; it only measures `SampleRTT` for segments that have been transmitted once \[Karn 1987\]. (A problem at the end of the chapter asks you to consider why.)
+
+<a id="b51"></a>
+
+Obviously, the `SampleRTT` values will fluctuate from segment to segment due to congestion in the routers and to the varying load on the end systems. Because of this fluctuation, any given `SampleRTT` value may be atypical. In order to estimate a typical RTT, it is therefore natural to take some sort of average of the `SampleRTT` values. TCP maintains an average, called `EstimatedRTT`, of the `SampleRTT` values. Upon obtaining a new `SampleRTT`, TCP updates `EstimatedRTT` according to the following formula:
+
+<a id="b52"></a>
+
+$$
+\mathrm{EstimatedRTT}=(1-\alpha)\cdot \mathrm{EstimatedRTT}+\alpha\cdot \mathrm{SampleRTT}
+$$
+
+<a id="b53"></a>
+
+The formula above is written in the form of a programming-language statement—the new value of <strong>EstimatedRTT</strong> is a weighted combination of the previous value of <strong>EstimatedRTT</strong> and the new value for <strong>SampleRTT</strong>. The recommended value of <span style="border-bottom:1px dotted currentColor" data-gap="317-1">α</span> is <span style="border-bottom:1px dotted currentColor" data-gap="317-2"><em>α</em> = 0.125</span> (that is, <span style="border-bottom:1px dotted currentColor" data-gap="317-3">1/8</span>) \[RFC 6298\], in which case the formula above becomes:
+
+> 中文第 8 版第 174 页　旧版取 α = 0.125，即 1/8。更新 EstimatedRTT 时，旧估计值占 7/8，新样本占 1/8。
+
+<a id="b54"></a>
+
+$$
+\mathrm{EstimatedRTT}=0.875\cdot \mathrm{EstimatedRTT}+0.125\cdot \mathrm{SampleRTT}
+$$
+
+<a id="b55"></a>
+
+Note that <strong>EstimatedRTT</strong> is a weighted average of the <strong>SampleRTT</strong> values. As discussed in a homework problem at the end of this chapter, this weighted average puts more weight on recent samples than on old samples. This is natural, as the more recent samples better reflect the current congestion in the network. In statistics, such an average is called an <strong>exponential weighted moving average (EWMA)</strong>. The word “exponential” appears in EWMA because the weight of a given `SampleRTT` decays exponentially fast as the updates proceed. In the homework problems, you will be asked to derive the exponential term in `EstimatedRTT`.
+
+<a id="b56"></a>
+
+[Figure 3.31](net-3-5.md#b58) shows the `SampleRTT` values and `EstimatedRTT` for a value of $\alpha=1/8$ for a TCP connection between `gaia.cs.umass.edu` (in Amherst, Massachusetts) to `fantasia.eurecom.fr` (in the south of France). Clearly, the variations in the `SampleRTT` are smoothed out in the computation of the `EstimatedRTT`.
+
+<a id="b58"></a>
+
+![Figure 3.31: RTT samples and RTT estimates](../../assets/net/pdf9017.jpg)
+
+<a id="b57"></a>
+
+[Figure 3.31](net-3-5.md#b58): RTT samples and RTT estimates
+
+<a id="b59"></a>
+
+In addition to having an estimate of the RTT, it is also valuable to have a measure of the variability of the RTT. \[RFC 6298\] defines the RTT variation, `DevRTT`, as an estimate of how much `SampleRTT` typically deviates from `EstimatedRTT`:
+
+<a id="b60"></a>
+
+$$
+\mathrm{DevRTT}=(1-\beta)\cdot \mathrm{DevRTT}+\beta\cdot\lvert \mathrm{SampleRTT}-\mathrm{EstimatedRTT}\rvert
+$$
+
+<a id="b61"></a>
+
+Note that `DevRTT` is an EWMA of the difference between `SampleRTT` and `EstimatedRTT`. If the `SampleRTT` values have little fluctuation, then `DevRTT` will be small; on the other hand, if there is a lot of fluctuation, `DevRTT` will be large. The recommended value of <span style="border-bottom:1px dotted currentColor" data-gap="318-2">β</span> is <span style="border-bottom:1px dotted currentColor" data-gap="318-3">0.25</span>.
+
+> 中文第 8 版第 174 页　旧版取 β = 0.25，用于更新往返时间偏差的估计值 DevRTT。这个系数与更新 EstimatedRTT 所用的 α 不同。
+
+<a id="b62"></a>
+
+### Setting and Managing the Retransmission Timeout Interval
+
+<a id="b63"></a>
+
+Given values of `EstimatedRTT` and `DevRTT`, what value should be used for TCP’s timeout interval? Clearly, the interval should be greater than or equal to `EstimatedRTT`, or unnecessary retransmissions would be sent. But the timeout interval should not be too much larger than `EstimatedRTT`; otherwise, when a segment is lost, TCP would not quickly retransmit the segment, leading to large data transfer delays. It is therefore desirable to set the timeout equal to the `EstimatedRTT` plus some margin. The margin should be large when there is a lot of fluctuation in the `SampleRTT` values; it should be small when there is little fluctuation. The value of `DevRTT` should thus come into play here. All of these considerations are taken into account in TCP’s method for determining the retransmission timeout interval:
+
+<a id="b64"></a>
+
+$$
+\mathrm{TimeoutInterval}=\mathrm{EstimatedRTT}+4\cdot \mathrm{DevRTT}
+$$
+
+<a id="b65"></a>
+
+### Principles in Practice
+
+<a id="b66"></a>
+
+TCP provides reliable data transfer by using positive acknowledgments and timers in much the same way that we studied in [Section 3.4](net-3-4.md). TCP acknowledges data that has been received correctly, and it then retransmits segments when segments or their corresponding acknowledgments are thought to be lost or corrupted. Certain versions of TCP also have an implicit NAK mechanism—with TCP’s fast retransmit mechanism, the receipt of three duplicate ACKs for a given segment serves as an implicit NAK for the following segment, triggering retransmission of that segment before timeout. TCP uses sequences of numbers to allow the receiver to identify lost or duplicate segments. Just as in the case of our reliable data transfer protocol, `rdt3.0`, TCP cannot itself tell for certain if a segment, or its ACK, is lost, corrupted, or overly delayed. At the sender, TCP’s response will be the same: retransmit the segment in question.
+
+<a id="b67"></a>
+
+TCP also uses pipelining, allowing the sender to have multiple transmitted but yet-to-be-acknowledged segments outstanding at any given time. We saw earlier that pipelining can greatly improve a session’s throughput when the ratio of the segment size to round-trip delay is small. The specific number of outstanding, unacknowledged segments that a sender can have is determined by TCP’s flow-control and congestion-control mechanisms. TCP flow control is discussed at the end of this section; TCP congestion control is discussed in [Section 3.7](net-3-7.md). For the time being, we must simply be aware that the TCP sender uses pipelining.
+
+<a id="b68"></a>
+
+An initial `TimeoutInterval` value of <span style="border-bottom:1px dotted currentColor" data-gap="320-1">1</span> second is recommended \[RFC 6298\]. Also, when a timeout occurs, the value of `TimeoutInterval` is doubled to avoid a premature timeout occurring for a subsequent segment that will soon be acknowledged. However, as soon as a segment is received and `EstimatedRTT` is updated, the `TimeoutInterval` is again computed using the formula above.
+
+> 中文第 8 版第 175 页　旧版所举初始超时间隔为 1 秒。取得往返时间估计后，计算式为 TimeoutInterval = EstimatedRTT + 4 × DevRTT。
+
+<a id="b69"></a>
+
+## 3.5.4 Reliable Data Transfer
+
+<a id="b70"></a>
+
+Recall that the Internet’s network-layer service (IP service) is unreliable. IP does not guarantee datagram delivery, does not guarantee in-order delivery of datagrams, and does not guarantee the integrity of the data in the datagrams. With IP service, datagrams can overflow router buffers and never reach their destination, datagrams can arrive out of order, and bits in the datagram can get corrupted (flipped from <span style="border-bottom:1px dotted currentColor" data-gap="320-2">0</span> to <span style="border-bottom:1px dotted currentColor" data-gap="320-3">1</span> and vice versa). Because transport-layer segments are carried across the network by IP datagrams, transport-layer segments can suffer from these problems as well.
+
+<a id="b71"></a>
+
+TCP creates a <strong>reliable data transfer service</strong> on top of IP’s unreliable best-effort service. TCP’s reliable data transfer service ensures that the data stream that a process reads out of its TCP receive buffer is uncorrupted, without gaps, without duplication, and in sequence; that is, the byte stream is exactly the same byte stream that was sent by the end system on the other side of the connection. How TCP provides a reliable data transfer involves many of the principles that we studied in [Section 3.4](net-3-4.md).
+
+<a id="b72"></a>
+
+In our earlier development of reliable data transfer techniques, it was conceptually easiest to assume that an individual timer is associated with each transmitted but not yet acknowledged segment. While this is great in theory, timer management can require considerable overhead. Thus, the recommended TCP timer management procedures \[RFC 6298\] use only a <em>single</em> retransmission timer, even if there are multiple transmitted but not yet acknowledged segments. The TCP protocol described in this section follows this single-timer recommendation.
+
+<a id="b73"></a>
+
+We will discuss how TCP provides reliable data transfer in two incremental steps. We first present a highly simplified description of a TCP sender that uses only timeouts to recover from lost segments; we then present a more complete description that uses duplicate acknowledgments in addition to timeouts. In the ensuing discussion, we suppose that data is being sent in only one direction, from Host A to Host B, and that Host A is sending a large file.
+
+<a id="b74"></a>
+
+[Figure 3.32](net-3-5.md#b76) presents a highly simplified description of a TCP sender. We see that there are three major events related to data transmission and retransmission in the TCP sender: data received from application above; timer timeout; and ACK receipt. Upon the occurrence of the first major event, TCP receives data from the application, encapsulates the data in a segment, and passes the segment to IP. Note that each segment includes a sequence number that is the byte-stream number of the first data byte in the segment, as described in [Section 3.5.2](net-3-5.md#b18). Also note that if the timer is already not running for some other segment, TCP starts the timer when the segment is passed to IP. (It is helpful to think of the timer as being associated with the oldest unacknowledged segment.) The expiration interval for this timer is the `TimeoutInterval`, which is calculated from `EstimatedRTT` and `DevRTT`, as described in [Section 3.5.3](net-3-5.md#b47).
+
+<a id="b75"></a>
+
+[Figure 3.32](net-3-5.md#b76): Simplified TCP sender
+
+<a id="b76"></a>
+
+```
+/* Assume sender is not constrained by TCP flow or congestion control, that data from above is less
+than MSS in size, and that data transfer is in one direction only. */
+
+NextSeqNum=InitialSeqNumber
+SendBase=InitialSeqNumber
+
+loop (forever) {
+    switch(event)
+
+        event: data received from application above
+            create TCP segment with sequence number NextSeqNum
+            if (timer currently not running)
+                start timer
+            pass segment to IP
+            NextSeqNum=NextSeqNum+length(data)
+            break;
+
+        event: timer timeout
+            retransmit not-yet-acknowledged segment with
+                smallest sequence number
+            start timer
+            break;
+
+        event: ACK received, with ACK field value of y
+            if (y > SendBase) {
+                SendBase=y
+                if (there are currently any not-yet-acknowledged segments)
+                    start timer
+                }
+            break;
+
+    } /* end of loop forever */
+```
+
+<a id="b77"></a>
+
+The second major event is the timeout. TCP responds to the timeout event by retransmitting the segment that caused the timeout. TCP then restarts the timer.
+
+<a id="b78"></a>
+
+The third major event that must be handled by the TCP sender is the arrival of an acknowledgment segment (ACK) from the receiver (more specifically, a segment containing a valid ACK field value). On the occurrence of this event, TCP compares the ACK value `y` with its variable `SendBase`. The TCP state variable `SendBase` is the sequence number of the oldest unacknowledged byte. (Thus `SendBase–1` is the sequence number of the last byte that is known to have been received correctly and in order at the receiver.) As indicated earlier, TCP uses cumulative acknowledgments, so that `y` acknowledges the receipt of all bytes before byte number `y`. If `y > SendBase`, then the ACK is acknowledging one or more previously unacknowledged segments. Thus the sender updates its `SendBase` variable; it also restarts the timer if there currently are any not-yet-acknowledged segments.
+
+<a id="b79"></a>
+
+### A Few Interesting Scenarios
+
+<a id="b80"></a>
+
+We have just described a highly simplified version of how TCP provides reliable data transfer. But even this highly simplified version has many subtleties. To get a good feeling for how this protocol works, let’s now walk through a few simple scenarios. [Figure 3.33](net-3-5.md#b82) depicts the first scenario, in which Host A sends one segment to Host B. Suppose that this segment has sequence number <span style="border-bottom:1px dotted currentColor" data-gap="323-1">92</span> and contains <span style="border-bottom:1px dotted currentColor" data-gap="323-2">8 bytes</span> of data. After sending this segment, Host A waits for a segment from B with acknowledgment number <span style="border-bottom:1px dotted currentColor" data-gap="323-3">100</span>. Although the segment from A is received at B, the acknowledgment from B to A gets lost. In this case, the timeout event occurs, and Host A retransmits the same segment. Of course, when Host B receives the retransmission, it observes from the sequence number that the segment contains data that has already been received. Thus, TCP in Host B will discard the bytes in the retransmitted segment.
+
+<a id="b82"></a>
+
+![Figure 3.33 · Retransmission due to a lost acknowledgment — A sends 8 bytes at sequence 92. The first ACK=100 from B is lost. After timeout A retransmits the same segment, and B replies with ACK=100 again.](../../assets/net/drawings/fig-3-33-en.svg)
+
+<a id="b81"></a>
+
+[Figure 3.33](net-3-5.md#b82): Retransmission due to a lost acknowledgment
+
+<a id="b83"></a>
+
+In a second scenario, shown in [Figure 3.34](net-3-5.md#b85), Host A sends two segments back to back. The first segment has sequence number <span style="border-bottom:1px dotted currentColor" data-gap="324-1">92</span> and <span style="border-bottom:1px dotted currentColor" data-gap="324-2">8 bytes</span> of data, and the second segment has sequence number <span style="border-bottom:1px dotted currentColor" data-gap="324-3">100</span> and <span style="border-bottom:1px dotted currentColor" data-gap="324-4">20 bytes</span> of data. Suppose that both segments arrive intact at B, and B sends two separate acknowledgments for each of these segments. The first of these acknowledgments has acknowledgment number <span style="border-bottom:1px dotted currentColor" data-gap="324-5">100</span>; the second has acknowledgment number <span style="border-bottom:1px dotted currentColor" data-gap="324-6">120</span>. Suppose now that neither of the acknowledgments arrives at Host A before the timeout. When the timeout event occurs, Host A resends the first segment with sequence number <span style="border-bottom:1px dotted currentColor" data-gap="324-7">92</span> and restarts the timer. As long as the ACK for the second segment arrives before the new timeout, the second segment will not be retransmitted.
+
+<a id="b85"></a>
+
+![Figure 3.34 · Segment 100 is not retransmitted — A sends 8 bytes at sequence 92 and 20 at sequence 100. Both acknowledgments are delayed. A retransmits only segment 92. ACK=100 and ACK=120 arrive before the second timeout. B sends another ACK=120 for the duplicate.](../../assets/net/drawings/fig-3-34-en.svg)
+
+<a id="b84"></a>
+
+[Figure 3.34](net-3-5.md#b85): Segment 100 not retransmitted
+
+<a id="b86"></a>
+
+In a third and final scenario, suppose Host A sends the two segments, exactly as in the second example. The acknowledgment of the first segment is lost in the network, but just before the timeout event, Host A receives an acknowledgment with acknowledgment number <span style="border-bottom:1px dotted currentColor" data-gap="324-8">120</span>. Host A therefore knows that Host B has received <em>everything</em> up through byte <span style="border-bottom:1px dotted currentColor" data-gap="325-1">119</span>; so Host A does not resend either of the two segments. This scenario is illustrated in [Figure 3.35](net-3-5.md#b88).
+
+> 中文第 8 版第 178 页　旧版例中，确认号 120 表示序号截至 119 的字节已全部收到，因而覆盖了先前丢失的那次确认。
+
+<a id="b88"></a>
+
+![Figure 3.35 · A cumulative acknowledgment avoids retransmission of the first segment — The ACK=100 from B is lost. Before the timer for sequence 92 expires, A receives ACK=120 covering both segments, so neither is retransmitted.](../../assets/net/drawings/fig-3-35-en.svg)
+
+<a id="b87"></a>
+
+[Figure 3.35](net-3-5.md#b88): A cumulative acknowledgment avoids retransmission of the first segment
+
+<a id="b89"></a>
+
+### Fast Retransmit
+
+<a id="b90"></a>
+
+One of the problems with timeout-triggered retransmissions is that the timeout period can be relatively long. When a segment is lost, this long timeout period forces the sender to delay resending the lost packet, thereby increasing the end-to-end delay. Fortunately, the sender can often <em>infer</em> packet loss well before the timeout event occurs by noting so-called <strong>duplicate ACKs</strong>. A duplicate ACK is an ACK that reacknowledges a segment for which the sender has already received an earlier acknowledgment. To understand the sender's response to a duplicate ACK, we must look at why the receiver sends a duplicate ACK in the first place.
+
+<a id="b91"></a>
+
+When a TCP receiver receives a segment with a sequence number that is larger than the next, expected, in-order sequence number, it detects a gap in the data stream—that is, a missing segment. This gap could be the result of lost or reordered segments within the network. Since TCP uses <em>cumulative</em> ACKs, when a gap is detected, the TCP receiver simply reacknowledges (that is, generates a duplicate ACK for) the last in-order byte of data it has received. Because the sender uses pipelining, there may be many segments in flight between the sender and receiver. If one in-flight segment is lost, there will likely be many back-to-back duplicate ACKs generated by the TCP receiver. Thus, if the TCP sender receives three <em>duplicate</em> ACKs for the same data (i.e., receives an original ACK for this data and then receives three additional ACKs for this same data), it takes this as an indication that the segment following the segment that has been ACKed four times has been lost. (In the homework problems, we consider the question of why the sender waits for three duplicate ACKs, rather than just a single duplicate ACK.) In the case that <strong>triple duplicate ACKs</strong> are received, the TCP sender performs <strong>a fast retransmit</strong> \[RFC 5681\], retransmitting the missing segment <em>before</em> that segment’s timer expires.
+
+<a id="b92"></a>
+
+### Go-Back-N or Selective Repeat?
+
+<a id="b93"></a>
+
+Let’s close our study of TCP’s error-recovery mechanism by considering the following question: Is TCP a GBN or an SR protocol? Recall that TCP acknowledgments are cumulative and correctly received but out-of-order segments are not individually ACKed by the receiver. Consequently, as shown in [Figure 3.32](net-3-5.md#b76) (see also [Figure 3.19](net-3-4.md#b76)), the TCP sender need only maintain the smallest sequence number of a transmitted but unacknowledged byte (`SendBase`) and the sequence number of the next byte to be sent (`NextSeqNum`). In this sense, TCP looks a lot like a GBN-style protocol. But there are some striking differences between TCP and Go-Back-N. Many TCP implementations will buffer correctly received but out-of-order segments \[Stevens 1994\]. Consider also what happens when the sender sends a sequence of segments <span style="border-bottom:1px dotted currentColor" data-gap="326-1">1</span>, <span style="border-bottom:1px dotted currentColor" data-gap="326-2">2</span>, . . . , $N$, and all of the segments arrive in order without error at the receiver. Further suppose that the acknowledgment for packet $n<N$ gets lost, but the remaining $N-1$ acknowledgments arrive at the sender before their respective timeouts. In this example, GBN would retransmit not only packet $n$, but also all of the subsequent packets $n+1$, $n+2$, . . . , $N$. TCP, on the other hand, would retransmit at most one segment, namely, segment $n$. Moreover, TCP would not even retransmit segment $n$ if the acknowledgment for segment $n+1$ arrived before the timeout for segment $n$.
+
+<a id="b94"></a>
+
+A proposed modification to TCP, the so-called <strong>selective acknowledgment</strong> \[RFC 2018\], allows a TCP receiver to acknowledge out-of-order segments selectively rather than just cumulatively acknowledging the last correctly received, in-order segment. When combined with selective retransmission—skipping the retransmission of segments that have already been selectively acknowledged by the receiver—TCP looks a lot like our generic SR protocol. Thus, TCP’s error-recovery mechanism is probably best categorized as a hybrid of GBN and SR protocols.
+
+<a id="b95"></a>
+
+## 3.5.5 Flow Control
+
+<a id="b96"></a>
+
+Recall that the hosts on each side of a TCP connection set aside a receive buffer for the connection. When the TCP connection receives bytes that are correct and in sequence, it places the data in the receive buffer. The associated application process will read data from this buffer, but not necessarily at the instant the data arrives. Indeed, the receiving application may be busy with some other task and may not even attempt to read the data until long after it has arrived. If the application is relatively slow at reading the data, the sender can very easily overflow the connection’s receive buffer by sending too much data too quickly.
+
+<a id="b97"></a>
+
+TCP provides a <strong>flow-control service</strong> to its applications to eliminate the possibility of the sender overflowing the receiver’s buffer. Flow control is thus a speed-matching service—matching the rate at which the sender is sending against the rate at which the receiving application is reading. As noted earlier, a TCP sender can also be throttled due to congestion within the IP network; this form of sender control is referred to as <strong>congestion control</strong>, a topic we will explore in detail in [Sections 3.6](net-3-6.md) and [3.7](net-3-7.md). Even though the actions taken by flow and congestion control are similar (the throttling of the sender), they are obviously taken for very different reasons. Unfortunately, many authors use the terms interchangeably, and the savvy reader would be wise to distinguish between them. Let’s now discuss how TCP provides its flow-control service. In order to see the forest for the trees, we suppose throughout this section that the TCP implementation is such that the TCP receiver discards out-of-order segments.
+
+<a id="b98"></a>
+
+TCP provides flow control by having the <em>sender</em> maintain a variable called the <strong>receive window</strong>. Informally, the receive window is used to give the sender an idea of how much free buffer space is available at the receiver. Because TCP is full-duplex, the sender at each side of the connection maintains a distinct receive window. Let’s investigate the receive window in the context of a file transfer. Suppose that Host A is sending a large file to Host B over a TCP connection. Host B allocates a receive buffer to this connection; denote its size by `RcvBuffer`. From time to time, the application process in Host B reads from the buffer. Define the following variables:
+
+<a id="b99"></a>
+
+- `LastByteRead`: the number of the last byte in the data stream read from the buffer by the application process in B
+
+<a id="b100"></a>
+
+- `LastByteRcvd`: the number of the last byte in the data stream that has arrived from the network and has been placed in the receive buffer at B
+
+<a id="b101"></a>
+
+Because TCP is not permitted to overflow the allocated buffer, we must have
+
+<a id="b102"></a>
+
+$$
+\mathrm{LastByteRcvd}-\mathrm{LastByteRead}\le \mathrm{RcvBuffer}
+$$
+
+<a id="b103"></a>
+
+The receive window, denoted `rwnd` is set to the amount of spare room in the buffer:
+
+<a id="b104"></a>
+
+$$
+\mathrm{rwnd}=\mathrm{RcvBuffer}-[\mathrm{LastByteRcvd}-\mathrm{LastByteRead}]
+$$
+
+<a id="b105"></a>
+
+Because the spare room changes with time, `rwnd` is dynamic. The variable `rwnd` is illustrated in [Figure 3.36](net-3-5.md#b107).
+
+<a id="b107"></a>
+
+![Figure 3.36 · Receive window and receive buffer — rwnd is the free part of RcvBuffer. Data arrives from IP and is delivered to the application process.](../../assets/net/drawings/fig-3-36-en.svg)
+
+<a id="b106"></a>
+
+[Figure 3.36](net-3-5.md#b107): The receive window `(rwnd)` and the receive buffer `(RcvBuffer)`
+
+<a id="b108"></a>
+
+How does the connection use the variable `rwnd` to provide the flow-control service? Host B tells Host A how much spare room it has in the connection buffer by placing its current value of `rwnd` in the receive window field of every segment it sends to A. Initially, Host B sets `rwnd = RcvBuffer`. Note that to pull this off, Host B must keep track of several connection-specific variables.
+
+<a id="b109"></a>
+
+Host A in turn keeps track of two variables, `LastByteSent` and `LastByteAcked`, which have obvious meanings. Note that the difference between these two variables, `LastByteSent – LastByteAcked`, is the amount of unacknowledged data that A has sent into the connection. By keeping the amount of unacknowledged data less than the value of `rwnd`, Host A is assured that it is not overflowing the receive buffer at Host B. Thus, Host A makes sure throughout the connection’s life that
+
+<a id="b110"></a>
+
+$$
+\mathrm{LastByteSent}-\mathrm{LastByteAcked}\le \mathrm{rwnd}
+$$
+
+<a id="b111"></a>
+
+There is one minor technical problem with this scheme. To see this, suppose Host B’s receive buffer becomes full so that `rwnd = 0`. After advertising `rwnd = 0` to Host A, also suppose that B has <em>nothing</em> to send to A. Now consider what happens. As the application process at B empties the buffer, TCP does not send new segments with new `rwnd` values to Host A; indeed, TCP sends a segment to Host A only if it has data to send or if it has an acknowledgment to send. Therefore, Host A is never informed that some space has opened up in Host B’s receive buffer—Host A is blocked and can transmit no more data! To solve this problem, the TCP specification requires Host A to continue to send segments with one data byte when B’s receive window is zero. These segments will be acknowledged by the receiver. Eventually the buffer will begin to empty and the acknowledgments will contain a nonzero `rwnd` value.
+
+<a id="b112"></a>
+
+The online site at for this book provides an interactive animation that illustrates the operation of the TCP receive window.
+
+<a id="b113"></a>
+
+Having described TCP’s flow-control service, we briefly mention here that UDP does not provide flow control and consequently, segments may be lost at the receiver due to buffer overflow. For example, consider sending a series of UDP segments from a process on Host A to a process on Host B. For a typical UDP implementation, UDP will append the segments in a finite-sized buffer that “precedes” the corresponding socket (that is, the door to the process). The process reads one entire segment at a time from the buffer. If the process does not read the segments fast enough from the buffer, the buffer will overflow and segments will get dropped.
+
+<a id="b114"></a>
+
+## 3.5.6 TCP Connection Management
+
+<a id="b115"></a>
+
+In this subsection, we take a closer look at how a TCP connection is established and torn down. Although this topic may not seem particularly thrilling, it is important because TCP connection establishment can significantly add to perceaved delays (for example, when surfing the Web). Furthermore, many of the most common network attacks—including the incredibly popular SYN flood attack (see sidebar on the SYN flood attack) —exploit vulnerabilities in TCP connection management. Let’s first take a look at how a TCP connection is established. Suppose a process running in one host (client) wants to initiate a connection with another process in another host (server). The client application process first informs the client TCP that it wants to establish a connection to a process in the server. The TCP in the client then proceeds to establish a TCP connection with the TCP in the server in the following manner:
+
+<a id="b116"></a>
+
+- <em>Step 1.</em> The client-side TCP first sends a special TCP segment to the server-side TCP. This special segment contains no application-layer data. But one of the flag bits in the segment’s header (see [Figure 3.28](net-3-5.md#b27)), the SYN bit, is set to <span style="border-bottom:1px dotted currentColor" data-gap="331-1">1</span>. For this reason, this special segment is referred to as a SYN segment. In addition, the client randomly chooses an initial sequence number (`client_isn`) and puts this number in the sequence number field of the initial TCP SYN segment. This segment is encapsulated within an IP datagram and sent to the server. There has been considerable interest in properly randomizing the choice of the `client_isn` in order to avoid certain security attacks \[RFC 4987\].
+
+<a id="b117"></a>
+
+- <em>Step 2.</em> Once the IP datagram containing the TCP SYN segment arrives at the server host (assuming it does arrive!), the server extracts the TCP SYN segment from the datagram, allocates the TCP buffers and variables to the connection, and sends a connection-granted segment to the client TCP. (We’ll see in [Chapter 8](net-8.md) that the allocation of these buffers and variables before completing the third step of the three-way handshake makes TCP vulnerable to a denial-of-service attack known as SYN flooding.) This connection-granted segment also contains no application-layer data. However, it does contain three important pieces of information in the segment header. First, the SYN bit is set to 1. Second, the acknowledgment field of the TCP segment header is set to `client_isn+1`. Finally, the server chooses its own initial sequence number (`server`<span style="border-bottom:1px dotted currentColor" data-gap="332-1">\_</span>`isn`) and puts <span style="border-bottom:1px dotted currentColor" data-gap="332-2">it in the sequence number field. This segment, called the SYNACK, acknowledges the client’s SYN and announces the server’s initial sequence number. • Step 3. On receiving the SYNACK, the client allocates buffers and variables for the connection and sends an acknowledgment to the server. It sets the acknowledgment number to server\_isn + 1 and the SYN bit to 0. This third segment may also carry application data.</span>
+
+> 中文第 8 版第 182 页　旧版在第二步将 server\_isn 填入服务器的序号字段，随后还列出第三步。客户端回送确认号 server\_isn + 1，SYN 位置 0，这一报文段可以携带数据。
+
+<a id="b118"></a>
+
+Once these three steps have been completed, the client and server hosts can send segments containing data to each other. In each of these future segments, the SYN bit will be set to zero. Note that in order to establish the connection, three packets are sent between the two hosts, as illustrated in [Figure 3.37](net-3-5.md#b120). For this reason, this connection-establishment procedure is often referred to as a <strong>three-way handshake</strong>. Several aspects of the TCP three-way handshake are explored in the homework problems (Why are initial sequence numbers needed? Why is a three-way handshake, as opposed to a two-way handshake, needed?). It’s interesting to note that a rock climber and a belayer (who is stationed below the rock climber and whose job it is to handle the climber’s safety rope) use a three-way-handshake communication protocol that is identical to TCP’s to ensure that both sides are ready before the climber begins ascent.
+
+<a id="b120"></a>
+
+![Figure 3.37 · Segment exchange in the TCP three-way handshake — The client requests a connection using client_isn. The server grants it using server_isn and acknowledges client_isn+1. The client clears SYN and acknowledges server_isn+1.](../../assets/net/drawings/fig-3-37-en.svg)
+
+<a id="b119"></a>
+
+[Figure 3.37](net-3-5.md#b120): TCP three-way handshake: segment exchange
+
+<a id="b121"></a>
+
+Given that the TCP client that initiates a three-way handshake needs to wait to receive a SYNACK message from the server before it knows that the server has accepted the connection and that the connection’s state has been initialized, it would seem that a one RTT delay is inherent in connection setup for <em>any</em> such handshaking protocol (e.g., the TLS protocol that we will study in [Chapter 8](net-8.md), or the QUIC protocol that we studied in [Chapter 2](net-2.md) and will revisit later in this chapter). However, if the client and server have previously communicated, it’s possible to use a technique known as “fast open” to reduce the handshaking time to <em>zero!</em> That is, a client can immediately send data to a connection-oriented server with which it has previously communicated <em>without</em> undertaking the first two steps of a traditional <span style="border-bottom:1px dotted currentColor" data-gap="333-1">three-way</span> handshake.
+
+<a id="b122"></a>
+
+The key idea behind <strong>fast open</strong>, also sometimes referred to as <span style="border-bottom:1px dotted currentColor" data-gap="333-2">0-RTT</span> handshaking, is that during a traditional three-way handshake, a client can also request that the server provide it with a fast-open cookie, which encodes all of the connection information needed in a future connection. This cookie is saved at the client and the server. The next time the client wants to establish a connection with this server, it sends the fast-open cookie together with application-layer data in its very first message to the server. The server inspects the cookie, and finding it acceptable, will accept the connection, establish the connection’s parameters from the cookie, and respond to the client application-layer data contained in the initial message, with the server’s application-layer response data—thus completely avoiding the one RTT delay in three-way handshake before data can be sent.
+
+<a id="b123"></a>
+
+It’s important to note that fast-open is only a potential optimization for the client; the server may not accept the fast-open cookie for policy reasons, e.g., the server no longer wants to communicate with that client, or wants to force that client to reauthenticate itself (e.g., in the case of TLS handshaking). Just because a client brings a cookie to a server, doesn’t mean the server has to eat (accept) the cookie! Of course, the fast-open cookie must be created in a cryptographically secure way, using the techniques we’ll study in [Chapter 8](net-8.md). TCP Fast Open is described in RFC 7413; the TLS (see [Chapter 8](net-8.md) and RFC 8446) and QUIC protocols \[RFC 9000; RFC 9002\] also support zero-RTT fast opens.
+
+<a id="b124"></a>
+
+All good things must come to an end, and the same is true with a TCP connection. Either of the two processes participating in a TCP connection can end the connection. When a connection ends, the “resources” (that is, the buffers and variables) in the hosts are deallocated. As an example, suppose the client decides to close the connection, as shown in [Figure 3.38](net-3-5.md#b126). The client application process issues a close command. This causes the client TCP to send a special TCP segment to the server process. This special segment has a flag bit in the segment’s header, the FIN bit (see [Figure 3.28](net-3-5.md#b27)), set to <span style="border-bottom:1px dotted currentColor" data-gap="334-1">1</span>. When the server receives this segment, it sends the client an acknowledgment segment in return. The server then sends its own shutdown segment, which has the FIN bit set to <span style="border-bottom:1px dotted currentColor" data-gap="334-2">1</span>. Finally, the client acknowledges the server’s shutdown segment. At this point, all the resources in the two hosts are now deallocated.
+
+<a id="b126"></a>
+
+![Figure 3.38 · Closing a TCP connection — The client sends FIN and the server replies with ACK. The server later sends FIN. The client sends ACK, waits for the timer, and closes.](../../assets/net/drawings/fig-3-38-en.svg)
+
+<a id="b125"></a>
+
+[Figure 3.38](net-3-5.md#b126): Closing a TCP connection
+
+<a id="b127"></a>
+
+During the life of a TCP connection, the TCP protocol running in each host makes transitions through various <strong>TCP states</strong>. [Figure 3.39](net-3-5.md#b129) illustrates a typical sequence of TCP states that are visited by the <em>client</em> TCP. The client TCP begins in the CLOSED state. The application on the client side initiates a new TCP connection (by creating a Socket object in our Python examples from [Chapter 2](net-2.md)). This causes TCP in the client to send a SYN segment to TCP in the server. After having sent the SYN segment, the client TCP enters the SYN\_SENT state. While in the SYN\_SENT state, the client TCP waits for a segment from the server TCP that includes an acknowledgment for the client’s previous segment and has the SYN bit set to <span style="border-bottom:1px dotted currentColor" data-gap="335-1">1</span>. Having received such a segment, the client TCP enters the ESTABLISHED state. While in the ESTABLISHED state, the TCP client can send and receive TCP segments containing payload (that is, application-generated) data.
+
+<a id="b129"></a>
+
+![Figure 3.39 · Typical TCP states at the client — The client opens and closes the connection. In this example it waits 30 seconds in TIME_WAIT before returning to CLOSED.](../../assets/net/drawings/fig-3-39-en.svg)
+
+<a id="b128"></a>
+
+[Figure 3.39](net-3-5.md#b129): A typical sequence of TCP states visited by a client TCP
+
+<a id="b130"></a>
+
+Suppose that the client application decides it wants to close the connection. (Note that the server could also choose to close the connection.) This causes the client TCP to send a TCP segment with the FIN bit set to <span style="border-bottom:1px dotted currentColor" data-gap="336-1">1</span> and to enter the FIN\_WAIT\_1 state. While in the FIN\_WAIT\_1 state, the client TCP waits for a TCP segment from the server with an acknowledgment. When it receives this segment, the client TCP enters the FIN\_WAIT\_2 state. While in the FIN\_WAIT\_2 state, the client waits for another segment from the server with the FIN bit set to <span style="border-bottom:1px dotted currentColor" data-gap="336-2">1</span>; after receiving this segment, the client TCP acknowledges the server’s segment and enters the TIME\_WAIT state. The TIME\_WAIT state lets the TCP client resend the final acknowledgment in case the ACK is lost. The time spent in the TIME\_WAIT state is implementation-dependent, but typical values are <span style="border-bottom:1px dotted currentColor" data-gap="336-3">30</span> seconds, <span style="border-bottom:1px dotted currentColor" data-gap="336-4">1</span> minute, and <span style="border-bottom:1px dotted currentColor" data-gap="336-5">2</span> minutes. After the wait, the connection formally closes and all resources on the client side (including port numbers) are released.
+
+> 中文第 8 版第 184 页　旧版中，双方各自发起关闭时均将 FIN 位置 1。TIME\_WAIT 的持续时间随实现而异，旧版列举了 30 秒、1 分钟和 2 分钟。
+
+<a id="b131"></a>
+
+[Figure 3.40](net-3-5.md#b133) illustrates the series of states typically visited by the server-side TCP, assuming the client begins connection teardown. The transitions are self-explanatory. In these two state-transition diagrams, we have only shown how a TCP connection is normally established and shut down. We have not described what happens in certain pathological scenarios, for example, when both sides of a connection want to initiate or shut down at the same time. If you are interested in learning about this and other advanced issues concerning TCP, you are encouraged to see Stevens’ comprehensive book \[Stevens 1994\].
+
+<a id="b133"></a>
+
+![Figure 3.40 · Typical TCP states at the server — The server listens for a SYN, establishes the connection, and responds to the client’s FIN. The final ACK returns it to CLOSED.](../../assets/net/drawings/fig-3-40-en.svg)
+
+<a id="b132"></a>
+
+[Figure 3.40](net-3-5.md#b133): A typical sequence of TCP states visited by a server-side TCP
+
+<a id="b134"></a>
+
+Our discussion above has assumed that both the client and server are prepared to communicate, that is, that the server is listening on the port to which the client sends its SYN segment. Let’s consider what happens when a host receives a TCP segment whose port numbers or source IP address do not match with any of the ongoing sockets in the host. For example, suppose a host receives a TCP SYN packet with destination port <span style="border-bottom:1px dotted currentColor" data-gap="337-1">80</span>, but the host is not accepting connections on port <span style="border-bottom:1px dotted currentColor" data-gap="337-2">80</span> (that is, it is not running a Web server on port <span style="border-bottom:1px dotted currentColor" data-gap="337-3">80</span>). Then the host will send a special reset segment to the source. This TCP segment has the RST flag bit (see [Section 3.5.2](net-3-5.md#b18)) set to <span style="border-bottom:1px dotted currentColor" data-gap="337-4">1</span>. Thus, when a host sends a reset segment, it is telling the source “I don’t have a socket for that segment. Please do not resend the segment.” When a host receives a UDP packet whose destination port number doesn’t match with an ongoing UDP socket, the host sends a special ICMP datagram, as discussed in [Chapter 5](net-5.md).
+
+<a id="b135"></a>
+
+### Focus on Security
+
+<a id="b136"></a>
+
+#### The Syn Flood Attack
+
+<a id="b137"></a>
+
+We’ve seen in our discussion of TCP’s three-way handshake that a server allocates and initializes connection variables and buffers in response to a received SYN. The server then sends a SYNACK in response, and awaits an ACK segment from the client. If the client does not send an ACK to complete the third step of this <span style="border-bottom:1px dotted currentColor" data-gap="337-5">3</span>-way handshake, eventually (often after a minute or more) the server will terminate the half-open connection and reclaim the allocated resources.
+
+<a id="b138"></a>
+
+This TCP connection management protocol sets the stage for a classic Denial of Service (DoS) attack known as the <strong>SYN flood attack</strong>. In this attack, the attacker(s) send a large number of TCP SYN segments, without completing the third handshake step. With this deluge of SYN segments, the server’s connection resources become exhausted as they are allocated (but never used!) for half-open connections; legitimate clients are then denied service. Such SYN flooding attacks were among the first documented DoS attacks. 30 years later, SYN flooding attacks still constitute <span data-gap="338-1">[…]</span> of DoS attacks \[Fastly 2024\]. Fortunately, an effective defense known as <strong>SYN cookies</strong> \[RFC 4987\] are now deployed in most major operating systems. SYN cookies work as follows:
+
+<a id="b139"></a>
+
+- When the server receives a SYN segment, it does not know if the segment is coming from a legitimate user or is part of a SYN flood attack. So, instead of creating a half-open TCP connection for this SYN, the server creates an initial TCP sequence number that is a complicated function (hash function) of source and destination IP addresses and port numbers of the SYN segment, as well as a secret number only known to the server. This carefully crafted initial sequence number is the so-called “cookie.” The server then sends the client a SYNACK packet with this special initial sequence number. <em>Importantly, the server does not remember the cookie or any other state information corresponding to the SYN</em>.
+
+<a id="b140"></a>
+
+- A legitimate client will return an ACK segment. When the server receives this ACK, it must verify that the ACK corresponds to some SYN sent earlier. But how is this done if the server maintains no memory about SYN segments? As you may have guessed, it is done with the cookie. Recall that for a legitimate ACK, the value in the acknowledgment field is equal to the initial sequence number in the SYNACK (the cookie value in this case) plus one (see [Figure 3.37](net-3-5.md#b120)). The server can then run the same hash function using the source and destination IP address and port numbers in the SYNACK (which are the same as in the original SYN) and the secret number. If the result of the function plus one is the same as the acknowledgment (cookie) value in the client’s SYNACK, the server concludes that the ACK corresponds to an earlier SYN segment and is hence valid. The server then creates a fully open connection along with a socket.
+
+<a id="b141"></a>
+
+- On the other hand, if the client does not return an ACK segment, then the original SYN has done no harm at the server, since the server hasn’t yet allocated any resources in response to the original bogus SYN.
+
+<a id="b142"></a>
+
+This completes our introduction to error control and flow control in TCP. In [Section 3.7](net-3-7.md), we’ll return to TCP and look at TCP congestion control in some depth. Before doing so, however, we first step back and examine congestion-control issues in a broader context.

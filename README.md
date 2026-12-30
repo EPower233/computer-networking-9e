@@ -1,48 +1,34 @@
-# 计算机网络：自顶向下方法（原书第 9 版）· 中英双语阅读版
+# 计算机网络：自顶向下方法（原书第 9 版）
 
-[在线阅读](https://epower233.github.io/computer-networking-9e/) · [无脚本版目录](https://epower233.github.io/computer-networking-9e/书库/静态/index.html) · [校对记录](https://epower233.github.io/computer-networking-9e/校对记录.html) · [Markdown 目录](./书库/文稿/目录.md)
+[在线阅读](https://epower233.github.io/computer-networking-9e/) · [版本说明与校对记录](https://epower233.github.io/computer-networking-9e/proof/index.html) · [无脚本版目录](https://epower233.github.io/computer-networking-9e/书库/静态/index.html) · [Markdown 文稿](./public/书库/文稿/目录.md) · [EPower 的计算机书架](https://github.com/EPower233/EPower-Books)
 
-目录内的 215 个编号小节均有对应正文。底本有缺字、缺式和裁切，目录列出的一些章末作业、实验等没有独立正文。原有 4,266 个缺口中，3,647 处依据本版上下文或第 8 版中文译本校补，10 处核实为表格留空，609 处仍用〔…〕标出。校补文字和公式是编辑判断，未必与英文印本逐字相同。完整分布及资料缺失情况见校对记录。
+James F. Kurose、Keith W. Ross 著。中文依据英文第 9 版新译，参校中文第 8 版。全书 8 章，目录中的 215 个编号小节均有对应正文。作者对本版内容的说明见[前言](https://epower233.github.io/computer-networking-9e/read/net-preface.html)和[致谢](https://epower233.github.io/computer-networking-9e/read/net-acknowledgments.html)。
 
-## 阅读方式
+从 [6.7 一次网页请求的全过程](https://epower233.github.io/computer-networking-9e/read/net-6-7.html)回顾各层如何协作，或分别查阅 [2.2 万维网与 HTTP](https://epower233.github.io/computer-networking-9e/read/net-2-2.html)、[3.5.1 TCP 连接](https://epower233.github.io/computer-networking-9e/read/net-3-5.html#b1)和[图 3.27 发送缓冲区与接收缓冲区](https://epower233.github.io/computer-networking-9e/read/net-3-5.html#b15)。
 
-两个入口都由 GitHub Pages 提供静态文件。阅读器在浏览器里运行脚本，进度、书签和笔记保存在本机。无脚本版可按节阅读、打印和切换中英文，不保存进度。
+## 缺文与校补
 
-- 首页展示原书封面和章节。阅读时可切换中文、English 和中英对照。宽屏并排对照，窄屏逐段对照。点标题旁的 # 可以直接定位，右键可复制链接。
-- 用 Ctrl+K、⌘K 或 / 搜索全书、当前章或本节。可输入多个词，也可直接输入「3.5.1」「图 3.27」或「表 5.1」。右侧的图表速查也支持跨节定位，窄屏可从「本节目录」进入。检索时会先显示编号、目录和本节命中，其他正文结果随后补齐。「本节」检索可以直接使用已经打开的正文。
-- 点书签图标打开「书签与笔记」。按 M 标记当前段落，选中文字后可标记所在段落或小节。清除进度会保留书签和笔记。
-- 点 **Aa** 打开阅读设置，可调正文字号、语言、字体、行距、纸色和边注。宽屏可调栏宽，使用鼠标时还可在这里切换聚光灯。设置会与书本面板同步。切换到深色后，再点顶栏明暗开关可回到原先选定的白昼或暖纸。
-- 点最右的书本图标可调整布局、主题色及聚光灯。也可以用 Tab 聚焦，再按 Enter 或空格键打开。按 Esc 关闭。鼠标移动或滚动时，聚光灯跟随正文。小屏顶栏折叠的 GitHub 和明暗切换入口在菜单中。
-- 点公式可放大或复制 TeX，点带虚线的校补内容可查看依据。在窄屏上，宽表会按列组重排并保留行标题。笔记和进度保存在当前浏览器，切换设备前请导出。
-- 已重绘 240 幅插图，其中 221 幅可以在对照模式下切换图内语言。第 3 章的 9 幅状态图附有文字版，点图下的“状态转移表”可展开或复制。图 1.23 与图 8.25 已直接用表格排版。
-- 封面和 5 张照片保留原貌。图 1.15、2.16 的地理分布与图 3.31 的 RTT 采样数据按原图展示，便于核查细节。图 6.34、7.15、7.51 的原标注与正文或编码规律有出入，图旁附有校注。
-- [校对记录](https://epower233.github.io/computer-networking-9e/校对记录.html)可按 PDF 页码、说明和缺口编号检索。筛选条件和页码会留在链接里。点「阅读正文」可定位到原段落或相应缺口。
-- 从 Aa 可打印当前版面、导出本节 Markdown，或打开无需脚本的单页。网页按需加载插图。在慢网下，建议选「打印本节」，等插图载入后再打印。无脚本版提供 92 节中文和 92 节英文，每段都可跳到另一种语言的对应位置。
-- 离线使用时下载并解压仓库，保留目录结构，双击 [双语书架.html](./双语书架.html) 或 [index.html](./index.html)。不需要启动服务器。离线文件和在线站点使用不同的浏览器存储。禁用脚本时，可在本地打开 `书库/静态/index.html`，也可访问[在线无脚本版目录](https://epower233.github.io/computer-networking-9e/书库/静态/index.html)。分享离线打印的 PDF 前，建议关闭浏览器自带的页眉和页脚，以免带出本机地址。
-- 本仓库不含原书 PDF 与整页扫描件。
+英文底本止于第 911 页的 [IPsec 实验](https://epower233.github.io/computer-networking-9e/read/net-8-extra-911-9.html)。[原书目录](https://epower233.github.io/computer-networking-9e/read/net-contents.html)所列的各章作业、第 1 章 Wireshark 实验、第 2 章套接字编程作业、部分访谈和参考文献没有独立正文。
 
-## 本仓库内容统计
+- 共记录 4,266 处空缺。其中 3,651 处依据本版上下文或中文第 8 版校补，另有 10 处确认为表格留空。详见[校补与留空记录](https://epower233.github.io/computer-networking-9e/proof/fixed-1.html)。
+- [605 处待核空缺](https://epower233.github.io/computer-networking-9e/proof/missing-1.html)仍用 `[…]` 标出。校补文字及公式可能与英文印本有出入。展开正文中的“校勘依据”可查看对应说明。
+- 另有 [51 条原书校注](https://epower233.github.io/computer-networking-9e/proof/notes-1.html)、[216 条版本参校记录](https://epower233.github.io/computer-networking-9e/proof/compare-1.html)和 [24 处保留英文的段落](https://epower233.github.io/computer-networking-9e/proof/kept-1.html)。页码从底本第 1 页算起。译文和推导尚未逐项复核。
 
-| 指标 | 数值 |
-| --- | ---: |
-| 章节与配套条目 | 92 节 |
-| 对应原版教材体量 | 911 页（1 份文档） |
-| 正文插图与示意图 | 484 个在用图像文件（含 475 个纯矢量 SVG，中英标注分开统计） |
-| 原生表格 | 83 张 |
-| 编号图表速查 | 282 幅图、14 张表 |
-| 正文内链与补充参阅 | 3,392 条内链、70 个另见入口 |
-| 校注 | 51 条 |
-| 便携 Markdown 文稿 | 184 份 |
+## 阅读与检索
 
-## 维护和复验
+有两种语言的章节可选“中文”“English”或“中英对照”。对照时，宽屏左右并排，窄屏上下排列，两种语言随页面一起滚动。
 
-阅读文件均已生成。下列命令只用于维护，从 [tools/reader-theme](./tools/reader-theme) 执行。
+按 `Ctrl+K`、`⌘K` 或 `/` 搜索全书。打开 **Aa** 可调字号、行距和纸色，也可打开“单页与打印版”。用“书签与笔记”标记段落，回到首页可继续阅读。进度、书签和笔记保存在当前浏览器。
 
-    npm ci
-    npx playwright install chromium
-    npm run build
-    npm test
+## 本地预览
 
-构建使用 VitePress、Teek 和本地 KaTeX，生成主题、编号索引与无脚本 HTML。编辑章节后，用命令 `npm run sync` 同步 Markdown 和检索索引。测试先核对文稿、索引、原图去向、SVG 结构与图内语言开关，再用临时浏览器数据验证目录、检索、图表、设置、滚轮聚光灯、笔记、校对记录与无脚本入口。
+在仓库根目录使用 Node.js 22，以下命令适用于 Bash。
 
-可用 `node verify.cjs chromium file` 检查双击入口，或用 `node verify.cjs chromium pages` 检查线上版。安装对应浏览器后也可将 chromium 换为 firefox 或 webkit。测试进度和笔记只写入独立的临时浏览器配置。
+```sh
+npm ci
+export PAGES_BASE_PATH=/computer-networking-9e/
+npm run build
+npm run preview
+```
+
+打开终端显示的预览地址。若从网站根路径提供内容，将 `PAGES_BASE_PATH` 设为 `/`。

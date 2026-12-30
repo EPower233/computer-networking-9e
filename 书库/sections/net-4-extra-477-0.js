@@ -1,1 +1,0 @@
-Reader.load("net-4-extra-477-0",[{"p":477,"k":"p","e":"In the Web site for this textbook, www.pearsonhighered.com/ cs-resources, you’ll find a Wireshark lab assignment that examines the operation of the IP protocol, and the IP datagram format in particular.","z":"在本教材的配套网站 www.pearsonhighered.com/cs-resources 上，你可以找到一项 Wireshark 实验作业，考察 IP 协议的运行，特别是 IP 数据报的格式。"}]);
